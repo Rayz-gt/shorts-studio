@@ -1,0 +1,47 @@
+# Kaggle GPU kernel: Chatterbox Turbo voice test. The Actions job fills in SAMPLES and LINES.
+# A watchdog kills the session after MAX_MIN minutes so a hang can never eat GPU quota.
+import base64, json, os, subprocess, sys, threading, time
+
+MAX_MIN = 20
+SAMPLES = {}  # name -> base64 audio, filled in by pipeline/kaggle_voice.py
+LINES = []    # [{"who": ..., "text": ..., "take": n}]
+threading.Timer(MAX_MIN * 60, lambda: (print("WATCHDOG: time cap hit, stopping"), os._exit(2))).start()
+
+T0 = time.time()
+log = {"steps": {}}
+def step(name):
+    log["steps"][name] = round(time.time() - T0, 1)
+    print(f"[{log['steps'][name]:7.1f}s] {name}", flush=True)
+
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], check=True)
+step("installed")
+import torch, torchaudio as ta
+from chatterbox.tts_turbo import ChatterboxTurboTTS
+log["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+model = ChatterboxTurboTTS.from_pretrained(device=dev)
+step("model loaded")
+
+os.makedirs("/kaggle/working/out", exist_ok=True)
+refs = {}
+for name, b64 in SAMPLES.items():
+    p = f"/tmp/ref_{name}.audio"
+    open(p, "wb").write(base64.b64decode(b64))
+    w = f"/tmp/ref_{name}.wav"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-ac", "1", "-ar", "24000", w], check=True)
+    refs[name] = w
+
+log["lines"] = []
+for ln in LINES:
+    torch.manual_seed(ln["take"] * 101 + 7)
+    s = time.time()
+    wav = model.generate(ln["text"], audio_prompt_path=refs.get(ln["who"]), temperature=ln.get("temperature", 0.8))
+    out = f"/kaggle/working/out/{ln['who']}_take{ln['take']}.wav"
+    ta.save(out, wav, model.sr)
+    dur = wav.shape[-1] / model.sr
+    log["lines"].append({**ln, "file": os.path.basename(out), "audio_s": round(dur, 2), "gen_s": round(time.time() - s, 2)})
+    step(f"{ln['who']} take {ln['take']}")
+
+json.dump(log, open("/kaggle/working/out/log.json", "w"), indent=1)
+print(json.dumps(log, indent=1))
+os._exit(0)

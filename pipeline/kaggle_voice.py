@@ -1,0 +1,72 @@
+"""Run a Kaggle GPU kernel from Actions, behind the usage guard.
+
+usage: python pipeline/kaggle_voice.py SPEC.json OUTDIR --ledger L
+SPEC: {"slug": "...", "samples": {"krispin": "path"}, "lines": [...], "estimate_min": 25, "max_min": 20}
+Needs KAGGLE_USERNAME and KAGGLE_API_TOKEN.
+"""
+import argparse, base64, json, os, shutil, subprocess, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GUARD = [sys.executable, os.path.join(HERE, "usage_guard.py")]
+
+
+def sh(*cmd, check=True):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit(f"{' '.join(cmd)} failed: {r.stdout}{r.stderr}")
+    return (r.stdout + r.stderr).strip()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("spec")
+    ap.add_argument("outdir")
+    ap.add_argument("--ledger", required=True)
+    a = ap.parse_args()
+    spec = json.load(open(a.spec))
+    user = os.environ["KAGGLE_USERNAME"]
+    kid = f"{user}/{spec['slug']}"
+    max_min, est = spec.get("max_min", 20), spec.get("estimate_min", 25)
+
+    r = subprocess.run(GUARD + ["reserve", "kaggle_gpu_minutes", str(est), "--ledger", a.ledger, "--note", spec["slug"]],
+                       capture_output=True, text=True)
+    sys.stderr.write(r.stderr)
+    if r.returncode:
+        sys.exit(r.returncode)
+    rid = r.stdout.strip()
+
+    d = tempfile.mkdtemp()
+    src = open(os.path.join(HERE, "..", "kaggle", spec.get("kernel", "voice_test"), "run.py")).read()
+    samples = {k: base64.b64encode(open(p, "rb").read()).decode() for k, p in spec.get("samples", {}).items()}
+    src = src.replace("MAX_MIN = 20", f"MAX_MIN = {max_min}", 1)
+    src = src.replace("SAMPLES = {}", "SAMPLES = " + json.dumps(samples), 1)
+    src = src.replace("LINES = []", "LINES = " + json.dumps(spec["lines"]), 1)
+    open(os.path.join(d, "run.py"), "w").write(src)
+    json.dump({"id": kid, "title": spec["slug"], "code_file": "run.py", "language": "python",
+               "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+               "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [],
+               "kernel_sources": []}, open(os.path.join(d, "kernel-metadata.json"), "w"))
+
+    t0 = time.time()
+    print(sh("kaggle", "kernels", "push", "-p", d))
+    status = "unknown"
+    deadline = t0 + (max_min + 8) * 60   # watchdog inside the kernel stops it at max_min
+    while time.time() < deadline:
+        time.sleep(30)
+        out = sh("kaggle", "kernels", "status", kid, check=False).lower()
+        print(f"{int(time.time() - t0)}s: {out}", flush=True)
+        if any(s in out for s in ("complete", "error", "cancel")):
+            status = out
+            break
+    minutes = round((time.time() - t0) / 60 + 0.5, 1)   # wall time, rounded up: over-counts GPU time
+    subprocess.run(GUARD + ["settle", rid, str(minutes), "--ledger", a.ledger])
+    os.makedirs(a.outdir, exist_ok=True)
+    print(sh("kaggle", "kernels", "output", kid, "-p", a.outdir, check=False))
+    json.dump({"status": status, "wall_min": minutes}, open(os.path.join(a.outdir, "run.json"), "w"))
+    shutil.rmtree(d)
+    if "complete" not in status:
+        sys.exit(f"kernel did not complete: {status}")
+
+
+if __name__ == "__main__":
+    main()

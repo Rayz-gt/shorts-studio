@@ -1,0 +1,27 @@
+{
+ "_note": "Hard caps at about 10% of each free limit. Every paid-risk call goes through pipeline/usage_guard.py first.",
+ "cloudflare_neurons": {
+  "free_limit": 10000,
+  "window": "day_utc",
+  "cap": 1000,
+  "source": "Workers AI free plan: 10,000 neurons/day, resets 00:00 UTC. No card on the account, so it cannot bill."
+ },
+ "kaggle_gpu_minutes": {
+  "free_limit": 1800,
+  "window": "rolling_7d",
+  "cap": 180,
+  "source": "Kaggle GPU quota about 30 h/week. Cap 3 h/week, counted by wall time from push to finish (over-counts)."
+ },
+ "modal_usd": {
+  "free_limit": 5.0,
+  "window": "month_utc",
+  "cap": 0.5,
+  "source": "Modal Starter free credit $5/month (no card). Not used yet."
+ },
+ "youtube_quota_units": {
+  "free_limit": 10000,
+  "window": "day_pacific",
+  "cap": 2000,
+  "source": "YouTube Data API 10,000 units/day. One upload costs 1,600 units on its own (16%), so this is the one cap above 10%: one upload a day plus vote counting."
+ }
+}
