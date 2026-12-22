@@ -1,7 +1,7 @@
 {
  "slug": "bin-night-voice-test",
- "estimate_min": 25,
- "max_min": 20,
+ "estimate_min": 30,
+ "max_min": 25,
  "samples": {
   "krispin": "voices/krispin.audio",
   "nana_peel": "voices/nana_peel.audio",
@@ -10,103 +10,63 @@
  },
  "lines": [
   {
-   "id": "krispin_A",
+   "id": "krispin_F",
    "who": "krispin",
-   "take": 1,
-   "ref": "krispin_raw",
-   "model": "turbo",
-   "text": "Who put man next to the banana? Allow it, bruv, she's LEAKING. [laugh] Nah, I'm not having it."
-  },
-  {
-   "id": "krispin_B",
-   "who": "krispin",
-   "take": 2,
+   "take": 6,
    "ref": "krispin_raw",
    "model": "orig",
-   "exaggeration": 0.5,
-   "cfg": 0.5,
-   "text": "Who put man next to the banana? Allow it, bruv, she's leaking! Nah, I'm not having it."
+   "exaggeration": 0.65,
+   "cfg": 0.4,
+   "temperature": 0.9,
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! Nah. Nah! I'm not having it!"
   },
   {
-   "id": "krispin_C",
+   "id": "krispin_G",
    "who": "krispin",
-   "take": 3,
+   "take": 7,
    "ref": "krispin_raw",
-   "model": "orig",
-   "exaggeration": 0.8,
-   "cfg": 0.3,
-   "text": "Who put man next to the banana? Allow it, bruv, she's leaking! Nah, I'm not having it."
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!"
   },
   {
-   "id": "krispin_D",
+   "id": "krispin_H",
    "who": "krispin",
-   "take": 4,
+   "take": 8,
    "ref": "krispin_raw",
-   "model": "orig",
-   "exaggeration": 1.1,
-   "cfg": 0.3,
-   "text": "Who put man next to the banana? Allow it, bruv, she's leaking! Nah, I'm not having it."
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!",
+   "temperature": 1.5
   },
   {
-   "id": "krispin_E",
-   "who": "krispin",
-   "take": 5,
-   "ref": "krispin",
-   "model": "orig",
-   "exaggeration": 0.8,
-   "cfg": 0.5,
-   "text": "Who put man next to the banana? Allow it, bruv, she's leaking! Nah, I'm not having it."
-  },
-  {
-   "id": "nana_peel_A",
+   "id": "nana_peel_F",
    "who": "nana_peel",
-   "take": 1,
-   "ref": "nana_peel_raw",
-   "model": "turbo",
-   "text": "I'm going brown, darling. Don't look at me like that. [chuckle] It's not sad. It's just Tuesday."
-  },
-  {
-   "id": "nana_peel_B",
-   "who": "nana_peel",
-   "take": 2,
+   "take": 6,
    "ref": "nana_peel_raw",
    "model": "orig",
-   "exaggeration": 0.5,
-   "cfg": 0.5,
-   "text": "I'm going brown, darling. Don't look at me like that. It's not sad. It's just Tuesday."
+   "exaggeration": 0.65,
+   "cfg": 0.4,
+   "temperature": 0.9,
+   "text": "I'm going brown, darling! Don't look at me like that. Ha! It's not sad, sweetheart. It's just Tuesday!"
   },
   {
-   "id": "nana_peel_C",
+   "id": "nana_peel_G",
    "who": "nana_peel",
-   "take": 3,
+   "take": 7,
    "ref": "nana_peel_raw",
-   "model": "orig",
-   "exaggeration": 0.8,
-   "cfg": 0.3,
-   "text": "I'm going brown, darling. Don't look at me like that. It's not sad. It's just Tuesday."
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!"
   },
   {
-   "id": "nana_peel_D",
+   "id": "nana_peel_H",
    "who": "nana_peel",
-   "take": 4,
+   "take": 8,
    "ref": "nana_peel_raw",
-   "model": "orig",
-   "exaggeration": 1.1,
-   "cfg": 0.3,
-   "text": "I'm going brown, darling. Don't look at me like that. It's not sad. It's just Tuesday."
-  },
-  {
-   "id": "nana_peel_E",
-   "who": "nana_peel",
-   "take": 5,
-   "ref": "nana_peel",
-   "model": "orig",
-   "exaggeration": 0.8,
-   "cfg": 0.5,
-   "text": "I'm going brown, darling. Don't look at me like that. It's not sad. It's just Tuesday."
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!",
+   "temperature": 1.5
   }
  ],
  "machine_shape": "",
  "queue_wait_min": 10,
- "run": 9
+ "run": 10
 }

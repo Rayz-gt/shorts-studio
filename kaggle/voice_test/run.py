@@ -28,10 +28,10 @@ from chatterbox.tts_turbo import ChatterboxTurboTTS
 from chatterbox.tts import ChatterboxTTS
 log["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
-model = ChatterboxTurboTTS.from_pretrained(device=dev)
+model = ChatterboxTurboTTS.from_pretrained(device=dev) if any(l.get("model", "turbo") == "turbo" for l in LINES) else None
 orig = ChatterboxTTS.from_pretrained(device=dev) if any(l.get("model") == "orig" for l in LINES) else None
 # Newer numpy/librosa give float64 mel filters; the model wants float32.
-for part in [model.t3, model.s3gen, model.ve] + ([orig.t3, orig.s3gen, orig.ve] if orig else []):
+for part in ([model.t3, model.s3gen, model.ve] if model else []) + ([orig.t3, orig.s3gen, orig.ve] if orig else []):
     for m in part.modules():
         for k, b in list(m._buffers.items()):
             if b is not None and b.dtype == torch.float64:
@@ -48,12 +48,39 @@ for name, b64 in SAMPLES.items():
     open(w, "wb").write(base64.b64decode(b64))
     refs[name] = w
 
+dia = None
+if any(l.get("model") == "dia" for l in LINES):
+    # Dia 1.6B (Apache 2.0) through transformers; it clones from a reference clip plus its transcript.
+    import librosa
+    from transformers import AutoProcessor, DiaForConditionalGeneration, pipeline
+    asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=0 if dev == "cuda" else -1)
+    ref44, transcripts = {}, {}
+    for name, path in refs.items():
+        y, _ = librosa.load(path, sr=44100)
+        ref44[name] = y[: 44100 * 10]
+        transcripts[name] = asr(librosa.resample(ref44[name], orig_sr=44100, target_sr=16000))["text"].strip()
+    log["transcripts"] = transcripts
+    dproc = AutoProcessor.from_pretrained("nari-labs/Dia-1.6B-0626")
+    dia = DiaForConditionalGeneration.from_pretrained("nari-labs/Dia-1.6B-0626", torch_dtype=torch.float16).to(dev)
+    step("dia loaded")
+
 log["lines"] = []
 for ln in LINES:
     torch.manual_seed(ln["take"] * 101 + 7)
     s = time.time()
     ref = refs.get(ln.get("ref", ln["who"]))
-    if ln.get("model") == "orig":
+    if ln.get("model") == "dia":
+        rname = ln.get("ref", ln["who"])
+        text = f"[S1] {transcripts[rname]} [S1] {ln['text']}"
+        inputs = dproc(text=[text], audio=[ref44[rname]], padding=True, return_tensors="pt").to(dev)
+        plen = dproc.get_audio_prompt_len(inputs["decoder_attention_mask"])
+        outs = dia.generate(**inputs, max_new_tokens=ln.get("max_tokens", 1100), guidance_scale=3.0,
+                            temperature=ln.get("temperature", 1.8), top_p=0.90, top_k=45, do_sample=True)
+        outs = dproc.batch_decode(outs, audio_prompt_len=plen)
+        tmp = f"/tmp/{ln.get('id', 'dia')}.wav"
+        dproc.save_audio(outs, tmp)
+        wav, sr = ta.load(tmp)
+    elif ln.get("model") == "orig":
         wav = orig.generate(ln["text"], audio_prompt_path=ref, exaggeration=ln.get("exaggeration", 0.5),
                             cfg_weight=ln.get("cfg", 0.5), temperature=ln.get("temperature", 0.8))
         sr = orig.sr
