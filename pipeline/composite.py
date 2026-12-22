@@ -74,3 +74,46 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+INK, WHITE, MOUTH, TONGUE = (20, 20, 20), (250, 250, 245), (40, 10, 12), (200, 70, 80)
+
+
+def viseme_mouth(d, cx, cy, w, shape, rest="smirk"):
+    """Marker-style mouth for one Rhubarb Lip Sync shape (A-H, X = rest)."""
+    lw = max(6, int(w * 0.09))
+
+    def hole(ww, hh, teeth_top=0.0, teeth_bot=0.0, tongue=0.0, tongue_up=False):
+        lw = max(4, int(min(ww, hh * 1.6) * 0.1))
+        box = [cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2]
+        d.ellipse([box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4], fill=INK)
+        d.ellipse(box, fill=MOUTH)
+        if tongue:
+            ty = cy - hh * 0.1 if tongue_up else cy + hh * 0.05
+            d.chord([cx - ww * 0.28, ty, cx + ww * 0.28, ty + hh * tongue], 180, 360, fill=TONGUE)
+        if teeth_top:
+            d.rectangle([cx - ww * 0.32, box[1] + lw * 0.6, cx + ww * 0.32, box[1] + lw * 0.6 + hh * teeth_top], fill=WHITE)
+        if teeth_bot:
+            d.rectangle([cx - ww * 0.28, box[3] - lw * 0.6 - hh * teeth_bot, cx + ww * 0.28, box[3] - lw * 0.6], fill=WHITE)
+        d.ellipse(box, outline=WHITE, width=lw)
+
+    if shape == "X":
+        marker_mouth(d, cx, cy, w, rest)
+    elif shape == "A":   # M B P: lips pressed
+        marker_mouth(d, cx, cy, w * 0.8, "flat")
+    elif shape == "B":   # most consonants: teeth slightly apart
+        hole(w * 0.85, w * 0.36, teeth_top=0.22, teeth_bot=0.16)
+    elif shape == "C":   # EH, AE
+        hole(w * 0.9, w * 0.45, teeth_top=0.18, tongue=0.4)
+    elif shape == "D":   # AA: wide open
+        hole(w, w * 0.7, teeth_top=0.14, tongue=0.45)
+    elif shape == "E":   # AO, ER: rounded
+        hole(w * 0.62, w * 0.55, tongue=0.3)
+    elif shape == "F":   # UW, OW, W: puckered
+        hole(w * 0.34, w * 0.34)
+    elif shape == "G":   # F, V: top teeth on lip
+        hole(w * 0.8, w * 0.32, teeth_top=0.38)
+    elif shape == "H":   # L: tongue up behind teeth
+        hole(w * 0.85, w * 0.5, teeth_top=0.15, tongue=0.45, tongue_up=True)
+    else:
+        marker_mouth(d, cx, cy, w, rest)

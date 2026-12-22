@@ -104,7 +104,14 @@ class Cam:
         return self.chrome
 
 
-def puppet_frame(p, base, t, m, seed):
+def viseme_at(cues, t):
+    for c in cues:
+        if c["start"] <= t < c["end"]:
+            return c["value"]
+    return "X"
+
+
+def puppet_frame(p, base, t, m, seed, cues=None):
     """Return the moved puppet image and its paste position."""
     pw = int(W * p["w"])
     breathe = 0.012 * math.sin(2 * math.pi * 0.42 * t + seed)
@@ -113,8 +120,12 @@ def puppet_frame(p, base, t, m, seed):
     img = base.resize((max(1, int(pw * sx)), max(1, int(base.height * pw / base.width * sy))), Image.BICUBIC)
     if p.get("speaks") or p.get("rest", "none") != "none":
         mx, my, mw = C.CAST[p["name"]]["mouth"]
-        kind = "talk" if (p.get("speaks") and m > 0.06) else p.get("rest", "smirk")
-        C.marker_mouth(ImageDraw.Draw(img), mx * img.width, my * img.height, mw * img.width, kind, m)
+        if p.get("speaks") and cues is not None:
+            C.viseme_mouth(ImageDraw.Draw(img), mx * img.width, my * img.height, mw * img.width,
+                           viseme_at(cues, t), p.get("rest", "smirk"))
+        else:
+            kind = "talk" if (p.get("speaks") and m > 0.06) else p.get("rest", "smirk")
+            C.marker_mouth(ImageDraw.Draw(img), mx * img.width, my * img.height, mw * img.width, kind, m)
     ang = 1.6 * wobble(t, seed) + (3.0 * m * math.sin(2 * math.pi * 1.3 * t) if p.get("speaks") else 0)
     pad = Image.new("RGBA", (img.width * 2, img.height * 2), (0, 0, 0, 0))
     pad.alpha_composite(img, (img.width // 2, img.height - img.height // 8))   # pivot near the base
@@ -130,6 +141,7 @@ def main():
     n = int(shot["seconds"] * FPS)
     audio, sr = load_audio(shot["audio"]) if shot.get("audio") else (np.zeros(16000 * 60, np.float32), 16000)
     mouth = mouth_track(audio, sr, n)
+    cues = json.load(open(shot["visemes"]))["mouthCues"] if shot.get("visemes") else None
     plate = C.cover(Image.open(shot["bg"]).convert("RGB"))
     big = plate.resize((int(W * 1.12), int(H * 1.12)), Image.BICUBIC)
     bases = {p["name"]: Image.open(C.CAST[p["name"]]["img"]).convert("RGBA") for p in shot["puppets"]}
@@ -150,7 +162,7 @@ def main():
         frame = big.crop((l, tp, l + cw, tp + ch)).resize((W, H), Image.BILINEAR).convert("RGBA")
         for k, p in enumerate(shot["puppets"]):
             m = mouth[i] if p.get("speaks") else 0.0
-            img, pos = puppet_frame(p, bases[p["name"]], t, m, seed=k * 2.3 + 1)
+            img, pos = puppet_frame(p, bases[p["name"]], t, m, seed=k * 2.3 + 1, cues=cues)
             if p["name"] not in shadow:
                 s = Image.new("RGBA", (int(W * p["w"] * 1.1), 90), (0, 0, 0, 0))
                 ImageDraw.Draw(s).ellipse([0, 20, s.width, 80], fill=(0, 0, 0, 170))
