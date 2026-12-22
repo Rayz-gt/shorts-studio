@@ -80,6 +80,15 @@
    "ts": "2026-12-22T16:51:30.221096+00:00",
    "note": "schnell nana_peel_2.jpg",
    "run": "51114717671"
+  },
+  {
+   "id": "c4b8f19c17",
+   "service": "kaggle_gpu_minutes",
+   "amount": 28.9,
+   "estimate": false,
+   "ts": "2026-12-22T16:52:36.691110+00:00",
+   "note": "bin-night-voice-test",
+   "run": "51115153873"
   }
  ]
 }
