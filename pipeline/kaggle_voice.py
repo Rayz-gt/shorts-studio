@@ -44,7 +44,7 @@ def main():
     open(os.path.join(d, "run.py"), "w").write(src)
     json.dump({"id": kid, "title": spec["slug"], "code_file": "run.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [],
+               "machine_shape": spec.get("machine_shape", ""), "dataset_sources": [], "competition_sources": [],
                "kernel_sources": []}, open(os.path.join(d, "kernel-metadata.json"), "w"))
 
     os.makedirs(a.outdir, exist_ok=True)
@@ -62,7 +62,10 @@ def main():
         if any(s in out for s in ("complete", "error", "cancel")):
             status = out
             break
-    minutes = round((time.time() - t0) / 60 + 0.5, 1)   # wall time, rounded up: over-counts GPU time
+        if "queued" in out and time.time() - t0 > spec.get("queue_wait_min", 10) * 60:
+            status = "still queued (GPU never started, so no GPU time used)"
+            break
+    minutes = 0.0 if status.startswith("still queued") else round((time.time() - t0) / 60 + 0.5, 1)   # wall time, rounded up: over-counts GPU time
     subprocess.run(GUARD + ["settle", rid, str(minutes), "--ledger", a.ledger])
     plog.write("output: " + sh("kaggle", "kernels", "output", kid, "-p", a.outdir, check=False) + "\n")
     json.dump({"status": status, "wall_min": minutes}, open(os.path.join(a.outdir, "run.json"), "w"))

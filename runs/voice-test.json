@@ -2,11 +2,32 @@
  "slug": "bin-night-voice-test",
  "estimate_min": 25,
  "max_min": 20,
- "samples": {"krispin": "voices/krispin.audio", "nana_peel": "voices/nana_peel.audio"},
+ "samples": {
+  "krispin": "voices/krispin.audio",
+  "nana_peel": "voices/nana_peel.audio"
+ },
  "lines": [
-  {"who": "krispin", "take": 1, "text": "Who put man next to the banana? Allow it, bruv, she's LEAKING. [laugh] Nah, I'm not having it."},
-  {"who": "krispin", "take": 2, "text": "Who put man next to the banana? Allow it, bruv, she's LEAKING. [laugh] Nah, I'm not having it."},
-  {"who": "nana_peel", "take": 1, "text": "I'm going brown, darling. Don't look at me like that. [chuckle] It's not sad. It's just Tuesday."},
-  {"who": "nana_peel", "take": 2, "text": "I'm going brown, darling. Don't look at me like that. [chuckle] It's not sad. It's just Tuesday."}
- ]
+  {
+   "who": "krispin",
+   "take": 1,
+   "text": "Who put man next to the banana? Allow it, bruv, she's LEAKING. [laugh] Nah, I'm not having it."
+  },
+  {
+   "who": "krispin",
+   "take": 2,
+   "text": "Who put man next to the banana? Allow it, bruv, she's LEAKING. [laugh] Nah, I'm not having it."
+  },
+  {
+   "who": "nana_peel",
+   "take": 1,
+   "text": "I'm going brown, darling. Don't look at me like that. [chuckle] It's not sad. It's just Tuesday."
+  },
+  {
+   "who": "nana_peel",
+   "take": 2,
+   "text": "I'm going brown, darling. Don't look at me like that. [chuckle] It's not sad. It's just Tuesday."
+  }
+ ],
+ "machine_shape": "",
+ "queue_wait_min": 10
 }
