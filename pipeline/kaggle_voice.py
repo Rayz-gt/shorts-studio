@@ -47,21 +47,24 @@ def main():
                "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [],
                "kernel_sources": []}, open(os.path.join(d, "kernel-metadata.json"), "w"))
 
+    os.makedirs(a.outdir, exist_ok=True)
+    plog = open(os.path.join(a.outdir, "poll.txt"), "a")
     t0 = time.time()
-    print(sh("kaggle", "kernels", "push", "-p", d))
+    pushed = sh("kaggle", "kernels", "push", "-p", d)
+    print(pushed); plog.write("push: " + pushed + "\n"); plog.flush()
     status = "unknown"
     deadline = t0 + (max_min + 8) * 60   # watchdog inside the kernel stops it at max_min
     while time.time() < deadline:
         time.sleep(30)
         out = sh("kaggle", "kernels", "status", kid, check=False).lower()
         print(f"{int(time.time() - t0)}s: {out}", flush=True)
+        plog.write(f"{int(time.time() - t0)}s: {out}\n"); plog.flush()
         if any(s in out for s in ("complete", "error", "cancel")):
             status = out
             break
     minutes = round((time.time() - t0) / 60 + 0.5, 1)   # wall time, rounded up: over-counts GPU time
     subprocess.run(GUARD + ["settle", rid, str(minutes), "--ledger", a.ledger])
-    os.makedirs(a.outdir, exist_ok=True)
-    print(sh("kaggle", "kernels", "output", kid, "-p", a.outdir, check=False))
+    plog.write("output: " + sh("kaggle", "kernels", "output", kid, "-p", a.outdir, check=False) + "\n")
     json.dump({"status": status, "wall_min": minutes}, open(os.path.join(a.outdir, "run.json"), "w"))
     shutil.rmtree(d)
     if "complete" not in status:
