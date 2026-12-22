@@ -1,0 +1,154 @@
+push cpu: Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/rayz88/bn-diag-cpu
+push cpunet: Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/rayz88/bn-diag-cpunet
+push gpunonet: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rayz88/bn-diag-gpunonet
+--- 30s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 60s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 90s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 120s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 150s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 180s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 210s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 240s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 270s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 300s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 330s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 360s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 390s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 420s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 450s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+--- 480s
+cpu: rayz88/bn-diag-cpu has status "KernelWorkerStatus.ERROR"
+cpunet: rayz88/bn-diag-cpunet has status "KernelWorkerStatus.ERROR"
+gpunonet: rayz88/bn-diag-gpunonet has status "KernelWorkerStatus.COMPLETE"
+bin-night-voice-test: rayz88/bin-night-voice-test has status "KernelWorkerStatus.ERROR"
+Kernel log downloaded to pub/cpu/bn-diag-cpu.log 
+[{"stream_name":"stderr","time":0.776311999,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":0.778451589,"data":"  File \"/kaggle/src/script.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":0.778467279,"data":"    import subprocess;print(subprocess.run([\"nvidia-smi\",\"-L\"],capture_output=True,text=True).stdout or \"no gpu\");print(\"ok\")\n"}
+,{"stream_name":"stderr","time":0.778472188,"data":"                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778475468,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 555, in run\n"}
+,{"stream_name":"stderr","time":0.778478928,"data":"    with Popen(*popenargs, **kwargs) as process:\n"}
+,{"stream_name":"stderr","time":0.778482359,"data":"         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778485399,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1040, in __init__\n"}
+,{"stream_name":"stderr","time":0.778506108,"data":"    self._execute_child(args, executable, preexec_fn, close_fds,\n"}
+,{"stream_name":"stderr","time":0.778509168,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778512208,"data":"                        pass_fds, cwd, env,\n"}
+,{"stream_name":"stderr","time":0.778515128,"data":"                        ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778518028,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":0.778521088,"data":"                        gid, gids, uid, umask,\n"}
+,{"stream_name":"stderr","time":0.778524139,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778527908,"data":"                        start_new_session, process_group)\n"}
+,{"stream_name":"stderr","time":0.778530828,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":0.778534088,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1992, in _execute_child\n"}
+,{"stream_name":"stderr","time":0.778537388,"data":"    raise child_exception_type(errno_num, err_msg, err_filename)\n"}
+,{"stream_name":"stderr","time":0.778540459,"data":"FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'\n"}
+,{"stream_name":"stderr","time":2.94658417,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2.94661568,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3.199936288,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3.199965848,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4.665296156,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5.544727363,"data":"[NbConvertApp] Writing 273322 bytes to __results__.html\n"}
+]Kernel log downloaded to pub/cpunet/bn-diag-cpunet.log 
+[{"stream_name":"stderr","time":1.794257164,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1.7986675669999999,"data":"  File \"/kaggle/src/script.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1.798731589,"data":"    import subprocess;print(subprocess.run([\"nvidia-smi\",\"-L\"],capture_output=True,text=True).stdout or \"no gpu\");print(\"ok\")\n"}
+,{"stream_name":"stderr","time":1.79873904,"data":"                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.798743779,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 555, in run\n"}
+,{"stream_name":"stderr","time":1.798748807,"data":"    with Popen(*popenargs, **kwargs) as process:\n"}
+,{"stream_name":"stderr","time":1.79875356,"data":"         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.7987580859999999,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1040, in __init__\n"}
+,{"stream_name":"stderr","time":1.798763125,"data":"    self._execute_child(args, executable, preexec_fn, close_fds,\n"}
+,{"stream_name":"stderr","time":1.798767404,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.798772094,"data":"                        pass_fds, cwd, env,\n"}
+,{"stream_name":"stderr","time":1.798776302,"data":"                        ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.7987808950000002,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1.798785342,"data":"                        gid, gids, uid, umask,\n"}
+,{"stream_name":"stderr","time":1.79879007,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.798794316,"data":"                        start_new_session, process_group)\n"}
+,{"stream_name":"stderr","time":1.798799207,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.798803709,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1992, in _execute_child\n"}
+,{"stream_name":"stderr","time":1.798807959,"data":"    raise child_exception_type(errno_num, err_msg, err_filename)\n"}
+,{"stream_name":"stderr","time":1.798812769,"data":"FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'\n"}
+,{"stream_name":"stderr","time":5.832078308,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5.832138407,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6.447607953,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6.447652778,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9.622426285,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11.853333775,"data":"[NbConvertApp] Writing 273322 bytes to __results__.html\n"}
+]Kernel log downloaded to pub/gpunonet/bn-diag-gpunonet.log 
+[{"stream_name":"stdout","time":0.846194297,"data":"GPU 0: Tesla T4 (UUID: GPU-41194d5a-488e-c55e-b11e-47f2838e330d)\n"}
+,{"stream_name":"stdout","time":0.846261653,"data":"GPU 1: Tesla T4 (UUID: GPU-27208f45-d049-4678-043b-969b441dcb9e)\n"}
+,{"stream_name":"stdout","time":0.846268192,"data":"\n"}
+,{"stream_name":"stdout","time":0.84627186,"data":"ok\n"}
+,{"stream_name":"stderr","time":3.443662725,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3.443712943,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3.71014188,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3.710183148,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5.242119582,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6.173780508,"data":"[NbConvertApp] Writing 273322 bytes to __results__.html\n"}
+]ref                          title                 author         lastRunTime                 totalVotes  
+---------------------------  --------------------  -------------  --------------------------  ----------  
+rayz88/bn-diag-gpunonet      bn-diag-gpunonet      Rayan Shahzad  2026-12-22 21:45:37.547000           0  
+rayz88/bn-diag-cpunet        bn-diag-cpunet        Rayan Shahzad  2026-12-22 21:45:35.337000           0  
+rayz88/bn-diag-cpu           bn-diag-cpu           Rayan Shahzad  2026-12-22 21:45:34.387000           0  
+rayz88/bin-night-voice-test  bin-night-voice-test  Rayan Shahzad  2026-12-22 17:59:15.657000           0  
