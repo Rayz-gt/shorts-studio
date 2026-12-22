@@ -25,10 +25,8 @@ step("model loaded")
 os.makedirs("/kaggle/working/out", exist_ok=True)
 refs = {}
 for name, b64 in SAMPLES.items():
-    p = f"/tmp/ref_{name}.audio"
-    open(p, "wb").write(base64.b64decode(b64))
-    w = f"/tmp/ref_{name}.wav"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-ac", "1", "-ar", "24000", w], check=True)
+    w = f"/tmp/ref_{name}.wav"   # already cleaned and converted to 24 kHz mono wav by the Actions job
+    open(w, "wb").write(base64.b64decode(b64))
     refs[name] = w
 
 log["lines"] = []
