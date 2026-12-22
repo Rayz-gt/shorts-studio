@@ -50,7 +50,8 @@ log["lines"] = []
 for ln in LINES:
     torch.manual_seed(ln["take"] * 101 + 7)
     s = time.time()
-    wav = model.generate(ln["text"], audio_prompt_path=refs.get(ln["who"]), temperature=ln.get("temperature", 0.8))
+    wav = model.generate(ln["text"], audio_prompt_path=refs.get(ln["who"]), temperature=ln.get("temperature", 0.8),
+                         norm_loudness=False)  # already loudness-normalised by voice_fx.sh; pyloudnorm here returns float64 and crashes
     out = f"/kaggle/working/out/{ln['who']}_take{ln['take']}.wav"
     ta.save(out, wav, model.sr)
     dur = wav.shape[-1] / model.sr
