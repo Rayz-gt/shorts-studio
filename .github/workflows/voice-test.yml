@@ -46,7 +46,7 @@ jobs:
           mkdir -p pub
           for w in out/out/*.wav out/*.wav; do [ -f "$w" ] || continue
             b=$(basename "$w" .wav); ffmpeg -loglevel error -y -i "$w" -b:a 160k "pub/$b.mp3"; done
-          cp out/out/log.json out/*.log out/run.json out/usage.txt pub/ 2>/dev/null || true
+          cp out/out/log.json out/*.log out/run.json out/poll.txt out/usage.txt pub/ 2>/dev/null || true
           tar czf voice.tgz -C pub .
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voice.tgz -out voice.tgz.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
