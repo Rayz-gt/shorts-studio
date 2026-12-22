@@ -1,0 +1,101 @@
+name: Test clip
+
+# Renders one episode headless: Piper voice -> Blender/Cycles frames (split across
+# parallel jobs) -> ffmpeg with captions. Nothing is posted anywhere; the MP4 is kept
+# as a workflow artifact and pushed to the `renders` branch.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode file
+        default: episodes/ep001.json
+      samples:
+        description: Cycles samples per pixel
+        default: "8"
+  push:
+    branches: [claude/project-thread-n7vkvw]
+    paths: [".github/workflows/test-clip.yml", "pipeline/**", "episodes/**"]
+
+permissions:
+  contents: write
+
+env:
+  EPISODE: ${{ inputs.episode || 'episodes/ep001.json' }}
+  SAMPLES: ${{ inputs.samples || '8' }}
+  CHUNKS: 4
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements-voice.txt}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/piper-voices, key: piper-voices-v1}
+      - run: pip install -r requirements-voice.txt
+      - run: python pipeline/tts.py "$EPISODE" --out build
+      - uses: actions/upload-artifact@v4
+        with: {name: voice, path: build/, retention-days: 3}
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements-render.txt}
+      - run: sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null
+      - run: pip install -r requirements-render.txt
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: build/}
+      - name: Render frames
+        run: |
+          echo "cores: $(nproc)"
+          start=$(date +%s)
+          python pipeline/scene.py --timings build/timings.json --out build/frames \
+            --chunk ${{ matrix.chunk }} --chunks $CHUNKS --samples $SAMPLES 2>&1 | grep -E "^frame|RENDER_DONE|Error|Traceback|line [0-9]"
+          echo "$(( $(date +%s) - start ))" > build/frames/render_seconds_${{ matrix.chunk }}.txt
+          echo "$(nproc)" > build/frames/cores_${{ matrix.chunk }}.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.chunk }}", path: build/frames/, retention-days: 3}
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: build/}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: build/frames/, merge-multiple: true}
+      - name: Assemble MP4
+        run: |
+          id=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$EPISODE")
+          pipeline/assemble.sh build/frames build/voice.wav build/timings.json "build/$id.mp4"
+          {
+            echo "### Render report"
+            echo "- frames: $(ls build/frames/*.jpg | wc -l) at 540x960, $SAMPLES samples, upscaled to 1080x1920"
+            echo "- cores per runner: $(cat build/frames/cores_0.txt)"
+            echo "- render seconds per chunk: $(cat build/frames/render_seconds_*.txt | tr '\n' ' ')"
+            echo "- total render compute: $(cat build/frames/render_seconds_*.txt | paste -sd+ | bc) s"
+          } | tee build/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "ID=$id" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: "build/*.mp4\nbuild/report.md"}
+      - name: Push to renders branch
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          if git fetch -q origin renders; then
+            git worktree add -q /tmp/rw FETCH_HEAD
+          else
+            git worktree add -q --detach /tmp/rw
+            (cd /tmp/rw && git checkout -q --orphan renders && git rm -rfq .)
+          fi
+          mkdir -p /tmp/rw/out
+          cp "build/$ID.mp4" /tmp/rw/out/ && cp build/report.md "/tmp/rw/out/$ID-report.md"
+          cd /tmp/rw && git add out && git commit -qm "render $ID (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders

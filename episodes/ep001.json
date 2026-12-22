@@ -1,0 +1,16 @@
+{
+  "id": "ep001",
+  "title": "The Statue",
+  "series": "Small Town, Big Mess",
+  "voices": {
+    "narrator": {"model": "en_GB-alan-medium", "length_scale": 1.0},
+    "mayor": {"model": "en_GB-northern_english_male-medium", "length_scale": 0.92}
+  },
+  "lines": [
+    {"speaker": "narrator", "text": "In Little Puddleby, nothing ever happens.", "beat": "establish", "gap_after": 0.35},
+    {"speaker": "mayor", "text": "Citizens! Behold our magnificent new statue!", "beat": "speech", "gap_after": 0.9},
+    {"speaker": "narrator", "text": "It was supposed to be the town's founder.", "beat": "reveal", "gap_after": 0.6},
+    {"speaker": "mayor", "text": "Nobody panic.", "beat": "wobble", "gap_after": 2.2},
+    {"speaker": "narrator", "text": "Something had finally happened.", "beat": "aftermath", "gap_after": 0.8}
+  ]
+}
