@@ -1,0 +1,81 @@
+name: Probe image models
+
+# One-off check of free image routes: Pollinations (hosted, no key) and
+# Z-Image-Turbo on CPU via stable-diffusion.cpp. Results go to renders/probe/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-n7vkvw]
+    paths: [".github/workflows/probe-images.yml", "pipeline/prompts_probe.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  pollinations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          i=0
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$p")
+            s=$(date +%s)
+            code=$(curl -sS -L -o out/poll_$i.jpg -w "%{http_code} %{content_type}" "https://image.pollinations.ai/prompt/$enc?width=768&height=1344&seed=7&nologo=true&model=flux" || true)
+            echo "pollinations $i: $code $(( $(date +%s) - s ))s" | tee -a out/poll_log.txt
+            i=$((i+1))
+          done < pipeline/prompts_probe.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: probe-poll, path: out/}
+
+  zimage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get stable-diffusion.cpp
+        run: |
+          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | python3 -c "
+          import json,sys
+          a=[x['browser_download_url'] for x in json.load(sys.stdin)['assets']]
+          c=[u for u in a if 'Linux' in u and 'x86' in u and not any(k in u.lower() for k in ('vulkan','cuda','rocm','sycl'))] or [u for u in a if 'Linux' in u]
+          print(c[0])")
+          echo "$url"
+          mkdir -p sd && curl -sSL -o sd.zip "$url" && unzip -q sd.zip -d sd && find sd -type f | head
+          echo "SD=$(find sd -type f -name 'sd-cli' -o -type f -name 'sd' | head -1)" >> $GITHUB_ENV
+      - name: Get models
+        run: |
+          mkdir -p m && cd m
+          curl -sSL -o z.gguf https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_0.gguf &
+          curl -sSL -o llm.gguf https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf &
+          curl -sSL -o ae.safetensors https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors &
+          wait; ls -la
+      - name: Render
+        run: |
+          chmod +x "$SD"; ldd "$SD" | grep "not found" || true
+          echo "cores $(nproc)"; mkdir -p out; i=0
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            s=$(date +%s)
+            "$SD" --diffusion-model m/z.gguf --vae m/ae.safetensors --llm m/llm.gguf -p "$p" --cfg-scale 1.0 --steps 8 \
+              -W 576 -H 1024 --seed 7 -t $(nproc) -o out/z_$i.png 2>&1 | tail -3
+            echo "zimage $i: $(( $(date +%s) - s ))s" | tee -a out/z_log.txt
+            i=$((i+1))
+          done < pipeline/prompts_probe.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: probe-z, path: out/}
+
+  publish:
+    needs: [pollinations, zimage]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "probe-*", path: res/, merge-multiple: true}
+      - run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          if git fetch -q origin renders; then git worktree add -q /tmp/rw FETCH_HEAD; else git worktree add -q --detach /tmp/rw; (cd /tmp/rw && git checkout -q --orphan renders && git rm -rfq .); fi
+          mkdir -p /tmp/rw/probe && cp -r res/* /tmp/rw/probe/
+          cd /tmp/rw && git add probe && git commit -qm "probe images (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders
