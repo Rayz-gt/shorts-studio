@@ -25,7 +25,7 @@ step("model loaded")
 os.makedirs("/kaggle/working/out", exist_ok=True)
 refs = {}
 for name, b64 in SAMPLES.items():
-    w = f"/tmp/ref_{name}.wav"   # already cleaned and converted to 24 kHz mono wav by the Actions job
+    w = f"/tmp/ref_{name}.ogg"   # cleaned 24 kHz mono Ogg Vorbis from the Actions job (keeps the script small)
     open(w, "wb").write(base64.b64decode(b64))
     refs[name] = w
 

@@ -34,7 +34,7 @@ jobs:
           for f in voices/*.enc; do
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" -out "${f%.enc}.raw"
             pipeline/voice_fx.sh "${f%.enc}.raw" "${f%.enc}.fx.wav"
-            ffmpeg -loglevel error -y -i "${f%.enc}.fx.wav" -ac 1 -ar 24000 -c:a pcm_s16le -f wav "${f%.enc}.audio"
+            ffmpeg -loglevel error -y -i "${f%.enc}.fx.wav" -ac 1 -ar 24000 -c:a libvorbis -q:a 6 -f ogg "${f%.enc}.audio"
           done
       - run: pip -q install kaggle
       - name: Run on Kaggle (guarded)
