@@ -53,6 +53,15 @@
    "ts": "2026-12-22T16:47:23.617811+00:00",
    "note": "schnell bg_bin_1.jpg",
    "run": "51113799957"
+  },
+  {
+   "id": "9fba68c2a0",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T16:49:05.416032+00:00",
+   "note": "schnell nana_peel_1.jpg",
+   "run": "51114311278"
   }
  ]
 }
