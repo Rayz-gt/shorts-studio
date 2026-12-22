@@ -5,7 +5,11 @@ import base64, json, os, subprocess, sys, threading, time
 MAX_MIN = 20
 SAMPLES = {}  # name -> base64 audio, filled in by pipeline/kaggle_voice.py
 LINES = []    # [{"who": ..., "text": ..., "take": n}]
-threading.Timer(MAX_MIN * 60, lambda: (print("WATCHDOG: time cap hit, stopping"), os._exit(2))).start()
+_wd = threading.Timer(MAX_MIN * 60, lambda: (print("WATCHDOG: time cap hit, stopping", flush=True), os._exit(2)))
+_wd.daemon = True
+_wd.start()
+# Any crash ends the session at once instead of idling on the GPU until the watchdog.
+sys.excepthook = lambda t, v, tb: (__import__("traceback").print_exception(t, v, tb), sys.stdout.flush(), os._exit(1))
 
 T0 = time.time()
 log = {"steps": {}}
@@ -13,7 +17,11 @@ def step(name):
     log["steps"][name] = round(time.time() - T0, 1)
     print(f"[{log['steps'][name]:7.1f}s] {name}", flush=True)
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], check=True)
+# Keep Kaggle's own torch/torchaudio/torchvision (a matched set); chatterbox's pins would break torchvision.
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "chatterbox-tts"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "librosa", "s3tokenizer", "transformers==5.2.0",
+                "diffusers==0.29.0", "conformer==0.3.2", "safetensors", "pyloudnorm", "omegaconf",
+                "resemble-perth @ git+https://github.com/resemble-ai/Perth.git@master"], check=True)
 step("installed")
 import torch, torchaudio as ta
 from chatterbox.tts_turbo import ChatterboxTurboTTS
