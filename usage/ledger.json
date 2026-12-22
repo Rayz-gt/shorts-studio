@@ -98,6 +98,33 @@
    "ts": "2026-12-22T17:22:59.984580+00:00",
    "note": "bin-night-voice-test",
    "run": "51121977803"
+  },
+  {
+   "id": "5a6969275d",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T21:54:57.885556+00:00",
+   "note": "schnell room_lounge_1.jpg",
+   "run": "51179721482"
+  },
+  {
+   "id": "a288cb5638",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T21:55:00.177607+00:00",
+   "note": "schnell room_bedroom_1.jpg",
+   "run": "51179721482"
+  },
+  {
+   "id": "f2e138e314",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T21:55:02.189936+00:00",
+   "note": "schnell room_diary_1.jpg",
+   "run": "51179721482"
   }
  ]
 }
