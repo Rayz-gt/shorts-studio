@@ -17,6 +17,42 @@
    "ts": "2026-12-22T15:59:50.890964+00:00",
    "note": "klein raw_klein.jpg",
    "run": "51103050232"
+  },
+  {
+   "id": "1bf2c0a72b",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T16:46:41.210576+00:00",
+   "note": "schnell krispin_1.jpg",
+   "run": "51113799957"
+  },
+  {
+   "id": "4cd8398f09",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T16:47:18.209886+00:00",
+   "note": "schnell krispin_2.jpg",
+   "run": "51113799957"
+  },
+  {
+   "id": "7c5b47283b",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T16:47:22.300104+00:00",
+   "note": "schnell nana_peel_1.jpg",
+   "run": "51113799957"
+  },
+  {
+   "id": "f0c519fdf1",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T16:47:23.617811+00:00",
+   "note": "schnell bg_bin_1.jpg",
+   "run": "51113799957"
   }
  ]
 }
