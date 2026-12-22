@@ -33,8 +33,9 @@ jobs:
         run: |
           for f in voices/*.enc; do
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" -out "${f%.enc}.raw"
-            pipeline/voice_fx.sh "${f%.enc}.raw" "${f%.enc}.fx.wav"
+            pipeline/voice_fx.sh "${f%.enc}.raw" "${f%.enc}.fx.wav" light
             ffmpeg -loglevel error -y -i "${f%.enc}.fx.wav" -ac 1 -ar 24000 -c:a libvorbis -q:a 6 -f ogg "${f%.enc}.audio"
+            ffmpeg -loglevel error -y -i "${f%.enc}.raw" -ac 1 -ar 24000 -c:a libvorbis -q:a 6 -f ogg "${f%.enc}.rawref.audio"
           done
       - run: pip -q install kaggle
       - name: Run on Kaggle (guarded)
@@ -51,7 +52,7 @@ jobs:
           mkdir -p pub
           echo "decrypt=${{ steps.decrypt.outcome }} kaggle=${{ steps.kaggle.outcome }} ffmpeg=$(which ffmpeg)" > pub/steps.txt
           for w in out/out/*.wav out/*.wav; do [ -f "$w" ] || continue
-            b=$(basename "$w" .wav); pipeline/voice_fx.sh "$w" "/tmp/$b.fx.wav"; ffmpeg -loglevel error -y -i "/tmp/$b.fx.wav" -b:a 160k "pub/$b.mp3"; done
+            b=$(basename "$w" .wav); pipeline/voice_fx.sh "$w" "/tmp/$b.fx.wav" light; ffmpeg -loglevel error -y -i "/tmp/$b.fx.wav" -b:a 160k "pub/$b.mp3"; done
           cp out/out/log.json out/*.log out/run.json out/poll.txt out/usage.txt pub/ 2>/dev/null || true
           tar czf voice.tgz -C pub .
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voice.tgz -out voice.tgz.enc

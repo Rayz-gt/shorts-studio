@@ -25,11 +25,13 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "librosa", "s3toke
 step("installed")
 import torch, torchaudio as ta
 from chatterbox.tts_turbo import ChatterboxTurboTTS
+from chatterbox.tts import ChatterboxTTS
 log["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 model = ChatterboxTurboTTS.from_pretrained(device=dev)
+orig = ChatterboxTTS.from_pretrained(device=dev) if any(l.get("model") == "orig" for l in LINES) else None
 # Newer numpy/librosa give float64 mel filters; the model wants float32.
-for part in (model.t3, model.s3gen, model.ve):
+for part in [model.t3, model.s3gen, model.ve] + ([orig.t3, orig.s3gen, orig.ve] if orig else []):
     for m in part.modules():
         for k, b in list(m._buffers.items()):
             if b is not None and b.dtype == torch.float64:
@@ -50,11 +52,18 @@ log["lines"] = []
 for ln in LINES:
     torch.manual_seed(ln["take"] * 101 + 7)
     s = time.time()
-    wav = model.generate(ln["text"], audio_prompt_path=refs.get(ln["who"]), temperature=ln.get("temperature", 0.8),
-                         norm_loudness=False)  # already loudness-normalised by voice_fx.sh; pyloudnorm here returns float64 and crashes
-    out = f"/kaggle/working/out/{ln['who']}_take{ln['take']}.wav"
-    ta.save(out, wav, model.sr)
-    dur = wav.shape[-1] / model.sr
+    ref = refs.get(ln.get("ref", ln["who"]))
+    if ln.get("model") == "orig":
+        wav = orig.generate(ln["text"], audio_prompt_path=ref, exaggeration=ln.get("exaggeration", 0.5),
+                            cfg_weight=ln.get("cfg", 0.5), temperature=ln.get("temperature", 0.8))
+        sr = orig.sr
+    else:
+        wav = model.generate(ln["text"], audio_prompt_path=ref, temperature=ln.get("temperature", 0.8),
+                             norm_loudness=False)  # pyloudnorm in chatterbox returns float64 and crashes
+        sr = model.sr
+    out = f"/kaggle/working/out/{ln.get('id', ln['who'] + '_take' + str(ln['take']))}.wav"
+    ta.save(out, wav, sr)
+    dur = wav.shape[-1] / sr
     log["lines"].append({**ln, "file": os.path.basename(out), "audio_s": round(dur, 2), "gen_s": round(time.time() - s, 2)})
     step(f"{ln['who']} take {ln['take']}")
 
