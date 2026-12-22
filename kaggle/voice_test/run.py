@@ -28,6 +28,15 @@ from chatterbox.tts_turbo import ChatterboxTurboTTS
 log["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 model = ChatterboxTurboTTS.from_pretrained(device=dev)
+# Newer numpy/librosa give float64 mel filters; the model wants float32.
+for part in (model.t3, model.s3gen, model.ve):
+    for m in part.modules():
+        for k, b in list(m._buffers.items()):
+            if b is not None and b.dtype == torch.float64:
+                m._buffers[k] = b.float()
+        for k, v in list(vars(m).items()):
+            if torch.is_tensor(v) and v.dtype == torch.float64:
+                setattr(m, k, v.float())
 step("model loaded")
 
 os.makedirs("/kaggle/working/out", exist_ok=True)
