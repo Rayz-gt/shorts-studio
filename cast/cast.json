@@ -1,0 +1,5 @@
+{
+ "_note": "Fixed puppets. mouth = centre of the code-drawn mouth as a fraction of the cut-out (x, y), and its width as a fraction of the cut-out width.",
+ "krispin":   {"img": "cast/krispin.png",   "mouth": [0.47, 0.55, 0.36]},
+ "nana_peel": {"img": "cast/nana_peel.png", "mouth": [0.51, 0.35, 0.22]}
+}
