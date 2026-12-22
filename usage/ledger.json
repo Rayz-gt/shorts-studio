@@ -1,0 +1,22 @@
+{
+ "entries": [
+  {
+   "id": "b363e4f6a7",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-22T15:59:48.280967+00:00",
+   "note": "schnell raw_schnell.jpg",
+   "run": "51103050232"
+  },
+  {
+   "id": "a54a77cd62",
+   "service": "cloudflare_neurons",
+   "amount": 115.0,
+   "estimate": true,
+   "ts": "2026-12-22T15:59:50.890964+00:00",
+   "note": "klein raw_klein.jpg",
+   "run": "51103050232"
+  }
+ ]
+}
