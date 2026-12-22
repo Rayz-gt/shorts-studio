@@ -50,8 +50,12 @@ def main():
     os.makedirs(a.outdir, exist_ok=True)
     plog = open(os.path.join(a.outdir, "poll.txt"), "a")
     t0 = time.time()
-    pushed = sh("kaggle", "kernels", "push", "-p", d)
-    print(pushed); plog.write("push: " + pushed + "\n"); plog.flush()
+    r = subprocess.run(["kaggle", "kernels", "push", "-p", d], capture_output=True, text=True)
+    pushed = (r.stdout + r.stderr).strip() + f" (exit {r.returncode}, script {os.path.getsize(os.path.join(d, 'run.py'))} bytes)"
+    plog.write("push: " + pushed + "\n"); plog.flush()
+    if r.returncode or "error" in pushed.lower():
+        sys.exit("push failed: " + pushed)
+    print(pushed)
     status = "unknown"
     deadline = t0 + (max_min + 8) * 60   # watchdog inside the kernel stops it at max_min
     while time.time() < deadline:
