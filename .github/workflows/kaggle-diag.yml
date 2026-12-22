@@ -1,0 +1,41 @@
+name: Kaggle diagnose (tiny kernels)
+
+# Pushes tiny kernels with different settings to see which ones Kaggle will start.
+on:
+  push:
+    paths: ["runs/kaggle-diag.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install kaggle
+      - name: Push and watch
+        run: |
+          mkdir -p pub
+          mk() { d=k_$1; mkdir -p $d; echo 'import subprocess;print(subprocess.run(["nvidia-smi","-L"],capture_output=True,text=True).stdout or "no gpu");print("ok")' > $d/run.py
+            printf '{"id":"%s/bn-diag-%s","title":"bn-diag-%s","code_file":"run.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":%s,"enable_internet":%s,"machine_shape":"%s"}' \
+              "$KAGGLE_USERNAME" $1 $1 $2 $3 "$4" > $d/kernel-metadata.json
+            echo "push $1: $(kaggle kernels push -p $d 2>&1)" >> pub/diag.txt; }
+          mk cpu false false ""
+          mk cpunet false true ""
+          mk gpunonet true false ""
+          for i in $(seq 1 16); do sleep 30; echo "--- $((i*30))s" >> pub/diag.txt
+            for k in cpu cpunet gpunonet bin-night-voice-test; do
+              n=$k; [ $k = bin-night-voice-test ] || n=bn-diag-$k
+              echo "$k: $(kaggle kernels status $KAGGLE_USERNAME/$n 2>&1)" >> pub/diag.txt; done
+            grep -c "COMPLETE\|ERROR" <(tail -4 pub/diag.txt) | grep -q 3 && break; done
+          for k in cpu cpunet gpunonet; do kaggle kernels output $KAGGLE_USERNAME/bn-diag-$k -p pub/$k >> pub/diag.txt 2>&1; cat pub/$k/*.log >> pub/diag.txt 2>/dev/null; done
+          kaggle kernels list --mine >> pub/diag.txt 2>&1
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
+          mkdir -p /tmp/rw/kaggle-diag && cp pub/diag.txt /tmp/rw/kaggle-diag/
+          cd /tmp/rw && git add kaggle-diag && git commit -qm "kaggle diag (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders
