@@ -9,13 +9,19 @@ spec = json.load(open(sys.argv[1]))
 out, ledger = sys.argv[2], sys.argv[sys.argv.index("--ledger") + 1]
 os.makedirs(out, exist_ok=True)
 status = 0
+only = set(spec.get("only", []))
 for it in spec["items"]:
+    if only and it["name"] not in only:
+        continue
     pf = tempfile.mktemp(suffix=".txt")
     open(pf, "w").write(it["prompt"])
     for i in range(1, it.get("n", 1) + 1):
         raw = os.path.join(out, f"{it['name']}_{i}.jpg")
-        r = subprocess.run([sys.executable, os.path.join(HERE, "cf_image.py"), "schnell", pf, raw, "--ledger", ledger])
+        r = subprocess.run([sys.executable, os.path.join(HERE, "cf_image.py"), "schnell", pf, raw, "--ledger", ledger],
+                           capture_output=True, text=True)
+        sys.stderr.write(r.stderr)
         if r.returncode:
+            open(os.path.join(out, "errors.txt"), "a").write(f"{it['name']}_{i}: {r.stderr[-800:]}\n")
             status = r.returncode
             break
         if it.get("cutout"):

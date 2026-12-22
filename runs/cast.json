@@ -1,11 +1,26 @@
 {
  "_note": "Character sheets: each character is made once on schnell, cut out, and reused in every shot so they never change. Backgrounds are cheap square plates cropped to 9:16.",
  "items": [
-  {"name": "krispin", "n": 2, "cutout": true,
-   "prompt": "Real photograph, product shot of a single crumpled shiny green and silver salt and vinegar crisp packet standing upright, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole packet in frame with space around it."},
-  {"name": "nana_peel", "n": 2, "cutout": true,
-   "prompt": "Real photograph, product shot of a single browning banana peel with brown speckles, slumped like a tired old lady sitting down, two big glossy googly eyes stuck on it, no mouth, no face drawn on it, plain flat light grey studio background, harsh on-camera flash, high detail, whole peel in frame with space around it."},
-  {"name": "bg_bin", "n": 1, "cutout": false,
-   "prompt": "Real photograph looking down inside an empty dark green plastic wheelie bin at night, crumpled black bin bag at the bottom, orange streetlight glow leaking through a thin gap under the lid at the top, water droplets on the plastic walls, a curled paper receipt and a dented red drink can at the edges, harsh direct flash, wide-angle security camera lens, gritty, high detail. No characters, nothing in the middle."}
+  {
+   "name": "krispin",
+   "n": 2,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single crumpled shiny green and silver salt and vinegar crisp packet standing upright, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole packet in frame with space around it."
+  },
+  {
+   "name": "nana_peel",
+   "n": 2,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single old banana skin, peeled open with the floppy sides hanging down, yellow turning brown with lots of brown speckles, two big glossy googly eyes stuck near the top, no mouth, no face drawn on it, plain flat light grey studio background, harsh on-camera flash, high detail, whole banana skin in frame with space around it."
+  },
+  {
+   "name": "bg_bin",
+   "n": 1,
+   "cutout": false,
+   "prompt": "Real photograph looking down inside an empty dark green plastic wheelie bin at night, crumpled black bin bag at the bottom, orange streetlight glow leaking through a thin gap under the lid at the top, water droplets on the plastic walls, a curled paper receipt and a dented red drink can at the edges, harsh direct flash, wide-angle security camera lens, gritty, high detail. No characters, nothing in the middle."
+  }
+ ],
+ "only": [
+  "nana_peel"
  ]
 }
