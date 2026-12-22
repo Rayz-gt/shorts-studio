@@ -27,7 +27,9 @@ jobs:
         run: |
           for s in KAGGLE_USERNAME KAGGLE_API_TOKEN VOICE_KEY; do [ -n "${!s}" ] || { echo "::error::missing secret $s"; exit 1; }; done
           ls voices/*.enc
+      - run: which ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
       - name: Decrypt samples
+        id: decrypt
         run: |
           for f in voices/*.enc; do
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" -out "${f%.enc}.raw"
@@ -36,6 +38,7 @@ jobs:
           done
       - run: pip -q install kaggle
       - name: Run on Kaggle (guarded)
+        id: kaggle
         run: |
           source pipeline/ledger.sh; ledger_pull
           python pipeline/kaggle_voice.py runs/voice-test.json out --ledger $LEDGER || st=$?
@@ -46,6 +49,7 @@ jobs:
         if: always()
         run: |
           mkdir -p pub
+          echo "decrypt=${{ steps.decrypt.outcome }} kaggle=${{ steps.kaggle.outcome }} ffmpeg=$(which ffmpeg)" > pub/steps.txt
           for w in out/out/*.wav out/*.wav; do [ -f "$w" ] || continue
             b=$(basename "$w" .wav); pipeline/voice_fx.sh "$w" "/tmp/$b.fx.wav"; ffmpeg -loglevel error -y -i "/tmp/$b.fx.wav" -b:a 160k "pub/$b.mp3"; done
           cp out/out/log.json out/*.log out/run.json out/poll.txt out/usage.txt pub/ 2>/dev/null || true
