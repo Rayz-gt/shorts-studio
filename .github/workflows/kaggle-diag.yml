@@ -20,6 +20,7 @@ jobs:
       - run: pip -q install kaggle
       - name: Push and watch
         run: |
+          set +e
           mkdir -p pub
           mk() { d=k_$1; mkdir -p $d; echo 'import subprocess;print(subprocess.run(["nvidia-smi","-L"],capture_output=True,text=True).stdout or "no gpu");print("ok")' > $d/run.py
             printf '{"id":"%s/bn-diag-%s","title":"bn-diag-%s","code_file":"run.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":%s,"enable_internet":%s,"machine_shape":"%s"}' \
@@ -35,6 +36,10 @@ jobs:
             grep -c "COMPLETE\|ERROR" <(tail -4 pub/diag.txt) | grep -q 3 && break; done
           for k in cpu cpunet gpunonet; do kaggle kernels output $KAGGLE_USERNAME/bn-diag-$k -p pub/$k >> pub/diag.txt 2>&1; cat pub/$k/*.log >> pub/diag.txt 2>/dev/null; done
           kaggle kernels list --mine >> pub/diag.txt 2>&1
+          true
+      - name: Publish
+        if: always()
+        run: |
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
           mkdir -p /tmp/rw/kaggle-diag && cp pub/diag.txt /tmp/rw/kaggle-diag/
