@@ -1,0 +1,185 @@
+{
+ "id": "ep002",
+ "day": 2,
+ "kind": "vote",
+ "title": "Someone has to go",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.23,
+     0.66,
+     0.34
+    ],
+    [
+     "krispin",
+     0.69,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "On my life, whoever's touching my ring pull, I will end you!",
+     "id": "l01"
+    },
+    {
+     "who": "krispin",
+     "text": "Bruv, that's your own head. You're touching your own head.",
+     "id": "l02"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.282,
+     0.67,
+     0.37
+    ],
+    [
+     "margo",
+     0.723,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Okay so I'm basically compostable. Spiritually. It's giving earth goddess.",
+     "id": "l03"
+    },
+    {
+     "who": "margo",
+     "text": "You are a paper cup with lipstick on it, dear.",
+     "id": "l04"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Come here, little one. You sit with your Nana. Mind the slippy bit.",
+     "id": "l05"
+    },
+    {
+     "who": "button",
+     "text": "You smell like a fruit salad. I like it.",
+     "id": "l06"
+    },
+    {
+     "who": "nana_peel",
+     "text": "That's called going off, darling. (laughs)",
+     "id": "l07"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "crash",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35
+    ],
+    [
+     "krispin",
+     0.693,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Salt and vinegar, multipack of six. He's not even a real single, hun.",
+     "id": "l08"
+    },
+    {
+     "who": "krispin",
+     "text": "(gasps) You take that back! Man was sold separately!",
+     "id": "l09"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "Everyone keeps moving their bed away from mine. I've only sparked twice. Twice!",
+     "id": "l10",
+     "fx": "sparks"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Tomorrow night, the lorry comes. One of them leaves. You decide. Comment one name.",
+     "id": "l11"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [],
+ "end_card": [
+  "COMMENT",
+  "ONE NAME",
+  "LORRY COMES",
+  "TOMORROW 7PM"
+ ]
+}
