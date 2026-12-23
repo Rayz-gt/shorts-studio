@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: for t in 1 2 3; do sudo apt-get -qq update && sudo timeout 150 apt-get -qq install -y ffmpeg >/dev/null && break; done
+      - run: bash pipeline/get_ffmpeg.sh
       - id: jobs
         run: |
           ep="${{ inputs.episode }}"; args="${{ inputs.args }}"
@@ -83,9 +83,7 @@ jobs:
         with: {name: bundle}
       - name: Install (exact versions tested before pushing)
         run: |
-          # ffmpeg from PyPI: Ubuntu's package server sometimes hangs for minutes
-          timeout 120 pip -q install imageio-ffmpeg==0.6.0 || timeout 120 pip -q install imageio-ffmpeg==0.6.0
-          mkdir -p $HOME/bin && ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" $HOME/bin/ffmpeg && echo "$HOME/bin" >> $GITHUB_PATH
+          bash pipeline/get_ffmpeg.sh
           timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu || timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1
           timeout 300 pip -q install transformers==5.27.1 accelerate==1.16.0 soundfile==0.14.0 librosa==1.1.0 huggingface_hub==2.8.0 faster-whisper==1.2.1
       - uses: actions/cache@v4
@@ -119,7 +117,7 @@ jobs:
         with: {name: bundle, path: b}
       - name: Install Resemble Enhance (pinned)
         run: |
-          for t in 1 2 3; do sudo apt-get -qq update && sudo timeout 150 apt-get -qq install -y ffmpeg >/dev/null && break; done
+          bash pipeline/get_ffmpeg.sh
           pip -q install torch==2.2.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cpu
           pip -q install --no-deps resemble-enhance
           pip -q install "numpy<2" scipy==1.11.4 librosa==0.10.1 celluloid==0.2.0 ptflops==0.7.1.2 resampy==0.4.2 tabulate==0.8.10 \

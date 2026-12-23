@@ -7,6 +7,7 @@ TAKES_DIR has <line id>.flac from Dia (after the mic restoration). OUT_DIR gets 
 """
 import difflib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
+from ears import load16
 
 FX = {   # pitch and speed that turn an ordinary reader into the character; formant=shifted makes the "body" bigger or smaller too
     "none": "",
@@ -39,7 +40,7 @@ def times(ears, wav, text):
     """Line the script's words up with what Whisper heard, and fill the gaps evenly. The script's spelling always wins."""
     toks = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", text)).split()
     heard = ears.words(wav)
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout)
+    dur = len(load16(wav)) / 16000
     got = [None] * len(toks)
     for a, b, n in difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(h.word) for h in heard], autojunk=False).get_matching_blocks():
         for k in range(n):

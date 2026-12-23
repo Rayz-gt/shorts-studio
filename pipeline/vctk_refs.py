@@ -23,8 +23,8 @@ def spk_list(spec):
 
 
 def dur(p):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
-                                capture_output=True, text=True, check=True).stdout)
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return len(pcm) / 32000
 
 
 class Zip:
