@@ -5,6 +5,7 @@ VOICE_DIR holds <line id>.wav (finished voices). Optional next to them: <line id
 Rhubarb Lip Sync is found through $RHUBARB or PATH.
 """
 import hashlib, json, math, multiprocessing as mp, os, random, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
@@ -57,7 +58,7 @@ def rhubarb(wav, text):
         w, t = os.path.join(d, "a.wav"), os.path.join(d, "a.txt")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-ar", "16000", w], check=True)
         open(t, "w").write(spoken(text))
-        r = subprocess.run([exe, "-q", "-f", "json", "--extendedShapes", "GHX", "-d", t, w], capture_output=True, text=True, check=True)
+        r = subprocess.run([exe, "-q", "-f", "json", "--extendedShapes", "GHX", "--threads", "1", "-d", t, w], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)["mouthCues"]
 
 
@@ -185,8 +186,21 @@ class Jiggle:
 
 
 # ---------- plan ----------
+def lipsync(ep, vdir):
+    """Mouth cues for every line, four at a time, cached next to the voice files."""
+    def one(l):
+        wav = os.path.join(vdir, l["id"] + ".wav")
+        cached, stamp = wav + ".cues.json", hashlib.md5(open(wav, "rb").read()).hexdigest()
+        c = json.load(open(cached)) if os.path.exists(cached) else {}
+        if c.get("stamp") != stamp:
+            json.dump({"stamp": stamp, "cues": rhubarb(wav, l["text"])}, open(cached, "w"))
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        list(ex.map(one, [l for sh in ep["shots"] for l in sh.get("lines", [])]))
+
+
 def plan(ep, vdir):
     """Put every line on the clock. Returns shots with absolute times, plus the sound cues."""
+    lipsync(ep, vdir)
     t, shots, cues = 0.0, [], []
     for si, sh in enumerate(ep["shots"]):
         if sh.get("sting"):
@@ -202,12 +216,7 @@ def plan(ep, vdir):
             wj = os.path.join(vdir, l["id"] + ".words.json")
             words = json.load(open(wj)) if os.path.exists(wj) else None
             dur = len(y) / SR
-            cached = wav + ".cues.json"
-            stamp = hashlib.md5(open(wav, "rb").read()).hexdigest()
-            c = json.load(open(cached)) if os.path.exists(cached) else {}
-            if c.get("stamp") != stamp:
-                c = {"stamp": stamp, "cues": rhubarb(wav, l["text"])}
-                json.dump(c, open(cached, "w"))
+            c = json.load(open(wav + ".cues.json"))
             s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
                                "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
             if l.get("fx") == "sparks":
@@ -299,6 +308,25 @@ def caption_img(words, active, speaker, colour):
 
 
 # ---------- drawing one shot ----------
+def closeup(c):
+    """Zoom and centre that put one puppet big in frame, with its head just under the captions."""
+    _, x, y, w = c
+    img = CAST[c[0]]["img"]
+    if img not in _ratio:
+        a = Image.open(img).size
+        _ratio[img] = a[1] / a[0]
+    ph = w * W * _ratio[img]                                              # height in the wide shot
+    z = min(.86 / w, 1010 / ph, 2.0)
+    z = max(z, 1.12)
+    top = y * H - ph / 2
+    cy = (top - (.415 * H - H / 2) / z) / H
+    lim = .5 * (1 - 1 / z) + .06                                          # never look past the edge of the room
+    return min(max(x, .5 - lim), .5 + lim), min(max(cy, .5 - lim), .5 + lim), z
+
+
+_ratio = {}
+
+
 def camera(s, t, focus):
     """Return centre x, y (in frame units) and zoom. Reality-show editing: wide, then punch in on whoever is talking."""
     n = len(s["cast"])
@@ -315,12 +343,13 @@ def camera(s, t, focus):
     who = next((c for c in s["cast"] if c[0] == l["who"]), None)
     if who is None:                                                       # The Lid speaks: everyone looks up, camera tilts up
         return .5, .5 - .045 * ease(u * 3), 1.04 + .03 * u, 0
-    close = (.5 + (who[1] - .5) * .62, .5 + (who[2] - .5) * .55, 1.34 + .07 * u)
+    close = closeup(who)
+    close = (close[0], close[1], close[2] * (1 + .05 * u))
     if n == 1:
         z0 = 1.02
         if s["cam"] == "crash":
             k = ease((t - l["start"] - .35) / .22)
-            return .5, .5 + .05 * k, z0 + .50 * k + .05 * u, .8 * (0 < k < 1)
+            return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, z0 + (close[2] * 1.08 - z0) * k, .8 * (0 < k < 1)
         if s["cam"] == "still":
             return .5, .5 + .03 * u, z0 + .16 * u, 0
         return .5, .5, z0 + .10 * u, 0
@@ -328,7 +357,7 @@ def camera(s, t, focus):
         return *wide, 0
     if s["cam"] == "creep":
         k = u
-        return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, 1 + .25 * k, 0
+        return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, 1 + (close[2] - 1) * k, 0
     if li == 0:                                                           # crash zoom into the first line
         k = ease((t - l["start"] - .5) / .2)
         return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, 1.0 + (close[2] - 1) * k, .8 * (0 < k < 1)
