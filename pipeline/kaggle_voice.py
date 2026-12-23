@@ -42,6 +42,8 @@ def main():
     src = src.replace("SAMPLES = {}", "SAMPLES = " + json.dumps(samples), 1)
     src = src.replace("LINES = []", "LINES = " + json.dumps(spec["lines"]), 1)
     open(os.path.join(d, "run.py"), "w").write(src)
+    if len(src.encode()) > 900_000:   # Kaggle rejects scripts around 1 MB with a bare "400 Bad Request"
+        sys.exit(f"kernel script is {len(src.encode())} bytes; Kaggle's limit is about 1 MB. Shrink the voice samples.")
     json.dump({"id": kid, "title": spec["slug"], "code_file": "run.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
                "machine_shape": spec.get("machine_shape", ""), "dataset_sources": [], "competition_sources": [],
@@ -74,6 +76,11 @@ def main():
     plog.write("output: " + sh("kaggle", "kernels", "output", kid, "-p", a.outdir, check=False) + "\n")
     json.dump({"status": status, "wall_min": minutes}, open(os.path.join(a.outdir, "run.json"), "w"))
     shutil.rmtree(d)
+    if status.startswith("still queued"):
+        # Kaggle's free GPUs were all busy. Not an error in our code: report it and let the caller retry later.
+        print("::warning::Kaggle GPU queue full; nothing ran, retry later")
+        open(os.path.join(a.outdir, "RETRY"), "w").write(status)
+        return
     if "complete" not in status:
         sys.exit(f"kernel did not complete: {status}")
 

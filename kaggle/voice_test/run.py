@@ -23,6 +23,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "librosa", "s3toke
                 "diffusers==0.29.0", "conformer==0.3.2", "safetensors", "pyloudnorm", "omegaconf",
                 "resemble-perth @ git+https://github.com/resemble-ai/Perth.git@master"], check=True)
 step("installed")
+log["packages"] = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout.splitlines()
 import torch, torchaudio as ta
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 from chatterbox.tts import ChatterboxTTS
