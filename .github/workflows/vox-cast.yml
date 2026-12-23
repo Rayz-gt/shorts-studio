@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +29,8 @@ jobs:
       - name: Voice
         run: |
           mkdir -p refs out; bash pipeline/own_refs.sh refs
-          python pipeline/vox.py season/cast_jobs.json refs out --shard ${{ matrix.shard }}/10 --keep
+          if [ -f season/cast_vctk.json ] && [ $((${{ matrix.shard }} % 3)) = 2 ]; then pip -q install remotezip; timeout 600 python pipeline/vctk_refs.py season/cast_vctk.json refs | tail -3; fi
+          python pipeline/vox.py season/cast_jobs.json refs out --shard ${{ matrix.shard }}/15 --keep
           tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
       - uses: actions/upload-artifact@v4
         with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 1}
@@ -54,3 +55,13 @@ jobs:
           mkdir -p /tmp/rw/voices/cast && cp voices.tgz.enc /tmp/rw/voices/cast/
           cd /tmp/rw && git add voices && git commit -qm "voice casting" 
           for t in 1 2 3; do git push -q origin HEAD:renders && break; git fetch -q origin renders && git rebase -q FETCH_HEAD; done
+  accents:
+    needs: finish
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bash pipeline/accents.sh cast

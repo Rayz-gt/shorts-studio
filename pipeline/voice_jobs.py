@@ -19,7 +19,7 @@ def main():
     opt = {a.split("=")[0]: a.partition("=")[2] for a in sys.argv[3:]}
     ep, v = json.load(open(sys.argv[1])), json.load(open("season/voices.json"))
     jobs = [{"id": l["id"], "who": l["who"], "ref": l["who"], "take_of": v[l["who"]].get("version", 1), "text": l["text"], "style": delivery(l, v[l["who"]]),
-             "takes": 3, **{k: l[k] for k in ("seed", "cfg") if k in l}}
+             "prompt": v[l["who"]]["prompt"], "both": True, "takes": 5, **{k: l[k] for k in ("seed", "cfg") if k in l}}
             for shot in ep["shots"] for l in shot.get("lines", [])]
     keys = {j["id"]: hashlib.sha256(json.dumps(j, sort_keys=True).encode()).hexdigest()[:16] for j in jobs}
     json.dump(keys, open(sys.argv[2] + ".keys", "w"), indent=1)

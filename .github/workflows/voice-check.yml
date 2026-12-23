@@ -17,10 +17,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: |
-          bash pipeline/get_ffmpeg.sh; export PATH="$HOME/bin:$PATH"
-          timeout 300 pip -q install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          timeout 300 pip -q install speechbrain==1.0.3 "huggingface_hub<0.30" "numpy<2.3" soundfile
-          set=$(python -c "import json;print(json.load(open('runs/voice-check.json'))['set'])")
-          git fetch -q origin renders; mkdir c; git show "FETCH_HEAD:voices/$set/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C c
-          python pipeline/accent.py c/raw/*.flac 2>&1 | grep -v Warning
+      - run: bash pipeline/accents.sh "$(python -c "import json;print(json.load(open('runs/voice-check.json'))['set'])")"
