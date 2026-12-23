@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - run: for t in 1 2 3; do sudo apt-get -qq update && sudo timeout 150 apt-get -qq install -y ffmpeg >/dev/null && break; done
       - id: jobs
         run: |
           ep="${{ inputs.episode }}"; args="${{ inputs.args }}"
@@ -38,11 +38,11 @@ jobs:
             ep=$(python -c "import json;print(json.load(open('runs/voices.json'))['episode'])")
             args=$(python -c "import json;print(json.load(open('runs/voices.json')).get('args',''))"); fi
           case "$ep" in show/*) git fetch -q origin renders; mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
-          python pipeline/voice_jobs.py "$ep" jobs.json $args; echo "$args" > args
-          n=$(python -c "import json;print(min(12,len(json.load(open('jobs.json')))))")
-          # a retry, or an episode made ahead of time: keep the voices that already exist for exactly these words
+          # a retry, or an episode made ahead of time: only voice what is not published yet
           git fetch -q origin renders
-          if [ -z "$args" ] && [ "$(git show "FETCH_HEAD:voices/$(basename $ep .json)/key" 2>/dev/null)" = "$(cat jobs.json.key)" ]; then echo "voices already made"; n=0; fi
+          git show "FETCH_HEAD:voices/$(basename $ep .json)/lines.json" > have.json 2>/dev/null || true
+          python pipeline/voice_jobs.py "$ep" jobs.json $args --have=have.json
+          n=$(python -c "import json;print(min(12,len(json.load(open('jobs.json')))))")
           echo "ep=$(basename $ep .json)" >> $GITHUB_OUTPUT
           echo "total=$n" >> $GITHUB_OUTPUT
           echo "shards=$(python -c "print(list(range($n)))")" >> $GITHUB_OUTPUT
@@ -58,7 +58,7 @@ jobs:
       - name: Bundle (encrypted)
         if: steps.jobs.outputs.total != '0'
         run: |
-          tar czf b.tgz refs jobs.json jobs.json.key args && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
+          tar czf b.tgz refs jobs.json jobs.json.keys && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
       - uses: actions/upload-artifact@v4
         if: steps.jobs.outputs.total != '0'
         with: {name: bundle, path: bundle.enc, retention-days: 1}
@@ -80,7 +80,9 @@ jobs:
         with: {name: bundle}
       - name: Install (exact versions tested before pushing)
         run: |
-          which ffmpeg >/dev/null || (sudo apt-get -qq update && sudo timeout 240 apt-get -qq install -y ffmpeg >/dev/null)
+          # ffmpeg from PyPI: Ubuntu's package server sometimes hangs for minutes
+          timeout 120 pip -q install imageio-ffmpeg==0.6.0 || timeout 120 pip -q install imageio-ffmpeg==0.6.0
+          mkdir -p $HOME/bin && ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" $HOME/bin/ffmpeg && echo "$HOME/bin" >> $GITHUB_PATH
           timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu || timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1
           timeout 300 pip -q install transformers==5.27.1 accelerate==1.16.0 soundfile==0.14.0 librosa==1.1.0 huggingface_hub==2.8.0 faster-whisper==1.2.1
       - uses: actions/cache@v4
@@ -113,7 +115,7 @@ jobs:
         with: {name: bundle, path: b}
       - name: Install Resemble Enhance (pinned)
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          for t in 1 2 3; do sudo apt-get -qq update && sudo timeout 150 apt-get -qq install -y ffmpeg >/dev/null && break; done
           pip -q install torch==2.2.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cpu
           pip -q install --no-deps resemble-enhance
           pip -q install "numpy<2" scipy==1.11.4 librosa==0.10.1 celluloid==0.2.0 ptflops==0.7.1.2 resampy==0.4.2 tabulate==0.8.10 \
@@ -125,19 +127,17 @@ jobs:
           ls raw
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b/bundle.enc | tar xz -C b
           python pipeline/enhance.py enh 0.1 -- raw/*.wav 2>&1 | tail -5 || echo "enhance failed; raw takes still published"
-          for w in raw/*.wav; do b=$(basename $w .wav); ffmpeg -loglevel error -y -i $w -c:a flac pub/raw/$b.flac; done
+          for w in raw/*.wav; do [ -f "$w" ] || continue; b=$(basename $w .wav); ffmpeg -loglevel error -y -i $w -c:a flac pub/raw/$b.flac; done
           for w in enh/*.wav; do [ -f "$w" ] || continue; b=$(basename $w _enh0.1.wav); ffmpeg -loglevel error -y -i $w -c:a flac pub/gritty/$b.flac; done
           cp raw/*.json pub/
-          git fetch -q origin renders
-          if grep -q only b/args; then          # redoing a few lines: lay the new takes over the published set
-            mkdir old; git show "FETCH_HEAD:voices/${{ needs.prep.outputs.ep }}/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C old
-            rm -f pub/report_*; for r in raw/report_*.json; do cp $r pub/redo_$(basename $r); done
-            cp -r pub/. old/ && rm -rf pub && mv old pub; fi
+          e=${{ needs.prep.outputs.ep }}; mkdir -p old; git fetch -q origin renders
+          git show "FETCH_HEAD:voices/$e/lines.json" > old_lines.json 2>/dev/null || true
+          if git cat-file -e "FETCH_HEAD:voices/$e/voices.tgz.enc" 2>/dev/null; then
+            git show "FETCH_HEAD:voices/$e/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C old; fi
+          python pipeline/merge_voices.py pub old old_lines.json b/jobs.json.keys
           tar czf v.tgz -C pub . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in v.tgz -out voices.tgz.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
-          d=/tmp/rw/voices/${{ needs.prep.outputs.ep }}; mkdir -p $d; cp voices.tgz.enc $d/; rm -f $d/key
-          # only a complete set may be reused later
-          if python -c "import json,os,sys; sys.exit(any(not os.path.exists('pub/raw/'+j['id']+'.flac') for j in json.load(open('b/jobs.json'))))"; then cp b/jobs.json.key $d/key; fi
+          d=/tmp/rw/voices/${{ needs.prep.outputs.ep }}; mkdir -p $d; cp voices.tgz.enc $d/; cp pub_lines.json $d/lines.json
           cd /tmp/rw && git add voices && git commit -qm "voices ${{ needs.prep.outputs.ep }} (run $GITHUB_RUN_ID)"
           for t in 1 2 3; do git push -q origin HEAD:renders && break; git fetch -q origin renders && git rebase -q FETCH_HEAD; done

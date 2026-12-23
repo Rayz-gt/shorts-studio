@@ -29,7 +29,7 @@ jobs:
         with: {path: ~/.cache/huggingface, key: whisper-small-en-v1}
       - name: Tools
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          for t in 1 2 3; do sudo apt-get -qq update && sudo timeout 150 apt-get -qq install -y ffmpeg >/dev/null && break; done
           pip -q install numpy pillow opencv-python-headless faster-whisper==1.2.1
           curl -sSL --retry 4 -o r.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip && unzip -qo r.zip -d /tmp/rh
           echo "RHUBARB=$(ls /tmp/rh/*/rhubarb)" >> $GITHUB_ENV

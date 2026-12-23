@@ -12,6 +12,7 @@ from ears import Ears
 
 TAKES, GOOD = 4, 0.90          # stop early once a take is at least this close to the script
 REPO, SR = "nari-labs/Dia-1.6B-0626", 44100
+SEED = 1118 + int(os.getenv("GITHUB_RUN_ID", "0")) % 997      # a retry on another run gets fresh takes
 TINY = os.getenv("DIA_TINY") == "1"
 T0 = time.time()
 
@@ -111,7 +112,7 @@ def main():
         cap = 30 if TINY else int(86 * min(16, nw / 2.0 + 3.5))      # 86 audio frames a second; a runaway take stops here
         best = None
         for take in range(TAKES):
-            torch.manual_seed(j.get("seed", 1118) + 101 * take)
+            torch.manual_seed(j.get("seed", SEED) + 101 * take)
             s = time.time()
             with torch.inference_mode():
                 o = model.generate(**inp, max_new_tokens=cap, guidance_scale=3.0, temperature=j.get("temperature", 1.8),
@@ -141,6 +142,8 @@ def main():
                 best = row
             if score >= GOOD or TINY:
                 break
+        if best and best["score"] < 0.5:                # noise or the wrong words: better no line than that one
+            log("nothing usable for", j["id"]); best = None
         if best:
             os.replace(best["file"], f"{out}/{j['id']}.wav")
             best["chosen"] = True
