@@ -3,10 +3,10 @@
 usage: python pipeline/vctk_refs.py season/voices.json OUTDIR
 Reads single files out of the remote zip with range requests. Writes OUTDIR/<speaker>.wav (44.1 kHz mono, ~9 s) and .txt
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile, time
 from remotezip import RemoteZip
 
-URLS = ["https://datashare.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
+URLS = os.environ["VCTK_URLS"].split() if "VCTK_URLS" in os.environ else ["https://datashare.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
         "https://datashare.is.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
         "https://huggingface.co/datasets/arampacha/vctk_22kHz/resolve/main/raw_data.zip"]
 WANT_S = 9.0
@@ -26,20 +26,43 @@ def dur(p):
                                 capture_output=True, text=True, check=True).stdout)
 
 
+class Zip:
+    """Remote zip that shrugs off a flaky server: Edinburgh's mirrors only honour range requests some of the time."""
+    def __init__(self):
+        self.z = None
+        self.connect()
+        self.names = self.z.namelist()
+
+    def connect(self):
+        for t in range(12):
+            u = URLS[self.order[t % len(self.order)]] if hasattr(self, "order") else URLS[t % len(URLS)]
+            try:
+                self.z = RemoteZip(u)
+                if not hasattr(self, "order"):             # stay on this mirror: names differ between them
+                    self.order = [t % len(URLS)]
+                    print("source:", u, len(self.z.namelist()), "files", flush=True)
+                return
+            except Exception as e:
+                print("no luck with", u, type(e).__name__, str(e)[:160], flush=True)
+                time.sleep(min(20, 1 + 2 * t))
+        sys.exit("could not open any VCTK source")
+
+    def read(self, name):
+        for t in range(12):
+            try:
+                return self.z.read(name)
+            except Exception as e:
+                print("  retry", name.split("/")[-1], type(e).__name__, flush=True)
+                time.sleep(min(15, .5 + t))
+                self.connect()
+        sys.exit(f"could not read {name}")
+
+
 def main():
     spec, out = json.load(open(sys.argv[1])), sys.argv[2]
     os.makedirs(out, exist_ok=True)
-    z = None
-    for u in URLS:
-        try:
-            z = RemoteZip(u)
-            print("source:", u, len(z.namelist()), "files")
-            break
-        except Exception as e:
-            print("no luck with", u, type(e).__name__, str(e)[:200])
-    if z is None:
-        sys.exit("could not open any VCTK source")
-    names = z.namelist()
+    z = Zip()
+    names = z.names
     for n in names:
         if n.endswith("speaker-info.txt"):
             info = z.read(n).decode(errors="replace")

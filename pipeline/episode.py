@@ -1,0 +1,611 @@
+"""Render a whole Bin Night episode: rooms, puppets with jiggling googly eyes, lip sync, cuts, captions, sound.
+
+usage: python pipeline/episode.py season/ep001.json VOICE_DIR OUT.mp4 [--stills t1,t2,...] [--workers 4]
+VOICE_DIR holds <line id>.wav (finished voices). Optional next to them: <line id>.words.json (word timings).
+Rhubarb Lip Sync is found through $RHUBARB or PATH.
+"""
+import hashlib, json, math, multiprocessing as mp, os, random, re, shutil, subprocess, sys, tempfile
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bincam_overlay as B
+import composite as C
+import sound as S
+
+W, H, FPS, SR = 1080, 1920, 30, 48000
+CAST = json.load(open(os.path.join(HERE, "..", "cast", "cast.json")))
+ROOM = {"lounge": "LOUNGE CAM", "bedroom": "BEDROOM CAM", "diary": "BIN DIARY", "garden": "GARDEN CAM", "street": "STREET CAM"}
+GAP, STING_S = 0.16, 1.15
+cv2.setNumThreads(1)
+
+
+# ---------- small helpers ----------
+def wobble(t, seed, freqs=(0.31, 0.53, 0.97), amps=(1.0, 0.5, 0.25)):
+    return sum(a * math.sin(2 * math.pi * f * t + seed * (k + 1.7)) for k, (f, a) in enumerate(zip(freqs, amps)))
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def load_wav(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def loudness(y):
+    """Smoothed 0..1 loudness per video frame: opens fast, closes slower, like a jaw."""
+    hop = SR // FPS
+    n = len(y) // hop + 1
+    rms = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2) + 1e-10) if i * hop < len(y) else 0 for i in range(n)])
+    lv = np.clip((rms / (np.percentile(rms, 95) + 1e-9) - 0.12) / 0.88, 0, 1)
+    out, cur = np.zeros(n), 0.0
+    for i, v in enumerate(lv):
+        cur += (v - cur) * (0.65 if v > cur else 0.35)
+        out[i] = cur
+    return out
+
+
+def rhubarb(wav, text):
+    exe = os.getenv("RHUBARB") or shutil.which("rhubarb")
+    with tempfile.TemporaryDirectory() as d:
+        w, t = os.path.join(d, "a.wav"), os.path.join(d, "a.txt")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-ar", "16000", w], check=True)
+        open(t, "w").write(spoken(text))
+        r = subprocess.run([exe, "-q", "-f", "json", "--extendedShapes", "GHX", "-d", t, w], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)["mouthCues"]
+
+
+def spoken(text):
+    return re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", text)).strip()
+
+
+def caption_groups(text, dur, y, words=None):
+    """Two to four words at a time. Uses real word timings when present, else shares the voiced time out by length."""
+    toks = spoken(text).split()
+    if words and len(words) == len(toks):
+        spans = [(w[0], w[1]) for w in words]
+    else:
+        lv = loudness(y)
+        on = np.where(lv > 0.06)[0]
+        a, b = (on[0] / FPS, on[-1] / FPS + 0.05) if len(on) else (0, dur)
+        size = np.array([len(re.sub(r"\W", "", t)) + 1.6 + (2.2 if re.search(r"[.?!]$", t) else 1.0 if t.endswith(",") else 0) for t in toks])
+        edge = a + (b - a) * np.concatenate([[0], np.cumsum(size) / size.sum()])
+        spans = list(zip(edge[:-1], edge[1:]))
+    groups, cur = [], []
+    for i, t in enumerate(toks):
+        cur.append(i)
+        chars = sum(len(toks[k]) + 1 for k in cur)
+        if re.search(r"[.?!]$", t) or len(cur) >= 4 or chars >= 17 or i == len(toks) - 1:
+            groups.append(cur); cur = []
+    return [{"words": [toks[k] for k in g], "t": [spans[k][0] for k in g], "start": spans[g[0]][0],
+             "end": (spans[groups[gi + 1][0]][0] if gi + 1 < len(groups) else dur)} for gi, g in enumerate(groups)]
+
+
+# ---------- puppets ----------
+def to_bgra(img):
+    return cv2.cvtColor(np.asarray(img.convert("RGBA")), cv2.COLOR_RGBA2BGRA)
+
+
+def over(dst, src, x, y):
+    """Alpha-paste a BGRA sprite onto a BGR or BGRA image, in place."""
+    h, w = src.shape[:2]
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, dst.shape[1]), min(y + h, dst.shape[0])
+    if x0 >= x1 or y0 >= y1:
+        return
+    s = src[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = s[..., 3:4].astype(np.uint16)
+    d = dst[y0:y1, x0:x1]
+    d[..., :3] = ((s[..., :3].astype(np.uint16) * a + d[..., :3].astype(np.uint16) * (255 - a) + 127) // 255).astype(np.uint8)
+    if d.shape[2] == 4:
+        d[..., 3] = np.maximum(d[..., 3], s[..., 3])
+
+
+class Puppet:
+    """One cut-out at working size, with cached mouth sprites and code-drawn googly eyes."""
+    PW = 760
+
+    def __init__(self, name):
+        self.name, self.c = name, CAST[name]
+        im = Image.open(self.c["img"]).convert("RGBA")
+        self.k = self.PW / im.width
+        self.base = to_bgra(im.resize((self.PW, round(im.height * self.k)), Image.LANCZOS))
+        b = self.base[..., :3].astype(np.float32)               # a touch darker at the foot, so it sits in the room
+        b *= np.linspace(1.04, 0.72, b.shape[0])[:, None, None] ** 1.0
+        self.base[..., :3] = np.clip(b, 0, 255).astype(np.uint8)
+        self.h, self.w = self.base.shape[:2]
+        self.mouths = {}
+        self.eyes = [self.eye(max(8, int(e[2] * self.w))) for e in self.c["eyes"]]
+
+    def eye(self, r):
+        s, R = 4, r * 4
+        im = Image.new("RGBA", (2 * R + 16 * s, 2 * R + 16 * s), (0, 0, 0, 0))
+        d, c = ImageDraw.Draw(im), R + 8 * s
+        d.ellipse([c - R - 3 * s, c - R - s, c + R + 3 * s, c + R + 6 * s], fill=(0, 0, 0, 95))
+        d.ellipse([c - R, c - R, c + R, c + R], fill=(188, 192, 190, 255))
+        d.ellipse([c - R * .93, c - R * .93, c + R * .93, c + R * .93], fill=(232, 235, 232, 255))
+        d.ellipse([c - R * .86, c - R * .88, c + R * .86, c + R * .80], fill=(250, 251, 248, 255))
+        white = im.resize((im.width // s, im.height // s), Image.LANCZOS)
+        P = int(R * .56)
+        pm = Image.new("RGBA", (2 * P + 2 * s, 2 * P + 2 * s), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pm)
+        d.ellipse([s, s, 2 * P + s, 2 * P + s], fill=(12, 12, 14, 255))
+        d.ellipse([P * .45, P * .35, P * .95, P * .80], fill=(235, 240, 240, 215))
+        pupil = pm.resize((pm.width // s, pm.height // s), Image.LANCZOS)
+        glare = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glare).chord([c - R * .78, c - R * .82, c + R * .78, c + R * .5], 200, 340, fill=(255, 255, 255, 60))
+        glare = glare.resize(white.size, Image.LANCZOS)
+        return to_bgra(white), to_bgra(pupil), to_bgra(glare), r
+
+    def mouth(self, shape, rest):
+        key = (shape, rest if shape == "X" else "")
+        if key not in self.mouths:
+            mw = int(self.c["mouth"][2] * self.w)
+            im = Image.new("RGBA", (mw * 4, mw * 4), (0, 0, 0, 0))
+            C.viseme_mouth(ImageDraw.Draw(im), im.width / 2, im.height / 2, mw * 2, shape, rest)
+            self.mouths[key] = to_bgra(im.resize((mw * 2, mw * 2), Image.LANCZOS))
+        return self.mouths[key]
+
+    def draw(self, shape, rest, pupils, m):
+        im = self.base.copy()
+        for (ex, ey, _), (white, pupil, glare, r), (px, py) in zip(self.c["eyes"], self.eyes, pupils):
+            cx, cy = int(ex * self.w), int(ey * self.h)
+            over(im, white, cx - white.shape[1] // 2, cy - white.shape[0] // 2)
+            over(im, pupil, int(cx + px * r * .40 - pupil.shape[1] / 2), int(cy + py * r * .40 - pupil.shape[0] / 2))
+            over(im, glare, cx - glare.shape[1] // 2, cy - glare.shape[0] // 2)
+        s = self.mouth(shape, rest)
+        if shape not in "XA":
+            f = 0.86 + 0.34 * m
+            s = cv2.resize(s, (s.shape[1], max(8, int(s.shape[0] * f))), interpolation=cv2.INTER_LINEAR)
+        mx, my, _ = self.c["mouth"]
+        over(im, s, int(mx * self.w - s.shape[1] / 2), int(my * self.h - s.shape[0] / 2))
+        return im
+
+
+class Jiggle:
+    """A loose pupil on a spring: falls, swings and rattles when the body moves."""
+    def __init__(self, seed):
+        self.p, self.v, self.r = np.zeros(2), np.zeros(2), random.Random(seed)
+
+    def step(self, target, kick):
+        a = 95 * (np.array(target) - self.p) - 7.5 * self.v + np.array(kick) * 160
+        self.v += a / FPS
+        self.p += self.v / FPS
+        n = np.linalg.norm(self.p)
+        if n > 1:                                            # bounce off the rim
+            u = self.p / n
+            self.p = u
+            self.v -= 1.5 * max(0, self.v @ u) * u
+        return tuple(self.p)
+
+
+# ---------- plan ----------
+def plan(ep, vdir):
+    """Put every line on the clock. Returns shots with absolute times, plus the sound cues."""
+    t, shots, cues = 0.0, [], []
+    for si, sh in enumerate(ep["shots"]):
+        if sh.get("sting"):
+            shots.append({"kind": "sting", "start": t, "end": t + STING_S})
+            cues.append(("slam", t + 0.18)); t += STING_S
+            continue
+        s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
+             "seed": si}
+        t += sh.get("lead", 0.10 if si == 0 else 0.22)
+        for li, l in enumerate(sh.get("lines", [])):
+            wav = os.path.join(vdir, l["id"] + ".wav")
+            y = load_wav(wav)
+            wj = os.path.join(vdir, l["id"] + ".words.json")
+            words = json.load(open(wj)) if os.path.exists(wj) else None
+            dur = len(y) / SR
+            cached = wav + ".cues.json"
+            stamp = hashlib.md5(open(wav, "rb").read()).hexdigest()
+            c = json.load(open(cached)) if os.path.exists(cached) else {}
+            if c.get("stamp") != stamp:
+                c = {"stamp": stamp, "cues": rhubarb(wav, l["text"])}
+                json.dump(c, open(cached, "w"))
+            s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
+                               "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
+            if l.get("fx") == "sparks":
+                cues += [("zap", t + 0.1), ("zap", t + dur * 0.6)]
+            t += dur + l.get("gap", GAP)
+        t += sh.get("tail", 0.18)
+        s["end"] = t
+        cues.append(("whoosh", s["start"]) if si and not ep["shots"][si - 1].get("sting") else ("none", 0))
+        if s["cam"] == "crash" and s["lines"]:
+            cues.append(("boom", s["lines"][0]["start"]))
+        shots.append(s)
+    if ep.get("end_card"):
+        shots.append({"kind": "card", "start": t, "end": t + 3.0, "text": ep["end_card"]}); cues.append(("slam", t + .05)); t += 3.0
+    return shots, cues, t
+
+
+# ---------- finish (the approved Bin Cam look) ----------
+class Finish:
+    def __init__(self, day):
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        nx, ny = (x - W / 2) / (W / 2), (y - H / 2) / (H / 2)
+        f = (1 + 0.10 * (nx * nx + ny * ny)) / 1.2
+        self.m1, self.m2 = cv2.convertMaps((nx * f * W / 2 + W / 2).astype(np.float32), (ny * f * H / 2 + H / 2).astype(np.float32), cv2.CV_16SC2)
+        v = 1 - 0.50 * ((nx ** 2 + ny ** 2) / 2)
+        v[::4] *= 0.90
+        self.v = cv2.merge([(v * 255).astype(np.uint8)] * 3)
+        rng = np.random.default_rng(3)
+        self.noise = []
+        for _ in range(6):
+            n = cv2.resize(rng.normal(0, 10, (H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
+            self.noise.append(cv2.merge([np.clip(n + 128, 0, 255).astype(np.uint8)] * 3))
+        k = 0.38
+        lum = np.array([.1, .6, .3]) * 1.25                      # from BGR
+        self.mat = np.array([[.45 * (1 - k) * c for c in lum], [(1 - k) * c for c in lum], [.55 * (1 - k) * c for c in lum]], np.float32)
+        self.mat += np.eye(3, dtype=np.float32) * k
+        self.mat = np.hstack([self.mat, np.array([[-22 * .45 * (1 - k)], [-22 * (1 - k)], [-22 * .55 * (1 - k)]], np.float32)])
+        self.day, self.chrome = day, {}
+
+    def __call__(self, frame, i, cam):
+        a = cv2.remap(frame, self.m1, self.m2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        a = cv2.transform(a, self.mat)
+        a = cv2.addWeighted(a, 1, self.noise[i % 6], 1, -128)
+        a = cv2.multiply(a, self.v, scale=1 / 255)
+        over(a, self.layer(cam), 0, 0)
+        if (i // 15) % 2 == 0:
+            cv2.circle(a, (80, 112), 20, (42, 42, 255), -1, cv2.LINE_AA)
+        return a
+
+    def layer(self, cam):
+        if cam not in self.chrome:
+            base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d, mono = ImageDraw.Draw(base), B.font(B.MONO, 44)
+            B.outlined(d, (118, 88), "REC", mono, "white", "black", 3)
+            B.outlined(d, (W - 60, 88), cam, mono, "white", "black", 3, anchor="ra")
+            B.outlined(d, (60, H - 120), f"DAY {self.day:02d}", mono, "white", "black", 3)
+            for (x0, y0, dx, dy) in [(40, 60, 1, 1), (W - 40, 60, -1, 1), (40, H - 40, 1, -1), (W - 40, H - 40, -1, -1)]:
+                d.line([(x0, y0), (x0 + 90 * dx, y0)], fill="white", width=6)
+                d.line([(x0, y0), (x0, y0 + 90 * dy)], fill="white", width=6)
+            B.sticker(base, "BIN NIGHT", W / 2, 200, 46, 3, fg="white", bg="#1DB954")
+            self.chrome[cam] = to_bgra(base)
+        return self.chrome[cam]
+
+
+# ---------- captions ----------
+_caps = {}
+
+
+def caption_img(words, active, speaker, colour):
+    key = (tuple(words), active, speaker)
+    if key in _caps:
+        return _caps[key]
+    f, txt = B.font(B.BLACK, 92), [w.upper() for w in words]
+    space = f.getlength(" ")
+    lines, cur, x = [], [], 0
+    for i, w in enumerate(txt):
+        L = f.getlength(w)
+        if cur and x + L > W - 170:
+            lines.append((cur, x - space)); cur, x = [], 0
+        cur.append((i, w, x)); x += L + space
+    lines.append((cur, x - space))
+    im = Image.new("RGBA", (W, 90 + 112 * len(lines) + 30), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    B.outlined(d, (W / 2, 40), speaker, B.font(B.BLACK, 48), colour, "black", 7, anchor="mm")
+    for li, (ws, tot) in enumerate(lines):
+        for i, w, x in ws:
+            B.outlined(d, ((W - tot) / 2 + x, 84 + 112 * li), w, f, "#FFE44D" if i == active else "white", "black", 11, anchor="lt")
+    _caps[key] = to_bgra(im)
+    return _caps[key]
+
+
+# ---------- drawing one shot ----------
+def camera(s, t, focus):
+    """Return centre x, y (in frame units) and zoom. Reality-show editing: wide, then punch in on whoever is talking."""
+    n = len(s["cast"])
+    dur = s["end"] - s["start"]
+    p = (t - s["start"]) / max(dur, .1)
+    if not n:
+        return .5, .5, 1.0 + .10 * p, 0
+    wide = (.5, .5, 1.0 + .05 * p)
+    li = focus["i"]
+    if li is None:
+        return *wide, 0
+    l = s["lines"][li]
+    u = (t - l["start"]) / max(l["end"] - l["start"], .1)
+    who = next((c for c in s["cast"] if c[0] == l["who"]), None)
+    if who is None:                                                       # The Lid speaks: everyone looks up, camera tilts up
+        return .5, .5 - .045 * ease(u * 3), 1.04 + .03 * u, 0
+    close = (.5 + (who[1] - .5) * .62, .5 + (who[2] - .5) * .55, 1.34 + .07 * u)
+    if n == 1:
+        z0 = 1.02
+        if s["cam"] == "crash":
+            k = ease((t - l["start"] - .35) / .22)
+            return .5, .5 + .05 * k, z0 + .50 * k + .05 * u, .8 * (0 < k < 1)
+        if s["cam"] == "still":
+            return .5, .5 + .03 * u, z0 + .16 * u, 0
+        return .5, .5, z0 + .10 * u, 0
+    if li == 0 and s["cam"] != "crash":
+        return *wide, 0
+    if s["cam"] == "creep":
+        k = u
+        return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, 1 + .25 * k, 0
+    if li == 0:                                                           # crash zoom into the first line
+        k = ease((t - l["start"] - .5) / .2)
+        return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, 1.0 + (close[2] - 1) * k, .8 * (0 < k < 1)
+    return *close, 0
+
+
+def render_shot(args):
+    ep, s, si, out, stills = args
+    random.seed(si)
+    fin = Finish(ep["day"])
+    f0, f1 = round(s["start"] * FPS), round(s["end"] * FPS)
+    enc = None
+    if stills is None:
+        enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
+                                "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "2", out],
+                               stdin=subprocess.PIPE)
+
+    def emit(img, i):
+        if stills is None:
+            enc.stdin.write(img.tobytes())
+        elif i in stills:
+            cv2.imwrite(f"{out}_{i / FPS:05.1f}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+
+    if s["kind"] != "scene":
+        draw = sting if s["kind"] == "sting" else card
+        for i in range(f0, f1):
+            if stills is None or i in stills:
+                emit(draw(ep, s, i / FPS - s["start"], fin, i), i)
+    else:
+        scene(ep, s, fin, f0, f1, emit, stills)
+    if enc:
+        enc.stdin.close(); enc.wait()
+    return out
+
+
+def scene(ep, s, fin, f0, f1, emit, stills):
+    path = os.path.join(HERE, "..", "cast", "rooms", f"room_{s['room']}.jpg")
+    plate = C.cover(Image.open(path).convert("RGB")).resize((int(W * 1.16), int(H * 1.16)), Image.LANCZOS)
+    plate = cv2.cvtColor(np.asarray(plate), cv2.COLOR_RGB2BGR)
+    small = cv2.resize(plate, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+    soft = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (plate.shape[1], plate.shape[0]), interpolation=cv2.INTER_CUBIC)
+    glow = np.zeros((H // 4, W // 4), np.float32)
+    cv2.ellipse(glow, (W // 8, 0), (W // 7, H // 14), 0, 0, 360, 1.0, -1)
+    glow = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 26), (W, H))
+    glow = cv2.merge([glow * 30, glow * 120, glow * 235])
+    pups = [Puppet(c[0]) for c in s["cast"]]
+    jig = [[Jiggle(si * 7 + k) for k, _ in enumerate(p.eyes)] for si, p in enumerate(pups)]
+    prev_bob = [0.0] * len(pups)
+    tags = []
+    for c, p in zip(s["cast"], pups):
+        im = Image.new("RGBA", (620, 150), (0, 0, 0, 0))
+        B.sticker(im, p.c["label"], 310, 75, 44, -4 if c[1] < .5 else 5)
+        tags.append(to_bgra(im))
+    rng = random.Random(s["seed"])
+    for i in range(f0, f1):
+        t = i / FPS
+        li = next((k for k, l in enumerate(s["lines"]) if l["start"] <= t < l["end"] + GAP), None)
+        if li is None and s["lines"]:
+            li = 0 if t < s["lines"][0]["start"] else len(s["lines"]) - 1
+        line = s["lines"][li] if li is not None else None
+        lt = t - line["start"] if line else 0
+        talking = line is not None and 0 <= lt < line["end"] - line["start"]
+        m = float(line["lv"][min(int(lt * FPS), len(line["lv"]) - 1)]) if talking else 0.0
+        want = stills is None or i in stills
+        cx, cy, z, blur = camera(s, t, {"i": li})
+        loud = max(0, m - .72) * 3
+        amp = (1.0 + 1.6 * (s["cam"] == "shake")) * (1 + 2.2 * loud)
+        cx += amp * .0045 * wobble(t * .8, 1) + loud * .006 * math.sin(t * 61)
+        cy += amp * .0025 * wobble(t * .9, 2) + loud * .004 * math.cos(t * 53)
+        if want:                                                          # room, moving a little less than the puppets
+            zb = 1 + (z - 1) * .72
+            src = soft if (z > 1.22 and s["cast"]) else plate
+            k = zb * W / plate.shape[1] * 1.16 / 1.16
+            sc = (W * 1.06 / plate.shape[1]) * zb
+            ox = W / 2 - (plate.shape[1] / 2 + (cx - .5) * .72 * plate.shape[1] / 1.16) * sc
+            oy = H / 2 - (plate.shape[0] / 2 + (cy - .5) * .72 * plate.shape[0] / 1.16) * sc
+            frame = cv2.warpAffine(src, np.float32([[sc, 0, ox], [0, sc, oy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            lid = line is not None and line["who"] == "lid"
+            if lid:                                                       # the light under the lid breathes with its voice
+                frame = np.clip(frame + glow * (0.25 + 0.85 * m), 0, 255).astype(np.uint8)
+        speaker_x = next((c[1] for c in s["cast"] if line and c[0] == line["who"]), None)
+        order = sorted(range(len(pups)), key=lambda k: bool(line) and s["cast"][k][0] == line["who"])
+        for k in order:
+            p, (name, x, y, wfrac) = pups[k], s["cast"][k]
+            me = talking and line["who"] == name
+            sd = k * 2.3 + 1 + s["seed"]
+            mm = m if me else 0.0
+            start = max(0.0, 1 - abs(lt - .10) / .10) if (line and not me and s["cam"] in ("crash", "shake") and lt < .3) else 0
+            hop = abs(math.sin(math.pi * 3.1 * t + sd)) * mm
+            bob = 26 * mm * .6 + 30 * hop + 34 * start + 4 * wobble(t * 1.4, sd + 3)
+            shiver = 5 * math.sin(t * 74 + sd) if (name == "watts" and (me or s["cam"] == "shake")) else 0
+            kick = (.022 * wobble(t * 2.2, sd) + shiver * .02, -(bob - prev_bob[k]) * .045)
+            prev_bob[k] = bob
+            if line and line["who"] == "lid":
+                look = (.15 * wobble(t, sd), -.92)
+            elif me or speaker_x is None or len(pups) == 1:
+                look = (.12 * wobble(t * .9, sd), .10 + .10 * wobble(t * .7, sd + 5))
+            else:
+                look = (.72 * (1 if speaker_x > x else -1), .10)
+            pp = [j.step(look, kick) for j in jig[k]]
+            if not want:
+                continue
+            shape = "X"
+            if me:
+                shape = next((c["value"] for c in line["cues"] if c["start"] <= lt < c["end"]), "X")
+            rest = p.c.get("rest", "smirk")
+            if not me and line and (start > 0 or line.get("fx") == "sparks" or (s["cam"] == "shake" and line["who"] != name)):
+                shape = "E" if start > 0 or s["cam"] == "shake" and lt < 1.0 else shape
+            img = p.draw(shape, rest, pp, mm)
+            breathe = .012 * math.sin(2 * math.pi * .42 * t + sd)
+            sy = 1 + breathe + .055 * mm + .035 * start
+            sx = 1 - breathe * .6 - .028 * mm
+            lean = 1.5 * wobble(t, sd) + 3.4 * mm * math.sin(2 * math.pi * 1.25 * t + sd) - (3.5 * start * (1 if (speaker_x or .5) > x else -1))
+            base_w = W * wfrac
+            u = base_w / p.w * z
+            foot_x = (x - cx) * W * z + W / 2 + shiver * z
+            foot_y = ((y * H + p.h * base_w / p.w / 2) - cy * H) * z + H / 2
+            a = math.radians(lean)
+            ca, sa = math.cos(a), math.sin(a)
+            M = np.float32([[ca * sx * u, sa * sy * u, 0], [-sa * sx * u, ca * sy * u, 0]])
+            piv = M[:, :2] @ np.float32([p.w / 2, p.h * .97])
+            M[:, 2] = [foot_x - piv[0], foot_y - bob * z - piv[1]]
+            sw, sh = base_w * z * .56, 40 * z                             # contact shadow stays on the floor
+            x0, x1 = int(max(0, foot_x - sw * 1.5)), int(min(W, foot_x + sw * 1.5))
+            y0, y1 = int(max(0, foot_y - sh * 2.6)), int(min(H, foot_y + sh * 2.6))
+            if x1 > x0 and y1 > y0:
+                gy, gx = np.mgrid[y0:y1:4, x0:x1:4].astype(np.float32)
+                q = np.exp(-(((gx - foot_x) / sw) ** 2 + ((gy - foot_y + 8) / sh) ** 2) * 1.4) * (.80 - .004 * bob)
+                q = cv2.resize(q, (x1 - x0, y1 - y0))[..., None]
+                frame[y0:y1, x0:x1] = (frame[y0:y1, x0:x1] * (1 - q)).astype(np.uint8)
+            corners = (M[:, :2] @ np.float32([[0, p.w, 0, p.w], [0, 0, p.h, p.h]])) + M[:, 2:]
+            bx, by = max(0, int(corners[0].min()) - 2), max(0, int(corners[1].min()) - 2)
+            ex, ey = min(W, int(corners[0].max()) + 3), min(H, int(corners[1].max()) + 3)
+            if ex > bx and ey > by:
+                M[:, 2] -= [bx, by]
+                # premultiplied, so the edges stay clean when warped
+                pm = img.copy(); al = img[..., 3:4].astype(np.uint16); pm[..., :3] = (img[..., :3] * al // 255).astype(np.uint8)
+                sp = cv2.warpAffine(pm, M, (ex - bx, ey - by), flags=cv2.INTER_AREA if u < .7 else cv2.INTER_LINEAR)
+                dst = frame[by:ey, bx:ex]
+                dst[:] = np.clip(sp[..., :3].astype(np.uint16) + dst.astype(np.uint16) * (255 - sp[..., 3:4].astype(np.uint16)) // 255, 0, 255).astype(np.uint8)
+            if name == "watts" and line and (line.get("fx") == "sparks" or s["cam"] == "shake") and rng.random() < .55:
+                sparks(frame, foot_x, foot_y - p.h * u * .98, 90 * z, rng)
+        if not want:
+            continue
+        if blur:
+            kb = 31
+            frame = cv2.addWeighted(cv2.blur(frame, (1, kb)), .6, cv2.blur(frame, (kb, 1)), .4, 0)
+        img = fin(frame, i, ROOM[s["room"]])
+        clock(img, i)
+        age = t - s["start"]
+        if age < 0.10 and s["seed"]:                                      # a two-frame camera glitch on every cut
+            img = glitch(img, i, 1 - age / .10)
+        for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
+            if z < 1.16:
+                fx = (c[1] - cx) * W * z + W / 2
+                fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
+                over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
+        if talking:
+            g = next((g for g in line["caps"] if g["start"] <= lt < g["end"]), None)
+            if g:
+                act = max((k for k, w in enumerate(g["t"]) if w <= lt), default=0)
+                who = CAST[line["who"]]
+                ci = caption_img(g["words"], act, who["label"], who["colour"])
+                pop = 1 + .10 * max(0, 1 - (lt - g["start"]) / .10)
+                if pop > 1.01:
+                    ci = cv2.resize(ci, None, fx=pop, fy=pop)
+                over(img, ci, (W - ci.shape[1]) // 2, int(H * .262 - (pop - 1) * 80))
+        emit(img, i)
+
+
+def sparks(frame, x, y, r, rng):
+    for _ in range(rng.randint(3, 6)):
+        a, px, py = rng.uniform(-math.pi, 0), x + rng.uniform(-.8, .8) * r, y
+        pts = [(px, py)]
+        for _ in range(4):
+            a += rng.uniform(-.9, .9)
+            px += math.cos(a) * r * .33; py += math.sin(a) * r * .33
+            pts.append((px, py))
+        pts = np.int32(pts)
+        cv2.polylines(frame, [pts], False, (80, 210, 255), 9, cv2.LINE_AA)
+        cv2.polylines(frame, [pts], False, (240, 255, 255), 4, cv2.LINE_AA)
+
+
+def glitch(img, i, k):
+    out, rng = img.copy(), random.Random(i)
+    for _ in range(9):
+        y, h, dx = rng.randrange(0, H - 120), rng.randrange(14, 110), int(rng.uniform(-90, 90) * k)
+        out[y:y + h] = np.roll(out[y:y + h], dx, 1)
+    return cv2.addWeighted(out, 1, np.full_like(out, 255), .22 * k, 0)
+
+
+def clock(img, i):
+    s = 23 * 3600 + 47 * 60 + 12 + i // FPS
+    txt = f"{s // 3600:02d}:{s // 60 % 60:02d}:{s % 60:02d}"
+    if txt not in _caps:
+        im = Image.new("RGBA", (330, 80), (0, 0, 0, 0))
+        B.outlined(ImageDraw.Draw(im), (320, 10), txt, B.font(B.MONO, 44), "white", "black", 3, anchor="ra")
+        _caps[txt] = to_bgra(im)
+    over(img, _caps[txt], W - 380, H - 130)
+
+
+def big_text(lines, sizes, colours, y0):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d, y = ImageDraw.Draw(im), y0
+    for tx, sz, col in zip(lines, sizes, colours):
+        f = B.font(B.BLACK, sz)
+        while f.getlength(tx) > W - 120:
+            sz -= 4; f = B.font(B.BLACK, sz)
+        B.outlined(d, (W / 2, y), tx, f, col, "black", max(10, sz // 9), anchor="mt"); y += int(sz * 1.18)
+    return to_bgra(im)
+
+
+def sting(ep, s, t, fin, i):
+    """The lid slams shut on the camera: two halves of green plastic, then the title."""
+    if "sting" not in _caps:
+        lid = np.zeros((H, W, 3), np.uint8)
+        yy = np.linspace(0, 1, H)[:, None]
+        lid[:] = (np.array([38, 74, 24])[None, None] * (0.55 + .75 * np.sin(yy * math.pi)[..., None])).astype(np.uint8)
+        for x in range(60, W, 150):
+            cv2.rectangle(lid, (x, 0), (x + 46, H), (30, 60, 20), -1); cv2.line(lid, (x, 0), (x, H), (70, 120, 48), 4)
+        rng = np.random.default_rng(1)
+        lid = cv2.add(lid, cv2.resize(rng.integers(0, 22, (H // 3, W // 3, 3), np.uint8), (W, H)))
+        _caps["sting"] = lid
+        _caps["title"] = big_text(["BIN", "NIGHT", f"DAY {ep['day']}"], [330, 330, 150], ["white", "#1DB954", "#FFE44D"], 520)
+    lid, k = _caps["sting"], min(1.0, (t / .18)) ** 2
+    img = np.zeros((H, W, 3), np.uint8)
+    hh = int(H / 2 * k)
+    img[:hh], img[H - hh:] = lid[H // 2 - hh:H // 2], lid[H // 2:H // 2 + hh]
+    if k >= 1:
+        cv2.line(img, (0, H // 2), (W, H // 2), (8, 14, 6), 16)
+        a = t - .18
+        sh = 26 * math.exp(-a * 11)
+        img = np.roll(img, (int(sh * math.sin(a * 90)), int(sh * math.cos(a * 70))), (0, 1))
+        z = 1 + .55 * math.exp(-a * 16) + .03 * a
+        ti = cv2.warpAffine(_caps["title"], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H))
+        over(img, ti, 0, 0)
+    img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
+    return cv2.multiply(img, fin.v, scale=1 / 255)
+
+
+def card(ep, s, t, fin, i):
+    sting(ep, s, 1, fin, i)
+    img = _caps["sting"].copy()
+    if "card" not in _caps:
+        _caps["card"] = big_text(s["text"], [150] * len(s["text"]), (["white", "#FFE44D"] * 4)[:len(s["text"])], int(H * .5 - 90 * len(s["text"])))
+    z = 1 + .4 * math.exp(-t * 14) + .012 * t
+    over(img, cv2.warpAffine(_caps["card"], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)), 0, 0)
+    img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
+    return cv2.multiply(img, fin.v, scale=1 / 255)
+
+
+# ---------- main ----------
+def main():
+    ep, vdir, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
+    shots, cues, total = plan(ep, vdir)
+    print(f"{ep['id']}: {total:.1f} s, {len(shots)} shots")
+    if "--stills" in sys.argv:
+        want = {int(float(x) * FPS) for x in sys.argv[sys.argv.index("--stills") + 1].split(",")}
+        for si, s in enumerate(shots):
+            if any(s["start"] * FPS <= f < s["end"] * FPS for f in want):
+                render_shot((ep, s, si, os.path.splitext(out)[0], want))
+        return
+    tmp = tempfile.mkdtemp()
+    jobs = [(ep, s, si, f"{tmp}/{si:02d}.mp4", None) for si, s in enumerate(shots)]
+    jobs.sort(key=lambda j: j[1]["start"] - j[1]["end"])
+    n = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else os.cpu_count()
+    with mp.get_context("spawn").Pool(n) as pool:
+        for r in pool.imap_unordered(render_shot, jobs):
+            print("shot", os.path.basename(r), flush=True)
+    S.write(S.mix(shots, cues, total, load_wav), f"{tmp}/mix.wav")
+    open(f"{tmp}/l.txt", "w").write("".join(f"file '{tmp}/{si:02d}.mp4'\n" for si in range(len(shots))))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-i", f"{tmp}/mix.wav",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "9M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)
+    shutil.rmtree(tmp)
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()

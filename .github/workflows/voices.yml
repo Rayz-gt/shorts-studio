@@ -41,7 +41,10 @@ jobs:
         uses: actions/cache@v4
         with: {path: refs, key: "vctk-refs-${{ hashFiles('season/voices.json', 'pipeline/vctk_refs.py') }}"}
       - if: steps.refs.outputs.cache-hit != 'true'
-        run: pip -q install remotezip && python pipeline/vctk_refs.py season/voices.json refs | tee refs.log && mkdir -p refs && cp refs.log refs/
+        run: |
+          set -o pipefail
+          pip -q install remotezip; mkdir -p refs
+          python pipeline/vctk_refs.py season/voices.json refs 2>&1 | tee refs/refs.log
       - name: Bundle (encrypted)
         run: |
           tar czf b.tgz refs jobs.json && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
@@ -77,8 +80,8 @@ jobs:
             ffmpeg -loglevel error -y -i /tmp/$w.raw -ac 1 -ar 44100 refs/$w.wav; done
           for t in 1 2 3; do
             python -c "from huggingface_hub import snapshot_download as d; d('nari-labs/Dia-1.6B-0626', allow_patterns=['*.json','model-*']); d('descript/dac_44khz', allow_patterns=['*.json','*.safetensors'])" && break || sleep 60; done
-          python pipeline/dia_cpu.py jobs.json refs out --shard ${{ matrix.shard }}/${{ needs.prep.outputs.total }}
-          tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
+          python pipeline/dia_cpu.py jobs.json refs out --shard ${{ matrix.shard }}/${{ needs.prep.outputs.total }} || echo '::warning::shard stopped early; publishing what it finished'
+          mkdir -p out; tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
       - uses: actions/upload-artifact@v4
         with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 1}
 

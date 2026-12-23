@@ -1,5 +1,13 @@
 {
- "_note": "Fixed puppets. mouth = centre of the code-drawn mouth as a fraction of the cut-out (x, y), and its width as a fraction of the cut-out width.",
- "krispin":   {"img": "cast/krispin.png",   "mouth": [0.47, 0.55, 0.36]},
- "nana_peel": {"img": "cast/nana_peel.png", "mouth": [0.51, 0.35, 0.22]}
+ "_note": "Fixed puppets. mouth = [x, y, width], eyes = [x, y, radius]; x and y are fractions of the cut-out's width and height, width and radius fractions of its width. h = natural height in frame, as a fraction of the frame. rest = mouth when listening.",
+ "krispin": {"img": "cast/krispin.png", "mouth": [0.45, 0.555, 0.36], "eyes": [[0.296, 0.349, 0.112], [0.628, 0.362, 0.112]], "label": "KRISPIN", "rest": "smirk", "colour": "#8CFF5A"},
+ "nana_peel": {"img": "cast/nana_peel.png", "mouth": [0.51, 0.35, 0.22], "eyes": [[0.415, 0.223, 0.064], [0.6, 0.228, 0.064]], "label": "NANA PEEL", "rest": "grin", "colour": "#FFE44D"},
+ "dent": {"img": "cast/dent.png", "mouth": [0.5, 0.465, 0.4], "eyes": [[0.277, 0.295, 0.158], [0.738, 0.295, 0.152]], "label": "DENT", "rest": "smirk", "colour": "#FF5A4D"},
+ "margo": {"img": "cast/margo.png", "mouth": [0.53, 0.565, 0.3], "eyes": [[0.31, 0.438, 0.146], [0.749, 0.435, 0.142]], "label": "MARGO", "rest": "flat", "colour": "#D9A0FF"},
+ "skye": {"img": "cast/skye.png", "mouth": [0.5, 0.385, 0.24], "eyes": [[0.317, 0.25, 0.106], [0.691, 0.25, 0.106]], "label": "SKYE", "rest": "smirk", "colour": "#FF8AD8"},
+ "tally": {"img": "cast/tally.png", "mouth": [0.55, 0.57, 0.34], "eyes": [[0.39, 0.4615, 0.098], [0.705, 0.455, 0.098]], "label": "TALLY", "rest": "flat", "colour": "#FFFFFF"},
+ "watts": {"img": "cast/watts.png", "mouth": [0.49, 0.455, 0.36], "eyes": [[0.332, 0.324, 0.106], [0.652, 0.324, 0.106]], "label": "WATTS", "rest": "flat", "colour": "#FFB020"},
+ "button": {"img": "cast/button.png", "mouth": [0.487, 0.41, 0.17], "eyes": [[0.608, 0.256, 0.075]], "label": "BUTTON", "rest": "grin", "colour": "#FFC894"},
+ "pepper": {"img": "cast/pepper.png", "mouth": [0.53, 0.47, 0.32], "eyes": [[0.447, 0.327, 0.068], [0.608, 0.332, 0.068]], "label": "PEPPER", "rest": "smirk", "colour": "#FFA04D"},
+ "lid": {"label": "THE LID", "colour": "#FFA640"}
 }

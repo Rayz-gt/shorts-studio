@@ -71,7 +71,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     ears = Ears()
     ref = {}
-    for r in {j["ref"] for j in jobs}:
+    for r in sorted({j["ref"] for j in jobs}):
+        if not os.path.exists(f"{refs}/{r}.wav"):
+            log("MISSING reference", r, "- skipping its lines")
+            continue
         y, sr = sf.read(f"{refs}/{r}.wav", dtype="float32", always_2d=True)
         assert sr == SR, f"{r}: {sr} Hz"
         t = f"{refs}/{r}.txt"
@@ -82,6 +85,8 @@ def main():
     log("model ready")
     report = []
     for j in jobs:
+        if j["ref"] not in ref:
+            continue
         y, script = ref[j["ref"]]
         text = f"[S1] {script} [S1] {j['text']}"
         inp = proc(text=[text], audio=[y], padding=True, return_tensors="pt")
