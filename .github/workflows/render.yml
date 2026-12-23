@@ -46,6 +46,7 @@ jobs:
           for f in takes/raw/*.flac; do [ -f "$t/$(basename $f)" ] || cp "$f" "$t/"; done
           python pipeline/finish_voices.py "$ep" $t lines --words
           python pipeline/episode.py "$ep" lines "$name.mp4"
+          python pipeline/check_mix.py "$ep" "$name.mp4"
           ls -la "$name.mp4"
       - name: Keep a copy of the video and timings (encrypted)
         run: |
