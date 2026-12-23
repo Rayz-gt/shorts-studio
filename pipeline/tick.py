@@ -2,6 +2,7 @@
 
 usage: python pipeline/tick.py next STATE.json OUT_DIR      -> writes the episode file and prints GitHub outputs (episode=..., day=...)
        python pipeline/tick.py sent STATE.json EPISODE.json POSTED.json
+       python pipeline/tick.py ahead STATE.json OUT_DIR DAY  -> writes that day's episode early (rehearsals; days that need a vote are refused)
 Story and vote days are made from 6pm and go out at about 7pm UK. Bin nights are made just after 7pm, once the vote has closed.
 STATE: {"live": false, "start": "2026-12-28", "out": [], "used": [], "posted": {}}
 """
@@ -60,16 +61,24 @@ def main():
         state["used"] = state.get("used", []) + ep.get("uses", [])
         json.dump(state, open(sys.argv[2], "w"), indent=1)
         return
+    if sys.argv[1] == "ahead":
+        day = int(sys.argv[4])
+        if day > 1 and BE.read_day(day)[0]["kind"] in ("bin", "finale"):
+            sys.exit(f"day {day} needs its vote first")
+        return write(BE.build(day, state), day)
     from votes import fetch, tally
     count = lambda vid, closes, here: tally(fetch(vid), here, closes)
     day, why = nxt(state, now(), count)
     print("nothing to do:" if day is None else f"making day {day}:", why, file=sys.stderr)
     if day is None:
         print("episode="); return
-    ep = BE.build(day, state)
+    write(BE.build(day, state), day)
+    json.dump(state, open(sys.argv[2], "w"), indent=1)
+
+
+def write(ep, day):
     os.makedirs(sys.argv[3], exist_ok=True)
     json.dump(ep, open(f"{sys.argv[3]}/{ep['id']}.json", "w"), indent=1)
-    json.dump(state, open(sys.argv[2], "w"), indent=1)
     print(f"episode=show/{ep['id']}.json"); print(f"name={ep['id']}"); print(f"day={day}")
 
 

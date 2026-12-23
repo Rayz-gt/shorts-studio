@@ -2,7 +2,10 @@ name: Bin Night daily
 
 # Wakes every hour from late afternoon, makes the day's episode if one is due, and posts it. If anything breaks, the next hour tries again.
 # Does nothing at all until show/state.json (renders branch) says "live": true.
+# Pushing runs/daily.json {"day": 2} makes that day early as a rehearsal: same steps, but nothing is posted.
 on:
+  push:
+    paths: ["runs/daily.json"]
   schedule:
     - cron: "10 17-23 * * *"
   workflow_dispatch:
@@ -25,9 +28,15 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
+          set -o pipefail
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
-          python3 pipeline/tick.py next /tmp/rw/show/state.json /tmp/rw/show | tee -a $GITHUB_OUTPUT
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            day=$(python3 -c "import json;print(int(json.load(open('runs/daily.json'))['day']))")
+            python3 pipeline/tick.py ahead /tmp/rw/show/state.json /tmp/rw/show "$day" | tee -a $GITHUB_OUTPUT
+          else
+            python3 pipeline/tick.py next /tmp/rw/show/state.json /tmp/rw/show | tee -a $GITHUB_OUTPUT
+          fi
           cd /tmp/rw && git add show && (git diff --cached --quiet || (git commit -qm "next episode" && git push -q origin HEAD:renders))
   voice:
     needs: due
@@ -39,7 +48,7 @@ jobs:
     needs: [due, voice]
     if: ${{ !cancelled() && needs.due.outputs.episode != '' && needs.voice.result == 'success' }}
     uses: ./.github/workflows/render.yml
-    with: {episode: "${{ needs.due.outputs.episode }}", publish: true}
+    with: {episode: "${{ needs.due.outputs.episode }}", publish: "${{ github.event_name != 'push' }}"}
     secrets: inherit
   alert:
     needs: [due, voice, render]
