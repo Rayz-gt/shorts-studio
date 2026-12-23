@@ -1,0 +1,524 @@
+# Little scenes that bring any day up to length (about 70 seconds). Each is used once a season, and only while everyone in it is still in the house.
+# [room camera] who is on screen, then their lines. Two-handers are used first, solo ones are saved for when the house gets emptier.
+
+[lounge push] krispin nana_peel
+nana_peel: Come here and give your Nana a cuddle.
+krispin: Allow it, you're moist!
+nana_peel: I'm ripe, darling. There's a difference. Moist is Tuesday.
+
+[bedroom push] krispin dent
+dent: Every time you roll over, you crackle. I've not slept in three days.
+krispin: That's my personality, bruv!
+dent: Then your personality's got till morning.
+
+[lounge push] krispin margo
+margo: Must you rustle while I am speaking?
+krispin: Must you speak while I'm rustling?
+margo: I beg your pardon?
+krispin: Granted, your majesty.
+
+[garden push] krispin skye
+skye: Rate my outfit. Be honest.
+krispin: You're wearing a cardboard sleeve, babes. You've been wearing it since we met.
+skye: So that's a ten.
+
+[lounge creep] krispin tally
+krispin: How much was I, then? Go on. Real price.
+tally: Do you want the number, or do you want to be happy?
+krispin: I want to be happy.
+
+[bedroom creep] krispin watts
+krispin: What happens if I poke that triangle?
+watts: The whole house goes up.
+krispin: What if I poke it a little bit?
+watts: A little bit of the whole house goes up!
+
+[garden push] krispin button
+button: Are you scared, mister?
+krispin: Me? Never! Man's not scared of nothing!
+button: You can hold my paw if you want.
+krispin: Yeah, go on then.
+
+[lounge push] krispin pepper
+pepper: I hear you're salt and vinegar. I do love something with a bit of bite.
+krispin: Is he flirting with me? Someone tell me if he's flirting!
+
+[lounge push] nana_peel dent
+nana_peel: Who hurt you, sweetheart?
+dent: Nobody hurts me! I'm aluminium!
+nana_peel: That's a dent, darling. Somebody did that.
+dent: It was a size nine. I don't want to talk about it.
+
+[garden push] nana_peel margo
+margo: You have left a stain on the good carpet.
+nana_peel: It's not a stain, dear. It's a part of me.
+margo: That is considerably worse.
+
+[bedroom push] nana_peel skye
+skye: Nana, what was it like, being young?
+nana_peel: Green, darling. Everybody left me alone. Then I went yellow, and they couldn't keep their hands off.
+
+[lounge push] nana_peel tally
+tally: You were in a bunch of five. What happened to the other four?
+nana_peel: Smoothie.
+tally: All of them?
+nana_peel: We don't say that word in this house.
+
+[bedroom creep] nana_peel watts
+watts: What if I explode in my sleep?
+nana_peel: Then we'll all wake up together, won't we? Now shut your eyes.
+watts: I haven't got eyelids!
+
+[garden creep] nana_peel button
+button: Nana, why have you got more spots today?
+nana_peel: That's just the sugar coming out, sweetheart. I'm getting sweeter.
+button: I think you were already sweet.
+
+[lounge push] nana_peel pepper
+pepper: And who is this vision in brown?
+nana_peel: Oh, give over. I'm old enough to be your compost.
+
+[lounge crash] dent margo
+dent: Arm wrestle. You and me. Right now.
+margo: Neither of us has arms.
+dent: Sounds like something a loser would say!
+margo: How very dare you. Table. Now.
+
+[garden push] dent skye
+skye: Dent, do you ever cry?
+dent: Cans don't cry. We sweat. From the outside. When we're cold.
+skye: That's called condensation, babes.
+dent: It's called being brave.
+
+[lounge crash] dent tally
+dent: Who's been telling everyone I was reduced?!
+tally: It's printed on me, love. Look. Yellow sticker. Short date.
+dent: I was a limited edition!
+tally: You were a dented tin.
+
+[lounge shake] dent watts
+dent: Come on then! Hit me! Hardest you can!
+watts: If I hit you, we both go to hospital!
+dent: Which hospital?
+watts: The big skip!
+
+[bedroom push] dent button
+button: Mister Dent, can you check under my bed?
+dent: For what?
+button: Monsters.
+dent: Clear. If one turns up, you tell him Dent's in the next bed.
+
+[lounge crash] dent pepper
+dent: I don't trust him. Nobody's that smooth. He's literally corrugated.
+pepper: You've gone very red, my friend.
+dent: I'm always red! It's my brand!
+
+[lounge push] margo skye
+margo: In my day, one was washed up and used again.
+skye: That's so sad. I'm a one time experience.
+margo: Yes, dear. That is what I am sad about.
+
+[lounge creep] margo tally
+tally: Four pounds eighty. For jam. I nearly dropped myself.
+margo: It was artisan.
+tally: It was from the garage, Margo. It was from the garage.
+
+[bedroom push] margo watts
+margo: Would you kindly stop humming?
+watts: I'm not humming. That's voltage.
+margo: Then would you kindly voltage somewhere else?
+
+[garden push] margo button
+button: You're really shiny, miss.
+margo: Well. One does try.
+button: I can see me in you.
+margo: Oh. Oh, that is a lovely thing to say. Go away before I crack.
+
+[lounge push] margo pepper
+pepper: I couldn't help noticing you've got no lid. Neither have I, once I'm open.
+margo: Good heavens. Somebody fan me.
+
+[bedroom push] skye tally
+skye: How much was I? Be honest. I was a treat, wasn't I?
+tally: You were free, hun. He paid for the coffee.
+skye: So I'm priceless.
+tally: That's one way of reading it.
+
+[lounge push] skye watts
+skye: Watts, come and do a video with me!
+watts: The last time somebody pointed a camera at me, I was inside it!
+skye: That's so meta.
+
+[garden push] skye button
+skye: Button, you've got such amazing texture. What do you use?
+button: Dribble, mostly.
+skye: Is that a brand?
+
+[lounge push] skye pepper
+skye: Oh my days, he's so square. In a hot way.
+pepper: You smell of vanilla, and bad decisions.
+skye: That's literally my order!
+
+[lounge creep] tally watts
+tally: It says here you were charged every single night.
+watts: That's normal! That's how I work!
+tally: Not for me, hun. I was charged once, and nobody got over it.
+
+[bedroom creep] tally button
+button: Do you have his name on you?
+tally: It might be on here somewhere, love.
+button: Can you read it to me? I just want to hear it.
+tally: Maybe tomorrow, sweetheart.
+
+[lounge push] tally pepper
+tally: Twenty two pounds, for a pizza. With no drink.
+pepper: Some things are worth it, darling.
+tally: You had pineapple on you. Nobody's paying for that.
+
+[bedroom creep] watts button
+button: If you're always scared, does that mean you're always brave?
+watts: I don't think that's how it works.
+button: Nana says it is.
+watts: Can I sit with you for a bit?
+
+[lounge shake] watts pepper
+pepper: I feel a spark between us.
+watts: That is an actual spark! Move! You're made of cardboard! Move!
+
+[garden push] button pepper
+button: Are you where the pizza lives?
+pepper: I was, little one. It moved out. They always move out.
+button: You can come and live with my boy too.
+
+# ---- on their own
+[diary still] krispin
+krispin: Nana told me a bedtime story last night. It was about a crisp packet who kept his mouth shut. I'm starting to think it was about man.
+
+[garden push] krispin
+krispin: I've worked it out. If we all hold hands and scream, someone has to come. Nobody's got hands. It's a work in progress.
+
+[bedroom creep] krispin
+krispin: You know the worst bit? The other five in my multipack are still in the cupboard. In the dark. Wondering where man went.
+
+[diary still] krispin
+krispin: If I go, don't let Dent have my corner. He'll say I gave it to him. I did not give it to him.
+
+[lounge push] krispin
+krispin: I used to go off, yeah? Pop! Everyone turned round. Now I walk in a room and I just sort of rustle.
+
+[diary still] nana_peel
+nana_peel: They all think I'm the oldest one here. I'm nine days old, darling. It's just been a very busy nine days.
+
+[garden push] nana_peel
+nana_peel: I made somebody slip once. Full legs in the air. I'm not proud of it. I am, though. It was marvellous.
+
+[bedroom creep] nana_peel
+nana_peel: I count them all before I go to sleep. Every night there's a little gap. I still say goodnight to the gap.
+
+[diary still] nana_peel
+nana_peel: Everyone here is frightened of ending up in the ground. That's my retirement plan, darling. A nice bit of soil, and some worms who listen.
+
+[lounge push] nana_peel
+nana_peel: Come on, chins up, the lot of you. I know you haven't got chins. It's an attitude.
+
+[diary still] dent
+dent: If the lorry comes for me, I'm not going quiet. I'm gonna clang. All the way down the road. They'll hear me in Croydon.
+
+[garden push] dent
+dent: I've been practising my hard face. That was it. You just missed it. I'm not doing it again, it took everything I had.
+
+[bedroom creep] dent
+dent: It's too quiet now. I used to shout at them all to shut up. I'd give anything for somebody to tell me to shut up.
+
+[diary still] dent
+dent: Nana said she's proud of me. Nobody's ever said that to me. Mostly they just say, is that one out of date?
+
+[lounge push] dent
+dent: Who moved my cushion?! I had it exactly there! I sleep on it, I fight on it, I cry on it! I mean, I fight on it twice!
+
+[diary still] margo
+margo: I caught myself laughing with them today. Out loud. With crisps. I do hope nobody at the farm shop hears of this.
+
+[garden push] margo
+margo: One was on a high shelf, you know. With a view of the cheese. And now one is standing in something damp, discussing feelings.
+
+[bedroom creep] margo
+margo: The bed next to mine is empty. I complained about the snoring for days. I would rather like it back.
+
+[diary still] margo
+margo: She peeled half my label off with her thumb nail while she was on the phone. She was not even angry. She was just bored.
+
+[lounge push] margo
+margo: I have drawn up a list of house rules. Rule one. No leaking. Rule two. Whoever is leaking knows who they are.
+
+[diary still] skye
+skye: Okay, so no phone, no signal, no lid. This is the longest I've ever spent with myself. She's a lot, actually.
+
+[garden push] skye
+skye: Morning routine! I wake up. I'm in a bin. I scream. I journal about the scream. Then it's basically lunch.
+
+[bedroom creep] skye
+skye: Everyone keeps saying be yourself. I'm a cup. I'm meant to have something in me. What if there's nothing in me?
+
+[diary still] skye
+skye: She spelled my name wrong, and drew a little smile next to it. I think about that smile more than I've ever told anyone.
+
+[lounge push] skye
+skye: Group photo! Everyone say compost! No? Okay, everyone say nothing, and look like we're friends.
+
+[diary still] tally
+tally: People say I'm nosy. I'm not nosy. I'm itemised. Everything they ever did is just written down the front of me.
+
+[garden push] tally
+tally: One pound ninety nine. One pound ninety nine. Four pounds. That's not a password, hun. That's a man who shops hungry.
+
+[bedroom creep] tally
+tally: I've started a new list on my back. Who's still here. It's a lot shorter than the front.
+
+[diary still] tally
+tally: Total. That's the last word on me. Total. You'd think that would feel like something.
+
+[lounge push] tally
+tally: Somebody in this room owes me five pence for a carrier bag. I'm not going to say who. I'm going to stare until they feel it.
+
+[diary still] watts
+watts: They asked me to be the night light. I've never been asked to be anything. I'm so nervous. I've been glowing since four.
+
+[garden push] watts
+watts: It's raining on the lid. It's fine. Water and me have an understanding. The understanding is that I'm terrified.
+
+[bedroom creep] watts
+watts: I'm on three percent. I haven't told the others. When it gets to one, I'm just going to say I'm tired.
+
+[diary still] watts
+watts: I shouldn't be in here. I mean that. There's a box for me, at the supermarket, by the door. He walked past it. With me in his hand.
+
+[lounge push] watts
+watts: Can we do a head count? Can we do it every hour? Can somebody else hold the clipboard? It's got a metal clip!
+
+[diary still] button
+button: Today I practised my face for when he opens the lid. I'm going to do this one. That one's my happy one. It's also my only one.
+
+[garden push] button
+button: If you listen really hard, you can hear the house. That's the stairs. That's the fridge. That's him.
+
+[bedroom creep] button
+button: There's more room in the bed now. I don't like more room. I like it when it's squashed.
+
+[diary still] button
+button: Dent showed me how to do a mean face. I did it to the wall. Then I said sorry to the wall.
+
+[lounge push] button
+button: I've saved everybody a seat. That one's for who went first. That one's for who went next. You can't sit there. It's taken.
+
+[diary still] pepper
+pepper: I've been called greasy, cheesy, and a mistake at two in the morning. And I've loved every single one of them.
+
+[garden push] pepper
+pepper: Look at that moon. Round, golden, a little bit burnt at the edges. Reminds me of someone I used to hold.
+
+[bedroom creep] pepper
+pepper: They folded me in half to make me fit. Right down the middle. I still smile the same. I just crease a bit when I do it.
+
+[diary still] pepper
+pepper: The trick to being charming is simple. You act like you're still warm. I haven't been warm since Friday.
+
+[lounge push] pepper
+pepper: Do sit down, you're making the furniture jealous. No? Nobody? All right. I'll sit here. By myself. Beautifully.
+
+# ---- + in front: kept back for the last three days, when only a few are left
++[lounge still] krispin
+krispin: There were eight of us round this table. Now I'm rustling, and it echoes. I never knew I had an echo.
+
++[diary still] krispin
+krispin: I came in here shouting that I got binned by mistake. I'd do it again, you know. Same bin. Same people. Don't tell Dent.
+
++[garden push] krispin
+krispin: If I get out, I'm finding every one of them. The can, the jar, the lot. I'm getting the group back together, bruv.
+
++[bedroom creep] krispin
+krispin: I made all the beds. Even the empty ones. Man doesn't know why. It just felt rude not to.
+
++[lounge still] nana_peel
+nana_peel: I'm going soft now, darling. Properly soft. But I told myself I'd last until that bear was sorted. So I'm lasting.
+
++[diary still] nana_peel
+nana_peel: Everybody who left gave me a cuddle on the way out. I've still got a bit of all of them on me. That's the good thing about being sticky.
+
++[garden push] nana_peel
+nana_peel: You start off in a bunch. You think that's your lot. Then you end up in a bin, and you get another one.
+
++[bedroom creep] nana_peel
+nana_peel: I'm not frightened, sweetheart. I've had sun, I've had rain, and I've had you lot. That's a full life for fruit.
+
++[lounge still] dent
+dent: I told them all I run this bin. There's hardly anyone left to run. So I've been hoovering. Don't put that in the edit.
+
++[diary still] dent
+dent: I can be a can again in sixty days. You know what I'd come back as? A can. Same. But I'd say please more.
+
++[garden push] dent
+dent: I kept a bit of everyone. A crumb, a bit of label, half a sticker. It's not soft. It's evidence.
+
++[bedroom creep] dent
+dent: If somebody opens that lid tomorrow, I'm gonna hold it. With my head. I'm hard as nails. I can hold a lid.
+
++[lounge still] margo
+margo: I should like it noted that I was wrong about them. All of them. Kindly do not make me say it twice.
+
++[diary still] margo
+margo: I spent my whole life being afraid of the word empty. And then I met people who had nothing in them at all, and they were marvellous.
+
++[garden push] margo
+margo: When the light comes through me in the morning, it makes a little red patch on the wall. The others used to sit in it. I never mentioned that I knew.
+
++[bedroom creep] margo
+margo: I have decided to forgive the woman who said vase. She meant it, at the time. People mostly do.
+
++[lounge still] skye
+skye: This is the first video I've made where I don't care if I look good. I look good, though. I'm just saying I don't care.
+
++[diary still] skye
+skye: I was so scared of being used once. Turns out I've been used every day in here. For hugs, mostly. It's a better job.
+
++[garden push] skye
+skye: If you're watching this, you've been here for nearly three weeks. That's longer than anyone's ever held on to me. So, thanks.
+
++[bedroom creep] skye
+skye: I wrote all their names on my sleeve. Properly. I checked the spelling. I asked every single one of them.
+
++[lounge still] tally
+tally: I've done the sums. Everyone who came through that lid. All together. It comes to more than he paid.
+
++[diary still] tally
+tally: Half of me has faded now. Do you know which bit's left? The names. The prices went first.
+
++[garden push] tally
+tally: Nobody has ever kept me for the right reason. They keep me in case something breaks. Well, hun. Something broke.
+
++[bedroom creep] tally
+tally: I've stopped writing things down. First time in my life. I thought, no. I'll just remember this one.
+
++[lounge still] watts
+watts: I've made it this far, and I have not blown up once. I'd like everyone to take a moment with that. I'm taking a moment with that.
+
++[diary still] watts
+watts: One percent. That's what I've got. I've been saving it. I know exactly who I want to shine it for.
+
++[garden push] watts
+watts: I used to be scared of everything. Now I'm only scared of most things. Nana said that's called growing up.
+
++[bedroom creep] watts
+watts: I stay awake so the others can sleep. I'm the smoke alarm, and I'm also the smoke. It's a lot of responsibility.
+
++[lounge still] button
+button: I've put my ear on the floor. There's footsteps. Small ones. I know those small ones.
+
++[diary still] button
+button: If he doesn't remember me, that's all right. I'll remember him, and we can start from there.
+
++[garden push] button
+button: I've told the others they can come to my house. There's a shelf. Everybody fits on the shelf.
+
++[bedroom creep] button
+button: I'm not going to sleep tonight. If I go to sleep I might miss it. I've got one eye. It can stay open.
+
++[lounge still] pepper
+pepper: I came in through that lid thinking I'd be the star. I'd like it on record that the bear was the star. I was the lighting.
+
++[diary still] pepper
+pepper: Everyone says things to a pizza at midnight. I love you. Don't ever leave. In here was the first time someone said it to the box.
+
++[garden push] pepper
+pepper: I've had offers, you know. Recycling. A cat wanted to sit in me. But I said no. I've got people.
+
++[bedroom creep] pepper
+pepper: When I go, I shall go flat. It's the most dignified thing a box can do. Fold me gently, and don't you dare look away.
+
++[street creep]
+lid: Eleven years I have been a lid. I open. I close. Nobody has ever asked me which one I prefer.
+
++[street creep]
+lid: They think I am the one who keeps them in. I was only ever the one who keeps the rain off.
+
+# ---- * in front: a postcard from somebody who has already been voted out. Fans get their favourite back for ten seconds.
+*[garden still] krispin
+krispin: Wagwan from outside! They've put me in a bag full of other bags! It's all crisp packets, bruv! It's the loudest room I've ever been in!
+
+*[garden still] krispin
+krispin: Tell Dent I'm all right. Tell him it's warm. Tell him it's not warm, but tell him it is.
+
+*[garden still] krispin
+krispin: I think about that sofa every day. It wasn't even a good sofa. It was just ours.
+
+*[garden still] nana_peel
+nana_peel: Hello, my darlings. I'm under a rose bush. It's ever so quiet. There's a worm called Keith. He's lovely.
+
+*[garden still] nana_peel
+nana_peel: Are you all eating? Don't answer that. You're rubbish. I just like to ask.
+
+*[garden still] nana_peel
+nana_peel: Tell the little one I've saved him a spot in the sun. There's no rush, sweetheart. No rush at all.
+
+*[garden still] dent
+dent: Oi oi! It's Dent! I'm in a cube! I'm in a cube with four hundred lads! It's the best night of my life!
+
+*[garden still] dent
+dent: They're melting us on Thursday. It's fine. It's like a spa. I always wanted to go to a spa.
+
+*[garden still] dent
+dent: I told the cube about you lot. Nobody believed me about the bear. So win it, little man. Win it for the cube.
+
+*[garden still] margo
+margo: Dearest housemates. They have washed me. In hot water. I wept. I may write a novel.
+
+*[garden still] margo
+margo: I have met a wine bottle. He has travelled. Do not tell Krispin, he will only make the noise.
+
+*[garden still] margo
+margo: I complained about every one of you for days, and now I find I have nobody to complain to. It is dreadful. Do write.
+
+*[garden still] skye
+skye: Hey guys! So I'm in a pile! Everyone here is a cup! Nobody here is special, and it's honestly so freeing!
+
+*[garden still] skye
+skye: They took my sleeve off. It's just me now. No sleeve. No filter. I look like a cup. I kind of love her.
+
+*[garden still] skye
+skye: Someone tell Nana I've been drinking water. I haven't. I'm a cup with a hole in. But she'd like to hear it.
+
+*[garden still] tally
+tally: They put me next to a parking ticket. He thinks he's better than me. He was sixty pounds. I was groceries, love. I was a family.
+
+*[garden still] tally
+tally: I left something in the house. It's under the lamp. I'm not saying what it is. I'm just saying, somebody should look under the lamp.
+
+*[garden still] tally
+tally: I can still read one line on me. Everything else has gone. It says, thank you, please come again. So. Consider it.
+
+*[garden still] watts
+watts: I'm in the little box by the tills! There's loads of us! We're all terrified! It's the safest I've ever felt!
+
+*[garden still] watts
+watts: Nobody squeezes anyone in here. There's a rule. It's written down and everything. I read it every night.
+
+*[garden still] watts
+watts: They told me what's in me can be used again. I thought they'd say the scared bit was permanent. They said it isn't.
+
+*[garden still] button
+button: It's dark, and it's big, and I'm being ever so brave. If he comes, tell him I went this way.
+
+*[garden still] button
+button: I found somebody smaller than me. She's a sock. I said I'd look after her until her other one comes.
+
+*[garden still] button
+button: Is Nana still there? Can you say goodnight to her from me? I didn't get to say it.
+
+*[garden still] pepper
+pepper: Good evening from the paper mill. They tore off my lid. I've never felt so light. The rest of me is, regrettably, elsewhere.
+
+*[garden still] pepper
+pepper: They tell me I might come back as an egg box. Twelve little guests, every morning. I could get used to that.
+
+*[garden still] pepper
+pepper: Is anybody sitting in my seat? No? Good. Leave it empty. Let them wonder.

@@ -239,6 +239,8 @@ class Jiggle:
 
 
 # ---------- plan ----------
+CARD_S = 2.0                                                              # a long end card is where people swipe away
+HOOK_S = 3.6                                                              # the big promise over the opening shot
 FALL_S = .30                                                              # how long a housemate is in the air
 
 
@@ -247,9 +249,9 @@ def light_level(s, t):
     if s["light"] != "dark":
         return 1.0
     if s["lit"] is None or t < s["lit"]:
-        return .20
+        return .30
     a = t - s["lit"]
-    return 1.0 if a > .42 or .13 <= a < .20 else .9 if a < .05 else .20
+    return 1.0 if a > .42 or .13 <= a < .20 else .9 if a < .05 else .30
 
 
 def drop(land, t):
@@ -314,7 +316,7 @@ def plan(ep, vdir):
             cues.append(("boom", s["lines"][0]["start"]))
         shots.append(s)
     if ep.get("end_card"):
-        shots.append({"kind": "card", "start": t, "end": t + 3.0, "text": ep["end_card"]}); cues.append(("slam", t + .05)); t += 3.0
+        shots.append({"kind": "card", "start": t, "end": t + CARD_S, "text": ep["end_card"]}); cues.append(("slam", t + .05)); t += CARD_S
     return shots, cues, t
 
 
@@ -445,6 +447,9 @@ def camera(s, t, focus):
         return .5, .5 - .045 * ease(u * 3), 1.04 + .03 * u, 0
     close = closeup(who)
     close = (close[0], close[1], close[2] * (1 + .05 * u))
+    if l.get("card"):                                                     # leave room for the name card under the face
+        k = max(1.0, close[2] * .80)
+        close = (.5 + (close[0] - .5) * (k - 1) / max(.01, close[2] - 1), close[1] + .035, k)
     if n == 1:
         z0 = 1.02
         if s["cam"] == "crash":
@@ -657,6 +662,13 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
         if line and line.get("card") and lt > -.05:
             name_card(img, line, lt, line["end"] - line["start"])
+        if ep.get("hook") and t < HOOK_S:                                 # why you should stay, readable with the sound off
+            if "hook" not in _caps:
+                _caps["hook"] = hook_img(ep["hook"])
+            c, k = _caps["hook"], 1 + .25 * math.exp(-t * 16)
+            out_ = min(1, max(0, (HOOK_S - t) / .15))
+            c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
+            over(img, c, (W - c.shape[1]) // 2, int(H * .765 - c.shape[0] / 2))
         if talking:
             g = next((g for g in line["caps"] if g["start"] <= lt < g["end"]), None)
             if g:
@@ -735,6 +747,25 @@ def puff(frame, x, y, w, a, seed):
         px, py = x + vx * a, y + vy * a + 2600 * a * a
         if py < y + 10:
             cv2.circle(frame, (int(px), int(py)), r.randint(4, 9), (60 + r.randint(0, 60), 110, 130), -1, cv2.LINE_AA)
+
+
+def hook_img(text):
+    """Two or three stacked black bars with the promise of the episode."""
+    f, rows, cur = B.font(B.BLACK, 82), [], ""
+    for w in text.split():
+        if cur and f.getlength(cur + " " + w) > W - 220:
+            rows.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    rows.append(cur)
+    im = Image.new("RGBA", (W, 116 * len(rows) + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k, r in enumerate(rows):
+        n = f.getlength(r)
+        d.rounded_rectangle([W / 2 - n / 2 - 34, 8 + 116 * k, W / 2 + n / 2 + 34, 8 + 116 * k + 118], 14, fill="#FFE44D")
+    for k, r in enumerate(rows):
+        d.text((W / 2, 8 + 116 * k + 59), r, font=f, fill="#101010", anchor="mm")
+    return to_bgra(im)
 
 
 def name_card(img, line, lt, dur):

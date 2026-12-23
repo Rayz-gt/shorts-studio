@@ -4,10 +4,12 @@ usage: python pipeline/build_episode.py DAY season/state.json OUT.json
 state.json: {"out": [{"who": "dent", "day": 3, "votes": 41, "total": 90, "how": "votes"}], ...}
 Shots whose people have been voted out drop away, and their fallbacks step in. Day 1 is hand-placed in season/ep001.json.
 """
-import json, os, random, re, sys
+import hashlib, json, os, random, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season")
 ALL = ["krispin", "nana_peel", "dent", "margo", "skye", "tally", "watts", "button", "pepper"]
+AIM = 74                       # seconds. TikTok only pays for videos over a minute; past about 85 people swipe away
+PACE = 2.75                    # words a second, measured on finished voices
 ARRIVES = {"pepper": 10}
 NAMES = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally",
          "watts": "Watts", "button": "Button", "pepper": "Pepper"}
@@ -37,10 +39,10 @@ def read_day(day):
     for l in open(os.path.join(ROOT, "season1.txt")):
         l = l.rstrip("\n")
         if l.startswith("== "):
-            d, kind, title = [x.strip() for x in l[3:].split("|")]
+            d, kind, title, hook, ask = [x.strip() for x in l[3:].split("|")]
             on = int(d) == day
             if on:
-                head = {"kind": kind, "title": title}
+                head = {"kind": kind, "title": title, "hook": hook, "ask": ask}
         elif on and l.strip() and not l.startswith("#"):
             m = re.match(r"(~?)(!?)\[(\w+) (\w+)\]\s*(.*)$", l)
             if m:
@@ -51,6 +53,24 @@ def read_day(day):
                 who, text = l.split(": ", 1)
                 shots[-1]["lines"].append((who, text))
     return head, shots
+
+
+def read_scenes():
+    """Spare scenes, as (key, room, cam, who, lines, tag). Tags: + kept for the last days, * a postcard from someone already voted out. The key is what state.json remembers, so none is ever repeated."""
+    out = []
+    for block in open(os.path.join(ROOT, "scenes.txt")).read().split("\n\n"):
+        rows = [l for l in block.splitlines() if l and l[0] != "#"]
+        if rows:
+            m = re.match(r"([+*]?)\[(\w+) (\w+)\]\s*(.*)$", rows[0])
+            lines = [tuple(l.split(": ", 1)) for l in rows[1:]]
+            out.append((hashlib.md5(lines[0][1].encode()).hexdigest()[:8], m[2], m[3], m[4].split(), lines, m[1]))
+    return out
+
+
+def seconds(shots):
+    """How long this will run, near enough: speech, the breath after each line, the cut between shots, title and end card."""
+    say = [l["text"] for s in shots for l in s.get("lines", [])]
+    return sum(max(.7, len(re.sub(r"\([^)]*\)", "", t).split()) / PACE) for t in say) + .18 * len(say) + .4 * len(shots) + 3.2
 
 
 def place(who):
@@ -150,21 +170,28 @@ def build(day, state):
     out = [s for s in out if s.get("sting") or s["lines"]]
     if not any(s.get("sting") for s in out):                 # both openings lost their people: the sting still follows shot one
         out.insert(1, {"sting": True})
-    # thin days get a private moment or two from whoever is left, never the same one twice in a season
-    size = lambda: sum(len(re.sub(r"\([^)]*\)", "", l["text"]).split()) for s in out for l in s.get("lines", []))
+    # fill up to length with spare scenes and private moments, never the same one twice in a season
     used, uses = set(state.get("used", [])), []
     seen = [c[0] for s in out for c in s.get("cast", [])]
-    pool = sorted(left, key=lambda w: (seen.count(w), rng.random()))
-    for i in range(3):
-        for w in pool:
-            if size() >= 78:
-                break
-            key = f"{w}{i}"
-            if key in used or key in uses or any(u.startswith(w) for u in uses):
-                continue
-            uses.append(key)
-            at = max(2, len(out) - 1 - (len(uses) % 2))
-            out.insert(at, {"room": "diary", "cam": "still", "cast": place([w]), "lines": [{"who": w, "text": people[w]["diary"][i]}]})
+    spare = [x for x in read_scenes() if x[0] not in used and
+             (set(x[3]) <= gone_before if x[5] == "*" else set(x[3]) <= set(left) and (not x[5] or day >= 16))]
+    spare += [(f"{w}{i}", "diary", "still", [w], [(w, t)], "") for w in left for i, t in enumerate(people[w]["diary"]) if f"{w}{i}" not in used]
+    rng.shuffle(spare)
+    first = next(i for i, s in enumerate(out) if s.get("sting")) + 1
+    last = next((i for i, s in enumerate(out) if any(l["who"] == "lid" for l in s.get("lines", [])) and i >= first), len(out))      # before the Lid's news
+    at = min(first + 1, last)
+    while spare and seconds(out) < AIM - 4:
+        cards = sum(u[5] == "*" for u in uses)
+        # one postcard a day at most (two near the end), then two people talking beats one, then faces that have not been on yet
+        def rank(x):
+            card = x[5] == "*"
+            return (card and cards >= (2 if day >= 18 else 1), not card and cards == 0 and len(uses) == 1 and any(y[5] == "*" for y in spare),
+                    day >= 16 and not x[5], not x[3] and any(not u[3] for u in uses), len(x[3]) == 1, sum(seen.count(w) for w in x[3]) / max(1, len(x[3])))
+        best = min(spare, key=rank)
+        spare.remove(best); uses.append(best); seen += best[3]
+        out.insert(at, {"room": best[1], "cam": best[2], "cast": place(best[3]), "lines": [{"who": w, "text": t, **({"as": "POSTCARD FROM " + NAMES[w].upper()} if best[5] == "*" else {})} for w, t in best[4]]})
+        last += 1; at = at + 2 if at + 2 <= last else at + 1
+    uses = [u[0] for u in uses]
     n = 0
     for s in out:
         for l in s.get("lines", []):
@@ -172,9 +199,8 @@ def build(day, state):
             l["id"] = f"l{n:02d}"
             if l["who"] == "watts" and (s["cam"] in ("shake", "crash") or "spark" in l["text"]):
                 l["fx"] = "sparks"
-    ep = {"id": f"ep{day:03d}", "day": day, "kind": head["kind"], "title": head["title"], "shots": out, "in": left, "uses": uses}
-    if head["kind"] == "vote":
-        ep["end_card"] = ["COMMENT", "ONE NAME", "LORRY COMES", "TOMORROW 7PM"]
+    ep = {"id": f"ep{day:03d}", "day": day, "kind": head["kind"], "title": head["title"], "shots": out, "in": left, "uses": uses, "hook": head["hook"]}
+    ep["end_card"] = [head["ask"], "COMMENT", "ONE NAME"] if head["kind"] == "vote" else [head["ask"], "COMMENT BELOW"]
     return ep
 
 

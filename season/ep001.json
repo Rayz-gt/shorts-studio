@@ -4,27 +4,10 @@
  "title": "Eight strangers just woke up in the same bin",
  "shots": [
   {
-   "room": "street",
-   "cam": "push",
-   "lead": 0.35,
-   "cast": [],
-   "lines": [
-    {
-     "id": "a1",
-     "who": "lid",
-     "text": "Last night, one family threw out eight perfectly good things. This is what happened to them.",
-     "style": "slow, ominous, amused storyteller"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
    "room": "lounge",
    "cam": "wide",
    "light": "dark",
-   "lead": 0.9,
+   "lead": 0.15,
    "cast": [
     [
      "krispin",
@@ -66,12 +49,15 @@
      "style": "screaming in fright",
      "mood": "scared",
      "fx": "lights",
-     "pause": 0.85,
+     "pause": 0.8,
      "moods": {
       "nana_peel": "happy"
      }
     }
    ]
+  },
+  {
+   "sting": true
   },
   {
    "room": "lounge",
@@ -97,7 +83,7 @@
     {
      "id": "c1",
      "who": "nana_peel",
-     "text": "I'm Nana Peel. Retired banana. And who might you be?",
+     "text": "I'm Nana Peel. Retired banana. Who are you?",
      "style": "warm, cheeky, friendly",
      "mood": "happy",
      "card": [
@@ -118,6 +104,19 @@
      "moods": {
       "nana_peel": "happy"
      }
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "a1",
+     "who": "lid",
+     "text": "He was not. He was thrown away. Last night, one family put eight things in this bin.",
+     "style": "slow, ominous, amused storyteller"
     }
    ]
   },
@@ -148,12 +147,12 @@
     {
      "id": "d1",
      "who": "dent",
-     "text": "Right, who kicked me?! I'm Dent, and I'm hard as nails! Where am I?",
+     "text": "Who kicked me?! I'm Dent, and I'm hard as nails! Where am I?",
      "style": "angry, loud, squaring up, then suddenly unsure",
      "lands": [
       "dent"
      ],
-     "pause": 1.0,
+     "pause": 0.75,
      "mood": "angry",
      "card": [
       "DENT",
@@ -183,12 +182,12 @@
     {
      "id": "e1",
      "who": "margo",
-     "text": "There has clearly been a mistake. I'm Margo. I held homemade jam.",
+     "text": "There has been a mistake. I'm Margo. I held homemade jam.",
      "style": "very posh, appalled, precise",
      "lands": [
       "margo"
      ],
-     "pause": 0.95,
+     "pause": 0.75,
      "mood": "posh",
      "card": [
       "MARGO",
@@ -233,7 +232,7 @@
      "lands": [
       "skye"
      ],
-     "pause": 0.95,
+     "pause": 0.75,
      "mood": "happy",
      "card": [
       "SKYE",
@@ -284,12 +283,12 @@
     {
      "id": "g1",
      "who": "tally",
-     "text": "I'm Tally, the receipt. I know exactly what every one of you cost.",
+     "text": "I'm Tally, the receipt. I know what every one of you cost.",
      "style": "smug, gossipy, knowing",
      "lands": [
       "tally"
      ],
-     "pause": 0.95,
+     "pause": 0.75,
      "mood": "smug",
      "card": [
       "TALLY",
@@ -335,12 +334,12 @@
     {
      "id": "h1",
      "who": "watts",
-     "text": "Please stay back! I'm Watts. I'm a battery. If you squeeze me, I go bang.",
+     "text": "Stay back! I'm Watts. I'm a battery. Squeeze me, and I go bang.",
      "style": "nervous, jittery, out of breath",
      "lands": [
       "watts"
      ],
-     "pause": 0.95,
+     "pause": 0.75,
      "mood": "scared",
      "fx": "sparks",
      "moods": {
@@ -375,12 +374,12 @@
     {
      "id": "i1",
      "who": "button",
-     "text": "I'm Button. I'm only here by accident. My boy is coming back for me.",
+     "text": "I'm Button. I fell in by accident. My boy is coming back for me.",
      "style": "small, brave, hopeful, innocent",
      "lands": [
       "button"
      ],
-     "pause": 0.95,
+     "pause": 0.75,
      "mood": "sad",
      "card": [
       "BUTTON",
@@ -457,7 +456,7 @@
     {
      "id": "j1",
      "who": "lid",
-     "text": "Good evening, housemates. You have all been thrown away. Every few nights the bin lorry comes, and one of you leaves on it.",
+     "text": "Good evening, housemates. Every few nights, the lorry comes. One of you gets on it, and does not come back.",
      "style": "deep, grand, menacing, theatrical",
      "moods": {
       "skye": "scared",
@@ -512,7 +511,7 @@
   {
    "room": "diary",
    "cam": "still",
-   "tail": 0.6,
+   "tail": 0.35,
    "cast": [
     [
      "tally",
@@ -525,17 +524,16 @@
     {
      "id": "l1",
      "who": "tally",
-     "text": "I saw how that little bear got in here. And somebody is going to have to tell him.",
+     "text": "I saw how that little bear got in here. And somebody has to tell him.",
      "style": "hushed, serious, guilty secret",
      "mood": "sad"
     }
    ]
   }
  ],
+ "hook": "8 STRANGERS JUST WOKE UP IN A BIN",
  "end_card": [
-  "YOU PICK",
-  "WHO GOES",
-  "FOLLOW FOR",
-  "DAY 2"
+  "WHO'S YOUR FAVOURITE?",
+  "COMMENT BELOW"
  ]
 }

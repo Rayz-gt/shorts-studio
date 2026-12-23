@@ -1,5 +1,6 @@
 # Bin Night, season one. Plain script format, read by pipeline/build_episode.py
-#   == DAY | kind | title            kind: story, vote or bin (the lorry comes) or finale
+#   == DAY | kind | title | HOOK | QUESTION     kind: story, vote or bin (the lorry comes) or finale
+#   HOOK is the big text over the first seconds; QUESTION is what the end card asks people to comment on
 #   [room camera] who is on screen   camera: crash push shake still creep
 #   name: line                       (laughs) (gasps) (sighs) (screams) (coughs) are acted, not read out
 #   ~ in front of a shot             fallback: used only when the shot above it lost a housemate to a vote
@@ -8,7 +9,7 @@
 # Facts checked 23 Dec 2026: battery fires (Material Focus, 1,200+ a year), can back on sale in 60 days (Alupro), crisp packets to
 # supermarkets (Recycle Now), greasy boxes and cups (council guides), food waste collected separately (gov.uk).
 
-== 2 | vote | Someone has to go
+== 2 | vote | Someone has to go | TOMORROW ONE OF THEM GETS CRUSHED | WHO GOES FIRST?
 ![lounge crash] dent krispin
 dent: On my life, whoever's touching my ring pull, I will end you!
 krispin: Bruv, that's your own head. You're touching your own head.
@@ -27,7 +28,7 @@ watts: Everyone keeps moving their bed away from mine. I've only sparked twice. 
 [street push]
 lid: Tomorrow night, the lorry comes. One of them leaves. You decide. Comment one name.
 
-== 3 | bin | The first Bin Night
+== 3 | bin | The first Bin Night | THE BIN LORRY IS HERE. YOU VOTED. | WAS THAT FAIR?
 ![lounge shake] krispin watts
 krispin: Do you hear that? What is that beeping?! Why is it getting closer?!
 watts: It's reversing! It's reversing! (screams)
@@ -37,7 +38,7 @@ watts: It's reversing! It's reversing! (screams)
 [street push]
 lid: The bin is lighter now. But there is something none of them have asked yet. Why were they all thrown out on the same night?
 
-== 4 | story | There's a fox outside
+== 4 | story | There's a fox outside | SOMETHING IS TRYING TO GET IN | WHO LIFTED THE LID?
 ![lounge crash] tally
 tally: Nobody move. There is a fox outside. I repeat. There is a fox.
 [lounge shake] krispin dent
@@ -57,7 +58,7 @@ watts: The fox is gone. But who left the lid open?
 [street push]
 lid: Somebody lifted me. From the outside. I have not told them.
 
-== 5 | vote | The secret alliance
+== 5 | vote | The secret alliance | THEY'RE PLOTTING BEHIND HIS BACK | WHO GOES NEXT?
 ![diary crash] krispin
 krispin: Right, listen. Me and the battery. Secret alliance. You did not hear it from man.
 [bedroom creep] watts krispin
@@ -78,7 +79,7 @@ button: I made a list of everyone's names. So when he comes back, he can take al
 [street push]
 lid: The bear has made a list. Tomorrow, you will cross one off. Comment one name.
 
-== 6 | bin | Two empty beds
+== 6 | bin | Two empty beds | SOMEBODY'S BAG IS PACKED | WHO DO YOU MISS?
 ![bedroom shake] dent tally
 dent: Who's packed my bag?! I haven't got a bag! Who's packed me a bag?!
 ~![bedroom shake] margo krispin
@@ -89,7 +90,7 @@ margo: That is the lorry. I would know that ghastly brake noise anywhere.
 [street creep]
 lid: I have held this house for eleven years. I remember every bag. And I remember the boy.
 
-== 7 | story | The plastic truth
+== 7 | story | The plastic truth | SHE'S BEEN LYING THIS WHOLE TIME | DO YOU FORGIVE HER?
 ![lounge crash] tally skye
 tally: Skye. Hun. Do you want to tell them, or shall I read it out?
 skye: Read what out? I'm an open cup. (laughs) Why's everyone looking at me?
@@ -112,7 +113,7 @@ watts: Everyone's got a secret. Mine's just printed on my front. In yellow. With
 [street push]
 lid: This is a recycling bin. Most of them were never supposed to be in it. Tomorrow, you vote again.
 
-== 8 | vote | Some of you come back
+== 8 | vote | Some of you come back | HE JUST ASKED WHERE THEY GO | WHO GOES NEXT?
 ![garden crash] krispin margo
 krispin: I've got a question for the ceiling! Oi, Ceiling! What happens to us on the lorry?
 margo: One does not shout at the ceiling, Krispin.
@@ -135,7 +136,7 @@ krispin: If some of us come back, then some of us don't. And I've read my own pa
 [street push]
 lid: Now you know something they don't. Vote kindly. Or don't. Comment one name.
 
-== 9 | bin | Mind the gap
+== 9 | bin | Mind the gap | SOMEONE IS NOT COMING BACK | WHAT'S IN THE BAG?
 ![lounge shake] margo watts
 margo: If I go tonight, nobody is to use the word banter at my funeral.
 ~![lounge shake] tally nana_peel
@@ -146,7 +147,7 @@ tally: Lorry's at the end of the road. I can hear it judging us.
 [lounge creep]
 lid: There is a free bed now. And something large is being pushed through my gap.
 
-== 10 | story | The bombshell
+== 10 | story | The bombshell | A STRANGER JUST WALKED IN | TRUST HIM?
 ![lounge crash] pepper
 pepper: Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)
 [lounge push] krispin pepper
@@ -170,7 +171,7 @@ pepper: Shh. That's between me and you, little man.
 [street push]
 lid: Nobody ordered him. Which means somebody in that house is still awake.
 
-== 11 | vote | Everybody fancies the box
+== 11 | vote | Everybody fancies the box | THE NEW ONE IS CAUSING TROUBLE | WHO GOES NEXT?
 ![garden shake] pepper krispin
 krispin: He's in the hot tub! He's cardboard! He's in the hot tub!
 pepper: I'm fine. It's fine. I've gone a bit soft, but I'm fine.
@@ -191,7 +192,7 @@ pepper: I turn my good side to everyone. You know what's on the other side? Last
 [street push]
 lid: One of them is getting very warm. Tomorrow the lorry comes. Comment one name.
 
-== 12 | bin | He forgot his good side
+== 12 | bin | He forgot his good side | THIS MIGHT BE THE LAST PHOTO | WHO'S NEXT?
 ![lounge shake] pepper margo
 pepper: Is that my ride? Nobody told me there'd be a lorry! I've only just moved in!
 ~![lounge shake] pepper tally
@@ -202,7 +203,7 @@ tally: Everyone smile. It might be the last photo.
 [street creep]
 lid: The upstairs light is on. The boy has started packing.
 
-== 13 | story | Where the lorry goes
+== 13 | story | Where the lorry goes | HE KNOWS WHERE THE LORRY GOES | WOULD YOU TELL THEM?
 ![diary crash] tally
 tally: I've worked it out. I know where the lorry goes. And you're not going to like it.
 ~![diary crash] krispin
@@ -226,7 +227,7 @@ pepper: The clean half of me gets a new life. The other half's got a stain. Stor
 [street push]
 lid: So now they know. For some of them, the lorry is the way out. For others, it is only the end. Vote carefully.
 
-== 14 | vote | Pick me
+== 14 | vote | Pick me | THEY'RE BEGGING TO BE VOTED OUT | WHO DO YOU SAVE?
 ![lounge crash] dent
 dent: Vote for me! On my life, vote me out! I wanna be a new can! I wanna be a bike!
 ~![lounge crash] margo
@@ -249,7 +250,7 @@ skye: I'm not paper, and I'm not plastic. So nobody knows where to put me. It's 
 [street push]
 lid: They have never needed you to be kind before. Comment one name.
 
-== 15 | bin | The kind vote
+== 15 | bin | The kind vote | ONE OF THEM WANTS TO GO | DID WE GET IT RIGHT?
 ![street push]
 lid: Tonight, for the first time, some of them are hoping it is them.
 @nerves
@@ -258,7 +259,7 @@ lid: Tonight, for the first time, some of them are hoping it is them.
 [bedroom creep]
 lid: Upstairs, a boy has just asked his mum a question. Where is my bear?
 
-== 16 | story | Why they were all thrown away
+== 16 | story | Why they were all thrown away | THE BEAR JUST FOUND THE TRUTH | WILL HE COME BACK?
 ![bedroom crash] tally button
 tally: Button. Sit down, love. I've got the whole receipt out. All of it.
 ~![bedroom crash] button
@@ -283,7 +284,7 @@ nana_peel: That boy cried when he dropped his ice cream. He didn't throw that be
 [street push]
 lid: He leaves at nine in the morning. The lorry comes first.
 
-== 17 | vote | Get the bear out
+== 17 | vote | Get the bear out | THEY HAVE ONE DAY TO SAVE HIM | WHO GOES NEXT?
 ![lounge crash] krispin button
 krispin: New plan! Everybody shut up! We are getting the bear out of this bin!
 ~![lounge crash] krispin
@@ -308,7 +309,7 @@ krispin: Yeah, well. Nobody came back for man. Someone should come back for some
 [street push]
 lid: One more leaves tomorrow. If it is the bear, there is nobody left to find. Comment one name.
 
-== 18 | bin | Hands off the bear
+== 18 | bin | Hands off the bear | THE LORRY CAME EARLY | WHO SHOULD WIN?
 ![lounge shake] krispin tally
 krispin: It's early! Why is it early?! It's not meant to be here yet!
 ~![lounge shake] watts
@@ -319,13 +320,13 @@ watts: It's here! It's here, it's here, it's here! (screams)
 [street creep]
 lid: Three left. One lorry. And a light has just come on in the hall.
 
-== 19 | vote | The last three
+== 19 | vote | The last three | ONE STAYS. TWO GO. YOU CHOOSE. | WHO STAYS?
 @last3
 @lastwords
 [lounge creep]
 lid: Three of them. One last vote. This time, you are not choosing who goes. You are choosing who stays with me. Comment one name.
 
-== 20 | finale | He came back
+== 20 | finale | He came back | THE BOY IS AT THE DOOR | SEASON TWO?
 ![street shake]
 lid: The lorry is at the kerb. The boy is at the door.
 @winner
