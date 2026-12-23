@@ -1,3 +1,12 @@
-nana_peel_1: reserved 64.0 cloudflare_neurons; now 499.0/1000
-Cloudflare error 400: b'{"errors":[{"message":"AiError: AiError: Input prompt contains NSFW content. (b6b6463c-58a5-4c84-b3fe-738dc37cb53f)","code":8007}],"success":false,"result":{},"messages":[]}'
+prop_wrap_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
+
+prop_glass_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
+
+prop_deodorant_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
+
+prop_teabag_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
+
+prop_lights_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
+
+prop_envelope_1: USAGE GUARD STOP: cloudflare_neurons would reach 1024.0, cap is 1000 (10% of the free limit). Nothing was run.
 
