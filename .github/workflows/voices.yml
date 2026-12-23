@@ -1,8 +1,8 @@
-name: Episode voices (VoxCPM2 on CPU)
+name: Voice bank (VoxCPM2 on CPU)
 
-# Voices a whole episode on GitHub's own machines, split over parallel jobs. No Kaggle, no GPU quota, no queue.
-# Push runs/voices.json: {"episode": "season/ep001.json", "args": ""}
-# Reference clips and results are encrypted with VOICE_KEY and land on the renders branch under voices/<episode>/.
+# Records whatever an episode, or the whole season, still needs, on up to 18 of GitHub's own machines at once.
+# Push runs/voices.json: {"what": "season/ep001.json"} or {"what": "season"}; "redo": "b1,h1" records those lines again.
+# Every recording is checked (right words, same person, studio clean) and kept encrypted on the renders branch under voices/bank/.
 on:
   push:
     branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
@@ -10,7 +10,6 @@ on:
   workflow_call:
     inputs:
       episode: {type: string, required: true}      # season/ep001.json, or show/epNNN.json on the renders branch
-      args: {type: string, default: ""}
 
 permissions:
   contents: write
@@ -23,45 +22,34 @@ jobs:
   prep:
     runs-on: ubuntu-latest
     continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
-    timeout-minutes: 20
+    timeout-minutes: 10
     outputs:
-      ep: ${{ steps.jobs.outputs.ep }}
       shards: ${{ steps.jobs.outputs.shards }}
       total: ${{ steps.jobs.outputs.total }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.13"}
-      - run: bash pipeline/get_ffmpeg.sh
       - id: jobs
         run: |
-          ep="${{ inputs.episode }}"; args="${{ inputs.args }}"
-          if [ -z "$ep" ]; then
-            ep=$(python -c "import json;print(json.load(open('runs/voices.json'))['episode'])")
-            args=$(python -c "import json;print(json.load(open('runs/voices.json')).get('args',''))"); fi
-          case "$ep" in show/*) git fetch -q origin renders; mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
-          # a retry, or an episode made ahead of time: only voice what is not published yet
-          git fetch -q origin renders
-          git show "FETCH_HEAD:voices/$(basename $ep .json)/lines.json" > have.json 2>/dev/null || true
-          python pipeline/voice_jobs.py "$ep" jobs.json $args --have=have.json
-          n=$(python -c "import json;print(min(12,len(json.load(open('jobs.json')))))")
-          echo "ep=$(basename $ep .json)" >> $GITHUB_OUTPUT
+          what="${{ inputs.episode }}"; redo=""
+          if [ -z "$what" ]; then
+            what=$(python3 -c "import json;print(json.load(open('runs/voices.json'))['what'])")
+            redo=$(python3 -c "import json;print(json.load(open('runs/voices.json')).get('redo',''))"); fi
+          git fetch -q --depth=1 origin renders
+          case "$what" in show/*) mkdir -p show; git show "FETCH_HEAD:$what" > "$what";; esac
+          git show FETCH_HEAD:voices/bank/index.json > index.json 2>/dev/null || echo '{}' > index.json
+          python3 pipeline/voice_jobs.py need "$what" index.json jobs.json --redo=$redo
+          n=$(python3 -c "import json;n=len(json.load(open('jobs.json')));print(min(18, n if n < 25 else 18))")
           echo "total=$n" >> $GITHUB_OUTPUT
-          echo "shards=$(python -c "print(list(range($n)))")" >> $GITHUB_OUTPUT
-      - name: Bundle (encrypted)
-        if: steps.jobs.outputs.total != '0'
-        run: |
-          tar czf b.tgz jobs.json jobs.json.keys && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
+          echo "shards=$(python3 -c "print(list(range($n)))")" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
-        if: steps.jobs.outputs.total != '0'
-        with: {name: bundle, path: bundle.enc, retention-days: 1}
+        with: {name: jobs, path: jobs.json, retention-days: 1}
 
   voice:
     needs: prep
     if: needs.prep.outputs.total != '0'
     runs-on: ubuntu-latest
-    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
-    timeout-minutes: 50
+    continue-on-error: true
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix:
@@ -71,49 +59,39 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - uses: actions/download-artifact@v4
-        with: {name: bundle}
+        with: {name: jobs}
       - uses: actions/cache@v4
         with: {path: ~/.cache/huggingface, key: whisper-small-en-v1}
       - run: bash pipeline/get_vox.sh
       - name: Voice this shard
         run: |
-          mkdir -p refs
-          for f in bundle.enc voices/cast.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in $f | tar xz $([ $f = bundle.enc ] || echo "-C refs"); done
-          python pipeline/vox.py jobs.json refs out --shard ${{ matrix.shard }}/${{ needs.prep.outputs.total }} || echo '::warning::shard stopped early; publishing what it finished'
-          mkdir -p out; tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
+          mkdir -p refs out
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voices/cast.enc | tar xz -C refs
+          python pipeline/vox.py jobs.json refs out --shard ${{ matrix.shard }}/${{ needs.prep.outputs.total }} --minutes 170 || echo '::warning::shard stopped early; publishing what it finished'
+          for w in out/*.wav; do [ -f "$w" ] || continue; ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done
+          tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
       - uses: actions/upload-artifact@v4
-        with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 1}
+        with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 3}
 
   finish:
     needs: [prep, voice]
     if: ${{ !cancelled() && needs.prep.result == 'success' && needs.prep.outputs.total != '0' }}
     runs-on: ubuntu-latest
-    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
-    timeout-minutes: 60
+    continue-on-error: true
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
         with: {pattern: "shard-*", merge-multiple: true}
-      - uses: actions/download-artifact@v4
-        with: {name: bundle, path: b}
-      - name: Publish encrypted
+      - name: Put the new recordings in the bank
         run: |
-          bash pipeline/get_ffmpeg.sh; export PATH="$HOME/bin:$PATH"
-          mkdir -p raw pub/raw
-          for f in shard*.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" | tar xz -C raw; done
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b/bundle.enc | tar xz -C b
-          for w in raw/*.wav; do [ -f "$w" ] || continue; ffmpeg -loglevel error -y -i $w -c:a flac pub/raw/$(basename $w .wav).flac; done
-          cp raw/*.json pub/ 2>/dev/null || true
-          e=${{ needs.prep.outputs.ep }}; mkdir -p old; git fetch -q origin renders
-          git show "FETCH_HEAD:voices/$e/lines.json" > old_lines.json 2>/dev/null || true
-          if git cat-file -e "FETCH_HEAD:voices/$e/voices.tgz.enc" 2>/dev/null; then
-            git show "FETCH_HEAD:voices/$e/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C old; fi
-          python pipeline/merge_voices.py pub old old_lines.json b/jobs.json.keys
-          tar czf v.tgz -C pub . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in v.tgz -out voices.tgz.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
-          d=/tmp/rw/voices/${{ needs.prep.outputs.ep }}; mkdir -p $d; cp voices.tgz.enc $d/; cp pub_lines.json $d/lines.json
-          cd /tmp/rw && git add voices && git commit -qm "voices ${{ needs.prep.outputs.ep }} (run $GITHUB_RUN_ID)"
-          for t in 1 2 3; do git push -q origin HEAD:renders && break; git fetch -q origin renders && git rebase -q FETCH_HEAD; done
+          for t in 1 2 3; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/voices/bank
+            for f in shard*.enc; do
+              n=$GITHUB_RUN_ID-${f//[!0-9]/}; mkdir -p "u/$n"
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" | tar xz -C "u/$n"
+              cp "$f" "/tmp/rw/voices/bank/$n.enc"; done
+            python3 pipeline/bank_index.py u /tmp/rw/voices/bank
+            (cd /tmp/rw && git add voices && git commit -qm "voice bank (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders) && break; sleep 5; done

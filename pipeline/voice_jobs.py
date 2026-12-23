@@ -1,35 +1,55 @@
-"""Turn an episode into the job list for vox.py.
-usage: python pipeline/voice_jobs.py season/ep001.json OUT.json [--only=b1,h1] [--have=lines.json]
---have is what is already published: a line with the same words, voice and delivery is not voiced again.
---only redoes just these lines, published or not.
-OUT.json.keys holds a fingerprint of every line of the episode, for merge_voices.py."""
-import hashlib, json, os, sys
+"""The voice bank: every line of the show is recorded once, checked, and used whenever an episode needs it.
+
+usage: python pipeline/voice_jobs.py need WHAT INDEX.json JOBS.json [--redo=b1,h1]
+           WHAT is an episode file, or "season" for every line anyone could say on any day. JOBS gets what is not in the bank yet.
+       python pipeline/voice_jobs.py packs EPISODE.json INDEX.json        -> names the packs this episode needs
+       python pipeline/voice_jobs.py lay EPISODE.json UNPACKED_DIR OUT_DIR -> copies each line's recording to OUT_DIR/<line id>.flac
+A line is known by who says it, the words, the delivery and the voice itself: change any of them and it is recorded again.
+INDEX: {"line key": "pack name"}
+"""
+import hashlib, json, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+V = json.load(open(os.path.join(HERE, "..", "season", "voices.json")))
 
 
-def delivery(l, v):
-    """How to say it: the line's own note, or one read off the punctuation, on top of who is speaking."""
-    how = l.get("style")
-    if not how:
-        t = l["text"]
-        how = ("loud, outraged" if t.count("!") > 1 or "?!" in t else "lively, animated" if "!" in t else "curious" if t.strip().endswith("?") else "natural, conversational")
-    return f"{v['voice']}, {how}"
+def job(who, text, style):
+    v = V[who]
+    j = {"who": who, "ref": who, "text": text, "style": f"{v['voice']}, {style}", "prompt": v["prompt"]}
+    key = hashlib.sha256(json.dumps([j, v.get("version", 1)], sort_keys=True).encode()).hexdigest()[:14]
+    return {"id": key, **j, "both": True, "takes": 6}
+
+
+def lines(ep):
+    return [l for s in ep["shots"] for l in s.get("lines", [])]
 
 
 def main():
-    opt = {a.split("=")[0]: a.partition("=")[2] for a in sys.argv[3:]}
-    ep, v = json.load(open(sys.argv[1])), json.load(open("season/voices.json"))
-    jobs = [{"id": l["id"], "who": l["who"], "ref": l["who"], "take_of": v[l["who"]].get("version", 1), "text": l["text"], "style": delivery(l, v[l["who"]]),
-             "prompt": v[l["who"]]["prompt"], "both": True, "takes": 5, **{k: l[k] for k in ("seed", "cfg") if k in l}}
-            for shot in ep["shots"] for l in shot.get("lines", [])]
-    keys = {j["id"]: hashlib.sha256(json.dumps(j, sort_keys=True).encode()).hexdigest()[:16] for j in jobs}
-    json.dump(keys, open(sys.argv[2] + ".keys", "w"), indent=1)
-    have = json.load(open(opt["--have"])) if opt.get("--have") and os.path.exists(opt["--have"]) and os.path.getsize(opt["--have"]) else {}
-    if "--only" in opt:
-        jobs = [j for j in jobs if j["id"] in opt["--only"].split(",")]
+    what = sys.argv[2]
+    ep = None if what == "season" else json.load(open(what))
+    if sys.argv[1] == "need":
+        index = json.load(open(sys.argv[3])) if os.path.exists(sys.argv[3]) and os.path.getsize(sys.argv[3]) else {}
+        redo = next((a[7:].split(",") for a in sys.argv if a.startswith("--redo=")), [])
+        if ep:
+            jobs = [{**job(l["who"], l["text"], l["style"]), "line": l["id"]} for l in lines(ep)]
+        else:
+            import build_episode
+            jobs = [job(*x) for x in build_episode.every_line()]
+        jobs = list({j["id"]: j for j in jobs if j["id"] not in index or j.get("line") in redo or j["id"] in redo}.values())
+        json.dump(jobs, open(sys.argv[4], "w"), indent=1)
+        print(len(jobs), "lines to record")
+    elif sys.argv[1] == "packs":
+        index = json.load(open(sys.argv[3]))
+        print("\n".join(sorted({index[k] for l in lines(ep) if (k := job(l["who"], l["text"], l["style"])["id"]) in index})))
     else:
-        jobs = [j for j in jobs if have.get(j["id"]) != keys[j["id"]]]
-    json.dump(jobs, open(sys.argv[2], "w"), indent=1)
-    print(len(jobs), "jobs")
+        os.makedirs(sys.argv[4], exist_ok=True)
+        for l in lines(ep):
+            f = f"{sys.argv[3]}/{job(l['who'], l['text'], l['style'])['id']}.flac"
+            if os.path.exists(f):
+                shutil.copy(f, f"{sys.argv[4]}/{l['id']}.flac")
+            else:
+                print("no recording of", l["id"], l["who"])
 
 
 if __name__ == "__main__":

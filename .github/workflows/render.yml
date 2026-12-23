@@ -48,7 +48,10 @@ jobs:
           case "$ep" in show/*) mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
           name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
-          git show "FETCH_HEAD:voices/$name/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes
+          git show FETCH_HEAD:voices/bank/index.json > index.json
+          for p in $(python pipeline/voice_jobs.py packs "$ep" index.json); do
+            git show "FETCH_HEAD:voices/bank/$p.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes; done
+          python pipeline/voice_jobs.py lay "$ep" takes takes/raw
           t=takes/raw
           late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late

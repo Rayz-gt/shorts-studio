@@ -1,6 +1,6 @@
 """Voice lines with VoxCPM2 (Apache 2.0, 48 kHz) on an ordinary CPU.
 
-usage: python pipeline/vox.py JOBS.json REFS_DIR OUT_DIR [--shard I/N] [--keep]
+usage: python pipeline/vox.py JOBS.json REFS_DIR OUT_DIR [--shard I/N] [--keep] [--minutes M]
 JOBS: [{"id", "who", "text", "style": "how to say it", "ref": "clip name or the id of an earlier job", "takes": 3}]
 No ref: the voice is invented from the style description. With a ref: that voice, said in that style.
 With "both": true, the last two takes carry straight on from the clip instead, word for word: steadier voice, less acting.
@@ -66,7 +66,10 @@ def main():
         from who import Who
         ears, who = Ears(), Who()
     report = []
+    stop = float(sys.argv[sys.argv.index("--minutes") + 1]) * 60 if "--minutes" in sys.argv else 9e9
     for j in jobs:
+        if time.time() - T0 > stop:
+            log("out of time; the rest is for the next run"); break
         ref = None
         if j.get("ref"):
             ref = next((p for p in (f"{out}/{j['ref']}.wav", f"{refs}/{j['ref']}.wav") if os.path.exists(p)), None)
@@ -84,7 +87,7 @@ def main():
             wav = model.generate(text=text_, reference_wav_path=ref, cfg_value=j.get("cfg", 2.0), inference_timesteps=j.get("steps", 10),
                                  max_len=12 if TOY else int(6.25 * (len(say.split()) / 1.6 + 5)), retry_badcase=False, **kw)      # 6.25 steps a second
             sf.write(p, np.asarray(wav, np.float32), sr)
-            row = {"id": j["id"], "take": take, "gen_s": round(time.time() - s), **({"score": 1} if TOY else judge(p, say, ears, mos, closeness, finished, words, who.same(ref, p) if ref else None))}
+            row = {"id": j["id"], "who": j.get("who"), "take": take, "gen_s": round(time.time() - s), **({"score": 1} if TOY else judge(p, say, ears, mos, closeness, finished, words, who.same(ref, p) if ref else None))}
             report.append(row); log(json.dumps(row))
             if best is None or row["score"] > best["score"]:
                 best = row

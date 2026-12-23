@@ -67,6 +67,78 @@ def read_scenes():
     return out
 
 
+SOUND = {"(laughs)": "chuckling", "(gasps)": "gasping, shocked", "(screams)": "screaming", "(sighs)": "sighing", "(coughs)": "clearing the throat"}
+
+
+def manner(room, cam, text):
+    """How a line is said, read off where it happens and how it is written. Part of what identifies a recording, so change it with care."""
+    how = [v for k, v in SOUND.items() if k in text]
+    loud = text.count("!") > 1 or "?!" in text
+    if room == "street":
+        how.append("slow, ominous")
+    elif room == "diary":
+        how.append("animated, confiding" if "!" in text else "quiet, honest, confiding")
+    elif room == "bedroom" and cam == "creep":
+        how.append("hushed, late at night")
+    elif cam in ("crash", "shake"):
+        how.append("shouting, panicked" if loud else "urgent" if "!" in text else "tense")
+    elif loud:
+        how.append("loud, outraged")
+    elif "!" in text:
+        how.append("lively, animated")
+    else:
+        how.append("relaxed, conversational")
+    return ", ".join(how)
+
+
+def verdict(how, name):
+    """The Lid's announcement. The wording never changes with the numbers, so all of them can be recorded before the season starts."""
+    return {"votes": f"The votes are in. The lorry takes {name}.", "tie": f"You could not agree. So I flipped a bottle cap. The lorry takes {name}.",
+            "few": f"Not enough of you voted. So the bin decided. The lorry takes {name}."}[how]
+
+
+CHEER, HUSH = "Go on, little man! Go on! (laughs) Don't look back!", "He came back for him."
+STAYS = "You chose who stays. {}. The other two, step into the light."
+
+
+FINALE = [("lounge", "push", "button", "I can hear his shoes. Those are his shoes!"),
+          ("street", "creep", "lid", "The lid opens. A hand reaches in. It is shaking."),
+          ("diary", "still", "button", "You came back. I told them. I told all of them you'd come back."),
+          ("street", "creep", "lid", "Bear, one. Rescued. In eleven years, that is the first thing anyone has ever come back for."),
+          ("street", "creep", "lid", "The lid opens. A hand reaches in. It searches. It searches again."),
+          ("street", "still", "lid", "You voted for that. Good night.")]
+
+
+def every_line():
+    """Everything anyone could say between day 2 and day 20, whatever the votes do: (who, text, manner)."""
+    out = []
+    add = lambda room, cam, who, text: out.append((who, text, manner(room, cam, text)))
+    for d in range(2, 21):
+        for s in read_day(d)[1]:
+            for w, t in s.get("lines", []):
+                add(s["room"], s["cam"], w, t)
+    for _, room, cam, _, lines, _ in read_scenes():
+        for w, t in lines:
+            add(room, cam, w, t)
+    for w, p in read_people().items():
+        for t in p["nerves"]:
+            add("bedroom", "push", w, t); add("diary", "still", w, t)
+        for t in p["react"]:
+            add("garden", "push", w, t)
+        for t in p["diary"] + [p["exit"]]:
+            add("diary", "still", w, t)
+        for room in ("lounge", "garden", "diary"):
+            add(room, "push", w, p["last"])
+        add("street", "creep", "lid", p["fact"])
+        add("lounge", "shake", "lid", STAYS.format(NAMES[w]))
+        for how in ("votes", "tie", "few"):
+            add("lounge", "shake", "lid", verdict(how, NAMES[w]))
+        add("garden", "shake", w, CHEER); add("lounge", "still", w, HUSH)
+    for room, cam, w, t in FINALE:
+        add(room, cam, w, t)
+    return list(dict.fromkeys(out))
+
+
 def seconds(shots):
     """How long this will run, near enough: speech, the breath after each line, the cut between shots, title and end card."""
     say = [l["text"] for s in shots for l in s.get("lines", [])]
@@ -127,14 +199,9 @@ def build(day, state):
                 shot(room, "push" if room == "bedroom" else "still", [w], [(w, people[w]["nerves"][bins % 2])])
         elif k == "result":
             w, n = today["who"], NAMES[today["who"]]
+            shot("lounge", "shake", ([w] + [x for x in left if x != w])[:3], [("lid", verdict(today["how"], n))])
             if today["how"] == "votes":
-                pct = round(100 * today["votes"] / max(1, today["total"]))
-                say = f"The votes are in. With {pct} percent, the lorry takes {n}."
-            elif today["how"] == "tie":
-                say = f"You could not agree. So I flipped a bottle cap. The lorry takes {n}."
-            else:
-                say = f"Not enough of you voted. So the bin decided. The lorry takes {n}."
-            shot("lounge", "shake", ([w] + [x for x in left if x != w])[:3], [("lid", say)])
+                out[-1]["lines"][0]["card"] = [n.upper(), f"{round(100 * today['votes'] / max(1, today['total']))}% of your votes"]
             shot("diary", "still", [w], [(w, people[w]["exit"])], tail=.5)
             shot("street", "creep", [], [("lid", people[w]["fact"])], where_now=n)
         elif k == "react":
@@ -151,22 +218,22 @@ def build(day, state):
         elif k == "winner":
             w, n = state["winner"], NAMES[state["winner"]]
             rest = [x for x in left if x != w]
-            shot("lounge", "shake", left[:3], [("lid", f"You chose who stays. {n}. The other two, step into the light.")])
+            shot("lounge", "shake", left[:3], [("lid", STAYS.format(n))])
             out.append({"sting": True})
         elif k == "finale":
             if "button" in here:
-                shot("lounge", "push", ["button"], [("button", "I can hear his shoes. Those are his shoes!")])
-                shot("street", "creep", [], [("lid", "The lid opens. A hand reaches in. It is shaking.")])
-                shot("diary", "still", ["button"], [("button", "You came back. I told them. I told all of them you'd come back.")], tail=.8)
+                shot("lounge", "push", ["button"], [("button", FINALE[0][3])])
+                shot("street", "creep", [], [("lid", FINALE[1][3])])
+                shot("diary", "still", ["button"], [("button", FINALE[2][3])], tail=.8)
                 o = [x for x in left if x != "button"][:2]
                 if o:
-                    shot("garden", "shake", o, [(o[0], "Go on, little man! Go on! (laughs) Don't look back!")])
-                shot("street", "creep", [], [("lid", "Bear, one. Rescued. In eleven years, that is the first thing anyone has ever come back for.")], tail=.8)
+                    shot("garden", "shake", o, [(o[0], CHEER)])
+                shot("street", "creep", [], [("lid", FINALE[3][3])], tail=.8)
             else:
-                shot("street", "creep", [], [("lid", "The lid opens. A hand reaches in. It searches. It searches again.")])
+                shot("street", "creep", [], [("lid", FINALE[4][3])])
                 w = "tally" if "tally" in here else left[0]
-                shot("lounge", "still", [w], [(w, "He came back for him.")], tail=1.4)
-                shot("street", "still", [], [("lid", "You voted for that. Good night.")], tail=1.2)
+                shot("lounge", "still", [w], [(w, HUSH)], tail=1.4)
+                shot("street", "still", [], [("lid", FINALE[5][3])], tail=1.2)
     out = [s for s in out if s.get("sting") or s["lines"]]
     if not any(s.get("sting") for s in out):                 # both openings lost their people: the sting still follows shot one
         out.insert(1, {"sting": True})
@@ -197,6 +264,7 @@ def build(day, state):
         for l in s.get("lines", []):
             n += 1
             l["id"] = f"l{n:02d}"
+            l["style"] = manner(s["room"], s["cam"], l["text"])
             if l["who"] == "watts" and (s["cam"] in ("shake", "crash") or "spark" in l["text"]):
                 l["fx"] = "sparks"
     ep = {"id": f"ep{day:03d}", "day": day, "kind": head["kind"], "title": head["title"], "shots": out, "in": left, "uses": uses, "hook": head["hook"]}
