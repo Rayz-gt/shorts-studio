@@ -78,42 +78,42 @@
 "who": "tally"
 },
 "5cc1483a9191be": {
-"gap": 0.26,
-"heard": "Ah, who are you?",
+"gap": 0.08,
+"heard": "Oh, who are you?",
 "mos": [
-3.5,
-4.12,
-3.24
+3.36,
+4.11,
+3.08
 ],
-"same": 0.59,
-"score": 0.884,
-"secs": 2.4,
+"same": 0.63,
+"score": 0.825,
+"secs": 2.24,
 "who": "krispin"
 },
 "6b0c93391b7436": {
-"gap": 0.18,
-"heard": "Of course he is, sweetheart.",
+"gap": 0.16,
+"heard": "Course he is, sweetheart.",
 "mos": [
-3.23,
-3.48,
-2.67
+3.39,
+3.76,
+2.96
 ],
-"same": 0.6,
-"score": 0.78,
-"secs": 1.92,
+"same": 0.63,
+"score": 0.932,
+"secs": 2.08,
 "who": "nana_peel"
 },
 "761a5f65b43ddd": {
-"gap": 0.0,
-"heard": "It's a bin babes.",
+"gap": 0.32,
+"heard": "It's a bin, babes.",
 "mos": [
-3.48,
-3.86,
-3.12
+3.4,
+4.1,
+3.08
 ],
-"same": 0.57,
-"score": 0.913,
-"secs": 1.6,
+"same": 0.53,
+"score": 0.869,
+"secs": 2.08,
 "who": "krispin"
 },
 "86dd23ce599232": {
@@ -130,16 +130,16 @@
 "who": "krispin"
 },
 "90434485a09fc2": {
-"gap": 1.04,
-"heard": "I'm Nana Peel, retired banana. Who are you?",
+"gap": 0.42,
+"heard": "I'm not a peel retired banana. Who are you?",
 "mos": [
-3.39,
-3.87,
-2.99
+3.4,
+4.09,
+3.14
 ],
-"same": 0.57,
-"score": 0.834,
-"secs": 5.28,
+"same": 0.66,
+"score": 0.92,
+"secs": 4.64,
 "who": "nana_peel"
 },
 "ad2f59f9b441d9": {
@@ -195,16 +195,16 @@
 "who": "lid"
 },
 "cb9467ed4ff18f": {
-"gap": 0.26,
+"gap": 0.22,
 "heard": "That would be me, darling.",
 "mos": [
-3.35,
-4.05,
-3.05
+3.2,
+3.81,
+2.85
 ],
-"same": 0.54,
-"score": 0.871,
-"secs": 2.72,
+"same": 0.56,
+"score": 0.845,
+"secs": 1.92,
 "who": "nana_peel"
 },
 "e056b9e0985f36": {
@@ -221,16 +221,16 @@
 "who": "tally"
 },
 "e1120a269bada7": {
-"gap": 0.58,
-"heard": "A. What?",
+"gap": 0.0,
+"heard": "A what?",
 "mos": [
-3.18,
-3.94,
-2.78
+3.29,
+3.97,
+2.91
 ],
-"same": 0.58,
-"score": 0.698,
-"secs": 1.92,
+"same": 0.42,
+"score": 0.732,
+"secs": 1.28,
 "who": "skye"
 },
 "ef26690193f4c8": {
