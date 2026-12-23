@@ -1,0 +1,275 @@
+{
+"16c388903c29f5": {
+"gap": 0.28,
+"heard": "You're an empty jar, love.",
+"mos": [
+3.49,
+4.15,
+3.26
+],
+"same": 0.63,
+"score": 0.988,
+"secs": 2.88,
+"who": "dent"
+},
+"2aa3001ab331ac": {
+"gap": 0.06,
+"heard": "Hi guys, I'm Skye, is this like a spa?",
+"mos": [
+3.38,
+3.9,
+3.02
+],
+"same": 0.82,
+"score": 0.972,
+"secs": 2.72,
+"who": "skye"
+},
+"317f10445aa731": {
+"gap": 0.1,
+"heard": "What, people watching?",
+"mos": [
+3.37,
+4.07,
+3.09
+],
+"same": 0.65,
+"score": 0.971,
+"secs": 1.76,
+"who": "krispin"
+},
+"32e726583c34be": {
+"gap": 0.52,
+"heard": "Hello, why is it so dark and why does it smell like that?",
+"mos": [
+3.49,
+4.04,
+3.22
+],
+"same": 0.68,
+"score": 0.999,
+"secs": 4.96,
+"who": "krispin"
+},
+"431ab76ef298fa": {
+"gap": 0.0,
+"heard": "I saw how that little bear got in here and somebody has to tell him.",
+"mos": [
+3.75,
+4.13,
+3.49
+],
+"same": 0.83,
+"score": 1.027,
+"secs": 4.16,
+"who": "tally"
+},
+"5c68de8abad76f": {
+"gap": 0.6,
+"heard": "79 pence, dent, reduced.",
+"mos": [
+3.61,
+4.19,
+3.35
+],
+"same": 0.78,
+"score": 1.016,
+"secs": 3.68,
+"who": "tally"
+},
+"5cc1483a9191be": {
+"gap": 0.26,
+"heard": "Ah, who are you?",
+"mos": [
+3.5,
+4.12,
+3.24
+],
+"same": 0.59,
+"score": 0.884,
+"secs": 2.4,
+"who": "krispin"
+},
+"6b0c93391b7436": {
+"gap": 0.18,
+"heard": "Of course he is, sweetheart.",
+"mos": [
+3.23,
+3.48,
+2.67
+],
+"same": 0.6,
+"score": 0.78,
+"secs": 1.92,
+"who": "nana_peel"
+},
+"761a5f65b43ddd": {
+"gap": 0.0,
+"heard": "It's a bin babes.",
+"mos": [
+3.48,
+3.86,
+3.12
+],
+"same": 0.57,
+"score": 0.913,
+"secs": 1.6,
+"who": "krispin"
+},
+"86dd23ce599232": {
+"gap": 0.76,
+"heard": "Crispin, salt and vinegar, man was on the sofa two minutes ago.",
+"mos": [
+3.69,
+4.16,
+3.48
+],
+"same": 0.67,
+"score": 0.985,
+"secs": 4.48,
+"who": "krispin"
+},
+"90434485a09fc2": {
+"gap": 1.04,
+"heard": "I'm Nana Peel, retired banana. Who are you?",
+"mos": [
+3.39,
+3.87,
+2.99
+],
+"same": 0.57,
+"score": 0.834,
+"secs": 5.28,
+"who": "nana_peel"
+},
+"ad2f59f9b441d9": {
+"gap": 0.72,
+"heard": "I'm Button. I fell in by accident. My boy is coming back for me.",
+"mos": [
+3.6,
+4.18,
+3.37
+],
+"same": 0.84,
+"score": 1.02,
+"secs": 4.48,
+"who": "button"
+},
+"addd1d9dfa5a2f": {
+"gap": 0.64,
+"heard": "Stay back. I'm Watts. I'm a battery. Squeeze me and I go bang.",
+"mos": [
+3.53,
+4.16,
+3.28
+],
+"same": 0.81,
+"score": 1.015,
+"secs": 4.96,
+"who": "watts"
+},
+"b94f0d33e657ca": {
+"gap": 0.0,
+"heard": "The people watching choose who.",
+"mos": [
+3.61,
+4.09,
+3.34
+],
+"same": 0.78,
+"score": 1.015,
+"secs": 2.88,
+"who": "lid"
+},
+"c52dd4f7eaf317": {
+"gap": 0.86,
+"heard": "Good evening, housemates. Every few nights the lorry comes. One of you gets on it and does not come back.",
+"mos": [
+3.8,
+4.25,
+3.62
+],
+"same": 0.88,
+"score": 1.015,
+"secs": 8.96,
+"who": "lid"
+},
+"cb9467ed4ff18f": {
+"gap": 0.26,
+"heard": "That would be me, darling.",
+"mos": [
+3.35,
+4.05,
+3.05
+],
+"same": 0.54,
+"score": 0.871,
+"secs": 2.72,
+"who": "nana_peel"
+},
+"e056b9e0985f36": {
+"gap": 0.72,
+"heard": "I'm Tally, the receipt. I know what every one of you cost.",
+"mos": [
+3.61,
+4.12,
+3.33
+],
+"same": 0.82,
+"score": 1.016,
+"secs": 4.48,
+"who": "tally"
+},
+"e1120a269bada7": {
+"gap": 0.58,
+"heard": "A. What?",
+"mos": [
+3.18,
+3.94,
+2.78
+],
+"same": 0.58,
+"score": 0.698,
+"secs": 1.92,
+"who": "skye"
+},
+"ef26690193f4c8": {
+"gap": 0.76,
+"heard": "Who kicked me? I'm Dent and I'm hard as nails. Where am I?",
+"mos": [
+3.5,
+4.08,
+3.24
+],
+"same": 0.79,
+"score": 1.002,
+"secs": 5.44,
+"who": "dent"
+},
+"fad7ccd13d7774": {
+"gap": 0.72,
+"heard": "He was not. He was thrown away. Last night, one family put eight things in this bin.",
+"mos": [
+3.45,
+4.14,
+3.21
+],
+"same": 0.8,
+"score": 1.007,
+"secs": 6.72,
+"who": "lid"
+},
+"ffdf52229d1213": {
+"gap": 0.52,
+"heard": "There has been a mistake. I'm Margot. I held homemade jam.",
+"mos": [
+3.59,
+4.04,
+3.27
+],
+"same": 0.77,
+"score": 1.001,
+"secs": 4.8,
+"who": "margo"
+}
+}
