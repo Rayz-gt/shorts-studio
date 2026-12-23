@@ -26,10 +26,24 @@ def gql(q, v=None):
     return r["data"]
 
 
+def mine(name):
+    """Only channels that carry the show's name are ever posted to, whatever else is connected."""
+    n = "".join(c for c in name.lower() if c.isalnum())
+    return "binnight" in n or "lockedinthebin" in n
+
+
+def all_channels():
+    out = []
+    for o in gql("query { account { organizations { id } } }")["account"]["organizations"]:
+        out += [{**c, "org": o["id"]} for c in gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }", {"o": o["id"]})["channels"]]
+    return out
+
+
 def channels():
-    org = gql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
-    ch = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }", {"o": org})["channels"]
-    return org, {c["service"].lower(): c["id"] for c in ch if c["service"].lower() in ("youtube", "tiktok")}
+    ch = [c for c in all_channels() if c["service"].lower() in ("youtube", "tiktok") and mine(c["name"])]
+    if len({c["service"] for c in ch}) < len(ch) or len({c["org"] for c in ch}) > 1:
+        sys.exit("more than one Bin Night channel for the same app is connected to Buffer; not guessing")
+    return (ch[0]["org"] if ch else None), {c["service"].lower(): c["id"] for c in ch}
 
 
 def upload(org, path):
@@ -75,7 +89,7 @@ def post(ep, video, out, draft):
     org, ch = channels()
     done = json.load(open(out)) if os.path.exists(out) else {}
     if not ch:
-        sys.exit("no YouTube or TikTok channel is connected to this Buffer account")
+        sys.exit("no Bin Night channel is connected to this Buffer account")
     todo = {k: v for k, v in ch.items() if k not in done}
     if todo:
         asset = upload(org, video)
