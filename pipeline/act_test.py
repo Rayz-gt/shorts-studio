@@ -24,8 +24,8 @@ def make(engine, i, refs, out):
     j, cast = line(i), json.load(open("season/voices.json"))
     ref, said = f"{refs}/{j['who']}.wav", cast[j["who"]]["prompt"]
     if engine == "vox":
+        import vox                                     # first: it patches torch.jit for the package
         from voxcpm import VoxCPM
-        import vox
         m = VoxCPM.from_pretrained(vox.fetch(), load_denoiser=False, optimize=False, device="cpu")
         for t in range(8):
             torch.manual_seed(500 + t)
