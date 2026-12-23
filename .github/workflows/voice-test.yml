@@ -16,7 +16,7 @@ concurrency: {group: usage-ledger, cancel-in-progress: false}
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 80
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -35,7 +35,7 @@ jobs:
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" -out "${f%.enc}.raw"
             pipeline/voice_fx.sh "${f%.enc}.raw" "${f%.enc}.fx.wav" light
             ffmpeg -loglevel error -y -i "${f%.enc}.fx.wav" -ac 1 -ar 24000 -c:a libvorbis -q:a 6 -f ogg "${f%.enc}.audio"
-            ffmpeg -loglevel error -y -i "${f%.enc}.raw" -ac 1 -ar 24000 -c:a libvorbis -q:a 6 -f ogg "${f%.enc}.rawref.audio"
+            ffmpeg -loglevel error -y -i "${f%.enc}.raw" -ac 1 -ar 44100 -c:a libvorbis -q:a 8 -f ogg "${f%.enc}.rawref.audio"
           done
       - run: pip -q install kaggle
       - name: Run on Kaggle (guarded)

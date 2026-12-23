@@ -57,7 +57,7 @@ def main():
         sys.exit("push failed: " + pushed)
     print(pushed)
     status = "unknown"
-    deadline = t0 + (max_min + 8) * 60   # watchdog inside the kernel stops it at max_min
+    deadline = t0 + (spec.get("queue_wait_min", 10) + max_min + 8) * 60   # queue wait + kernel watchdog
     while time.time() < deadline:
         time.sleep(30)
         out = sh("kaggle", "kernels", "status", kid, check=False).lower()

@@ -61,6 +61,6 @@
   }
  ],
  "machine_shape": "",
- "queue_wait_min": 10,
- "run": 11
+ "queue_wait_min": 40,
+ "run": 12
 }
