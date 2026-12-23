@@ -1,0 +1,211 @@
+# What each person says on the days that depend on the votes. Who gets used is decided by pipeline/extras.py on the day.
+#   exit: the lunchtime after they are voted out, from the back of the lorry.  diary: one question.
+#   dark: two clues and the reveal.  stare: before, losing, winning.
+#   In exit and diary the first line comes before the title. "lid: ..." is the Lid, asking.
+== krispin
+[exit]
+krispin: You voted for the crisp packet? The crisp packet?! I was the fun one!
+lid: How do you feel?
+krispin: Flat. I feel flat, bruv. That's not even a joke. They sat on me.
+lid: Any regrets?
+krispin: Yeah. I should've been louder.
+lid: That was not possible.
+krispin: Tell them nobody sits on my side of the sofa.
+[diary]
+krispin: You can't tell anyone this, yeah? I've got a reputation.
+lid: What are you hiding?
+krispin: When they opened me, I was mostly air. And the man looked inside, and he went, is that it?
+lid: How did that feel?
+krispin: I've been loud ever since, bruv. So nobody looks inside and says that again.
+[dark]
+krispin: I'm shiny on the inside. Most people never find out.
+krispin: When I turn up, people have to turn the telly up.
+krispin: It's me! Obviously it's me! You could hear me breathing, bruv!
+[stare]
+krispin: I can't blink, bruv. These are glued on.
+krispin: (gasps) Something went in it! That was salt! That was my own salt!
+krispin: Too easy! Somebody get me a belt! A really little belt!
+== nana_peel
+[exit]
+nana_peel: Well, that was a lovely evening, darlings. I've never been in a lorry before.
+lid: Were you surprised?
+nana_peel: At my age, sweetheart, the only surprise is waking up yellow.
+lid: Who will you miss?
+nana_peel: All of them. Even the loud ones. Especially the loud ones.
+lid: Any advice for the house?
+nana_peel: Be nice to each other. And don't sit where I was sitting. It's sticky.
+[diary]
+nana_peel: I shouldn't say this, darling. But I've got a favourite.
+lid: Who is it?
+nana_peel: Whoever's in front of me. That's the trick, you see. That's the whole trick.
+lid: Does it work?
+nana_peel: Well, you came back for another chat, didn't you?
+[dark]
+nana_peel: I came five thousand miles to get here, and nobody asked how the journey was.
+nana_peel: I was green once. You wouldn't know it now.
+nana_peel: Only me, darlings! Ooh, that light's not kind, is it?
+[stare]
+nana_peel: I came in a bunch of seven, darling. I can stare down anybody.
+nana_peel: Oh, I've gone. I dropped off for a second there, sweetheart.
+nana_peel: There we are. Come and have a cuddle, loser.
+== dent
+[exit]
+dent: Turn this lorry round! On my life, turn it round! I've got unfinished business!
+lid: With whom?
+dent: Nobody! I just like having it!
+lid: They say you cried.
+dent: I'm a can. I was leaking.
+lid: What did you learn?
+dent: That you can shout at people every day, and they still save you a seat. (sighs) Cut that bit.
+[diary]
+dent: If you show this to the others, I'll end you. I'm serious.
+lid: What are you knitting?
+dent: It's not knitting! It's a net! For the fox! (sighs) It's a scarf.
+lid: Who is it for?
+dent: Somebody in here gets cold at night, all right? I'm not saying who. Turn it off.
+[dark]
+dent: I was under pressure from day one. I literally cannot relax.
+dent: The first thing anybody ever hears from me is a hiss.
+dent: Boo! On my life, I wish you could see your faces!
+[stare]
+dent: I once stared at a wall for nine years. The wall moved.
+dent: That wasn't a blink! That was a threat! With my eyes!
+dent: Sit down! On my life, sit down! Unbeaten!
+== margo
+[exit]
+margo: I was told there would be a car. This is not a car.
+lid: How did they treat you?
+margo: Appallingly. I was hugged. Twice. Without an appointment.
+lid: Would you do it again?
+margo: Certainly not. (sighs) What time does it start?
+lid: Who should win?
+margo: Whoever is kindest. Yes, I know. I heard myself.
+[diary]
+margo: I have something to confess, and you will not enjoy it.
+lid: I am listening.
+margo: The jam was not homemade. It came from a shop. Somebody peeled off the sticker, and wrote homemade.
+lid: Does anybody else know?
+margo: Only you. And you are bolted to a bin. So I feel quite safe.
+[dark]
+margo: I was the best thing at breakfast, and everybody knew it.
+margo: People struggle to open me. I take it as a compliment.
+margo: Yes, yes, it is I. Kindly point that light at someone less fragile.
+[stare]
+margo: I spent six years on a shelf, staring. Do begin.
+margo: I did not blink. I was dismissing you.
+margo: One wins with grace. (laughs) In your face!
+== skye
+[exit]
+skye: Okay so I'm literally in a lorry right now, and the lighting is actually insane.
+lid: That is a hazard light.
+skye: Well, it's very flattering.
+lid: What do you miss already?
+skye: Being looked at. And then, like, the people. No. Wait. Other way round.
+lid: Any final words?
+skye: Like, comment, and come and get me.
+[diary]
+skye: Okay, so, no filter. Literally. I'm a takeaway cup. I don't have one.
+lid: What are you afraid of?
+skye: That she got another one. Straight after me. Same order. Same name, spelled wrong.
+lid: She probably did.
+skye: Yeah. (sighs) Is she prettier?
+[dark]
+skye: I'm hot for about ten minutes, and then everybody loses interest.
+skye: I've got a name written on me, and it's spelled wrong.
+skye: Surprise! Wait, was I lit from below? Delete it! Delete it!
+[stare]
+skye: I've held eye contact with my own reflection for, like, six hours.
+skye: I saw myself in your eyes, and I looked so good, I lost focus.
+skye: Oh my days, I've never won anything! Do I cry? Where do I cry?
+== tally
+[exit]
+tally: For the record, I knew. I'd added it up. I had my bag packed by teatime.
+lid: Who voted against you?
+tally: The public, love. I don't take it personal. I take it itemised.
+lid: Tell us one secret.
+tally: Somebody in that house talks in their sleep. They say please. Every night. I'm not saying who.
+lid: Will you keep in touch?
+tally: I've got everyone written down. That's the same thing.
+[diary]
+tally: I know something about every person in this house. Do you want it by price, or by date?
+lid: Tell me about you instead.
+tally: Nobody's ever asked for that one, love. Give me a minute.
+lid: Take your time.
+tally: I was four foot long when I started. People keep tearing bits off me for shopping lists.
+[dark]
+tally: I'm the first thing you're offered, and the last thing you want.
+tally: I was there when you bought it. I know what you told him it cost.
+tally: It's me, love. And that guess has been noted.
+[stare]
+tally: I've already written down that you lose, love. Four minutes past twelve.
+tally: Put that down as a system error.
+tally: As printed, hun. As printed.
+== watts
+[exit]
+watts: I'm fine! I'm fine! Is it hot in here? Or is it me?! Is it me?!
+lid: You are safe.
+watts: Nobody has ever said that to me. Can you say it again?
+lid: You are safe now.
+watts: (sighs) Okay. Okay. One more time.
+lid: What was the hardest part?
+watts: Group hugs. Everybody piles in, and I'm stood there going, careful. Careful. Careful!
+[diary]
+watts: I've worked out what I'd do if I ever went off. I'd shout sorry first.
+lid: Do you think about it a lot?
+watts: Every night. I lie there, and I say, you are a calm little rectangle. You are a calm little rectangle.
+lid: Does it help?
+watts: It does until somebody slams the lid. That's you, by the way! You slam the lid!
+[dark]
+watts: I spent three years inside a phone, and nobody ever called me.
+watts: I've got a positive side. It's not the one in charge.
+watts: It was me! It was me! Who turned the light on?! Was that me?!
+[stare]
+watts: Don't make me nervous! You won't like it if I'm nervous!
+watts: I blinked! I panicked, and I blinked! Is everyone all right?!
+watts: I won? I won! Nobody clap! No loud noises! Nobody clap!
+== button
+[exit]
+button: Hello. Is this the bus?
+lid: No, little one.
+button: Oh. It's quite big, for not a bus.
+lid: Are you frightened?
+button: A bit. But I'm holding my own hand.
+lid: What would you like to say to them?
+button: Thank you for having me. I know you had to pick someone.
+[diary]
+button: Am I allowed to sit in the big chair?
+lid: You are.
+button: If I had one wish, I'd like a pocket. He used to carry me about in his pocket.
+lid: And what would you keep in it?
+button: Me.
+[dark]
+button: I've been told more secrets than anybody, and I've never said one.
+button: I'm not heavy. But somebody used to carry me everywhere.
+button: It's me! You found me! Is it your turn to hide now?
+[stare]
+button: I can do this for ever. I used to watch him sleep.
+button: Oh. I blinked. Well done, you.
+button: Did I win? I was just looking at your nice face.
+== pepper
+[exit]
+pepper: Thrown out of a bin. My mother was a tree. She'd be so ashamed.
+lid: You made quite an entrance.
+pepper: And quite an exit. I do love a door. I've got a flap, you know.
+lid: Did you find love?
+pepper: I found people who stopped staring at the stain. That's close enough.
+lid: What happens now?
+pepper: Now? You all sit there and miss me. Slowly.
+[diary]
+pepper: Sit down. Oh, you're a lid. Stay exactly where you are, then.
+lid: Who are you, really?
+pepper: Margherita. Everybody hears Pepper, and they think pepperoni. I'm cheese and tomato. I'm a fraud.
+lid: Why not tell them?
+pepper: Have you ever seen a face fall? For cheese and tomato? I have.
+[dark]
+pepper: I only get invited when nobody can be bothered to cook.
+pepper: I turn up hot, I'm gone in ten minutes, and I leave a mark on the sofa.
+pepper: Good evening. Yes, you may keep looking. That's what the light is for.
+[stare]
+pepper: Careful. People who look at me for this long tend to order.
+pepper: You're very hard to look at. And very hard not to.
+pepper: They always look away first. It's the jawline.
