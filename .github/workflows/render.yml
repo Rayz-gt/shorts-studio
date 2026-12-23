@@ -4,11 +4,15 @@ name: Render episode
 # publish: true also posts it through Buffer and records it in show/state.json.
 on:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/render.json"]
   workflow_call:
     inputs:
       episode: {type: string, required: true}
       publish: {type: boolean, default: false}
+
+    outputs:
+      ok: {value: "${{ jobs.render.outputs.ok }}"}
 
 permissions:
   contents: write
@@ -16,7 +20,10 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     timeout-minutes: 45
+    outputs:
+      ok: ${{ steps.ok.outputs.ok }}
     env:
       VOICE_KEY: ${{ secrets.VOICE_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -68,3 +75,5 @@ jobs:
             if [ -z "$st" ]; then python pipeline/tick.py sent /tmp/rw/show/state.json "$EP" posted.json; fi
             (cd /tmp/rw && git add show && git commit -qm "posted $NAME" && git push -q origin HEAD:renders) && break; sleep 5; done
           exit ${st:-0}
+      - id: ok
+        run: echo "ok=yes" >> $GITHUB_OUTPUT

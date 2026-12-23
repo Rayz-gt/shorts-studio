@@ -5,6 +5,7 @@ name: Bin Night daily
 # Pushing runs/daily.json {"day": 2} makes that day early as a rehearsal: same steps, but nothing is posted.
 on:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/daily.json"]
   schedule:
     - cron: "10 17-23 * * *"
@@ -19,9 +20,11 @@ concurrency: {group: bin-night-daily, cancel-in-progress: false}
 jobs:
   due:
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     timeout-minutes: 5
     outputs:
       episode: ${{ steps.t.outputs.episode }}
+      ok: ${{ steps.ok.outputs.ok }}
     steps:
       - uses: actions/checkout@v4
       - id: t
@@ -38,6 +41,8 @@ jobs:
             python3 pipeline/tick.py next /tmp/rw/show/state.json /tmp/rw/show | tee -a $GITHUB_OUTPUT
           fi
           cd /tmp/rw && git add show && (git diff --cached --quiet || (git commit -qm "next episode" && git push -q origin HEAD:renders))
+      - id: ok
+        run: echo "ok=yes" >> $GITHUB_OUTPUT
   voice:
     needs: due
     if: ${{ needs.due.outputs.episode != '' }}
@@ -46,14 +51,15 @@ jobs:
     secrets: inherit
   render:
     needs: [due, voice]
-    if: ${{ !cancelled() && needs.due.outputs.episode != '' && needs.voice.result == 'success' }}
+    if: ${{ !cancelled() && needs.due.outputs.episode != '' }}
     uses: ./.github/workflows/render.yml
     with: {episode: "${{ needs.due.outputs.episode }}", publish: "${{ github.event_name != 'push' }}"}
     secrets: inherit
   alert:
     needs: [due, voice, render]
-    if: ${{ failure() }}
+    if: ${{ !cancelled() && github.event_name != 'push' && (needs.due.outputs.ok != 'yes' || (needs.due.outputs.episode != '' && needs.render.outputs.ok != 'yes')) }}
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     steps:
       - name: One message, only when the whole evening has failed
         env: {GH_TOKEN: "${{ github.token }}"}

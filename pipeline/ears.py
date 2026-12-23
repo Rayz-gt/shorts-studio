@@ -23,7 +23,7 @@ def words(s):
 
 
 def closeness(want, got):
-    return difflib.SequenceMatcher(None, " ".join(words(want)), " ".join(words(got))).ratio()
+    return difflib.SequenceMatcher(None, " ".join(words(want)), " ".join(words(got)), autojunk=False).ratio()
 
 
 def finished(want, got):

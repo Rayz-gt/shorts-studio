@@ -3,6 +3,7 @@ name: Enhance audio (CPU)
 # Studio-mic restoration of chosen clips on the Actions runner itself. No Kaggle, no GPU quota.
 on:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/enhance.txt"]
 
 permissions:

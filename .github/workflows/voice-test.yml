@@ -6,6 +6,7 @@ name: Voice test (Kaggle T4)
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/voice-test.json", "voices/*.enc"]
 
 permissions:

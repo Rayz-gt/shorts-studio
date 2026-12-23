@@ -5,6 +5,7 @@ name: Episode voices (Dia on CPU)
 # Reference clips and results are encrypted with VOICE_KEY and land on the renders branch under voices/<episode>/.
 on:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/voices.json"]
   workflow_call:
     inputs:
@@ -21,6 +22,7 @@ env:
 jobs:
   prep:
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     timeout-minutes: 20
     outputs:
       ep: ${{ steps.jobs.outputs.ep }}
@@ -67,6 +69,7 @@ jobs:
     needs: prep
     if: needs.prep.outputs.total != '0'
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -104,6 +107,7 @@ jobs:
     needs: [prep, voice]
     if: ${{ !cancelled() && needs.prep.result == 'success' && needs.prep.outputs.total != '0' }}
     runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

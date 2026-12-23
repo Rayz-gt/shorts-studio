@@ -3,6 +3,7 @@ name: Cast sheets (Cloudflare schnell)
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/cast.json"]
 
 permissions:
