@@ -29,7 +29,6 @@ jobs:
       - name: Voice
         run: |
           mkdir -p refs out; bash pipeline/own_refs.sh refs
-          if [ -f season/cast_vctk.json ] && [ $((${{ matrix.shard }} % 3)) = 2 ]; then pip -q install remotezip; timeout 600 python pipeline/vctk_refs.py season/cast_vctk.json refs | tail -3; fi
           python pipeline/vox.py season/cast_jobs.json refs out --shard ${{ matrix.shard }}/15 --keep
           tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
       - uses: actions/upload-artifact@v4
