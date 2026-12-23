@@ -305,6 +305,60 @@
    "ts": "2026-12-23T19:23:13.619171+00:00",
    "note": "schnell ext_street_1.jpg",
    "run": "51417785178"
+  },
+  {
+   "id": "efd4b39afe",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:39.889954+00:00",
+   "note": "schnell room_game_1.jpg",
+   "run": "51454781789"
+  },
+  {
+   "id": "14038901ad",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:42.019662+00:00",
+   "note": "schnell room_game_2.jpg",
+   "run": "51454781789"
+  },
+  {
+   "id": "7672a30265",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:44.066723+00:00",
+   "note": "schnell room_set_1.jpg",
+   "run": "51454781789"
+  },
+  {
+   "id": "18da0a9e43",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:45.907627+00:00",
+   "note": "schnell room_set_2.jpg",
+   "run": "51454781789"
+  },
+  {
+   "id": "1e0a102f33",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:47.980813+00:00",
+   "note": "schnell room_lorry_1.jpg",
+   "run": "51454781789"
+  },
+  {
+   "id": "3cf78091e0",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-23T22:36:50.197457+00:00",
+   "note": "schnell room_lorry_2.jpg",
+   "run": "51454781789"
   }
  ]
 }
