@@ -16,7 +16,7 @@
     {"id": "l06", "who": "tally", "text": "You were seventy nine pence, hun. Reduced. I've got it written down."}]},
   {"room": "lounge", "cam": "crash", "cast": [["watts", 0.50, 0.65, 0.58]],
    "lines": [
-    {"id": "l07", "who": "watts", "text": "Nobody squeeze me. I'm not playing. I will actually go off.", "fx": "sparks"}]},
+    {"id": "l07", "who": "watts", "text": "Can everyone stop squeezing me? I'm not playing. I will actually go off.", "fx": "sparks"}]},
   {"room": "lounge", "cam": "shake", "cast": [["skye", 0.27, 0.66, 0.36], ["watts", 0.74, 0.67, 0.40]],
    "lines": [
     {"id": "l08", "who": "skye", "text": "(gasps) Babes. Is that a battery? Who puts a battery in a bin?!"},

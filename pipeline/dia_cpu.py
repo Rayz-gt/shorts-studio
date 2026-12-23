@@ -74,17 +74,18 @@ def main():
         if j["ref"] not in ref:
             continue
         y, script = ref[j["ref"]]
-        text = f"[S1] {script} [S1] {j['text']} [S1]"      # the closing tag keeps the last word from being clipped
-        inp = proc(text=[text], audio=[y], padding=True, return_tensors="pt")
-        plen = proc.get_audio_prompt_len(inp["decoder_attention_mask"])
         nw = max(4, len(words(j["text"])))
         cap = 30 if TINY else int(86 * min(16, nw / 2.0 + 3.5))      # 86 audio frames a second; a runaway take stops here
         best = None
         for take in range(TAKES):
+            # The closing tag keeps the last word from being clipped, but some lines only work without it, or a little cooler.
+            tail, temp = ((" [S1]", 1.8), ("", 1.8), (" [S1]", 1.4), ("", 1.4))[take % 4]
+            inp = proc(text=[f"[S1] {script} [S1] {j['text']}{tail}"], audio=[y], padding=True, return_tensors="pt")
+            plen = proc.get_audio_prompt_len(inp["decoder_attention_mask"])
             torch.manual_seed(j.get("seed", SEED) + 101 * take)
             s = time.time()
             with torch.inference_mode():
-                o = model.generate(**inp, max_new_tokens=cap, guidance_scale=3.0, temperature=j.get("temperature", 1.8),
+                o = model.generate(**inp, max_new_tokens=cap, guidance_scale=3.0, temperature=j.get("temperature", temp),
                                    top_p=0.90, top_k=45, do_sample=True)
             p = f"{out}/{j['id']}.take{take}.wav"
             try:

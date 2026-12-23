@@ -44,7 +44,8 @@ jobs:
           git show "FETCH_HEAD:voices/$name/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes
           t=takes/gritty; [ -n "$(ls $t 2>/dev/null)" ] || t=takes/raw
           for f in takes/raw/*.flac; do [ -f "$t/$(basename $f)" ] || cp "$f" "$t/"; done
-          python pipeline/finish_voices.py "$ep" $t lines --words
+          late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
+          python pipeline/finish_voices.py "$ep" $t lines --words $late
           python pipeline/episode.py "$ep" lines "$name.mp4"
           python pipeline/check_mix.py "$ep" "$name.mp4"
           ls -la "$name.mp4"

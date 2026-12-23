@@ -1,7 +1,8 @@
 """Character shaping and final polish for every line, plus word timings for the captions.
 
-usage: python pipeline/finish_voices.py EPISODE.json TAKES_DIR OUT_DIR [--words] [--alts]
+usage: python pipeline/finish_voices.py EPISODE.json TAKES_DIR OUT_DIR [--words] [--alts] [--skip-missing]
 TAKES_DIR has <line id>.flac from Dia (after the mic restoration). OUT_DIR gets <line id>.wav, ready to render.
+--skip-missing drops up to two lines that could not be voiced, so a stubborn line never costs a day.
 --words needs faster-whisper; without it captions are timed by word length.
 """
 import difflib, json, os, re, subprocess, sys
@@ -68,6 +69,14 @@ def main():
     jobs = [(f"{src}/{l['id']}{x}.flac", f"{out}/{l['id']}{x}.wav", v[l["who"]]["fx"]) for l in lines for x in ("", "_alt")
             if (not x or "--alts" in sys.argv) and os.path.exists(f"{src}/{l['id']}{x}.flac")]
     missing = [l["id"] for l in lines if not os.path.exists(f"{src}/{l['id']}.flac")]
+    if missing and "--skip-missing" in sys.argv and len(missing) <= 2:
+        print("going out without:", ", ".join(missing))
+        for s in ep["shots"]:
+            if "lines" in s:
+                s["lines"] = [l for l in s["lines"] if l["id"] not in missing]
+        ep["shots"] = [s for s in ep["shots"] if s.get("lines") or "lines" not in s]
+        json.dump(ep, open(sys.argv[1], "w"), indent=1)
+        lines, missing = [l for l in lines if l["id"] not in missing], []
     if missing:
         sys.exit("no voice for: " + ", ".join(missing))
     with ThreadPoolExecutor(os.cpu_count()) as ex:
