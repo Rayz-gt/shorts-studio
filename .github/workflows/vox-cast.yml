@@ -1,0 +1,56 @@
+name: Cast the voices (VoxCPM2 on CPU)
+
+# Invents a studio-clean 48 kHz voice for each character and tries it on real lines. Push runs/vox-cast.json. Encrypted results: renders, voices/cast/.
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]
+    paths: ["runs/vox-cast.json"]
+
+permissions:
+  contents: write
+
+env:
+  VOICE_KEY: ${{ secrets.VOICE_KEY }}
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: bash pipeline/get_vox.sh
+      - name: Voice
+        run: |
+          mkdir -p refs out; bash pipeline/own_refs.sh refs
+          python pipeline/vox.py season/cast_jobs.json refs out --shard ${{ matrix.shard }}/10 --keep
+          tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
+      - uses: actions/upload-artifact@v4
+        with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 1}
+  finish:
+    needs: voice
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard-*", merge-multiple: true}
+      - run: |
+          bash pipeline/get_ffmpeg.sh; export PATH="$HOME/bin:$PATH"; mkdir -p raw pub/raw
+          for f in shard*.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" | tar xz -C raw; done
+          for w in raw/*.wav; do ffmpeg -loglevel error -y -i "$w" -c:a flac "pub/raw/$(basename "$w" .wav).flac"; done; cp raw/*.json pub/
+          tar czf v.tgz -C pub . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in v.tgz -out voices.tgz.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+          mkdir -p /tmp/rw/voices/cast && cp voices.tgz.enc /tmp/rw/voices/cast/
+          cd /tmp/rw && git add voices && git commit -qm "voice casting" 
+          for t in 1 2 3; do git push -q origin HEAD:renders && break; git fetch -q origin renders && git rebase -q FETCH_HEAD; done

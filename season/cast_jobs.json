@@ -1,0 +1,264 @@
+[
+ {
+  "id": "dent_ref",
+  "group": "dent",
+  "who": "dent",
+  "style": "A gruff middle-aged working-class man from East London, deep gravelly voice, loud, cocky, always up for a fight",
+  "text": "Oi! Name's Dent. I'm a can, yeah? I got kicked down a whole road and I'm still standing. So who wants some?",
+  "takes": 4
+ },
+ {
+  "id": "dent_a",
+  "group": "dent",
+  "who": "dent",
+  "style": "furious, shouting, cockney hard man",
+  "ref": "dent_ref",
+  "text": "On my life, whoever's touching my ring pull, I will end you!",
+  "takes": 2
+ },
+ {
+  "id": "dent_b",
+  "group": "dent",
+  "who": "dent",
+  "ref": "dent_ref",
+  "prompt": "Oi! Name's Dent. I'm a can, yeah? I got kicked down a whole road and I'm still standing. So who wants some?",
+  "text": "On my life, whoever's touching my ring pull, I will end you!",
+  "takes": 2
+ },
+ {
+  "id": "margo_ref",
+  "group": "margo",
+  "who": "margo",
+  "style": "An elderly upper-class English lady, very posh, haughty and theatrical, crisp clear diction",
+  "text": "Good evening. I am Margo. I held homemade damson jam, at a very good address, and I do not belong in here.",
+  "takes": 4
+ },
+ {
+  "id": "margo_a",
+  "group": "margo",
+  "who": "margo",
+  "style": "outraged, haughty, clipped",
+  "ref": "margo_ref",
+  "text": "Do not touch me. There has clearly been some sort of mistake.",
+  "takes": 2
+ },
+ {
+  "id": "margo_b",
+  "group": "margo",
+  "who": "margo",
+  "ref": "margo_ref",
+  "prompt": "Good evening. I am Margo. I held homemade damson jam, at a very good address, and I do not belong in here.",
+  "text": "Do not touch me. There has clearly been some sort of mistake.",
+  "takes": 2
+ },
+ {
+  "id": "skye_ref",
+  "group": "skye",
+  "who": "skye",
+  "style": "A young British woman, a bubbly gossipy influencer, bright airy voice, playful, quick",
+  "text": "Hi guys, it's Skye! I'm an oat flat white, I'm basically compostable, and I honestly thought this was a spa.",
+  "takes": 4
+ },
+ {
+  "id": "skye_a",
+  "group": "skye",
+  "who": "skye",
+  "style": "shocked, gossipy, rising to a squeal",
+  "ref": "skye_ref",
+  "text": "Babes. Is that a battery? Who puts a battery in a bin?!",
+  "takes": 2
+ },
+ {
+  "id": "skye_b",
+  "group": "skye",
+  "who": "skye",
+  "ref": "skye_ref",
+  "prompt": "Hi guys, it's Skye! I'm an oat flat white, I'm basically compostable, and I honestly thought this was a spa.",
+  "text": "Babes. Is that a battery? Who puts a battery in a bin?!",
+  "takes": 2
+ },
+ {
+  "id": "tally_ref",
+  "group": "tally",
+  "who": "tally",
+  "style": "A sharp-tongued middle-aged woman from Manchester, dry, nosy and sarcastic, like a shop worker who has seen everything",
+  "text": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all written down.",
+  "takes": 4
+ },
+ {
+  "id": "tally_a",
+  "group": "tally",
+  "who": "tally",
+  "style": "dry, smug, enjoying it",
+  "ref": "tally_ref",
+  "text": "You were seventy nine pence, hun. Reduced.",
+  "takes": 2
+ },
+ {
+  "id": "tally_b",
+  "group": "tally",
+  "who": "tally",
+  "ref": "tally_ref",
+  "prompt": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all written down.",
+  "text": "You were seventy nine pence, hun. Reduced.",
+  "takes": 2
+ },
+ {
+  "id": "watts_ref",
+  "group": "watts",
+  "who": "watts",
+  "style": "A jittery nervous British man, high-strung, breathless, always one second from panic",
+  "text": "Hi. Sorry. I'm Watts. I'm a battery, and I'm really not supposed to be in here, so please, nobody squeeze me.",
+  "takes": 4
+ },
+ {
+  "id": "watts_a",
+  "group": "watts",
+  "who": "watts",
+  "style": "terrified, panicking, shouting",
+  "ref": "watts_ref",
+  "text": "It's reversing! It's reversing! Everybody stay calm! I'm not calm!",
+  "takes": 2
+ },
+ {
+  "id": "watts_b",
+  "group": "watts",
+  "who": "watts",
+  "ref": "watts_ref",
+  "prompt": "Hi. Sorry. I'm Watts. I'm a battery, and I'm really not supposed to be in here, so please, nobody squeeze me.",
+  "text": "It's reversing! It's reversing! Everybody stay calm! I'm not calm!",
+  "takes": 2
+ },
+ {
+  "id": "button_ref",
+  "group": "button",
+  "who": "button",
+  "style": "A very shy small child with a soft, sweet, innocent little voice, British, speaking quietly",
+  "text": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "takes": 4
+ },
+ {
+  "id": "button_a",
+  "group": "button",
+  "who": "button",
+  "style": "quiet, hopeful, innocent",
+  "ref": "button_ref",
+  "text": "Is the fox nice? Can I keep him?",
+  "takes": 2
+ },
+ {
+  "id": "button_b",
+  "group": "button",
+  "who": "button",
+  "ref": "button_ref",
+  "prompt": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "text": "Is the fox nice? Can I keep him?",
+  "takes": 2
+ },
+ {
+  "id": "pepper_ref",
+  "group": "pepper",
+  "who": "pepper",
+  "style": "A smooth, suave man with a low velvety voice, flirtatious and very pleased with himself, slow and charming",
+  "text": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "takes": 4
+ },
+ {
+  "id": "pepper_a",
+  "group": "pepper",
+  "who": "pepper",
+  "style": "low, flirty, smiling",
+  "ref": "pepper_ref",
+  "text": "They told me there was glass in here. They didn't say it was crystal.",
+  "takes": 2
+ },
+ {
+  "id": "pepper_b",
+  "group": "pepper",
+  "who": "pepper",
+  "ref": "pepper_ref",
+  "prompt": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "text": "They told me there was glass in here. They didn't say it was crystal.",
+  "takes": 2
+ },
+ {
+  "id": "lid_ref",
+  "group": "lid",
+  "who": "lid",
+  "style": "A deep, resonant male narrator with a dry British accent, slow, grand and slightly ominous, like the voice of a reality TV show",
+  "text": "Good evening. I am the Lid. I have held this bin for eleven years, and I have never seen a night quite like this one.",
+  "takes": 4
+ },
+ {
+  "id": "lid_a",
+  "group": "lid",
+  "who": "lid",
+  "style": "ominous, slow, dramatic",
+  "ref": "lid_ref",
+  "text": "Tomorrow night, the lorry comes. One of you leaves. And the people watching choose who.",
+  "takes": 2
+ },
+ {
+  "id": "lid_b",
+  "group": "lid",
+  "who": "lid",
+  "ref": "lid_ref",
+  "prompt": "Good evening. I am the Lid. I have held this bin for eleven years, and I have never seen a night quite like this one.",
+  "text": "Tomorrow night, the lorry comes. One of you leaves. And the people watching choose who.",
+  "takes": 2
+ },
+ {
+  "id": "krispin_a",
+  "group": "krispin",
+  "who": "krispin",
+  "style": "young London roadman, confused, whispering, scared",
+  "ref": "krispin",
+  "text": "Hello? Why is it so dark? And why does it smell like that?",
+  "takes": 3
+ },
+ {
+  "id": "krispin_b",
+  "group": "krispin",
+  "who": "krispin",
+  "style": "young London roadman, loud, outraged, fast",
+  "ref": "krispin",
+  "text": "Man was on the sofa two minutes ago! Salt and vinegar! Look at me!",
+  "takes": 3
+ },
+ {
+  "id": "krispin_c",
+  "group": "krispin",
+  "who": "krispin",
+  "ref": "krispin",
+  "prompt": "Aight, how come I'm in the bin though? Bro, that's crazy. Aight, but it though, I'm that guy, so I'ma just cut from here immediately, you know.",
+  "text": "Man was on the sofa two minutes ago! Salt and vinegar! Look at me!",
+  "takes": 2
+ },
+ {
+  "id": "nana_peel_a",
+  "group": "nana_peel",
+  "who": "nana_peel",
+  "style": "warm cheeky old London nan, chuckling",
+  "ref": "nana_peel",
+  "text": "That'd be me, darling. I'm not leaking, I'm ripening.",
+  "takes": 3
+ },
+ {
+  "id": "nana_peel_b",
+  "group": "nana_peel",
+  "who": "nana_peel",
+  "style": "gentle, kind old London nan, soft",
+  "ref": "nana_peel",
+  "text": "Come here, little one. You sit with your Nana. Mind the slippy bit.",
+  "takes": 3
+ },
+ {
+  "id": "nana_peel_c",
+  "group": "nana_peel",
+  "who": "nana_peel",
+  "ref": "nana_peel",
+  "prompt": "oh darling don't look at me like that oh I'm going a bit brown happens to the best of us love",
+  "text": "Come here, little one. You sit with your Nana. Mind the slippy bit.",
+  "takes": 2
+ }
+]
