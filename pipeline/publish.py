@@ -1,0 +1,119 @@
+"""Post a finished episode to YouTube and TikTok through Buffer's free API, or check on posts already sent.
+
+usage: python pipeline/publish.py post EPISODE.json VIDEO.mp4 OUT.json [--draft]
+       python pipeline/publish.py status OUT.json
+Needs BUFFER_API_KEY. Finds the YouTube and TikTok channels connected to that Buffer account by itself.
+Both posts carry the platforms' own "made with AI" label.
+"""
+import base64, json, os, sys, time, urllib.error, urllib.request
+
+API, UP = os.getenv("BUFFER_API", "https://api.buffer.com"), os.getenv("BUFFER_UPLOADS", "https://uploads.buffer.com/uploads")
+
+
+def http(url, data, headers, timeout=300):
+    req = urllib.request.Request(url, data, {"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "User-Agent": "shorts-bot", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Buffer answered {e.code}: {e.read()[:400]!r}") from None
+
+
+def gql(q, v=None):
+    r = http(API, json.dumps({"query": q, "variables": v or {}}).encode(), {"Content-Type": "application/json"}, 60)
+    if r.get("errors"):
+        raise RuntimeError("Buffer: " + "; ".join(e["message"] for e in r["errors"]))
+    return r["data"]
+
+
+def channels():
+    org = gql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
+    ch = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }", {"o": org})["channels"]
+    return org, {c["service"].lower(): c["id"] for c in ch if c["service"].lower() in ("youtube", "tiktok")}
+
+
+def upload(org, path):
+    b = lambda s: base64.b64encode(s.encode()).decode()
+    data = open(path, "rb").read()
+    if len(data) > 95_000_000:
+        sys.exit("video is over Buffer's 100 MB single-upload size")
+    a = http(UP, data, {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(data)),
+                        "Upload-Metadata": f"filename {b(os.path.basename(path))},organizationId {b(org)}"})
+    for _ in range(40):
+        if a.get("status") == "ready":
+            return a["id"]
+        if a.get("status") == "failed":
+            sys.exit("Buffer could not read the video")
+        time.sleep(float(os.getenv("POLL_S", "6")))
+        a = gql("query($o: OrganizationId!, $i: [AssetId!]) { assets(input: {organizationId: $o, ids: $i}) { edges { node { id status } } } }",
+                {"o": org, "i": [a["id"]]})["assets"]["edges"][0]["node"]
+    sys.exit("Buffer never finished processing the video")
+
+
+def words_for(ep):
+    d, t = ep["day"], ep["title"]
+    vote = ep.get("kind") == "vote"
+    names = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally", "watts": "Watts",
+             "button": "Button", "pepper": "Pepper"}
+    who = ", ".join(names[w] for w in ep.get("in", []))
+    yt = f"Day {d} in the bin. {t}.\n\n"
+    if vote:
+        keep = d == 19
+        yt += (f"VOTE: comment ONE name to {'KEEP them in' if keep else 'send them to the lorry'}. {who}.\nOne vote per person, first name counts. "
+               "Voting closes 7pm UK time tomorrow. Real votes, really counted.\n\n")
+    yt += "Bin Night: a reality show where the housemates are rubbish. New episode every day.\nMade with AI.\n\n#shorts #binnight #comedy"
+    tk = f"Day {d}: {t.lower() if t[:1] != 'I' else t} 🗑️ " + ("Vote on YouTube, link in bio. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
+    return f"{t} | Bin Night Day {d}"[:100], yt, tk
+
+
+POST = """mutation($input: CreatePostInput!) { createPost(input: $input) {
+  ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"""
+
+
+def post(ep, video, out, draft):
+    title, yt, tk = words_for(ep)
+    org, ch = channels()
+    done = json.load(open(out)) if os.path.exists(out) else {}
+    if not ch:
+        sys.exit("no YouTube or TikTok channel is connected to this Buffer account")
+    todo = {k: v for k, v in ch.items() if k not in done}
+    if todo:
+        asset = upload(org, video)
+    for svc, cid in todo.items():
+        meta = ({"youtube": {"title": title, "categoryId": "23", "privacy": "public", "type": "short", "madeForKids": False, "isAiGenerated": True}}
+                if svc == "youtube" else {"tiktok": {"isAiGenerated": True}})
+        inp = {"channelId": cid, "text": yt if svc == "youtube" else tk, "schedulingType": "automatic", "mode": "shareNow",
+               "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": 1500}}}], "metadata": meta, "aiAssisted": True}
+        if draft:
+            inp["saveToDraft"] = True
+        r = gql(POST, {"input": inp})["createPost"]
+        if "post" not in r:
+            print(f"::warning::{svc}: {r.get('message')}")
+            continue
+        done[svc] = {"id": r["post"]["id"]}
+        json.dump(done, open(out, "w"), indent=1)              # written after each one, so a retry never double-posts
+        print("posted to", svc)
+    if not draft:
+        status(out, wait=True)
+    if set(ch) - set(done):
+        sys.exit("not every channel took the post")
+
+
+def status(out, wait=False):
+    done = json.load(open(out))
+    for svc, p in done.items():
+        for _ in range(30 if wait else 1):
+            r = gql("query($i: PostId!) { post(input: {id: $i}) { status externalLink error { message } } }", {"i": p["id"]})["post"]
+            p.update(status=r["status"], link=r.get("externalLink"), error=(r.get("error") or {}).get("message"))
+            if r["status"] in ("sent", "error"):
+                break
+            time.sleep(float(os.getenv("POLL_S", "10")))
+        print(svc, p["status"], p.get("link") or p.get("error") or "")
+    json.dump(done, open(out, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "status":
+        status(sys.argv[2])
+    else:
+        post(json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4], "--draft" in sys.argv)

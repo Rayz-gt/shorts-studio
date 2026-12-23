@@ -4,9 +4,12 @@ name: Episode voices (Dia on CPU)
 # Push runs/voices.json: {"episode": "season/ep001.json", "args": "--alts"}
 # Reference clips and results are encrypted with VOICE_KEY and land on the renders branch under voices/<episode>/.
 on:
-  workflow_dispatch:
   push:
     paths: ["runs/voices.json"]
+  workflow_call:
+    inputs:
+      episode: {type: string, required: true}      # season/ep001.json, or show/epNNN.json on the renders branch
+      args: {type: string, default: ""}
 
 permissions:
   contents: write
@@ -30,8 +33,11 @@ jobs:
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
       - id: jobs
         run: |
-          ep=$(python -c "import json;print(json.load(open('runs/voices.json'))['episode'])")
-          args=$(python -c "import json;print(json.load(open('runs/voices.json')).get('args',''))")
+          ep="${{ inputs.episode }}"; args="${{ inputs.args }}"
+          if [ -z "$ep" ]; then
+            ep=$(python -c "import json;print(json.load(open('runs/voices.json'))['episode'])")
+            args=$(python -c "import json;print(json.load(open('runs/voices.json')).get('args',''))"); fi
+          case "$ep" in show/*) git fetch -q origin renders; mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
           python pipeline/voice_jobs.py "$ep" jobs.json $args
           n=$(python -c "import json;print(min(12,len(json.load(open('jobs.json')))))")
           echo "ep=$(basename $ep .json)" >> $GITHUB_OUTPUT

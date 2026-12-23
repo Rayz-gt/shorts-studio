@@ -48,13 +48,11 @@ class Zip:
         sys.exit("could not open any VCTK source")
 
     def read(self, name):
-        for t in range(12):
+        for t in range(40):                                # the file list is already here, so just ask again: no reconnect
             try:
                 return self.z.read(name)
             except Exception as e:
-                print("  retry", name.split("/")[-1], type(e).__name__, flush=True)
-                time.sleep(min(15, .5 + t))
-                self.connect()
+                time.sleep(min(5, .3 + .2 * t))
         sys.exit(f"could not read {name}")
 
 
