@@ -6,9 +6,10 @@ Reads single files out of the remote zip with range requests. Writes OUTDIR/<spe
 import json, os, re, subprocess, sys, tempfile, time
 from remotezip import RemoteZip
 
-URLS = os.environ["VCTK_URLS"].split() if "VCTK_URLS" in os.environ else ["https://datashare.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
-        "https://datashare.is.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
-        "https://huggingface.co/datasets/arampacha/vctk_22kHz/resolve/main/raw_data.zip"]
+URLS = os.environ["VCTK_URLS"].split() if "VCTK_URLS" in os.environ else ["https://huggingface.co/datasets/confit/vctk-full/resolve/main/vctk.zip",
+        "https://huggingface.co/datasets/arampacha/vctk_22kHz/resolve/main/raw_data.zip",
+        "https://datashare.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",
+        "https://datashare.is.ed.ac.uk/bitstream/handle/10283/3443/VCTK-Corpus-0.92.zip",]
 WANT_S = 9.0
 
 
@@ -61,6 +62,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     z = Zip()
     names = z.names
+    print("for example:", [n for n in names if n.endswith((".flac", ".wav"))][:2], [n for n in names if n.endswith(".txt")][:2], flush=True)
     for n in names:
         if n.endswith("speaker-info.txt"):
             info = z.read(n).decode(errors="replace")
@@ -71,7 +73,7 @@ def main():
     for s in spk_list(spec):
         audio = {}
         for n in names:
-            m = re.search(rf"/{s}_(\d+)(_mic1)?\.(flac|wav)$", n)
+            m = re.search(rf"/{s}_(\d+)(?:_mic1)?\.(flac|wav)$", n)
             if m:
                 audio[int(m[1])] = n
         texts = {int(re.search(r"_(\d+)\.txt$", n)[1]): n for n in names if re.search(rf"/{s}_\d+\.txt$", n)}
@@ -92,6 +94,9 @@ def main():
             clips.append(w); words.append(t); total += d
             if total >= WANT_S - 1.5:
                 break
+        if not clips:
+            print("nothing found for", s, flush=True)
+            continue
         lst = os.path.join(tmp, s + ".lst")
         open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af",
