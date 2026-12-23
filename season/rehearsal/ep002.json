@@ -1,0 +1,326 @@
+{
+ "id": "ep002",
+ "day": 2,
+ "kind": "vote",
+ "title": "Someone has to go",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.23,
+     0.66,
+     0.34
+    ],
+    [
+     "krispin",
+     0.69,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "On my life, whoever's touching my ring pull, I will end you!",
+     "id": "l01",
+     "style": "urgent"
+    },
+    {
+     "who": "krispin",
+     "text": "Bruv, that's your own head. You're touching your own head.",
+     "id": "l02",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.282,
+     0.67,
+     0.37
+    ],
+    [
+     "margo",
+     0.723,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Okay so I'm basically compostable. Spiritually. It's giving earth goddess.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "You are a paper cup with lipstick on it, dear.",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.3,
+     0.7,
+     0.48
+    ],
+    [
+     "margo",
+     0.76,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "You have left a stain on the good carpet.",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "It's not a stain, dear. It's a part of me.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "That is considerably worse.",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Come here, little one. You sit with your Nana. Mind the slippy bit.",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "button",
+     "text": "You smell like a fruit salad. I like it.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "That's called going off, darling. (laughs)",
+     "id": "l10",
+     "style": "chuckling, relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.273,
+     0.66,
+     0.34
+    ],
+    [
+     "skye",
+     0.712,
+     0.67,
+     0.37
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Dent, do you ever cry?",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "Cans don't cry. We sweat. From the outside. When we're cold.",
+     "id": "l12",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "skye",
+     "text": "That's called condensation, babes.",
+     "id": "l13",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "It's called being brave.",
+     "id": "l14",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "crash",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35
+    ],
+    [
+     "krispin",
+     0.693,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Salt and vinegar, multipack of six. He's not even a real single, hun.",
+     "id": "l15",
+     "style": "tense"
+    },
+    {
+     "who": "krispin",
+     "text": "(gasps) You take that back! Man was sold separately!",
+     "id": "l16",
+     "style": "gasping, shocked, shouting, panicked"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.258,
+     0.635,
+     0.35
+    ],
+    [
+     "button",
+     0.707,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Do you have his name on you?",
+     "id": "l17",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "tally",
+     "text": "It might be on here somewhere, love.",
+     "id": "l18",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "button",
+     "text": "Can you read it to me? I just want to hear it.",
+     "id": "l19",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "tally",
+     "text": "Maybe tomorrow, sweetheart.",
+     "id": "l20",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "Everyone keeps moving their bed away from mine. I've only sparked twice. Twice!",
+     "id": "l21",
+     "style": "animated, confiding",
+     "fx": "sparks"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Tomorrow night, the lorry comes. One of them leaves. You decide. Comment one name.",
+     "id": "l22",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [
+  "05afdaf0",
+  "d5d194ca",
+  "d049eb3e"
+ ],
+ "hook": "TOMORROW ONE OF THEM GETS CRUSHED",
+ "end_card": [
+  "WHO GOES FIRST?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

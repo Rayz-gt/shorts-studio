@@ -1,0 +1,253 @@
+{
+ "id": "ep018",
+ "day": 18,
+ "kind": "bin",
+ "title": "Hands off the bear",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.307,
+     0.645,
+     0.5
+    ],
+    [
+     "tally",
+     0.768,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "It's early! Why is it early?! It's not meant to be here yet!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "If I go, somebody hold the little one's paw.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Good evening from the paper mill. They tore off my lid. I've never felt so light. The rest of me is, regrettably, elsewhere.",
+     "as": "POSTCARD FROM PEPPER",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "If it's me, tell the multipack I loved them. Most of them. Three of them.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "When the light comes through me in the morning, it makes a little red patch on the wall. The others used to sit in it. I never mentioned that I knew.",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I've done the sums. Everyone who came through that lid. All together. It comes to more than he paid.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "nana_peel",
+     0.2,
+     0.7,
+     0.355
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "margo",
+     0.8,
+     0.66,
+     0.266
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Not enough of you voted. So the bin decided. The lorry takes Nana Peel.",
+     "id": "l07",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Don't cry, darlings. I was only ever here for a good time.",
+     "id": "l08",
+     "style": "quiet, honest, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "She was in the wrong bin. In a food caddy, she would have helped grow something.",
+     "id": "l09",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Nana Peel"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "One item removed. And it doesn't feel like a saving.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Three left. One lorry. And a light has just come on in the hall.",
+     "id": "l11",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "334c0126",
+  "39cba509",
+  "3faad1b9"
+ ],
+ "hook": "THE LORRY CAME EARLY",
+ "end_card": [
+  "WHO SHOULD WIN?",
+  "COMMENT BELOW"
+ ]
+}

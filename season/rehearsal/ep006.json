@@ -1,0 +1,308 @@
+{
+ "id": "ep006",
+ "day": 6,
+ "kind": "bin",
+ "title": "Two empty beds",
+ "shots": [
+  {
+   "room": "bedroom",
+   "cam": "shake",
+   "cast": [
+    [
+     "dent",
+     0.28,
+     0.66,
+     0.34
+    ],
+    [
+     "tally",
+     0.715,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Who's packed my bag?! I haven't got a bag! Who's packed me a bag?!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "I'm at four percent. I've been at four percent since two thousand and twenty one.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.303,
+     0.645,
+     0.5
+    ],
+    [
+     "margo",
+     0.767,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "Must you rustle while I am speaking?",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Must you speak while I'm rustling?",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "I beg your pardon?",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Granted, your majesty.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "I'll go if nobody else wants to. I don't mind.",
+     "id": "l07",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Someone tell Nana I've been drinking water. I haven't. I'm a cup with a hole in. But she'd like to hear it.",
+     "as": "POSTCARD FROM SKYE",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.257,
+     0.66,
+     0.34
+    ],
+    [
+     "button",
+     0.703,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Mister Dent, can you check under my bed?",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "For what?",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "button",
+     "text": "Monsters.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "Clear. If one turns up, you tell him Dent's in the next bed.",
+     "id": "l12",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.2,
+     0.67,
+     0.311
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.7,
+     0.355
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The votes are in. The lorry takes Watts.",
+     "card": [
+      "WATTS",
+      "55% of your votes"
+     ],
+     "id": "l13",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "Tell them to take me to the shop. The little box by the tills. Please. Before the lorry.",
+     "id": "l14",
+     "style": "quiet, honest, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Batteries in bins cause more than a thousand fires a year in Britain. Somebody listened. He is going in the little box by the tills.",
+     "id": "l15",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Watts"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "That's another one gone. And I never got to tell them they were lovely.",
+     "id": "l16",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "I have held this house for eleven years. I remember every bag. And I remember the boy.",
+     "id": "l17",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "button"
+ ],
+ "uses": [
+  "d4968eec",
+  "999eb7e6",
+  "2489a50b"
+ ],
+ "hook": "SOMEBODY'S BAG IS PACKED",
+ "end_card": [
+  "WHO DO YOU MISS?",
+  "COMMENT BELOW"
+ ]
+}

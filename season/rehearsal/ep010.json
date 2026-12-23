@@ -1,0 +1,321 @@
+{
+ "id": "ep010",
+ "day": 10,
+ "kind": "story",
+ "title": "The bombshell",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)",
+     "id": "l01",
+     "style": "chuckling, tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Who is this? Who is this big square man?",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "pepper",
+     "text": "Pepper. Twelve inch. Stone baked. And who's this little snack?",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.23,
+     0.66,
+     0.34
+    ],
+    [
+     "pepper",
+     0.69,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "I don't trust him. Nobody's that smooth. He's literally corrugated.",
+     "id": "l04",
+     "style": "tense"
+    },
+    {
+     "who": "pepper",
+     "text": "You've gone very red, my friend.",
+     "id": "l05",
+     "style": "tense"
+    },
+    {
+     "who": "dent",
+     "text": "I'm always red! It's my brand!",
+     "id": "l06",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.233,
+     0.66,
+     0.36
+    ],
+    [
+     "pepper",
+     0.697,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "They told me there was glass in here. They didn't say it was crystal.",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "Oh. Well. It's only a jam jar. But go on.",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Is Nana still there? Can you say goodnight to her from me? I didn't get to say it.",
+     "as": "POSTCARD FROM BUTTON",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "nana_peel",
+     0.26,
+     0.7,
+     0.48
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "What's that stain, love?",
+     "id": "l10",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "pepper",
+     "text": "What stain? There's no stain. Don't look at that side.",
+     "id": "l11",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35
+    ],
+    [
+     "pepper",
+     0.693,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Twenty two pounds, for a pizza. With no drink.",
+     "id": "l12",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "pepper",
+     "text": "Some things are worth it, darling.",
+     "id": "l13",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "You had pineapple on you. Nobody's paying for that.",
+     "id": "l14",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.26,
+     0.7,
+     0.48
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "And who is this vision in brown?",
+     "id": "l15",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "Oh, give over. I'm old enough to be your compost.",
+     "id": "l16",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.233,
+     0.66,
+     0.36
+    ],
+    [
+     "pepper",
+     0.697,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "I couldn't help noticing you've got no lid. Neither have I, once I'm open.",
+     "id": "l17",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "Good heavens. Somebody fan me.",
+     "id": "l18",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Nobody ordered him. Which means somebody in that house is still awake.",
+     "id": "l19",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "0ef92832",
+  "1f34b934",
+  "79630591",
+  "f72d07a4",
+  "4cee535e"
+ ],
+ "hook": "A STRANGER JUST WALKED IN",
+ "end_card": [
+  "TRUST HIM?",
+  "COMMENT BELOW"
+ ]
+}

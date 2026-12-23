@@ -10,6 +10,7 @@ on:
     inputs:
       episode: {type: string, required: true}
       publish: {type: boolean, default: false}
+      keep: {type: string, default: ""}          # folder on the renders branch for the review copy
 
     outputs:
       ok: {value: "${{ jobs.render.outputs.ok }}"}
@@ -44,7 +45,7 @@ jobs:
         run: |
           set -o pipefail
           ep="${{ inputs.episode }}"; [ -n "$ep" ] || ep=$(python -c "import json;print(json.load(open('runs/render.json'))['episode'])")
-          git fetch -q origin renders
+          git fetch -q --depth=1 origin renders
           case "$ep" in show/*) mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
           name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
@@ -59,21 +60,25 @@ jobs:
           python pipeline/episode.py "$ep" lines "$name.mp4"
           python pipeline/check_mix.py "$ep" "$name.mp4"
           ls -la "$name.mp4"
-      - name: Keep a copy of the video and timings (encrypted)
+      - name: Keep a small review copy and stills (encrypted)
+        continue-on-error: true      # never the reason an episode does not go out
         run: |
-          tar czf r.tgz "$NAME.mp4" lines && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
+          n=$(python -c "import sys,subprocess,re;o=subprocess.run(['ffmpeg','-i','$NAME.mp4'],stderr=-1,text=True).stderr;h,m,s=re.search(r'Duration: (\d+):(\d+):([\d.]+)',o).groups();print(int(m)*60+float(s))")
+          ffmpeg -loglevel error -y -i "$NAME.mp4" -vf "scale=720:-2:flags=lanczos,hqdn3d=2" -c:v libx264 -crf 26 -preset fast -c:a copy -movflags +faststart review.mp4
+          ffmpeg -loglevel error -y -i "$NAME.mp4" -vf "fps=20/$n,scale=270:-1,tile=10x2" -frames:v 1 -q:v 4 sheet.jpg
+          tar czf r.tgz review.mp4 sheet.jpg lines && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          for t in 1 2 3; do
-            rm -rf /tmp/rw; git worktree prune; git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
-            mkdir -p /tmp/rw/episodes && cp r.enc "/tmp/rw/episodes/$NAME.enc"
-            (cd /tmp/rw && git add episodes && git commit -qm "episode $NAME" && git push -q origin HEAD:renders) && break; sleep 5; done
+          for t in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p "/tmp/rw/${{ inputs.keep || 'episodes' }}" && cp r.enc "/tmp/rw/${{ inputs.keep || 'episodes' }}/$NAME.enc"
+            (cd /tmp/rw && git add . && git commit -qm "episode $NAME" && git push -q origin HEAD:renders) && break; sleep $((RANDOM % 20 + 3)); done
       - name: Publish
         if: ${{ inputs.publish }}
         run: |
-          git fetch -q origin renders; git show "FETCH_HEAD:show/$NAME.posted.json" > posted.json 2>/dev/null || rm -f posted.json
+          git fetch -q --depth=1 origin renders; git show "FETCH_HEAD:show/$NAME.posted.json" > posted.json 2>/dev/null || rm -f posted.json
           python pipeline/publish.py post "$EP" "$NAME.mp4" posted.json || st=$?
           for t in 1 2 3; do
-            rm -rf /tmp/rw; git worktree prune; git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
             if [ -f posted.json ]; then cp posted.json "/tmp/rw/show/$NAME.posted.json"; fi
             if [ -z "$st" ]; then python pipeline/tick.py sent /tmp/rw/show/state.json "$EP" posted.json; fi
             (cd /tmp/rw && git add show && git commit -qm "posted $NAME" && git push -q origin HEAD:renders) && break; sleep 5; done

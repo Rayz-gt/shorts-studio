@@ -1,0 +1,227 @@
+{
+ "id": "ep013",
+ "day": 13,
+ "kind": "story",
+ "title": "Where the lorry goes",
+ "shots": [
+  {
+   "room": "diary",
+   "cam": "crash",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I've worked it out. I know where the lorry goes. And you're not going to like it.",
+     "id": "l01",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.278,
+     0.635,
+     0.35
+    ],
+    [
+     "margo",
+     0.717,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "It goes to a big shed. They sort you. Glass goes and gets melted, and made into new glass.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "New? With a lid?",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Oi oi! It's Dent! I'm in a cube! I'm in a cube with four hundred lads! It's the best night of my life!",
+     "as": "POSTCARD FROM DENT",
+     "id": "l04",
+     "style": "loud, outraged"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "And what about the crisp packets?",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "Come here, darling.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "They only ever open me on the good nights. Birthdays. Break ups. I've never seen a Tuesday.",
+     "id": "l07",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "You lot get to come back as something. I just get picked out, and thrown away again. That's twice, bruv.",
+     "id": "l08",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I have drawn up a list of house rules. Rule one. No leaking. Rule two. Whoever is leaking knows who they are.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "I had a sticker once. Little blue one. I was somebody, darling. I was from Costa Rica.",
+     "id": "l10",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "So now they know. For some of them, the lorry is the way out. For others, it is only the end. Vote carefully.",
+     "id": "l11",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "022ca364",
+  "pepper1",
+  "cdff3a4b",
+  "nana_peel0"
+ ],
+ "hook": "HE KNOWS WHERE THE LORRY GOES",
+ "end_card": [
+  "WOULD YOU TELL THEM?",
+  "COMMENT BELOW"
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "id": "ep004",
+ "day": 4,
+ "kind": "story",
+ "title": "There's a fox outside",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Nobody move. There is a fox outside. I repeat. There is a fox.",
+     "id": "l01",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I am seasoned! I am literally seasoned! He's gonna go for me first!",
+     "id": "l02",
+     "style": "shouting, panicked"
+    },
+    {
+     "who": "dent",
+     "text": "Let him in! On my life, let him in, I'll spin him!",
+     "id": "l03",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "krispin",
+     0.283,
+     0.645,
+     0.5
+    ],
+    [
+     "watts",
+     0.757,
+     0.67,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "What happens if I poke that triangle?",
+     "id": "l04",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "watts",
+     "text": "The whole house goes up.",
+     "id": "l05",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "krispin",
+     "text": "What if I poke it a little bit?",
+     "id": "l06",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "watts",
+     "text": "A little bit of the whole house goes up!",
+     "id": "l07",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Is the fox nice?",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "He's hungry, darling. That's not the same as bad.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Hey guys! So I'm in a pile! Everyone here is a cup! Nobody here is special, and it's honestly so freeing!",
+     "as": "POSTCARD FROM SKYE",
+     "id": "l10",
+     "style": "loud, outraged"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.283,
+     0.66,
+     0.36
+    ],
+    [
+     "tally",
+     0.722,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I had a lid once. Gold. It popped when you pressed it. I don't talk about it.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "You've talked about it four times today. I've itemised it.",
+     "id": "l12",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.277,
+     0.66,
+     0.34
+    ],
+    [
+     "margo",
+     0.713,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Arm wrestle. You and me. Right now.",
+     "id": "l13",
+     "style": "tense"
+    },
+    {
+     "who": "margo",
+     "text": "Neither of us has arms.",
+     "id": "l14",
+     "style": "tense"
+    },
+    {
+     "who": "dent",
+     "text": "Sounds like something a loser would say!",
+     "id": "l15",
+     "style": "urgent"
+    },
+    {
+     "who": "margo",
+     "text": "How very dare you. Table. Now.",
+     "id": "l16",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "creep",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Nana, why have you got more spots today?",
+     "id": "l17",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "That's just the sugar coming out, sweetheart. I'm getting sweeter.",
+     "id": "l18",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "button",
+     "text": "I think you were already sweet.",
+     "id": "l19",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Somebody lifted me. From the outside. I have not told them.",
+     "id": "l20",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [
+  "40a7ac2c",
+  "ab3f4de0",
+  "f89d5e3d",
+  "40e47d52"
+ ],
+ "hook": "SOMETHING IS TRYING TO GET IN",
+ "end_card": [
+  "WHO LIFTED THE LID?",
+  "COMMENT BELOW"
+ ]
+}

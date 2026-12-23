@@ -1,0 +1,301 @@
+{
+ "id": "ep008",
+ "day": 8,
+ "kind": "vote",
+ "title": "Some of you come back",
+ "shots": [
+  {
+   "room": "garden",
+   "cam": "crash",
+   "cast": [
+    [
+     "krispin",
+     0.303,
+     0.645,
+     0.5
+    ],
+    [
+     "margo",
+     0.767,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I've got a question for the ceiling! Oi, Ceiling! What happens to us on the lorry?",
+     "id": "l01",
+     "style": "shouting, panicked"
+    },
+    {
+     "who": "margo",
+     "text": "One does not shout at the ceiling, Krispin.",
+     "id": "l02",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "krispin",
+     0.307,
+     0.645,
+     0.5
+    ],
+    [
+     "tally",
+     0.768,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "How much was I, then? Go on. Real price.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "Do you want the number, or do you want to be happy?",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "I want to be happy.",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "They told me what's in me can be used again. I thought they'd say the scared bit was permanent. They said it isn't.",
+     "as": "POSTCARD FROM WATTS",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.283,
+     0.645,
+     0.5
+    ],
+    [
+     "button",
+     0.757,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Are you scared, mister?",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Me? Never! Man's not scared of nothing!",
+     "id": "l08",
+     "style": "loud, outraged"
+    },
+    {
+     "who": "button",
+     "text": "You can hold my paw if you want.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Yeah, go on then.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Come here and give your Nana a cuddle.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Allow it, you're moist!",
+     "id": "l12",
+     "style": "lively, animated"
+    },
+    {
+     "who": "nana_peel",
+     "text": "I'm ripe, darling. There's a difference. Moist is Tuesday.",
+     "id": "l13",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Some of you come back.",
+     "id": "l14",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "What does he mean, some?",
+     "id": "l15",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.28,
+     0.66,
+     0.34
+    ],
+    [
+     "tally",
+     0.715,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Come back as what? On my life, come back as what?!",
+     "id": "l16",
+     "style": "loud, outraged"
+    },
+    {
+     "who": "tally",
+     "text": "It's not on the receipt, hun. I've checked both sides.",
+     "id": "l17",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "If some of us come back, then some of us don't. And I've read my own packet.",
+     "id": "l18",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Now you know something they don't. Vote kindly. Or don't. Comment one name.",
+     "id": "l19",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "button"
+ ],
+ "uses": [
+  "8b3287ad",
+  "8413c2ba",
+  "97faf5dd",
+  "8920d57f"
+ ],
+ "hook": "HE JUST ASKED WHERE THEY GO",
+ "end_card": [
+  "WHO GOES NEXT?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

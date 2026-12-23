@@ -1,0 +1,241 @@
+{
+ "id": "ep011",
+ "day": 11,
+ "kind": "vote",
+ "title": "Everybody fancies the box",
+ "shots": [
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "pepper",
+     0.27,
+     0.675,
+     0.5
+    ],
+    [
+     "krispin",
+     0.73,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "He's in the hot tub! He's cardboard! He's in the hot tub!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    },
+    {
+     "who": "pepper",
+     "text": "I'm fine. It's fine. I've gone a bit soft, but I'm fine.",
+     "id": "l02",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.23,
+     0.66,
+     0.34
+    ],
+    [
+     "pepper",
+     0.69,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Everyone's laughing at his jokes. I've got jokes! Knock knock! It's me, I've been kicked!",
+     "id": "l03",
+     "style": "loud, outraged"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "I hear you're salt and vinegar. I do love something with a bit of bite.",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Is he flirting with me? Someone tell me if he's flirting!",
+     "id": "l05",
+     "style": "lively, animated"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.26,
+     0.7,
+     0.48
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "I've dated a box before. They always fold.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "It's dark, and it's big, and I'm being ever so brave. If he comes, tell him I went this way.",
+     "as": "POSTCARD FROM BUTTON",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "I turn my good side to everyone. You know what's on the other side? Last Friday. The best night of my life.",
+     "id": "l08",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "People say I'm nosy. I'm not nosy. I'm itemised. Everything they ever did is just written down the front of me.",
+     "id": "l09",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "She peeled half my label off with her thumb nail while she was on the phone. She was not even angry. She was just bored.",
+     "id": "l10",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "One of them is getting very warm. Tomorrow the lorry comes. Comment one name.",
+     "id": "l11",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "325b2fa1",
+  "608a3f8c",
+  "c38021de",
+  "75d550e2"
+ ],
+ "hook": "THE NEW ONE IS CAUSING TROUBLE",
+ "end_card": [
+  "WHO GOES NEXT?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

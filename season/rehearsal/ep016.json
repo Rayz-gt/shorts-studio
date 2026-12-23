@@ -1,0 +1,229 @@
+{
+ "id": "ep016",
+ "day": 16,
+ "kind": "story",
+ "title": "Why they were all thrown away",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Hold on. He's off to uni. That's why we're all in here. We're his bedroom floor!",
+     "id": "l01",
+     "style": "lively, animated"
+    },
+    {
+     "who": "nana_peel",
+     "text": "I was under that bed since Tuesday.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Three years he had me behind that radiator. Man saw everything.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "They think I am the one who keeps them in. I was only ever the one who keeps the rain off.",
+     "id": "l04",
+     "style": "slow, ominous"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "That boy cried when he dropped his ice cream. He didn't throw that bear away. I'd put my skin on it.",
+     "id": "l05",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Is anybody sitting in my seat? No? Good. Leave it empty. Let them wonder.",
+     "as": "POSTCARD FROM PEPPER",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I've stopped writing things down. First time in my life. I thought, no. I'll just remember this one.",
+     "id": "l07",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I should like it noted that I was wrong about them. All of them. Kindly do not make me say it twice.",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Nobody has ever kept me for the right reason. They keep me in case something breaks. Well, hun. Something broke.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I spent my whole life being afraid of the word empty. And then I met people who had nothing in them at all, and they were marvellous.",
+     "id": "l10",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "He leaves at nine in the morning. The lorry comes first.",
+     "id": "l11",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "775a170c",
+  "bd5bc26b",
+  "407f27f4",
+  "b3aef0b4",
+  "e1d1fe7b",
+  "37aac9a3"
+ ],
+ "hook": "THE BEAR JUST FOUND THE TRUTH",
+ "end_card": [
+  "WILL HE COME BACK?",
+  "COMMENT BELOW"
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "id": "ep003",
+ "day": 3,
+ "kind": "bin",
+ "title": "The first Bin Night",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.283,
+     0.645,
+     0.5
+    ],
+    [
+     "watts",
+     0.757,
+     0.67,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Do you hear that? What is that beeping?! Why is it getting closer?!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    },
+    {
+     "who": "watts",
+     "text": "It's reversing! It's reversing! (screams)",
+     "id": "l02",
+     "style": "screaming, shouting, panicked",
+     "fx": "sparks"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "If I'm going out, I'm going out with good lighting. Is this my angle?",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "margo",
+     0.283,
+     0.66,
+     0.36
+    ],
+    [
+     "tally",
+     0.722,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Four pounds eighty. For jam. I nearly dropped myself.",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "It was artisan.",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "It was from the garage, Margo. It was from the garage.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I'm too young! I'm still in date! Look, it says March!",
+     "id": "l07",
+     "style": "animated, confiding"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "watts",
+     0.27,
+     0.67,
+     0.42
+    ],
+    [
+     "button",
+     0.73,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "If you're always scared, does that mean you're always brave?",
+     "id": "l08",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "watts",
+     "text": "I don't think that's how it works.",
+     "id": "l09",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "button",
+     "text": "Nana says it is.",
+     "id": "l10",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "watts",
+     "text": "Can I sit with you for a bit?",
+     "id": "l11",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "skye",
+     0.2,
+     0.67,
+     0.274
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.7,
+     0.355
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "You could not agree. So I flipped a bottle cap. The lorry takes Skye.",
+     "id": "l12",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "Okay, truth. I'm plastic on the inside. But the lipstick was real.",
+     "id": "l13",
+     "style": "quiet, honest, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Most paper cups have a plastic lining, so they cannot go in with ordinary paper. The coffee shop could have taken her back.",
+     "id": "l14",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Skye"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "On my life, that was a proper one. That was a proper housemate.",
+     "id": "l15",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The bin is lighter now. But there is something none of them have asked yet. Why were they all thrown out on the same night?",
+     "id": "l16",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [
+  "35c58954",
+  "03630132"
+ ],
+ "hook": "THE BIN LORRY IS HERE. YOU VOTED.",
+ "end_card": [
+  "WAS THAT FAIR?",
+  "COMMENT BELOW"
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "id": "ep014",
+ "day": 14,
+ "kind": "vote",
+ "title": "Pick me",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I should like to be voted out, please. I have manners, and I have a future.",
+     "id": "l01",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "pepper",
+     0.73,
+     0.675,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Do not vote for me. I will do anything. I will sing.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "pepper",
+     "text": "Please don't let him sing.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "I made somebody slip once. Full legs in the air. I'm not proud of it. I am, though. It was marvellous.",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "I told the cube about you lot. Nobody believed me about the bear. So win it, little man. Win it for the cube.",
+     "as": "POSTCARD FROM DENT",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I notice things because nobody ever looks at me. They go, do you want the receipt? And they go, nah.",
+     "id": "l06",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "The trick to being charming is simple. You act like you're still warm. I haven't been warm since Friday.",
+     "id": "l07",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "One was on a high shelf, you know. With a view of the cheese. And now one is standing in something damp, discussing feelings.",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I used to go off, yeah? Pop! Everyone turned round. Now I walk in a room and I just sort of rustle.",
+     "id": "l09",
+     "style": "lively, animated"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "They have never needed you to be kind before. Comment one name.",
+     "id": "l10",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "f2b98947",
+  "08c9b45a",
+  "tally2",
+  "b4e5f1f2",
+  "e5561751",
+  "8617ef2e"
+ ],
+ "hook": "THEY'RE BEGGING TO BE VOTED OUT",
+ "end_card": [
+  "WHO DO YOU SAVE?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

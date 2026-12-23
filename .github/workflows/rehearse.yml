@@ -1,0 +1,23 @@
+name: Rehearse the season
+# Push runs/rehearse.json after writing season/rehearsal/ with pipeline/rehearse.py: renders those days for review. Never posts.
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]
+    paths: ["runs/rehearse.json"]
+permissions: {contents: write}
+jobs:
+  days:
+    runs-on: ubuntu-latest
+    outputs: {days: "${{ steps.d.outputs.days }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: echo "days=$(python3 -c "import json;print(json.dumps(['%03d' % d for d in json.load(open('runs/rehearse.json'))['days']]))")" >> $GITHUB_OUTPUT
+  render:
+    needs: days
+    strategy:
+      fail-fast: false
+      matrix: {day: "${{ fromJSON(needs.days.outputs.days) }}"}
+    uses: ./.github/workflows/render.yml
+    with: {episode: "season/rehearsal/ep${{ matrix.day }}.json", keep: rehearsal}
+    secrets: inherit

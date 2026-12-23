@@ -33,7 +33,7 @@ jobs:
         run: |
           set -o pipefail
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+          git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             day=$(python3 -c "import json;print(int(json.load(open('runs/daily.json'))['day']))")
             python3 pipeline/tick.py ahead /tmp/rw/show/state.json /tmp/rw/show "$day" | tee -a $GITHUB_OUTPUT

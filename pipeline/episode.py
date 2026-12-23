@@ -477,7 +477,7 @@ def render_shot(args):
     enc = None
     if stills is None:
         enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                                "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-maxrate", "9M", "-bufsize", "14M", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", out],
+                                "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-maxrate", "7M", "-bufsize", "10M", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", out],
                                stdin=subprocess.PIPE)
 
     def emit(img, i):
