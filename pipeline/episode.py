@@ -260,7 +260,9 @@ class Finish:
         a = cv2.transform(a, self.mat)
         a = cv2.addWeighted(a, 1, self.noise[i % 6], 1, -128)
         a = cv2.multiply(a, self.v, scale=1 / 255)
-        over(a, self.layer(cam), 0, 0)
+        ch = self.layer(cam)
+        over(a, ch[:270], 0, 0)                                  # the chrome only lives in the top and bottom strips
+        over(a, ch[H - 140:], 0, H - 140)
         if (i // 15) % 2 == 0:
             cv2.circle(a, (80, 112), 20, (42, 42, 255), -1, cv2.LINE_AA)
         return a
@@ -372,7 +374,7 @@ def render_shot(args):
     enc = None
     if stills is None:
         enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                                "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "2", out],
+                                "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-maxrate", "9M", "-bufsize", "14M", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", out],
                                stdin=subprocess.PIPE)
 
     def emit(img, i):
@@ -630,8 +632,7 @@ def main():
     S.write(S.mix(shots, cues, total, load_wav), f"{tmp}/mix.wav")
     open(f"{tmp}/l.txt", "w").write("".join(f"file '{tmp}/{si:02d}.mp4'\n" for si in range(len(shots))))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-i", f"{tmp}/mix.wav",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "9M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)
+                    "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)
     shutil.rmtree(tmp)
     print("wrote", out)
 
