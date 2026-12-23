@@ -47,8 +47,6 @@ jobs:
           python pipeline/finish_voices.py "$ep" $t lines --words
           python pipeline/episode.py "$ep" lines "$name.mp4"
           ls -la "$name.mp4"
-      - uses: actions/upload-artifact@v4
-        with: {name: episode, path: "*.mp4", retention-days: 14}
       - name: Keep a copy of the video and timings (encrypted)
         run: |
           tar czf r.tgz "$NAME.mp4" lines && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
