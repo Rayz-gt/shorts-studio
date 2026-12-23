@@ -1,0 +1,34 @@
+{
+ "id": "ep001", "day": 1, "title": "They all woke up in the same bin",
+ "shots": [
+  {"room": "lounge", "cam": "crash", "cast": [["krispin", 0.36, 0.64, 0.56], ["nana_peel", 0.78, 0.68, 0.44]],
+   "lines": [
+    {"id": "l01", "who": "krispin", "text": "Who put man next to the banana?! Allow it, bruv, she's leaking!"},
+    {"id": "l02", "who": "nana_peel", "text": "I'm not leaking, darling. I'm ripening. (laughs)"}]},
+  {"sting": true},
+  {"room": "lounge", "cam": "push", "cast": [["margo", 0.30, 0.66, 0.40], ["krispin", 0.74, 0.65, 0.48]],
+   "lines": [
+    {"id": "l03", "who": "margo", "text": "Excuse me. I held homemade damson jam. I am not sharing a bin with a crisp packet."},
+    {"id": "l04", "who": "krispin", "text": "Man's got a name, you know! It's Krispin! It's on the packet!"}]},
+  {"room": "bedroom", "cam": "push", "cast": [["dent", 0.30, 0.66, 0.36], ["tally", 0.74, 0.62, 0.36]],
+   "lines": [
+    {"id": "l05", "who": "dent", "text": "Oi, on my life, I run this bin. I got kicked down a whole road and I'm still standing!"},
+    {"id": "l06", "who": "tally", "text": "You were seventy nine pence, hun. Reduced. I've got it written down."}]},
+  {"room": "lounge", "cam": "crash", "cast": [["watts", 0.50, 0.65, 0.58]],
+   "lines": [
+    {"id": "l07", "who": "watts", "text": "Nobody squeeze me! I'm not playing! I will go off!", "fx": "sparks"}]},
+  {"room": "lounge", "cam": "shake", "cast": [["skye", 0.27, 0.66, 0.36], ["watts", 0.74, 0.67, 0.40]],
+   "lines": [
+    {"id": "l08", "who": "skye", "text": "(gasps) Babes. Is that a battery? Who puts a battery in a bin?!"},
+    {"id": "l09", "who": "lid", "text": "Good evening. One battery in the bin can set fire to the entire lorry. Do sit further apart."}]},
+  {"room": "diary", "cam": "still", "cast": [["button", 0.50, 0.66, 0.50]],
+   "lines": [
+    {"id": "l10", "who": "button", "text": "Hello. I think there's been a mistake. I've got a boy, you see. He'll be coming back for me."}]},
+  {"room": "street", "cam": "push", "cast": [],
+   "lines": [
+    {"id": "l11", "who": "lid", "text": "Eight of you were thrown away tonight. When the lorry comes, one of you goes again. And the people watching choose who."}]},
+  {"room": "bedroom", "cam": "creep", "cast": [["tally", 0.32, 0.62, 0.40], ["button", 0.74, 0.70, 0.36]],
+   "lines": [
+    {"id": "l12", "who": "tally", "text": "Button, love. I know who put you in here. And it wasn't an accident."}]}
+ ]
+}

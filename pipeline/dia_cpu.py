@@ -1,0 +1,131 @@
+"""Voice every line of an episode with Dia 1.6B (Apache 2.0) on an ordinary CPU. No Kaggle, no GPU, no queue.
+
+usage: python pipeline/dia_cpu.py JOBS.json REFS_DIR OUT_DIR [--shard I/N]
+JOBS: [{"id": "l01", "who": "krispin", "ref": "krispin", "text": "..."}]
+REFS_DIR: <ref>.wav plus <ref>.txt (transcript; made with Whisper when the .txt is missing)
+Each line gets up to TAKES tries. Whisper listens back and the clearest take wins, so mangled words never ship.
+DIA_TINY=1 runs the same code on a random toy model (for checking the plumbing without the weights).
+"""
+import difflib, json, os, re, sys, time
+import numpy as np, soundfile as sf, torch
+
+TAKES, GOOD = 3, 0.90          # stop early once a take is at least this close to the script
+REPO, SR = "nari-labs/Dia-1.6B-0626", 44100
+TINY = os.getenv("DIA_TINY") == "1"
+T0 = time.time()
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
+
+
+def words(s):
+    s = re.sub(r"\([^)]*\)", " ", s.lower()).replace("'", "")
+    return re.findall(r"[a-z0-9]+", s)
+
+
+def closeness(want, got):
+    return difflib.SequenceMatcher(None, " ".join(words(want)), " ".join(words(got))).ratio()
+
+
+class Ears:
+    def __init__(self):
+        if not TINY:
+            from faster_whisper import WhisperModel
+            self.m = WhisperModel("small.en", device="cpu", compute_type="int8")
+
+    def hear(self, path):
+        if TINY:
+            return "toy transcript"
+        return " ".join(s.text.strip() for s in self.m.transcribe(path, beam_size=5)[0]).strip()
+
+
+def load():
+    from transformers import AutoProcessor, DiaForConditionalGeneration
+    if TINY:
+        from transformers import (DacConfig, DacModel, DiaConfig, DiaFeatureExtractor, DiaProcessor, DiaTokenizer)
+        cfg = DiaConfig()
+        for part, hid in ((cfg.encoder_config, 64), (cfg.decoder_config, 64)):
+            part.hidden_size, part.num_hidden_layers, part.num_attention_heads = hid, 1, 2
+            part.num_key_value_heads, part.head_dim, part.intermediate_size = 2, 32, 64
+        d = cfg.decoder_config
+        d.cross_num_attention_heads = d.cross_num_key_value_heads = 2
+        d.cross_head_dim, d.cross_hidden_size = 32, 64
+        proc = DiaProcessor(DiaFeatureExtractor(sampling_rate=SR, hop_length=512), DiaTokenizer(),
+                            DacModel(DacConfig(sampling_rate=SR)))
+        m = DiaForConditionalGeneration(cfg).eval()
+        from transformers import GenerationConfig
+        m.generation_config = GenerationConfig.from_pretrained(REPO)
+        return proc, m
+    flags = open("/proc/cpuinfo").read()
+    dtype = torch.bfloat16 if ("avx512_bf16" in flags or "amx_bf16" in flags) else torch.float32
+    log("cpu:", re.search(r"model name\s*:\s*(.*)", flags)[1], "dtype", dtype, "threads", torch.get_num_threads())
+    return AutoProcessor.from_pretrained(REPO), DiaForConditionalGeneration.from_pretrained(REPO, dtype=dtype).eval()
+
+
+def main():
+    jobs, refs, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
+    if "--shard" in sys.argv:
+        i, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+        jobs = jobs[i::n]
+    os.makedirs(out, exist_ok=True)
+    ears = Ears()
+    ref = {}
+    for r in {j["ref"] for j in jobs}:
+        y, sr = sf.read(f"{refs}/{r}.wav", dtype="float32", always_2d=True)
+        assert sr == SR, f"{r}: {sr} Hz"
+        t = f"{refs}/{r}.txt"
+        y = y.mean(1)[: SR * 10]
+        ref[r] = (y, open(t).read().strip() if os.path.exists(t) else ears.hear(f"{refs}/{r}.wav"))
+        log("ref", r, f"{len(y) / SR:.1f}s:", ref[r][1])
+    proc, model = load()
+    log("model ready")
+    report = []
+    for j in jobs:
+        y, script = ref[j["ref"]]
+        text = f"[S1] {script} [S1] {j['text']}"
+        inp = proc(text=[text], audio=[y], padding=True, return_tensors="pt")
+        plen = proc.get_audio_prompt_len(inp["decoder_attention_mask"])
+        nw = max(4, len(words(j["text"])))
+        cap = 30 if TINY else int(86 * min(16, nw / 2.0 + 3.5))      # 86 audio frames a second; a runaway take stops here
+        best = None
+        for take in range(TAKES):
+            torch.manual_seed(j.get("seed", 1118) + 101 * take)
+            s = time.time()
+            with torch.inference_mode():
+                o = model.generate(**inp, max_new_tokens=cap, guidance_scale=3.0, temperature=j.get("temperature", 1.8),
+                                   top_p=0.90, top_k=45, do_sample=True)
+            p = f"{out}/{j['id']}.take{take}.wav"
+            try:
+                proc.save_audio(proc.batch_decode(o, audio_prompt_len=plen), p)
+                a, _ = sf.read(p, dtype="float32")
+            except Exception as e:
+                log(j["id"], take, "decode failed:", repr(e)[:200])
+                if TINY:
+                    raise
+                continue
+            got = ears.hear(p)
+            secs, close = len(a) / SR, closeness(j["text"], got)
+            rate = nw / max(secs, 0.1)
+            score = close - (0.15 if rate > 5.2 else 0) - (0.10 if rate < 1.3 else 0)
+            row = {"id": j["id"], "take": take, "score": round(score, 3), "secs": round(secs, 2),
+                   "heard": got, "gen_s": round(time.time() - s, 1), "file": p}
+            report.append(row)
+            log(json.dumps(row))
+            if best is None or score > best["score"]:
+                best = row
+            if score >= GOOD or TINY:
+                break
+        if best:
+            os.replace(best["file"], f"{out}/{j['id']}.wav")
+            best["chosen"] = True
+        for f in os.listdir(out):
+            if f.startswith(j["id"] + ".take"):
+                os.remove(f"{out}/{f}")
+    name = "report" + ("" if "--shard" not in sys.argv else "_" + sys.argv[sys.argv.index("--shard") + 1].split("/")[0])
+    json.dump({"refs": {k: v[1] for k, v in ref.items()}, "takes": report}, open(f"{out}/{name}.json", "w"), indent=1)
+    log("done")
+
+
+if __name__ == "__main__":
+    main()

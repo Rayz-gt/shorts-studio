@@ -1,0 +1,13 @@
+{
+ "_note": "Who speaks with which reference voice. aaryan refs are encrypted recordings made for this show. VCTK refs are from the CSTR VCTK Corpus 0.92 (University of Edinburgh, CC BY 4.0), then pitched and shaped so no character sounds like the original reader. alt = second casting option.",
+ "krispin":   {"ref": "enc:voices/krispin.enc", "fx": "none"},
+ "nana_peel": {"ref": "enc:voices/nana_peel.enc", "fx": "none"},
+ "dent":      {"ref": "vctk:p274", "alt": "vctk:p243", "fx": "deep"},
+ "margo":     {"ref": "vctk:p276", "alt": "vctk:p257", "fx": "posh"},
+ "skye":      {"ref": "vctk:p225", "alt": "vctk:p250", "fx": "bright"},
+ "tally":     {"ref": "vctk:p233", "alt": "vctk:p244", "fx": "quick"},
+ "watts":     {"ref": "vctk:p256", "alt": "vctk:p258", "fx": "wired"},
+ "button":    {"ref": "vctk:p236", "alt": "vctk:p267", "fx": "small"},
+ "pepper":    {"ref": "vctk:p278", "alt": "vctk:p279", "fx": "smooth"},
+ "lid":       {"ref": "vctk:p227", "alt": "vctk:p287", "fx": "lid"}
+}
