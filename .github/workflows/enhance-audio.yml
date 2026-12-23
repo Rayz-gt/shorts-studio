@@ -1,0 +1,41 @@
+name: Enhance audio (CPU)
+
+# Studio-mic restoration of chosen clips on the Actions runner itself. No Kaggle, no GPU quota.
+on:
+  push:
+    paths: ["runs/enhance.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  enhance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VOICE_KEY: ${{ secrets.VOICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - name: Install (CPU torch)
+        run: |
+          pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip -q install --no-deps resemble-enhance
+          pip -q install celluloid ptflops resampy tabulate librosa omegaconf matplotlib pandas rich tqdm soundfile scipy
+      - name: Enhance
+        run: |
+          mkdir -p in out pub
+          for f in voices/g/*.enc; do b=$(basename "$f" .enc)
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" -out "in/$b.mp3"
+            ffmpeg -loglevel error -y -i "in/$b.mp3" -ac 1 -ar 44100 "in/$b.wav"; done
+          python pipeline/enhance.py out 0.1 0.5 -- in/*.wav 2>&1 | tail -20 | tee pub/log.txt
+      - name: Encrypt and publish
+        if: always()
+        run: |
+          for w in out/*.wav; do [ -f "$w" ] || continue; b=$(basename "$w" .wav)
+            pipeline/voice_fx.sh "$w" "/tmp/$b.fx.wav" light; ffmpeg -loglevel error -y -i "/tmp/$b.fx.wav" -b:a 192k "pub/$b.mp3"; done
+          tar czf e.tgz -C pub . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in e.tgz -out e.tgz.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
+          mkdir -p /tmp/rw/enhance && cp e.tgz.enc /tmp/rw/enhance/
+          cd /tmp/rw && git add enhance && git commit -qm "enhance (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders
