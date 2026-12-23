@@ -1,4 +1,4 @@
-cloudflare_neurons: 819.0 of cap 1000 (free limit 10000, day_utc)
+cloudflare_neurons: 0.0 of cap 1000 (free limit 10000, day_utc)
 kaggle_gpu_minutes: 122.7 of cap 180 (free limit 1800, rolling_7d)
 modal_usd: 0.0 of cap 0.5 (free limit 5.0, month_utc)
 youtube_quota_units: 0.0 of cap 2000 (free limit 10000, day_pacific)
