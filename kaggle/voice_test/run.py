@@ -48,6 +48,34 @@ for name, b64 in SAMPLES.items():
     open(w, "wb").write(base64.b64decode(b64))
     refs[name] = w
 
+enh = None
+if any(l.get("enhance_ref") or l.get("enhance_out") is not None for l in LINES):
+    # Resemble Enhance (MIT): studio-mic restoration. Its package imports deepspeed only for training,
+    # so stub deepspeed out instead of installing it (and its old torch pins).
+    import importlib.abc, importlib.machinery, types
+    class _Stub(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+        def find_spec(self, name, path, target=None):
+            return importlib.machinery.ModuleSpec(name, self, is_package=True) if name.split(".")[0] == "deepspeed" else None
+        def create_module(self, spec):
+            m = types.ModuleType(spec.name); m.__path__ = []
+            m.__getattr__ = lambda n: type(n, (), {"__init__": lambda self, *a, **k: None})
+            return m
+        def exec_module(self, module):
+            pass
+    sys.meta_path.insert(0, _Stub())
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "resemble-enhance"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "celluloid", "ptflops", "resampy", "tabulate"], check=True)
+    from resemble_enhance.enhancer.inference import enhance as _enhance
+    def enh(wav_1d, sr, lambd):
+        out, osr = _enhance(wav_1d.float().cpu(), sr, dev, nfe=64, solver="midpoint", lambd=lambd, tau=0.5)
+        return out.cpu(), osr
+    for name in list(refs):
+        y, ysr = ta.load(refs[name])
+        o, osr = enh(y.mean(0), ysr, 0.5)
+        refs[name + "_enh"] = f"/tmp/ref_{name}_enh.wav"
+        ta.save(refs[name + "_enh"], o.unsqueeze(0), osr)
+    step("refs enhanced")
+
 dia = None
 if any(l.get("model") == "dia" for l in LINES):
     # Dia 1.6B (Apache 2.0) through transformers; it clones from a reference clip plus its transcript.
@@ -88,6 +116,9 @@ for ln in LINES:
         wav = model.generate(ln["text"], audio_prompt_path=ref, temperature=ln.get("temperature", 0.8),
                              norm_loudness=False)  # pyloudnorm in chatterbox returns float64 and crashes
         sr = model.sr
+    if ln.get("enhance_out") is not None:
+        o, sr = enh(wav.mean(0) if wav.dim() > 1 else wav, sr, ln["enhance_out"])
+        wav = o.unsqueeze(0)
     out = f"/kaggle/working/out/{ln.get('id', ln['who'] + '_take' + str(ln['take']))}.wav"
     ta.save(out, wav, sr)
     dur = wav.shape[-1] / sr

@@ -3,70 +3,64 @@
  "estimate_min": 30,
  "max_min": 25,
  "samples": {
-  "krispin": "voices/krispin.audio",
-  "nana_peel": "voices/nana_peel.audio",
   "krispin_raw": "voices/krispin.rawref.audio",
   "nana_peel_raw": "voices/nana_peel.rawref.audio"
  },
  "lines": [
   {
-   "id": "krispin_F",
+   "id": "krispin_G1",
    "who": "krispin",
-   "take": 6,
+   "take": 11,
    "ref": "krispin_raw",
-   "model": "orig",
-   "exaggeration": 0.65,
-   "cfg": 0.4,
-   "temperature": 0.9,
-   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! Nah. Nah! I'm not having it!"
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!",
+   "enhance_out": 0.1
   },
   {
-   "id": "krispin_G",
+   "id": "krispin_G2",
    "who": "krispin",
-   "take": 7,
-   "ref": "krispin_raw",
+   "take": 12,
+   "ref": "krispin_raw_enh",
    "model": "dia",
    "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!"
   },
   {
-   "id": "krispin_H",
+   "id": "krispin_G3",
    "who": "krispin",
-   "take": 8,
-   "ref": "krispin_raw",
+   "take": 13,
+   "ref": "krispin_raw_enh",
    "model": "dia",
    "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!",
-   "temperature": 1.5
+   "enhance_out": 0.1
   },
   {
-   "id": "nana_peel_F",
+   "id": "nana_peel_G1",
    "who": "nana_peel",
-   "take": 6,
+   "take": 11,
    "ref": "nana_peel_raw",
-   "model": "orig",
-   "exaggeration": 0.65,
-   "cfg": 0.4,
-   "temperature": 0.9,
-   "text": "I'm going brown, darling! Don't look at me like that. Ha! It's not sad, sweetheart. It's just Tuesday!"
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!",
+   "enhance_out": 0.1
   },
   {
-   "id": "nana_peel_G",
+   "id": "nana_peel_G2",
    "who": "nana_peel",
-   "take": 7,
-   "ref": "nana_peel_raw",
+   "take": 12,
+   "ref": "nana_peel_raw_enh",
    "model": "dia",
    "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!"
   },
   {
-   "id": "nana_peel_H",
+   "id": "nana_peel_G3",
    "who": "nana_peel",
-   "take": 8,
-   "ref": "nana_peel_raw",
+   "take": 13,
+   "ref": "nana_peel_raw_enh",
    "model": "dia",
    "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!",
-   "temperature": 1.5
+   "enhance_out": 0.1
   }
  ],
  "machine_shape": "",
  "queue_wait_min": 10,
- "run": 10
+ "run": 11
 }
