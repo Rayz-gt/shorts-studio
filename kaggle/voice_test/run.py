@@ -59,7 +59,12 @@ if any(l.get("enhance_ref") or l.get("enhance_out") is not None for l in LINES):
             return importlib.machinery.ModuleSpec(name, self, is_package=True) if name.split(".")[0] == "deepspeed" else None
         def create_module(self, spec):
             m = types.ModuleType(spec.name); m.__path__ = []
-            m.__getattr__ = lambda n: type(n, (), {"__init__": lambda self, *a, **k: None})
+            def _ga(n):
+                if n.startswith("__"):
+                    raise AttributeError(n)
+                return type(n, (), {"__init__": lambda self, *a, **k: None})
+            m.__getattr__ = _ga
+            m.__file__ = f"<stub {spec.name}>"
             return m
         def exec_module(self, module):
             pass
