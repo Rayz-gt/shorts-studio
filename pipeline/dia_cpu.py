@@ -6,7 +6,7 @@ REFS_DIR: <ref>.wav plus <ref>.txt (transcript; made with Whisper when the .txt 
 Each line gets up to TAKES tries. Whisper listens back and the clearest take wins, so mangled words never ship.
 DIA_TINY=1 runs the same code on a random toy model (for checking the plumbing without the weights).
 """
-import json, os, sys, time
+import json, os, re, sys, time
 import numpy as np, soundfile as sf, torch
 from ears import Ears, closeness, finished, words
 
