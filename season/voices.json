@@ -12,12 +12,12 @@
  },
  "dent": {
   "voice": "gruff East London hard man",
-  "prompt": "Oi! Name's Dent. I'm a can, yeah? I got kicked down a whole road and I'm still standing. So who wants some?",
+  "prompt": "Oi! Name's Dent, mate. I'm a can, innit. I got kicked down the whole road, and I'm still standing. So who wants some, then?",
   "version": 1
  },
  "margo": {
   "voice": "very posh, haughty elderly English lady",
-  "prompt": "Good evening. I am Margo. I held homemade damson jam, at a very good address, and I do not belong in here.",
+  "prompt": "Good evening. I am Margo. I held homemade damson jam, at a rather good address, and I simply do not belong in here.",
   "version": 1
  },
  "skye": {
@@ -27,7 +27,7 @@
  },
  "tally": {
   "voice": "dry, sarcastic middle-aged Manchester woman",
-  "prompt": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all written down.",
+  "prompt": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all wrote down.",
   "version": 1
  },
  "watts": {
