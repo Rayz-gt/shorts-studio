@@ -37,7 +37,7 @@ jobs:
       - name: Tools
         run: |
           bash pipeline/get_ffmpeg.sh
-          pip -q install numpy pillow opencv-python-headless faster-whisper==1.2.1
+          pip -q install numpy pillow opencv-python-headless faster-whisper==1.2.1 soundfile
           curl -sSL --retry 4 -o r.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip && unzip -qo r.zip -d /tmp/rh
           echo "RHUBARB=$(ls /tmp/rh/*/rhubarb)" >> $GITHUB_ENV
       - name: Render
@@ -49,8 +49,7 @@ jobs:
           name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
           git show "FETCH_HEAD:voices/$name/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes
-          t=takes/gritty; [ -n "$(ls $t 2>/dev/null)" ] || t=takes/raw
-          for f in takes/raw/*.flac; do [ -f "$t/$(basename $f)" ] || cp "$f" "$t/"; done
+          t=takes/raw
           late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late
           python pipeline/episode.py "$ep" lines "$name.mp4"

@@ -1,35 +1,52 @@
-"""Character shaping and final polish for every line, plus word timings for the captions.
+"""Final polish for every line, plus word timings for the captions.
 
-usage: python pipeline/finish_voices.py EPISODE.json TAKES_DIR OUT_DIR [--words] [--alts] [--skip-missing]
-TAKES_DIR has <line id>.flac from Dia (after the mic restoration). OUT_DIR gets <line id>.wav, ready to render.
+usage: python pipeline/finish_voices.py EPISODE.json TAKES_DIR OUT_DIR [--words] [--skip-missing]
+TAKES_DIR has <line id>.flac from vox.py. OUT_DIR gets <line id>.wav, ready to render.
 --skip-missing drops up to two lines that could not be voiced, so a stubborn line never costs a day.
 --words needs faster-whisper; without it captions are timed by word length.
 """
 import difflib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
+import numpy as np, soundfile as sf
 from ears import load16
 
-FX = {   # pitch and speed that turn an ordinary reader into the character; formant=shifted makes the "body" bigger or smaller too
-    "none": "",
-    "deep": "rubberband=pitch=0.90:tempo=1.05:formant=shifted,bass=g=3:f=130",
-    "posh": "rubberband=pitch=1.04:tempo=0.98",
-    "bright": "rubberband=pitch=1.09:tempo=1.04",
-    "quick": "rubberband=pitch=1.05:tempo=1.12",
-    "wired": "rubberband=pitch=1.20:tempo=1.10:formant=shifted,vibrato=f=7:d=0.10",
-    "small": "rubberband=pitch=1.34:tempo=0.95:formant=shifted",
-    "smooth": "rubberband=pitch=0.93:tempo=0.97:formant=shifted,bass=g=2:f=140",
-    "lid": "rubberband=pitch=0.82:tempo=0.96:formant=shifted,bass=g=4:f=110,aecho=0.8:0.55:38|71:0.22|0.13",
-}
 TRIM = ("silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse,"
         "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.10,areverse,"
         "silenceremove=stop_periods=-1:stop_duration=0.55:stop_threshold=-38dB:stop_silence=0.35")
-POLISH = ("highpass=f=75,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-19dB:ratio=2.4:attack=8:release=110:makeup=2,"
+POLISH = ("highpass=f=75,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=1:g=2,acompressor=threshold=-19dB:ratio=2.2:attack=8:release=110:makeup=2,"
           "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.94,afade=t=in:d=0.008")
 
 
-def one(src, dst, fx):
-    chain = ",".join(x for x in ("aresample=48000", TRIM, FX[fx], POLISH) if x)
+def one(src, dst, extra):
+    """No pitch tricks: the voice is already the character. Only `extra` from voices.json (the Lid's room echo) is added."""
+    chain = ",".join(x for x in ("aresample=48000", TRIM, extra, POLISH) if x)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-af", chain, "-ar", "48000", dst], check=True)
+
+
+def tighten(ears, wav, longest=.42, keep=(.18, .12)):
+    """Cut the dead air a voice model leaves before the first word and between words. Returns the seconds removed.
+    Whisper says where the words are, so a gap full of breath or room noise goes too; anything as loud as speech stays."""
+    y, sr = sf.read(wav, dtype="float32")
+    w = ears.words(wav)
+    if not w:
+        return 0
+    loud = np.sqrt(np.mean(np.concatenate([y[int(x.start * sr):int(x.end * sr) + 1] for x in w]) ** 2)) + 1e-6
+    cuts = [(0, w[0].start - .07)] + [(a.end + keep[0], b.start - keep[1]) for a, b in zip(w, w[1:]) if b.start - a.end > longest]
+    cuts += [(w[-1].end + .35, len(y) / sr)]
+    parts, at, gone = [], 0, 0.0
+    for a, b in cuts:
+        i, j = max(at, int(a * sr)), int(b * sr)
+        if j - i < .04 * sr or (np.sqrt(np.mean(y[i:j] ** 2)) > loud * .35):
+            continue
+        parts.append(y[at:i]); at = j; gone += (j - i) / sr
+    parts.append(y[at:])
+    parts, f = [q for q in parts if len(q)], int(.008 * sr)
+    for q in parts:                                            # a hair of fade at every join, so nothing clicks
+        n = min(f, len(q) // 2)
+        q[:n] *= np.linspace(0, 1, n); q[len(q) - n:] *= np.linspace(1, 0, n)
+    if gone:
+        sf.write(wav, np.concatenate(parts), sr)
+    return gone
 
 
 def norm(w):
@@ -67,8 +84,7 @@ def main():
     v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "voices.json")))
     os.makedirs(out, exist_ok=True)
     lines = [l for s in ep["shots"] for l in s.get("lines", [])]
-    jobs = [(f"{src}/{l['id']}{x}.flac", f"{out}/{l['id']}{x}.wav", v[l["who"]]["fx"]) for l in lines for x in ("", "_alt")
-            if (not x or "--alts" in sys.argv) and os.path.exists(f"{src}/{l['id']}{x}.flac")]
+    jobs = [(f"{src}/{l['id']}.flac", f"{out}/{l['id']}.wav", v[l["who"]].get("fx", "")) for l in lines if os.path.exists(f"{src}/{l['id']}.flac")]
     missing = [l["id"] for l in lines if not os.path.exists(f"{src}/{l['id']}.flac")]
     if missing and "--skip-missing" in sys.argv and len(missing) <= 2:
         print("going out without:", ", ".join(missing))
@@ -86,10 +102,11 @@ def main():
         from ears import Ears
         m = Ears()
         for l in lines:
+            cut = tighten(m, f"{out}/{l['id']}.wav")
             t = times(m, f"{out}/{l['id']}.wav", l["text"])
             if t:
                 json.dump(t, open(f"{out}/{l['id']}.words.json", "w"))
-            print(l["id"], "timed" if t else "timing fell back to length")
+            print(l["id"], "timed" if t else "timing fell back to length", f"({cut:.2f} s of dead air cut)" if cut > .1 else "")
     print(len(jobs), "voices finished")
 
 

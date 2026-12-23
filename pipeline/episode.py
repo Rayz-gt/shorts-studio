@@ -107,6 +107,12 @@ def over(dst, src, x, y):
         d[..., 3] = np.maximum(d[..., 3], s[..., 3])
 
 
+# mood: brow tilt (+ is angry, - is worried), how far the lids rest shut, how high the brows sit
+MOODS = {"calm": (0, .0, 0), "angry": (.42, .16, -.7), "scared": (-.45, 0, 1.0), "sad": (-.42, .20, .2), "smug": (.10, .36, .2), "happy": (-.12, 0, .7),
+         "posh": (.05, .42, .9)}
+NATURE = {"krispin": "calm", "nana_peel": "happy", "dent": "angry", "margo": "posh", "skye": "happy", "tally": "smug", "watts": "scared", "button": "sad", "pepper": "smug"}
+
+
 class Puppet:
     """One cut-out at working size, with cached mouth sprites and code-drawn googly eyes."""
     PW = 760
@@ -118,10 +124,56 @@ class Puppet:
         self.base = to_bgra(im.resize((self.PW, round(im.height * self.k)), Image.LANCZOS))
         b = self.base[..., :3].astype(np.float32)               # a touch darker at the foot, so it sits in the room
         b *= np.linspace(1.04, 0.72, b.shape[0])[:, None, None] ** 1.0
-        self.base[..., :3] = np.clip(b, 0, 255).astype(np.uint8)
+        self.base[..., :3] = np.clip(b + self.rim(self.base[..., 3]), 0, 255).astype(np.uint8)
         self.h, self.w = self.base.shape[:2]
         self.mouths = {}
         self.eyes = [self.eye(max(8, int(e[2] * self.w))) for e in self.c["eyes"]]
+        self.lids = [self.lid_colour(e) for e in self.c["eyes"]]
+
+    @staticmethod
+    def rim(alpha):
+        """Light that catches the edges: a warm lamp from the upper left, a cool one behind on the right."""
+        a = cv2.GaussianBlur(alpha.astype(np.float32) / 255, (0, 0), 7)
+        inside = alpha.astype(np.float32) / 255
+        def edge(dx, dy):
+            return cv2.GaussianBlur(np.clip(a - cv2.warpAffine(a, np.float32([[1, 0, dx], [0, 1, dy]]), a.shape[::-1]), 0, 1) * inside, (0, 0), 3)[..., None]
+        return edge(16, 14) * np.float32([55, 100, 140]) + edge(-15, 4) * np.float32([120, 82, 38])
+
+    def lid_colour(self, e):
+        r = max(6, int(e[2] * self.w)); cx, cy = int(e[0] * self.w), int(e[1] * self.h)
+        ring = self.base[max(0, cy - int(r * 1.7)):max(1, cy - int(r * 1.15)), max(0, cx - r):cx + r].reshape(-1, 4)
+        ring = ring[ring[:, 3] > 200]
+        return np.median(ring[:, :3], 0) * .82 if len(ring) else np.float32([60, 60, 60])
+
+    def face(self, im, closed, mood, lift):
+        """Eyelids and eyebrows, drawn over the googly eyes. This is where the acting happens."""
+        tilt, half, up = MOODS[mood]
+        n = len(self.c["eyes"])
+        for k, e in enumerate(self.c["eyes"]):
+            r, cx, cy = max(8, int(e[2] * self.w)), int(e[0] * self.w), int(e[1] * self.h)
+            c = max(closed, half)
+            if c > .02:
+                R = r + 3
+                y0, x0 = max(0, cy - R), max(0, cx - R)
+                roi = im[y0:cy + R, x0:cx + R]
+                gy, gx = np.mgrid[y0:y0 + roi.shape[0], x0:x0 + roi.shape[1]].astype(np.float32)
+                gx, gy = gx - cx, gy - cy
+                side = 0 if n == 1 else (1 if k == 0 else -1)              # +1 where the nose is to the right
+                line = -R + 2 * R * c + (gx * side) * tilt * .9 * (closed < .5) + (1 - (gx / R) ** 2) * R * .22 * c
+                disc = np.clip(R - np.sqrt(gx * gx + gy * gy) + .5, 0, 1)
+                q = (disc * np.clip(line - gy + .5, 0, 1))[..., None]
+                shade = self.lids[k] * (1.12 - .25 * np.clip((gy + R) / (2 * R), 0, 1))[..., None]
+                crease = np.clip(1 - np.abs(line - gy) / max(2, r * .09), 0, 1)[..., None] * disc[..., None]
+                roi[..., :3] = (roi[..., :3] * (1 - q) + shade * q) * (1 - .75 * crease)
+            if n == 1 and self.name == "button" and k:
+                continue
+            L, by = r * .95, cy - r * (1.42 + .30 * (up + lift))
+            side = 1 if (e[0] < sum(x[0] for x in self.c["eyes"]) / n or n == 1) else -1
+            dy = tilt * L * .75 * side
+            a, b, mid = (cx - L, by - dy), (cx + L, by + dy), (cx, by - r * .20)
+            pts = np.int32([[(1 - u) ** 2 * a[0] + 2 * u * (1 - u) * mid[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * mid[1] + u * u * b[1]]
+                            for u in np.linspace(0, 1, 12)])
+            cv2.polylines(im, [pts], False, (18, 16, 20, 255), max(6, int(r * .34)), cv2.LINE_AA)
 
     def eye(self, r):
         s, R = 4, r * 4
@@ -152,13 +204,14 @@ class Puppet:
             self.mouths[key] = to_bgra(im.resize((mw * 2, mw * 2), Image.LANCZOS))
         return self.mouths[key]
 
-    def draw(self, shape, rest, pupils, m):
-        im = self.base.copy()
+    def draw(self, shape, rest, pupils, m, closed=0.0, mood="calm", lift=0.0, eyes_only=False):
+        im = np.zeros_like(self.base) if eyes_only else self.base.copy()
         for (ex, ey, _), (white, pupil, glare, r), (px, py) in zip(self.c["eyes"], self.eyes, pupils):
             cx, cy = int(ex * self.w), int(ey * self.h)
             over(im, white, cx - white.shape[1] // 2, cy - white.shape[0] // 2)
             over(im, pupil, int(cx + px * r * .40 - pupil.shape[1] / 2), int(cy + py * r * .40 - pupil.shape[0] / 2))
             over(im, glare, cx - glare.shape[1] // 2, cy - glare.shape[0] // 2)
+        self.face(im, closed, mood, lift)
         s = self.mouth(shape, rest)
         if shape not in "XA":
             f = 0.86 + 0.34 * m
@@ -186,6 +239,31 @@ class Jiggle:
 
 
 # ---------- plan ----------
+FALL_S = .30                                                              # how long a housemate is in the air
+
+
+def light_level(s, t):
+    """1 = lights on. A dark shot sits near black until its lights stutter on."""
+    if s["light"] != "dark":
+        return 1.0
+    if s["lit"] is None or t < s["lit"]:
+        return .20
+    a = t - s["lit"]
+    return 1.0 if a > .42 or .13 <= a < .20 else .9 if a < .05 else .20
+
+
+def drop(land, t):
+    """Height above the floor (frame heights), squash, and dust age for someone thrown in at `land`."""
+    if land is None or t >= land + 1.1:
+        return 0.0, 0.0, None
+    a = t - land
+    if a < 0:
+        k = max(0.0, min(1.0, (a + FALL_S) / FALL_S))
+        return 1.05 * (1 - k * k), -.10, None
+    hop = .050 * max(0, math.sin(math.pi * a / .26)) if a < .26 else .014 * max(0, math.sin(math.pi * (a - .26) / .16)) if a < .42 else 0
+    return hop, .26 * math.exp(-a * 9) * math.cos(a * 24), a
+
+
 def lipsync(ep, vdir):
     """Mouth cues for every line, four at a time, cached next to the voice files."""
     def one(l):
@@ -208,9 +286,10 @@ def plan(ep, vdir):
             cues.append(("slam", t + 0.18)); t += STING_S
             continue
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
-             "seed": si}
+             "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {}}
         t += sh.get("lead", 0.10 if si == 0 else 0.22)
         for li, l in enumerate(sh.get("lines", [])):
+            t += l.get("pause", 0)
             wav = os.path.join(vdir, l["id"] + ".wav")
             y = load_wav(wav)
             wj = os.path.join(vdir, l["id"] + ".words.json")
@@ -219,6 +298,12 @@ def plan(ep, vdir):
             c = json.load(open(wav + ".cues.json"))
             s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
                                "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
+            for who in l.get("lands", []):                                # thrown in from above, just before this line
+                s["lands"][who] = t - .55
+                cues += [("fall", t - .55 - FALL_S), ("thud", t - .55)]
+            if l.get("fx") == "lights":                                   # somebody finds the light
+                s["lit"] = t - .75
+                cues += [("click", t - .75), ("click", t - .62), ("click", t - .42)]
             if l.get("fx") == "sparks":
                 cues += [("zap", t + 0.1), ("zap", t + dur * 0.6)]
             t += dur + l.get("gap", GAP)
@@ -241,23 +326,29 @@ class Finish:
         f = (1 + 0.10 * (nx * nx + ny * ny)) / 1.2
         self.m1, self.m2 = cv2.convertMaps((nx * f * W / 2 + W / 2).astype(np.float32), (ny * f * H / 2 + H / 2).astype(np.float32), cv2.CV_16SC2)
         v = 1 - 0.50 * ((nx ** 2 + ny ** 2) / 2)
-        v[::4] *= 0.90
+        v[::4] *= 0.965
         self.v = cv2.merge([(v * 255).astype(np.uint8)] * 3)
         rng = np.random.default_rng(3)
         self.noise = []
         for _ in range(6):
-            n = cv2.resize(rng.normal(0, 10, (H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
+            n = cv2.resize(rng.normal(0, 6, (H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
             self.noise.append(cv2.merge([np.clip(n + 128, 0, 255).astype(np.uint8)] * 3))
-        k = 0.38
+        k = 0.72                                                 # how much of the real colour survives the night-vision tint
         lum = np.array([.1, .6, .3]) * 1.25                      # from BGR
         self.mat = np.array([[.45 * (1 - k) * c for c in lum], [(1 - k) * c for c in lum], [.55 * (1 - k) * c for c in lum]], np.float32)
         self.mat += np.eye(3, dtype=np.float32) * k
         self.mat = np.hstack([self.mat, np.array([[-22 * .45 * (1 - k)], [-22 * (1 - k)], [-22 * .55 * (1 - k)]], np.float32)])
         self.day, self.chrome = day, {}
+        x = np.arange(256) / 255
+        self.curve = np.clip(255 * (.45 * x + .55 * (3 * x ** 2 - 2 * x ** 3)) * (1.22 - .22 * x), 0, 255).astype(np.uint8)       # lift the faces, keep the blacks
 
     def __call__(self, frame, i, cam):
         a = cv2.remap(frame, self.m1, self.m2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         a = cv2.transform(a, self.mat)
+        s = cv2.resize(a, (W // 6, H // 6), interpolation=cv2.INTER_AREA)          # bloom: bright things glow
+        s = cv2.GaussianBlur(cv2.subtract(s, (168, 168, 168, 0)), (0, 0), 9)
+        a = cv2.add(a, cv2.resize(cv2.convertScaleAbs(s, alpha=.9), (W, H)))
+        a = cv2.LUT(a, self.curve)
         a = cv2.addWeighted(a, 1, self.noise[i % 6], 1, -128)
         a = cv2.multiply(a, self.v, scale=1 / 255)
         ch = self.layer(cam)
@@ -341,6 +432,13 @@ def camera(s, t, focus):
     if li is None:
         return *wide, 0
     l = s["lines"][li]
+    coming = next((x for x in s["lands"].values() if x - FALL_S - .25 <= t < x + .40), None)
+    if coming is not None and n > 1:                                      # someone is about to drop in: wide shot, and it hits the camera too
+        a = t - coming
+        k = .018 * math.exp(-a * 9) * math.sin(a * 60) if a > 0 else 0
+        return .5, .5 + k, 1.03, .5 if 0 <= a < .06 else 0
+    if s["cam"] == "wide":
+        return .5, .5, 1.0 + .07 * p, 0
     u = (t - l["start"]) / max(l["end"] - l["start"], .1)
     who = next((c for c in s["cast"] if c[0] == l["who"]), None)
     if who is None:                                                       # The Lid speaks: everyone looks up, camera tilts up
@@ -405,7 +503,10 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     cv2.ellipse(glow, (W // 8, 0), (W // 7, H // 14), 0, 0, 360, 1.0, -1)
     glow = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 26), (W, H))
     glow = cv2.merge([glow * 30, glow * 120, glow * 235])
+    extra = [c[4] if len(c) > 4 else {} for c in s["cast"]]
+    s = {**s, "cast": [c[:4] for c in s["cast"]]}
     pups = [Puppet(c[0]) for c in s["cast"]]
+    beam, motes = haze(s["room"]), Motes(s["seed"])
     jig = [[Jiggle(si * 7 + k) for k, _ in enumerate(p.eyes)] for si, p in enumerate(pups)]
     prev_bob = [0.0] * len(pups)
     tags = []
@@ -437,13 +538,23 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             ox = W / 2 - (plate.shape[1] / 2 + (cx - .5) * .72 * plate.shape[1] / 1.16) * sc
             oy = H / 2 - (plate.shape[0] / 2 + (cy - .5) * .72 * plate.shape[0] / 1.16) * sc
             frame = cv2.warpAffine(src, np.float32([[sc, 0, ox], [0, sc, oy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            lit = light_level(s, t)
+            if lit > .5:
+                frame = cv2.add(frame, beam)
+            else:
+                frame = cv2.transform(frame, np.float32([[lit * 1.5, lit * .5, 0, 5], [0, lit * 1.3, lit * .3, 3], [0, 0, lit * 1.2, 1]]))
             lid = line is not None and line["who"] == "lid"
             if lid:                                                       # the light under the lid breathes with its voice
-                frame = np.clip(frame + glow * (0.25 + 0.85 * m), 0, 255).astype(np.uint8)
+                frame = np.clip(frame + glow * (0.15 + 0.50 * m), 0, 255).astype(np.uint8)
         speaker_x = next((c[1] for c in s["cast"] if line and c[0] == line["who"]), None)
         order = sorted(range(len(pups)), key=lambda k: bool(line) and s["cast"][k][0] == line["who"])
         for k in order:
             p, (name, x, y, wfrac) = pups[k], s["cast"][k]
+            land = s["lands"].get(name)
+            if land is not None and t < land - FALL_S:
+                continue
+            high, squash, dust = drop(land, t)
+            other = next((v for w, v in s["lands"].items() if w != name and v - FALL_S <= t < v + .9), None)
             me = talking and line["who"] == name
             sd = k * 2.3 + 1 + s["seed"]
             mm = m if me else 0.0
@@ -451,6 +562,9 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             hop = abs(math.sin(math.pi * 3.1 * t + sd)) * mm
             bob = 26 * mm * .6 + 30 * hop + 34 * start + 4 * wobble(t * 1.4, sd + 3)
             shiver = 5 * math.sin(t * 74 + sd) if (name == "watts" and (me or s["cam"] == "shake")) else 0
+            if other is not None and 0 <= t - other < .30:                # the floor jumps when someone lands
+                bob += 46 * math.sin(math.pi * (t - other) / .30)
+            bob += high * H
             kick = (.022 * wobble(t * 2.2, sd) + shiver * .02, -(bob - prev_bob[k]) * .045)
             prev_bob[k] = bob
             if line and line["who"] == "lid":
@@ -459,6 +573,9 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                 look = (.12 * wobble(t * .9, sd), .10 + .10 * wobble(t * .7, sd + 5))
             else:
                 look = (.72 * (1 if speaker_x > x else -1), .10)
+            if other is not None:
+                ox_ = next(c[1] for c in s["cast"] if s["lands"].get(c[0]) == other)
+                look = (.7 * (1 if ox_ > x else -1), -.8 if t < other else .15)
             pp = [j.step(look, kick) for j in jig[k]]
             if not want:
                 continue
@@ -468,10 +585,28 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             rest = p.c.get("rest", "smirk")
             if not me and line and (start > 0 or line.get("fx") == "sparks" or (s["cam"] == "shake" and line["who"] != name)):
                 shape = "E" if start > 0 or s["cam"] == "shake" and lt < 1.0 else shape
-            img = p.draw(shape, rest, pp, mm)
+            mood = line.get("moods", {}).get(name) or (line.get("mood") if line["who"] == name else None) if line else None
+            mood = "scared" if other is not None or (land is not None and t < land + .35) else mood or extra[k].get("mood") or NATURE.get(name, "calm")
+            if other is not None and t < other + .5:
+                shape = "D"
+            rest = "flat" if mood in ("scared", "sad", "angry") else rest
+            closed = blink(t, k * 7 + s["seed"])
+            if "wake" in extra[k]:                                        # asleep until this line, then the eyes flutter open
+                w = next((l["start"] for l in s["lines"] if l["id"] == extra[k]["wake"]), s["start"]) - .1
+                a = t - w
+                closed = 1.0 if a < 0 else max(closed, 1 - a / .5 if a < .25 else .55 + .35 * math.sin(a * 22) if a < .6 else 0)
+            lift = .8 * mm if me else 0
+            img = p.draw(shape, rest, pp, mm, closed, mood, lift)
+            if lit < .5:                                                  # in the dark there is only a shape and two eyes
+                e = p.draw("X", rest, pp, 0, closed, mood, lift, eyes_only=True)
+                img[..., :3] = (img[..., :3] * (lit * np.float32([1.5, 1.2, .9]))).astype(np.uint8)
+                if closed < .8:
+                    keep = e[..., 3:4] > 0
+                    img = np.where(keep & (e[..., :3].max(2, keepdims=True) > 150), (e * np.float32([.92, .92, .80, 1])).astype(np.uint8), img)
             breathe = .012 * math.sin(2 * math.pi * .42 * t + sd)
             sy = 1 + breathe + .055 * mm + .035 * start
-            sx = 1 - breathe * .6 - .028 * mm
+            sx = 1 - breathe * .6 - .028 * mm + squash * .8
+            sy -= squash
             lean = 1.5 * wobble(t, sd) + 3.4 * mm * math.sin(2 * math.pi * 1.25 * t + sd) - (3.5 * start * (1 if (speaker_x or .5) > x else -1))
             base_w = W * wfrac
             u = base_w / p.w * z
@@ -487,7 +622,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             y0, y1 = int(max(0, foot_y - sh * 2.6)), int(min(H, foot_y + sh * 2.6))
             if x1 > x0 and y1 > y0:
                 gy, gx = np.mgrid[y0:y1:4, x0:x1:4].astype(np.float32)
-                q = np.exp(-(((gx - foot_x) / sw) ** 2 + ((gy - foot_y + 8) / sh) ** 2) * 1.4) * (.80 - .004 * bob)
+                q = np.exp(-(((gx - foot_x) / sw) ** 2 + ((gy - foot_y + 8) / sh) ** 2) * 1.4) * max(.12, .80 - .004 * bob)
                 q = cv2.resize(q, (x1 - x0, y1 - y0))[..., None]
                 frame[y0:y1, x0:x1] = (frame[y0:y1, x0:x1] * (1 - q)).astype(np.uint8)
             corners = (M[:, :2] @ np.float32([[0, p.w, 0, p.w], [0, 0, p.h, p.h]])) + M[:, 2:]
@@ -500,6 +635,8 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                 sp = cv2.warpAffine(pm, M, (ex - bx, ey - by), flags=cv2.INTER_AREA if u < .7 else cv2.INTER_LINEAR)
                 dst = frame[by:ey, bx:ex]
                 dst[:] = np.clip(sp[..., :3].astype(np.uint16) + dst.astype(np.uint16) * (255 - sp[..., 3:4].astype(np.uint16)) // 255, 0, 255).astype(np.uint8)
+            if dust is not None:
+                puff(frame, foot_x, foot_y, base_w * z, dust, k)
             if name == "watts" and line and (line.get("fx") == "sparks" or s["cam"] == "shake") and rng.random() < .55:
                 sparks(frame, foot_x, foot_y - p.h * u * .98, 90 * z, rng)
         if not want:
@@ -507,16 +644,19 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         if blur:
             kb = 31
             frame = cv2.addWeighted(cv2.blur(frame, (1, kb)), .6, cv2.blur(frame, (kb, 1)), .4, 0)
+        motes(frame, t, cx, cy, z, lit)
         img = fin(frame, i, ROOM[s["room"]])
         clock(img, i)
         age = t - s["start"]
         if age < 0.10 and s["seed"]:                                      # a two-frame camera glitch on every cut
             img = glitch(img, i, 1 - age / .10)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
-            if z < 1.16:
+            if z < 1.16 and lit > .5 and len(pups) < 5 and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
                 fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
+        if line and line.get("card") and lt > -.05:
+            name_card(img, line, lt, line["end"] - line["start"])
         if talking:
             g = next((g for g in line["caps"] if g["start"] <= lt < g["end"]), None)
             if g:
@@ -528,6 +668,103 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                     ci = cv2.resize(ci, None, fx=pop, fy=pop)
                 over(img, ci, (W - ci.shape[1]) // 2, int(H * .262 - (pop - 1) * 80))
         emit(img, i)
+
+
+def blink(t, seed):
+    """0 = open, 1 = shut. A quick blink every two to five seconds, never in step with anyone else."""
+    r, at = random.Random(seed * 31 + 7), 0.0
+    while at < t:
+        at += r.uniform(1.6, 4.6)
+        if at <= t < at + .16:
+            return 1 - abs((t - at) / .08 - 1)
+    return 0.0
+
+
+def haze(room):
+    """Soft shafts of light from the lamp or the gap in the lid, added once per shot."""
+    b = np.zeros((H // 8, W // 8), np.float32)
+    for x, wd, sl, g in ((.18, .10, .30, .8), (.42, .15, .22, 1.0), (.74, .08, .16, .7)):
+        q = np.float32([[x - wd / 3, 0], [x + wd / 3, 0], [x + sl + wd, .86], [x + sl - wd, .86]]) * [W / 8, H / 8]
+        m = np.zeros_like(b); cv2.fillConvexPoly(m, q.astype(np.int32), g); b += m
+    b *= np.linspace(1, .12, b.shape[0])[:, None]
+    b = cv2.resize(cv2.GaussianBlur(b, (0, 0), 5), (W, H), interpolation=cv2.INTER_CUBIC)
+    col = (40, 24, 10) if room == "street" else (12, 24, 30)
+    return np.clip(b[..., None] * np.float32(col), 0, 255).astype(np.uint8)
+
+
+class Motes:
+    """Dust hanging in the light. Cheap, and it makes a flat room feel like it has air in it."""
+    def __init__(self, seed):
+        r = random.Random(seed + 99)
+        self.p = [(r.random(), r.random(), r.uniform(.6, 1.9), r.uniform(2, 6.5), r.random() * 9) for _ in range(34)]
+
+    def __call__(self, frame, t, cx, cy, z, lit):
+        for x, y, d, r, k in self.p:
+            u = (x + .012 * t * d + .012 * math.sin(t * .7 + k)) % 1
+            v = (y - .010 * t * d + .008 * math.cos(t * .9 + k)) % 1
+            px, py = int((u - (cx - .5) * d - .5) * W * (1 + (z - 1) * d) + W / 2), int((v - (cy - .5) * d - .5) * H * (1 + (z - 1) * d) + H / 2)
+            R = int(r * d * 1.6) + 2
+            if R < px < W - R and R < py < H - R:
+                a = (.16 + .16 * math.sin(t * 1.3 + k)) * (1 if lit > .5 else .4) / d ** .5
+                roi = frame[py - R:py + R, px - R:px + R]
+                g = np.mgrid[-R:R, -R:R].astype(np.float32)
+                q = np.exp(-(g[0] ** 2 + g[1] ** 2) / (R * .42) ** 2)[..., None] * a
+                roi[:] = np.clip(roi + q * np.float32([170, 225, 245]), 0, 255).astype(np.uint8)
+
+
+def puff(frame, x, y, w, a, seed):
+    """Dust kicked up by a landing, plus a few crumbs."""
+    if a > .75:
+        return
+    r = random.Random(seed)
+    x0, x1, y0, y1 = int(max(0, x - w * 1.3)), int(min(W, x + w * 1.3)), int(max(0, y - w * .55)), int(min(H, y + w * .16))
+    if x1 - x0 < 16 or y1 - y0 < 16:
+        return
+    gy, gx = np.mgrid[y0:y1:6, x0:x1:6].astype(np.float32)
+    q = np.zeros_like(gx)
+    for k in range(12):
+        side = -1 if k % 2 else 1
+        px = x + side * w * (.30 + (.25 + .55 * r.random()) * (1 - math.exp(-a * 7)))
+        py = y - w * .22 * r.random() * (1 - math.exp(-a * 5)) - w * .02
+        R = w * (.07 + .16 * r.random()) * (.6 + 1.3 * a)
+        q += np.exp(-((gx - px) ** 2 + (gy - py) ** 2) / R ** 2) * .55
+    q = cv2.resize(np.clip(q, 0, .8) * (1 - a / .75), (x1 - x0, y1 - y0))[..., None]
+    frame[y0:y1, x0:x1] = (frame[y0:y1, x0:x1] * (1 - q) + q * np.float32([120, 150, 160])).astype(np.uint8)
+    for _ in range(9):
+        vx, vy = r.uniform(-1, 1) * w * 1.5, -r.uniform(.8, 1.9) * w
+        px, py = x + vx * a, y + vy * a + 2600 * a * a
+        if py < y + 10:
+            cv2.circle(frame, (int(px), int(py)), r.randint(4, 9), (60 + r.randint(0, 60), 110, 130), -1, cv2.LINE_AA)
+
+
+def name_card(img, line, lt, dur):
+    """The reality-show introduction: a strip with who they are and what they were."""
+    who = CAST[line["who"]]
+    key = ("card", line["id"])
+    if key not in _caps:
+        w, h = W - 120, 250
+        im = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.polygon([(34, 30), (w + 26, 14), (w + 10, h + 14), (20, h + 26)], fill=(0, 0, 0, 150))
+        d.polygon([(20, 14), (w + 14, 0), (w, h), (6, h + 12)], fill=(16, 18, 16, 238))
+        d.polygon([(20, 14), (48, 13), (34, h + 11), (6, h + 12)], fill=who["colour"])
+        name, fact = line["card"]
+        sz = 112
+        while B.font(B.BLACK, sz).getlength(name) > w - 130:
+            sz -= 4
+        d.text((76, 20), name, font=B.font(B.BLACK, sz), fill=who["colour"])
+        fz = 50
+        while B.font(B.BLACK, fz).getlength(fact) > w - 120:
+            fz -= 2
+        d.text((74, 160), fact, font=B.font(B.BLACK, fz), fill="white")
+        _caps[key] = to_bgra(im)
+    c = _caps[key]
+    a, b = min(1, max(0, (lt + .05) / .22)), min(1, max(0, (dur + GAP - lt) / .16))
+    k = (1 - (1 - a) ** 3) * b
+    x = int(40 - (1 - k) * (W + 60))
+    x0 = max(0, -x)
+    if x0 < c.shape[1] - 4:
+        over(img, c[:, x0:], x + x0, int(H * .705))
 
 
 def sparks(frame, x, y, r, rng):

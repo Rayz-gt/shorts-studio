@@ -48,6 +48,25 @@ def zap():
     return _norm(_band(buzz * gate, 900, 9000) * _env(n, .001, .16), .20)
 
 
+def fall():
+    """The whistle of something dropping in from above; ends exactly as it lands."""
+    n = int(.30 * SR); t = np.linspace(0, 1, n)
+    tone = np.sin(2 * np.pi * np.cumsum(1500 - 1050 * t) / SR)
+    return _norm((tone * .5 + _band(_r.normal(size=n), 500, 2500) * .8) * t ** 1.5, .15)
+
+
+def thud():
+    n = int(.6 * SR); t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * (58 * t + 70 * (1 - np.exp(-t * 30)) / 30)) * _env(n, .001, .10)
+    rubbish = _band(_r.normal(size=n), 900, 5200) * _env(n, .002, .07) * (np.repeat(_r.random(n // 300 + 1), 300)[:n] > .35)
+    return _norm(body + rubbish * .22, .55)
+
+
+def click():
+    n = int(.12 * SR); t = np.arange(n) / SR
+    return _norm(_band(_r.normal(size=n), 1800, 7000) * _env(n, .0005, .006) + np.sin(2 * np.pi * 240 * t) * _env(n, .001, .03) * .3, .26)
+
+
 def music(total):
     """Sneaky reality-TV pulse in D minor, 100 bpm: plucked bass, brushed hats, a ticking clock. Sits well under the voices."""
     n = int(total * SR); out = np.zeros(n + SR * 2)
@@ -83,7 +102,7 @@ def mix(shots, cues, total, load):
     for s in shots:
         for l in s.get("lines", []):
             y = load(l["wav"]); a = int(l["start"] * SR); voice[a:a + len(y)] += y
-    make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap}
+    make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click}
     for k, t in cues:
         if k in make:
             y = make[k](); a = int(t * SR); y = y[:n - a]; fx[a:a + len(y)] += y
@@ -93,13 +112,14 @@ def mix(shots, cues, total, load):
     for i, v in enumerate(e):
         tgt = 1.0 if v > .02 else 0.0
         cur += (tgt - cur) * (.35 if tgt > cur else .06); g[i] = cur
-    duck = 1 - .62 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)
+    duck = 1 - .78 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)
     quiet = np.ones(n)                                         # the diary room has no music: it is the honest bit
     for s in shots:
-        if s.get("room") in ("diary",):
+        if s.get("room") in ("diary",) or s.get("light") == "dark":
             a, b = int(s["start"] * SR), int(s["end"] * SR); quiet[a:b] = .0
     quiet = np.convolve(quiet[::480], np.ones(20) / 20, "same").repeat(480)[:n]
     quiet = np.pad(quiet, (0, n - len(quiet)), constant_values=1)
+    fx *= 1 - .45 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)          # nothing is allowed to sit on top of a word
     out = voice + fx + music(total + 1)[:n] * duck * quiet * .55 + ambience(total + 1)[:n]
     return np.tanh(out[: int(total * SR)] * .95)
 
