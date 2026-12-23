@@ -36,11 +36,71 @@
    "n": 1,
    "cutout": false,
    "prompt": "A tiny reality-TV diary room made from rubbish: one throne-like armchair made from a toilet roll tube and a red velvet sweet wrapper, in a single dramatic spotlight beam from the gap under the bin lid, dark background made of a crumpled black bin bag, a single bottle-cap camera on a lolly-stick tripod facing the chair. Everything is tiny, built inside a dark green plastic wheelie bin at night, the curved green bin walls visible around the edges, orange streetlight leaking through the gap under the lid above. Real macro photograph, harsh direct flash, wide-angle security camera, gritty, high detail. No people, no characters, empty set, the middle of the frame left clear."
+  },
+  {
+   "name": "dent",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single badly dented and crushed plain red aluminium drink can standing upright, one deep dent across its side, the silver ring pull sticking straight up on top like a quiff of hair, scuffed paint, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "margo",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single empty clear glass jam jar with no lid standing upright, a half-peeled old handwritten paper label low on the jar, sticky dark purple jam smears inside the glass, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "skye",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single used white paper takeaway coffee cup with no lid standing upright, a bright pink lipstick mark on the rim, a brown cardboard sleeve around the lower half, slightly crumpled, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "tally",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single very long white paper till receipt standing upright and curling over at the top like a wave, rows of faded grey printed text, crinkled thermal paper, tiny round paper reading glasses under the eyes, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "watts",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single swollen puffy silver-grey old phone battery standing upright, bulging like a pillow, a yellow warning triangle sticker near the bottom, two small gold contacts on top, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "button",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single small old worn brown teddy bear sitting upright facing the camera, threadbare patchy fur, one big glossy googly eye and one missing eye with loose black thread in its place, no mouth, plain flat light grey studio background, harsh on-camera flash, high detail, whole bear in frame with space around it."
+  },
+  {
+   "name": "pepper",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of a single closed square brown cardboard pizza takeaway box standing upright on its edge facing the camera, a large dark grease stain in one corner, battered corners, a string of dried melted cheese hanging from the side, two big glossy googly eyes stuck on its front, no mouth, no face drawn on it, no logo, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it."
+  },
+  {
+   "name": "room_garden",
+   "n": 1,
+   "cutout": false,
+   "prompt": "A tiny reality-TV villa garden terrace made entirely from rubbish: a bubbling hot tub made from an old tuna tin full of soapy washing-up water, sun loungers made from lolly sticks, a parasol made from a cocktail umbrella, a fire pit made from a tea light in a bottle cap, astroturf made from a green scouring pad, palm trees made from spring onion tops. Everything is tiny, built inside a dark green plastic wheelie bin at night, the curved green bin walls visible around the edges, orange streetlight leaking through the gap under the lid above. Real macro photograph, harsh direct flash, wide-angle security camera, gritty, high detail. No people, no characters, empty set, the middle of the frame left clear."
+  },
+  {
+   "name": "ext_street",
+   "n": 1,
+   "cutout": false,
+   "prompt": "Real photograph of one green plastic wheelie bin standing alone on a wet British terraced street pavement at night, orange streetlight above, a big bin lorry with bright headlights and flashing amber lights approaching at the end of the road, drizzle, harsh security camera flash, wide-angle, gritty, high detail. No people."
   }
  ],
  "only": [
-  "room_lounge",
-  "room_bedroom",
-  "room_diary"
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button",
+  "pepper",
+  "room_garden",
+  "ext_street"
  ]
 }
