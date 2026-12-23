@@ -1,0 +1,168 @@
+{
+ "id": "ep004",
+ "day": 4,
+ "kind": "story",
+ "title": "There's a fox outside",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Nobody move. There is a fox outside. I repeat. There is a fox.",
+     "id": "l01"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I am seasoned! I am literally seasoned! He's gonna go for me first!",
+     "id": "l02"
+    },
+    {
+     "who": "dent",
+     "text": "Let him in! On my life, let him in, I'll spin him!",
+     "id": "l03"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.28,
+     0.7,
+     0.48
+    ],
+    [
+     "button",
+     0.75,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Is the fox nice?",
+     "id": "l04"
+    },
+    {
+     "who": "nana_peel",
+     "text": "He's hungry, darling. That's not the same as bad.",
+     "id": "l05"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.283,
+     0.66,
+     0.36
+    ],
+    [
+     "tally",
+     0.722,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I had a lid once. Gold. It popped when you pressed it. I don't talk about it.",
+     "id": "l06"
+    },
+    {
+     "who": "tally",
+     "text": "You've talked about it four times today. I've itemised it.",
+     "id": "l07"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "watts",
+     0.287,
+     0.67,
+     0.42
+    ],
+    [
+     "skye",
+     0.738,
+     0.67,
+     0.37
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "The fox is gone. But who left the lid open?",
+     "id": "l08"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Somebody lifted me. From the outside. I have not told them.",
+     "id": "l09"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": []
+}
