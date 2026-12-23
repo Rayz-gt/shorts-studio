@@ -8,6 +8,7 @@ DIA_TINY=1 runs the same code on a random toy model (for checking the plumbing w
 """
 import difflib, json, os, re, sys, time
 import numpy as np, soundfile as sf, torch
+from ears import Ears
 
 TAKES, GOOD = 3, 0.90          # stop early once a take is at least this close to the script
 REPO, SR = "nari-labs/Dia-1.6B-0626", 44100
@@ -28,16 +29,9 @@ def closeness(want, got):
     return difflib.SequenceMatcher(None, " ".join(words(want)), " ".join(words(got))).ratio()
 
 
-class Ears:
-    def __init__(self):
-        if not TINY:
-            from faster_whisper import WhisperModel
-            self.m = WhisperModel("small.en", device="cpu", compute_type="int8")
-
+class ToyEars:
     def hear(self, path):
-        if TINY:
-            return "toy transcript"
-        return " ".join(s.text.strip() for s in self.m.transcribe(path, beam_size=5)[0]).strip()
+        return "toy transcript"
 
 
 def load():
@@ -69,7 +63,7 @@ def main():
         i, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
         jobs = jobs[i::n]
     os.makedirs(out, exist_ok=True)
-    ears = Ears()
+    ears = ToyEars() if TINY else Ears()
     ref = {}
     for r in sorted({j["ref"] for j in jobs}):
         if not os.path.exists(f"{refs}/{r}.wav"):
@@ -109,7 +103,11 @@ def main():
                 if TINY:
                     raise
                 continue
-            got = ears.hear(p)
+            try:
+                got = ears.hear(p)
+            except Exception as e:                      # a take that can't be checked is still worth keeping
+                log(j["id"], take, "could not listen back:", repr(e)[:200])
+                got = ""
             secs, close = len(a) / SR, closeness(j["text"], got)
             rate = nw / max(secs, 0.1)
             score = close - (0.15 if rate > 5.2 else 0) - (0.10 if rate < 1.3 else 0)

@@ -34,10 +34,10 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
 
-def times(model, wav, text):
+def times(ears, wav, text):
     """Line the script's words up with what Whisper heard, and fill the gaps evenly. The script's spelling always wins."""
     toks = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", text)).split()
-    heard = [w for s in model.transcribe(wav, beam_size=5, word_timestamps=True)[0] for w in s.words]
+    heard = ears.words(wav)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout)
     got = [None] * len(toks)
     for a, b, n in difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(h.word) for h in heard], autojunk=False).get_matching_blocks():
@@ -73,8 +73,8 @@ def main():
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         list(ex.map(lambda j: one(*j), jobs))
     if "--words" in sys.argv:
-        from faster_whisper import WhisperModel
-        m = WhisperModel("small.en", device="cpu", compute_type="int8")
+        from ears import Ears
+        m = Ears()
         for l in lines:
             t = times(m, f"{out}/{l['id']}.wav", l["text"])
             if t:
