@@ -26,17 +26,23 @@ class _DeepspeedStub(importlib.abc.MetaPathFinder, importlib.abc.Loader):
 
 
 sys.meta_path.insert(0, _DeepspeedStub())
-import torch, torchaudio as ta
+import numpy as np, soundfile as sf, torch
+if not hasattr(torch.jit, "script"):   # newer torch dropped TorchScript; the decorated function runs fine as plain Python
+    torch.jit.script = lambda f=None, *a, **k: f
 from resemble_enhance.enhancer.inference import enhance
 
 i = sys.argv.index("--")
 out, lambds, files = sys.argv[1], [float(x) for x in sys.argv[2:i]], sys.argv[i + 1:]
 dev = "cuda" if torch.cuda.is_available() else "cpu"
+from pathlib import Path
+from huggingface_hub import snapshot_download   # the package's own downloader needs git-lfs; use the hub API
+run_dir = Path(snapshot_download("ResembleAI/resemble-enhance", allow_patterns=["enhancer_stage2/*", "enhancer_stage2/**"])) / "enhancer_stage2"
 os.makedirs(out, exist_ok=True)
 for f in files:
-    y, sr = ta.load(f)
+    y, sr = sf.read(f, dtype="float32", always_2d=True)   # soundfile: torchaudio's load/save are gone in new versions
+    y = torch.from_numpy(y.mean(1))
     for l in lambds:
-        o, osr = enhance(y.mean(0), sr, dev, nfe=64, solver="midpoint", lambd=l, tau=0.5)
+        o, osr = enhance(y, sr, dev, nfe=64, solver="midpoint", lambd=l, tau=0.5, run_dir=run_dir)
         name = os.path.splitext(os.path.basename(f))[0]
-        ta.save(os.path.join(out, f"{name}_enh{l}.wav"), o.unsqueeze(0).cpu(), osr)
+        sf.write(os.path.join(out, f"{name}_enh{l}.wav"), o.cpu().numpy(), osr)
         print("done", name, l, flush=True)
