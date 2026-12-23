@@ -1,0 +1,53 @@
+name: Bin Night daily
+
+# Wakes every hour from late afternoon, makes the day's episode if one is due, and posts it. If anything breaks, the next hour tries again.
+# Does nothing at all until show/state.json (renders branch) says "live": true.
+on:
+  schedule:
+    - cron: "10 17-23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: {group: bin-night-daily, cancel-in-progress: false}
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      episode: ${{ steps.t.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+          python3 pipeline/tick.py next /tmp/rw/show/state.json /tmp/rw/show | tee -a $GITHUB_OUTPUT
+          cd /tmp/rw && git add show && (git diff --cached --quiet || (git commit -qm "next episode" && git push -q origin HEAD:renders))
+  voice:
+    needs: due
+    if: ${{ needs.due.outputs.episode != '' }}
+    uses: ./.github/workflows/voices.yml
+    with: {episode: "${{ needs.due.outputs.episode }}"}
+    secrets: inherit
+  render:
+    needs: [due, voice]
+    if: ${{ !cancelled() && needs.due.outputs.episode != '' && needs.voice.result == 'success' }}
+    uses: ./.github/workflows/render.yml
+    with: {episode: "${{ needs.due.outputs.episode }}", publish: true}
+    secrets: inherit
+  alert:
+    needs: [due, voice, render]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: One message, only when the whole evening has failed
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          [ "$(date -u +%H)" -ge 23 ] || exit 0
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Bin Night: tonight's episode did not go out" -f body="Every try this evening failed. Last run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

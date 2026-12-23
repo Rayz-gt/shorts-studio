@@ -1,0 +1,70 @@
+name: Render episode
+
+# Voices (from the renders branch) + script -> finished vertical video. Push runs/render.json: {"episode": "season/ep001.json"}
+# publish: true also posts it through Buffer and records it in show/state.json.
+on:
+  push:
+    paths: ["runs/render.json"]
+  workflow_call:
+    inputs:
+      episode: {type: string, required: true}
+      publish: {type: boolean, default: false}
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VOICE_KEY: ${{ secrets.VOICE_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-small-en-v1}
+      - name: Tools
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install numpy pillow opencv-python-headless faster-whisper
+          curl -sSL --retry 4 -o r.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip && unzip -qo r.zip -d /tmp/rh
+          echo "RHUBARB=$(ls /tmp/rh/*/rhubarb)" >> $GITHUB_ENV
+      - name: Render
+        run: |
+          set -o pipefail
+          ep="${{ inputs.episode }}"; [ -n "$ep" ] || ep=$(python -c "import json;print(json.load(open('runs/render.json'))['episode'])")
+          git fetch -q origin renders
+          case "$ep" in show/*) mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
+          name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
+          mkdir -p takes lines
+          git show "FETCH_HEAD:voices/$name/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes
+          t=takes/gritty; [ -n "$(ls $t 2>/dev/null)" ] || t=takes/raw
+          for f in takes/raw/*.flac; do [ -f "$t/$(basename $f)" ] || cp "$f" "$t/"; done
+          python pipeline/finish_voices.py "$ep" $t lines --words
+          python pipeline/episode.py "$ep" lines "$name.mp4"
+          ls -la "$name.mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: episode, path: "*.mp4", retention-days: 14}
+      - name: Keep a copy of the video and timings (encrypted)
+        run: |
+          tar czf r.tgz "$NAME.mp4" lines && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in 1 2 3; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/episodes && cp r.enc "/tmp/rw/episodes/$NAME.enc"
+            (cd /tmp/rw && git add episodes && git commit -qm "episode $NAME" && git push -q origin HEAD:renders) && break; sleep 5; done
+      - name: Publish
+        if: ${{ inputs.publish }}
+        run: |
+          git fetch -q origin renders; git show "FETCH_HEAD:show/$NAME.posted.json" > posted.json 2>/dev/null || rm -f posted.json
+          python pipeline/publish.py post "$EP" "$NAME.mp4" posted.json || st=$?
+          for t in 1 2 3; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            if [ -f posted.json ]; then cp posted.json "/tmp/rw/show/$NAME.posted.json"; fi
+            if [ -z "$st" ]; then python pipeline/tick.py sent /tmp/rw/show/state.json "$EP" posted.json; fi
+            (cd /tmp/rw && git add show && git commit -qm "posted $NAME" && git push -q origin HEAD:renders) && break; sleep 5; done
+          exit ${st:-0}

@@ -2,7 +2,7 @@
 
 usage: python pipeline/tick.py next STATE.json OUT_DIR      -> writes the episode file and prints GitHub outputs (episode=..., day=...)
        python pipeline/tick.py sent STATE.json EPISODE.json POSTED.json
-Story and vote days are made from 3pm and go out at about 7pm UK. Bin nights are made just after 7pm, once the vote has closed.
+Story and vote days are made from 6pm and go out at about 7pm UK. Bin nights are made just after 7pm, once the vote has closed.
 STATE: {"live": false, "start": "2026-12-28", "out": [], "used": [], "posted": {}}
 """
 import datetime as dt, json, os, random, sys, zoneinfo
@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_episode as BE
 
 UK = zoneinfo.ZoneInfo("Europe/London")
-VOTE_CLOSES = 19
+VOTE_CLOSES = 19      # 7pm UK
+STORY_FROM = 18       # story and vote days start being made at 6pm, so they are out around 7pm
 
 
 def now():
@@ -32,8 +33,8 @@ def nxt(state, t, count):
         return None, "today's episode is already out"
     kind = "story" if day == 1 else BE.read_day(day)[0]["kind"]
     counted = kind in ("bin", "finale")
-    if t.hour < (VOTE_CLOSES if counted else 15):
-        return None, f"day {day} waits until {VOTE_CLOSES if counted else 15}:00"
+    if t.hour < (VOTE_CLOSES if counted else STORY_FROM):
+        return None, f"day {day} waits until {VOTE_CLOSES if counted else STORY_FROM}:00"
     if counted:
         gone = {o["who"] for o in state["out"]}
         here = [w for w in BE.ALL if BE.ARRIVES.get(w, 1) <= day and w not in gone]

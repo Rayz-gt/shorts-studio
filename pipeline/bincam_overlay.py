@@ -4,19 +4,17 @@ usage: python bincam_overlay.py in.png out.jpg [--caption "TEXT"] [--speaker NAM
        [--tags "KRISPIN@0.27,0.70" "NANA PEEL@0.72,0.74"] [--day 1] [--time 23:47:12]
 """
 import argparse
+import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
-BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
-MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf"
+_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts")
+BLACK, MONO = os.path.join(_F, "Inter-Black.otf"), os.path.join(_F, "JetBrainsMono-Bold.ttf")
 
 
 def font(path, size):
-    try:
-        return ImageFont.truetype(path, size)
-    except OSError:
-        return ImageFont.load_default(size)
+    return ImageFont.truetype(path, size)
 
 
 def fisheye(img, k=0.10):
