@@ -1,7 +1,7 @@
 {
  "slug": "bin-night-voice-test",
- "estimate_min": 30,
- "max_min": 25,
+ "estimate_min": 22,
+ "max_min": 18,
  "samples": {
   "krispin_raw": "voices/krispin.rawref.audio",
   "nana_peel_raw": "voices/nana_peel.rawref.audio"
@@ -62,5 +62,5 @@
  ],
  "machine_shape": "",
  "queue_wait_min": 40,
- "run": 13
+ "run": 14
 }
