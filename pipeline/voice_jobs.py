@@ -16,10 +16,10 @@ if "--alts" in sys.argv and "pepper" not in seen:
     for f in ("ref", "alt"):
         jobs.append({"id": "pepper" + ("_alt" if f == "alt" else ""), "who": "pepper", "ref": key(v["pepper"][f], "pepper"),
                      "text": "Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)"})
-only = [a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")]
+main = [j for j in jobs if "_alt" not in j["id"] and j["id"] != "pepper"]
+open(sys.argv[2] + ".key", "w").write(hashlib.sha256(json.dumps(main, sort_keys=True).encode()).hexdigest())
+only = [a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")]     # redo just these lines; the rest stay as published
 if only:
     jobs = [j for j in jobs if j["id"] in only[0]]
 json.dump(jobs, open(sys.argv[2], "w"), indent=1)
-main = [j for j in jobs if "_alt" not in j["id"] and j["id"] != "pepper"]
-open(sys.argv[2] + ".key", "w").write(hashlib.sha256(json.dumps(main, sort_keys=True).encode()).hexdigest())
 print(len(jobs), "jobs")

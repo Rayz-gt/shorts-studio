@@ -38,7 +38,7 @@ jobs:
             ep=$(python -c "import json;print(json.load(open('runs/voices.json'))['episode'])")
             args=$(python -c "import json;print(json.load(open('runs/voices.json')).get('args',''))"); fi
           case "$ep" in show/*) git fetch -q origin renders; mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
-          python pipeline/voice_jobs.py "$ep" jobs.json $args
+          python pipeline/voice_jobs.py "$ep" jobs.json $args; echo "$args" > args
           n=$(python -c "import json;print(min(12,len(json.load(open('jobs.json')))))")
           # a retry, or an episode made ahead of time: keep the voices that already exist for exactly these words
           git fetch -q origin renders
@@ -58,7 +58,7 @@ jobs:
       - name: Bundle (encrypted)
         if: steps.jobs.outputs.total != '0'
         run: |
-          tar czf b.tgz refs jobs.json jobs.json.key && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
+          tar czf b.tgz refs jobs.json jobs.json.key args && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in b.tgz -out bundle.enc
       - uses: actions/upload-artifact@v4
         if: steps.jobs.outputs.total != '0'
         with: {name: bundle, path: bundle.enc, retention-days: 1}
@@ -128,11 +128,16 @@ jobs:
           for w in raw/*.wav; do b=$(basename $w .wav); ffmpeg -loglevel error -y -i $w -c:a flac pub/raw/$b.flac; done
           for w in enh/*.wav; do [ -f "$w" ] || continue; b=$(basename $w _enh0.1.wav); ffmpeg -loglevel error -y -i $w -c:a flac pub/gritty/$b.flac; done
           cp raw/*.json pub/
+          git fetch -q origin renders
+          if grep -q only b/args; then          # redoing a few lines: lay the new takes over the published set
+            mkdir old; git show "FETCH_HEAD:voices/${{ needs.prep.outputs.ep }}/voices.tgz.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C old
+            rm -f pub/report_*; for r in raw/report_*.json; do cp $r pub/redo_$(basename $r); done
+            cp -r pub/. old/ && rm -rf pub && mv old pub; fi
           tar czf v.tgz -C pub . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in v.tgz -out voices.tgz.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
           d=/tmp/rw/voices/${{ needs.prep.outputs.ep }}; mkdir -p $d; cp voices.tgz.enc $d/; rm -f $d/key
           # only a complete set may be reused later
-          if python -c "import json,os,sys; sys.exit(any(not os.path.exists('raw/'+j['id']+'.wav') for j in json.load(open('b/jobs.json'))))"; then cp b/jobs.json.key $d/key; fi
+          if python -c "import json,os,sys; sys.exit(any(not os.path.exists('pub/raw/'+j['id']+'.flac') for j in json.load(open('b/jobs.json'))))"; then cp b/jobs.json.key $d/key; fi
           cd /tmp/rw && git add voices && git commit -qm "voices ${{ needs.prep.outputs.ep }} (run $GITHUB_RUN_ID)"
           for t in 1 2 3; do git push -q origin HEAD:renders && break; git fetch -q origin renders && git rebase -q FETCH_HEAD; done

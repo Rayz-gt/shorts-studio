@@ -10,7 +10,7 @@ import difflib, json, os, re, sys, time
 import numpy as np, soundfile as sf, torch
 from ears import Ears
 
-TAKES, GOOD = 3, 0.90          # stop early once a take is at least this close to the script
+TAKES, GOOD = 4, 0.90          # stop early once a take is at least this close to the script
 REPO, SR = "nari-labs/Dia-1.6B-0626", 44100
 TINY = os.getenv("DIA_TINY") == "1"
 T0 = time.time()
@@ -32,6 +32,13 @@ def closeness(want, got):
 class ToyEars:
     def hear(self, path):
         return "toy transcript"
+
+
+def finished(want, got):
+    """Dia sometimes stops a word or two early, and in comedy the last word is the joke."""
+    w, g = words(want), words(got)
+    same = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio() > 0.7
+    return bool(g) and same(" ".join(w[-2:]), " ".join(g[-2:])) and same(w[-1], g[-1])
 
 
 def load():
@@ -82,7 +89,7 @@ def main():
         if j["ref"] not in ref:
             continue
         y, script = ref[j["ref"]]
-        text = f"[S1] {script} [S1] {j['text']}"
+        text = f"[S1] {script} [S1] {j['text']} [S1]"      # the closing tag keeps the last word from being clipped
         inp = proc(text=[text], audio=[y], padding=True, return_tensors="pt")
         plen = proc.get_audio_prompt_len(inp["decoder_attention_mask"])
         nw = max(4, len(words(j["text"])))
@@ -110,7 +117,7 @@ def main():
                 got = ""
             secs, close = len(a) / SR, closeness(j["text"], got)
             rate = nw / max(secs, 0.1)
-            score = close - (0.15 if rate > 5.2 else 0) - (0.10 if rate < 1.3 else 0)
+            score = close - (0.15 if rate > 5.2 else 0) - (0.10 if rate < 1.3 else 0) - (0 if finished(j["text"], got) else 0.2)
             row = {"id": j["id"], "take": take, "score": round(score, 3), "secs": round(secs, 2),
                    "heard": got, "gen_s": round(time.time() - s, 1), "file": p}
             report.append(row)
