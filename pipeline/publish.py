@@ -62,7 +62,7 @@ def words_for(ep):
         yt += (f"VOTE: comment ONE name to {'KEEP them in' if keep else 'send them to the lorry'}. {who}.\nOne vote per person, first name counts. "
                "Voting closes 7pm UK time tomorrow. Real votes, really counted.\n\n")
     yt += "Bin Night: a reality show where the housemates are rubbish. New episode every day.\nMade with AI.\n\n#shorts #binnight #comedy"
-    tk = f"Day {d}: {t.lower() if t[:1] != 'I' else t} 🗑️ " + ("Vote on YouTube, link in bio. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
+    tk = f"Day {d}: {t.lower() if t[:1] != 'I' else t} 🗑️ " + ("Vote in the comments on our YouTube. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
     return f"{t} | Bin Night Day {d}"[:100], yt, tk
 
 
