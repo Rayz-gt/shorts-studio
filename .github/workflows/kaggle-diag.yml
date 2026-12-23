@@ -2,9 +2,7 @@ name: Kaggle diagnose (tiny kernels)
 
 # Pushes tiny kernels with different settings to see which ones Kaggle will start.
 on:
-  push:
-    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
-    paths: ["runs/kaggle-diag.txt"]
+  workflow_dispatch:
 
 permissions:
   contents: write
