@@ -1,0 +1,112 @@
+[
+ {
+  "id": "dent_d1",
+  "who": "dent",
+  "text": "Oi! Name's Dent, mate. I'm a can, innit. I got kicked down the whole road, and I'm still standing. So who wants some, then?",
+  "style": "British accent, Cockney, London. A gruff middle-aged man, gravelly, loud, cocky",
+  "takes": 9
+ },
+ {
+  "id": "dent_d2",
+  "who": "dent",
+  "text": "Oi! Name's Dent, mate. I'm a can, innit. I got kicked down the whole road, and I'm still standing. So who wants some, then?",
+  "style": "An East End London geezer, thick Cockney accent, rough deep voice, aggressive and funny",
+  "takes": 9
+ },
+ {
+  "id": "dent_v",
+  "who": "dent",
+  "text": "Oi! Name's Dent, mate. I'm a can, innit. I got kicked down the whole road, and I'm still standing. So who wants some, then?",
+  "style": "rough, gravelly, loud, cocky, picking a fight",
+  "ref": "p274",
+  "takes": 6
+ },
+ {
+  "id": "margo_d1",
+  "who": "margo",
+  "text": "Good evening. I am Margo. I held homemade damson jam, at a rather good address, and I simply do not belong in here.",
+  "style": "British accent, Received Pronunciation. An elderly aristocratic lady, haughty, theatrical, crisp",
+  "takes": 9
+ },
+ {
+  "id": "margo_d2",
+  "who": "margo",
+  "text": "Good evening. I am Margo. I held homemade damson jam, at a rather good address, and I simply do not belong in here.",
+  "style": "A very posh old English duchess, cut-glass BBC accent, disapproving and precise",
+  "takes": 9
+ },
+ {
+  "id": "margo_v",
+  "who": "margo",
+  "text": "Good evening. I am Margo. I held homemade damson jam, at a rather good address, and I simply do not belong in here.",
+  "style": "very posh, haughty, theatrical, elderly",
+  "ref": "p276",
+  "takes": 6
+ },
+ {
+  "id": "tally_d1",
+  "who": "tally",
+  "text": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all wrote down.",
+  "style": "British accent, Manchester, Northern England. A sharp-tongued middle-aged woman, dry, nosy, sarcastic",
+  "takes": 9
+ },
+ {
+  "id": "tally_d2",
+  "who": "tally",
+  "text": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all wrote down.",
+  "style": "A Northern English woman, strong Lancashire accent, gossipy shop worker, deadpan",
+  "takes": 9
+ },
+ {
+  "id": "tally_v",
+  "who": "tally",
+  "text": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all wrote down.",
+  "style": "dry, sarcastic, gossiping, deadpan",
+  "ref": "p233",
+  "takes": 6
+ },
+ {
+  "id": "button_d1",
+  "who": "button",
+  "text": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "style": "British accent, England. A very young shy child, soft, sweet, innocent little voice",
+  "takes": 9
+ },
+ {
+  "id": "button_d2",
+  "who": "button",
+  "text": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "style": "A tiny English schoolboy, London accent, gentle, high, polite and a bit sad",
+  "takes": 9
+ },
+ {
+  "id": "button_v",
+  "who": "button",
+  "text": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "style": "tiny, shy, childlike, innocent, high soft voice",
+  "ref": "p236",
+  "takes": 6
+ },
+ {
+  "id": "pepper_d1",
+  "who": "pepper",
+  "text": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "style": "British accent, England. A smooth suave man, low velvety voice, flirtatious, pleased with himself",
+  "takes": 9
+ },
+ {
+  "id": "pepper_d2",
+  "who": "pepper",
+  "text": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "style": "A charming English gentleman, deep smooth London accent, slow, seductive, playful",
+  "takes": 9
+ },
+ {
+  "id": "pepper_v",
+  "who": "pepper",
+  "text": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "style": "smooth, low, velvety, flirtatious, slow",
+  "ref": "p278",
+  "takes": 6
+ }
+]

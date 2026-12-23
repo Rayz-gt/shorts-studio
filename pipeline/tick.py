@@ -1,0 +1,86 @@
+"""What does the show need right now? Run every hour by the daily workflow; does nothing unless something is due.
+
+usage: python pipeline/tick.py next STATE.json OUT_DIR      -> writes the episode file and prints GitHub outputs (episode=..., day=...)
+       python pipeline/tick.py sent STATE.json EPISODE.json POSTED.json
+       python pipeline/tick.py ahead STATE.json OUT_DIR DAY  -> writes that day's episode early (rehearsals; days that need a vote are refused)
+Story and vote days are made from 6pm and go out at about 7pm UK. Bin nights are made just after 7pm, once the vote has closed.
+STATE: {"live": false, "start": "2026-12-28", "out": [], "used": [], "posted": {}}
+"""
+import datetime as dt, json, os, random, sys, zoneinfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_episode as BE
+
+UK = zoneinfo.ZoneInfo("Europe/London")
+VOTE_CLOSES = 19      # 7pm UK
+STORY_FROM = 18       # story and vote days start being made at 6pm, so they are out around 7pm
+
+
+def now():
+    return dt.datetime.fromisoformat(os.environ["NOW"]).astimezone(UK) if os.getenv("NOW") else dt.datetime.now(UK)
+
+
+def nxt(state, t, count):
+    """Return the next day to make, or None. `count` counts a vote: count(video_id, closes_iso, names) -> result."""
+    if not state.get("live"):
+        return None, "the show is switched off (live: false)"
+    day = len(state["posted"]) + 1
+    if day > 20:
+        return None, "the season is finished"
+    due = dt.date.fromisoformat(state["start"]) + dt.timedelta(days=day - 1)
+    if t.date() < due:
+        return None, f"day {day} is due on {due}"
+    if any(p["at"][:10] == t.date().isoformat() for p in state["posted"].values()):
+        return None, "today's episode is already out"
+    kind = "story" if day == 1 else BE.read_day(day)[0]["kind"]
+    counted = kind in ("bin", "finale")
+    if t.hour < (VOTE_CLOSES if counted else STORY_FROM):
+        return None, f"day {day} waits until {VOTE_CLOSES if counted else STORY_FROM}:00"
+    if counted:
+        gone = {o["who"] for o in state["out"]}
+        here = [w for w in BE.ALL if BE.ARRIVES.get(w, 1) <= day and w not in gone]
+        prev = state["posted"][str(day - 1)]
+        closes = t.replace(hour=VOTE_CLOSES, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        r = count(prev.get("youtube"), closes, here)
+        pick = r["top"][0] if len(r["top"]) == 1 else random.Random(f"{prev.get('youtube')}{r['total']}").choice(r["top"])
+        if kind == "finale":
+            state["winner"], state["final_vote"] = pick, r
+        else:
+            state["out"] = [o for o in state["out"] if o["day"] != day] + [
+                {"who": pick, "day": day, "votes": r["votes"].get(pick, 0), "total": r["total"], "how": r["how"]}]
+    return day, kind
+
+
+def main():
+    state = json.load(open(sys.argv[2]))
+    if sys.argv[1] == "sent":
+        ep, posted = json.load(open(sys.argv[3])), json.load(open(sys.argv[4]))
+        link = (posted.get("youtube") or {}).get("link") or ""
+        state["posted"][str(ep["day"])] = {"at": now().isoformat(), "youtube": link.rstrip("/").split("/")[-1].split("v=")[-1].split("?")[0] or None,
+                                           "links": {k: v.get("link") for k, v in posted.items()}}
+        state["used"] = state.get("used", []) + ep.get("uses", [])
+        json.dump(state, open(sys.argv[2], "w"), indent=1)
+        return
+    if sys.argv[1] == "ahead":
+        day = int(sys.argv[4])
+        if day > 1 and BE.read_day(day)[0]["kind"] in ("bin", "finale"):
+            sys.exit(f"day {day} needs its vote first")
+        return write(BE.build(day, state), day)
+    from votes import fetch, tally
+    count = lambda vid, closes, here: tally(fetch(vid), here, closes)
+    day, why = nxt(state, now(), count)
+    print("nothing to do:" if day is None else f"making day {day}:", why, file=sys.stderr)
+    if day is None:
+        print("episode="); return
+    write(BE.build(day, state), day)
+    json.dump(state, open(sys.argv[2], "w"), indent=1)
+
+
+def write(ep, day):
+    os.makedirs(sys.argv[3], exist_ok=True)
+    json.dump(ep, open(f"{sys.argv[3]}/{ep['id']}.json", "w"), indent=1)
+    print(f"episode=show/{ep['id']}.json"); print(f"name={ep['id']}"); print(f"day={day}")
+
+
+if __name__ == "__main__":
+    main()

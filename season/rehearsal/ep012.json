@@ -1,0 +1,276 @@
+{
+ "id": "ep012",
+ "day": 12,
+ "kind": "bin",
+ "title": "He forgot his good side",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "pepper",
+     0.303,
+     0.675,
+     0.5
+    ],
+    [
+     "margo",
+     0.767,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Is that my ride? Nobody told me there'd be a lorry! I've only just moved in!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "I'm not scared. That's condensation.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I'm fading, you know. That's what we do. In a year, nobody will be able to read a word of me.",
+     "id": "l03",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "They can't take me. I haven't kissed anyone yet. Properly, I mean.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "I found somebody smaller than me. She's a sock. I said I'd look after her until her other one comes.",
+     "as": "POSTCARD FROM BUTTON",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "You know what nobody tells you about going soft? You finally get comfortable.",
+     "id": "l06",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "People hear a crisp packet and they go, shut up, I'm watching a film. My whole life. Shut up, I'm watching a film.",
+     "id": "l07",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "dent",
+     0.2,
+     0.66,
+     0.252
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.7,
+     0.355
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Not enough of you voted. So the bin decided. The lorry takes Dent.",
+     "id": "l08",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Wait. Before I go. Does the dent look good? Tell me the dent looks good.",
+     "id": "l09",
+     "style": "quiet, honest, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Sixty days from now, he could be back on a shelf. No dent.",
+     "id": "l10",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Dent"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Nobody look at my stain. I'm having a moment.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The upstairs light is on. The boy has started packing.",
+     "id": "l12",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "tally1",
+  "0bc50b35",
+  "nana_peel2",
+  "krispin1"
+ ],
+ "hook": "THIS MIGHT BE THE LAST PHOTO",
+ "end_card": [
+  "WHO'S NEXT?",
+  "COMMENT BELOW"
+ ]
+}

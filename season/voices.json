@@ -1,0 +1,54 @@
+{
+ "_note": "One voice per character, all through VoxCPM2 (pipeline/vox.py). The reference clips are encrypted together in voices/cast.enc: krispin and nana_peel are Aaryan's own recordings made for this show, the other eight were designed from a written description, so they belong to nobody. prompt = the words spoken in the reference clip. voice = who is speaking, put in front of every line's delivery note. fx = one extra ffmpeg filter. Raise version after changing a reference, so every line is voiced again.",
+ "krispin": {
+  "voice": "young south London lad, cheeky",
+  "prompt": "Aight, how come I'm in the bin though? Bro, that's crazy. Aight, but it though, I'm that guy, so I'ma just cut from here immediately, you know.",
+  "version": 1
+ },
+ "nana_peel": {
+  "voice": "warm, cheeky old London nan",
+  "prompt": "oh darling don't look at me like that oh I'm going a bit brown happens to the best of us love",
+  "version": 1
+ },
+ "dent": {
+  "voice": "gruff East London hard man",
+  "prompt": "Oi! Name's Dent, mate. I'm a can, innit. I got kicked down the whole road, and I'm still standing. So who wants some, then?",
+  "version": 1
+ },
+ "margo": {
+  "voice": "very posh, haughty elderly English lady",
+  "prompt": "Good evening. I am Margo. I held homemade damson jam, at a rather good address, and I simply do not belong in here.",
+  "version": 1
+ },
+ "skye": {
+  "voice": "bubbly young British influencer",
+  "prompt": "Hi guys, it's Skye! I'm an oat flat white, I'm basically compostable, and I honestly thought this was a spa.",
+  "version": 1
+ },
+ "tally": {
+  "voice": "dry, sarcastic middle-aged Manchester woman",
+  "prompt": "I'm Tally, love. I'm the receipt. I know what every single one of you cost, and I've got it all wrote down.",
+  "version": 1
+ },
+ "watts": {
+  "voice": "jittery, nervous British man",
+  "prompt": "Hi. Sorry. I'm Watts. I'm a battery, and I'm really not supposed to be in here, so please, nobody squeeze me.",
+  "version": 1
+ },
+ "button": {
+  "voice": "shy, sweet small British child",
+  "prompt": "Hello. I'm Button. I think there's been a mistake. I've got a boy, you see, and he'll be coming back for me.",
+  "version": 1
+ },
+ "pepper": {
+  "voice": "smooth, velvety, flirtatious British man",
+  "prompt": "Evening, ladies. Don't get up. Actually, do get up. The name's Pepper. Twelve inch. Stone baked. And you are?",
+  "version": 1
+ },
+ "lid": {
+  "voice": "deep, slow, ominous British narrator",
+  "prompt": "Good evening. I am the Lid. I have held this bin for eleven years, and I have never seen a night quite like this one.",
+  "version": 1,
+  "fx": "aecho=0.85:0.5:42|77:0.14|0.08"
+ }
+}

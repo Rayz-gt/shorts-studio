@@ -1,0 +1,246 @@
+{
+ "id": "ep020",
+ "day": 20,
+ "kind": "finale",
+ "title": "He came back",
+ "shots": [
+  {
+   "room": "street",
+   "cam": "shake",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The lorry is at the kerb. The boy is at the door.",
+     "id": "l01",
+     "style": "slow, ominous"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Tell the little one I've saved him a spot in the sun. There's no rush, sweetheart. No rush at all.",
+     "as": "POSTCARD FROM NANA PEEL",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I act loud because I'm mostly air. That's not a metaphor. Read the packet. Contents may have settled.",
+     "id": "l03",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "Somebody in this house has been touching my label. I won't say who. It was Krispin.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "If I go, don't let Dent have my corner. He'll say I gave it to him. I did not give it to him.",
+     "id": "l05",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "One pound ninety nine. One pound ninety nine. Four pounds. That's not a password, hun. That's a man who shops hungry.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "The bed next to mine is empty. I complained about the snoring for days. I would rather like it back.",
+     "id": "l07",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.2,
+     0.645,
+     0.37
+    ],
+    [
+     "margo",
+     0.5,
+     0.6900000000000001,
+     0.266
+    ],
+    [
+     "tally",
+     0.8,
+     0.635,
+     0.259
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "You chose who stays. Margo. The other two, step into the light.",
+     "id": "l08",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The lid opens. A hand reaches in. It searches. It searches again.",
+     "id": "l09",
+     "style": "slow, ominous"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "He came back for him.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ],
+   "tail": 1.4
+  },
+  {
+   "room": "street",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "You voted for that. Good night.",
+     "id": "l11",
+     "style": "slow, ominous"
+    }
+   ],
+   "tail": 1.2
+  }
+ ],
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "36ec3a83",
+  "krispin2",
+  "margo0",
+  "6c999326",
+  "ae954859",
+  "b9fba004"
+ ],
+ "hook": "THE BOY IS AT THE DOOR",
+ "end_card": [
+  "SEASON TWO?",
+  "COMMENT BELOW"
+ ]
+}

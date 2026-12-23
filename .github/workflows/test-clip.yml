@@ -12,9 +12,6 @@ on:
       samples:
         description: Cycles samples per pixel
         default: "8"
-  push:
-    branches: [claude/project-thread-n7vkvw]
-    paths: [".github/workflows/test-clip.yml", "pipeline/**", "episodes/**"]
 
 permissions:
   contents: write

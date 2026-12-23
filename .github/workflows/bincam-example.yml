@@ -1,0 +1,61 @@
+name: Bin Cam example
+
+# One Bin Cam style still from Z-Image-Turbo (Apache 2.0) on CPU via
+# stable-diffusion.cpp. Results go to the renders branch under bincam/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ezq3q2]
+    paths: [".github/workflows/bincam-example.yml", "pipeline/prompt_bincam.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  zimage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get stable-diffusion.cpp
+        run: |
+          url=$(curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest | python3 -c "
+          import json,sys
+          a=[x['browser_download_url'] for x in json.load(sys.stdin)['assets']]
+          c=[u for u in a if 'Linux' in u and 'x86' in u and not any(k in u.lower() for k in ('vulkan','cuda','rocm','sycl'))] or [u for u in a if 'Linux' in u]
+          print(c[0])")
+          echo "$url"
+          mkdir -p sd && curl -sSL -o sd.zip "$url" && unzip -q sd.zip -d sd && find sd -type f | head
+          echo "SD=$(find sd -type f -name 'sd-cli' -o -type f -name 'sd' | head -1)" >> $GITHUB_ENV
+      - name: Get models
+        run: |
+          mkdir -p m && cd m
+          curl -sSL -o z.gguf https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_0.gguf &
+          curl -sSL -o llm.gguf https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf &
+          curl -sSL -o ae.safetensors https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors &
+          wait; ls -la
+      - name: Render
+        run: |
+          chmod +x "$SD"; ldd "$SD" | grep "not found" || true
+          echo "cores $(nproc)"; mkdir -p out; p="$(cat pipeline/prompt_bincam.txt)"
+          for seed in 7 21; do
+            s=$(date +%s)
+            "$SD" --diffusion-model m/z.gguf --vae m/ae.safetensors --llm m/llm.gguf -p "$p" --cfg-scale 1.0 --steps 8 \
+              -W 576 -H 1024 --seed $seed -t $(nproc) -o out/bincam_$seed.png 2>&1 | tail -3
+            echo "seed $seed: $(( $(date +%s) - s ))s" | tee -a out/z_log.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: bincam, path: out/}
+
+  publish:
+    needs: [zimage]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bincam", path: res/, merge-multiple: true}
+      - run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          if git fetch -q origin renders; then git worktree add -q /tmp/rw FETCH_HEAD; else git worktree add -q --detach /tmp/rw; (cd /tmp/rw && git checkout -q --orphan renders && git rm -rfq .); fi
+          mkdir -p /tmp/rw/bincam && cp -r res/* /tmp/rw/bincam/
+          cd /tmp/rw && git add bincam && git commit -qm "bincam example (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders

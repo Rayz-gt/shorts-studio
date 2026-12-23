@@ -1,0 +1,225 @@
+{
+ "id": "ep019",
+ "day": 19,
+ "kind": "vote",
+ "title": "The last three",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Everyone laughed at the crisp packet. Man's still here though, innit.",
+     "id": "l01",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I came here appalled by all of you. I find I am rather less appalled.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Are you all eating? Don't answer that. You're rubbish. I just like to ask.",
+     "as": "POSTCARD FROM NANA PEEL",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I came in here knowing the price of everything. Took me nineteen days to get the other bit.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "If I get out, I'm finding every one of them. The can, the jar, the lot. I'm getting the group back together, bruv.",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Hello, my darlings. I'm under a rose bush. It's ever so quiet. There's a worm called Keith. He's lovely.",
+     "as": "POSTCARD FROM NANA PEEL",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "There were eight of us round this table. Now I'm rustling, and it echoes. I never knew I had an echo.",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I made all the beds. Even the empty ones. Man doesn't know why. It just felt rude not to.",
+     "id": "l08",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "I came in here shouting that I got binned by mistake. I'd do it again, you know. Same bin. Same people. Don't tell Dent.",
+     "id": "l09",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Three of them. One last vote. This time, you are not choosing who goes. You are choosing who stays with me. Comment one name.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "114ed3a2",
+  "1a3193b1",
+  "0ff45ab9",
+  "8eadcc9c",
+  "2efe81e4",
+  "eca7443d"
+ ],
+ "hook": "ONE STAYS. TWO GO. YOU CHOOSE.",
+ "end_card": [
+  "WHO STAYS?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

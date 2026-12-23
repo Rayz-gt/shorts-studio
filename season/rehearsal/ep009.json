@@ -1,0 +1,280 @@
+{
+ "id": "ep009",
+ "day": 9,
+ "kind": "bin",
+ "title": "Mind the gap",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "tally",
+     0.238,
+     0.635,
+     0.35
+    ],
+    [
+     "nana_peel",
+     0.697,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Lorry's at the end of the road. I can hear it judging us.",
+     "id": "l01",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "If it's me, will it be dark?",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I have been empty for a long time. One gets rather good at looking full.",
+     "id": "l03",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "I've been kicked harder than this. On my life. I've been kicked so much harder than this.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "Nobody squeezes anyone in here. There's a rule. It's written down and everything. I read it every night.",
+     "as": "POSTCARD FROM WATTS",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Fourteen items, one carrier bag, and he paid with his mum's card. I'm saying nothing. I'm just saying it.",
+     "id": "l06",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I was going to be a vase, you know. She said it out loud. Oh, that would make a lovely vase.",
+     "id": "l07",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "button",
+     0.2,
+     0.69,
+     0.311
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.7,
+     0.355
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The votes are in. The lorry takes Button.",
+     "card": [
+      "BUTTON",
+      "57% of your votes"
+     ],
+     "id": "l08",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "Tell him I weren't scared. Even if I was.",
+     "id": "l09",
+     "style": "quiet, honest, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "He could have gone to a charity shop. He could have gone to another child. He was only one bag away.",
+     "id": "l10",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Button"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "There is a free bed now. And something large is being pushed through my gap.",
+     "id": "l12",
+     "style": "relaxed, conversational"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "margo2",
+  "3c203061",
+  "tally0",
+  "margo1"
+ ],
+ "hook": "SOMEONE IS NOT COMING BACK",
+ "end_card": [
+  "WHAT'S IN THE BAG?",
+  "COMMENT BELOW"
+ ]
+}

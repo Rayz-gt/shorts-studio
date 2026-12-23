@@ -1,0 +1,274 @@
+{
+ "id": "ep007",
+ "day": 7,
+ "kind": "story",
+ "title": "The plastic truth",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "margo",
+     0.233,
+     0.66,
+     0.36
+    ],
+    [
+     "krispin",
+     0.697,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "Somebody in this bin is lying about what they are made of.",
+     "id": "l01",
+     "style": "tense"
+    },
+    {
+     "who": "krispin",
+     "text": "Don't look at me! I'm foil and I'm proud! (coughs) Mostly plastic, actually.",
+     "id": "l02",
+     "style": "clearing the throat, shouting, panicked"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.26,
+     0.7,
+     0.48
+    ],
+    [
+     "krispin",
+     0.73,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "We've all got something we're hiding, darling. I'm in completely the wrong bin.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Hold on. What do you mean, the wrong bin?",
+     "id": "l04",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.303,
+     0.7,
+     0.48
+    ],
+    [
+     "tally",
+     0.762,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "You were in a bunch of five. What happened to the other four?",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "Smoothie.",
+     "id": "l06",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "All of them?",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "nana_peel",
+     "text": "We don't say that word in this house.",
+     "id": "l08",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I laughed when it happened. Then I went to bed, and I thought. I miss my lid. That's plastic inside, too.",
+     "id": "l09",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "I'm in the little box by the tills! There's loads of us! We're all terrified! It's the safest I've ever felt!",
+     "as": "POSTCARD FROM WATTS",
+     "id": "l10",
+     "style": "loud, outraged"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Every time you roll over, you crackle. I've not slept in three days.",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "That's my personality, bruv!",
+     "id": "l12",
+     "style": "lively, animated"
+    },
+    {
+     "who": "dent",
+     "text": "Then your personality's got till morning.",
+     "id": "l13",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.307,
+     0.7,
+     0.48
+    ],
+    [
+     "dent",
+     0.763,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "Who hurt you, sweetheart?",
+     "id": "l14",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "Nobody hurts me! I'm aluminium!",
+     "id": "l15",
+     "style": "loud, outraged"
+    },
+    {
+     "who": "nana_peel",
+     "text": "That's a dent, darling. Somebody did that.",
+     "id": "l16",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "dent",
+     "text": "It was a size nine. I don't want to talk about it.",
+     "id": "l17",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "This is a recycling bin. Most of them were never supposed to be in it. Tomorrow, you vote again.",
+     "id": "l18",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "button"
+ ],
+ "uses": [
+  "8519c316",
+  "aceab896",
+  "33459ed4",
+  "eae0bc92"
+ ],
+ "hook": "SHE'S BEEN LYING THIS WHOLE TIME",
+ "end_card": [
+  "DO YOU FORGIVE HER?",
+  "COMMENT BELOW"
+ ]
+}

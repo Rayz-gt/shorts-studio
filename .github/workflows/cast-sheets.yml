@@ -1,0 +1,38 @@
+name: Cast sheets (Cloudflare schnell)
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
+    paths: ["runs/cast.json"]
+
+permissions:
+  contents: write
+
+concurrency: {group: usage-ledger, cancel-in-progress: false}
+
+jobs:
+  cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install pillow numpy "rembg[cpu]"
+      - name: Generate and cut out (guarded)
+        run: |
+          source pipeline/ledger.sh; ledger_pull
+          python pipeline/cast_sheets.py runs/cast.json out --ledger $LEDGER || st=$?
+          python pipeline/usage_guard.py report --ledger $LEDGER | tee out/usage.txt
+          ledger_push "cast sheets (run $GITHUB_RUN_ID)"
+          exit ${st:-0}
+      - name: Publish to renders branch
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          rm -rf /tmp/rw; git worktree prune
+          git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
+          mkdir -p /tmp/rw/cast && cp out/* /tmp/rw/cast/
+          cd /tmp/rw && git add cast && git commit -qm "cast sheets (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders

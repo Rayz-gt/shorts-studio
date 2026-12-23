@@ -1,0 +1,263 @@
+{
+ "id": "ep005",
+ "day": 5,
+ "kind": "vote",
+ "title": "The secret alliance",
+ "shots": [
+  {
+   "room": "diary",
+   "cam": "crash",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Right, listen. Me and the battery. Secret alliance. You did not hear it from man.",
+     "id": "l01",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "watts",
+     0.243,
+     0.67,
+     0.42
+    ],
+    [
+     "krispin",
+     0.717,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "watts",
+     "text": "Why us?",
+     "id": "l02",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "krispin",
+     "text": "Because nobody wants a crisp packet, bruv. And nobody wants a bomb.",
+     "id": "l03",
+     "style": "hushed, late at night"
+    },
+    {
+     "who": "watts",
+     "text": "That's the nicest thing anyone's ever said to me.",
+     "id": "l04",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.28,
+     0.66,
+     0.34
+    ],
+    [
+     "tally",
+     0.715,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "Who's been telling everyone I was reduced?!",
+     "id": "l05",
+     "style": "shouting, panicked"
+    },
+    {
+     "who": "tally",
+     "text": "It's printed on me, love. Look. Yellow sticker. Short date.",
+     "id": "l06",
+     "style": "tense"
+    },
+    {
+     "who": "dent",
+     "text": "I was a limited edition!",
+     "id": "l07",
+     "style": "urgent"
+    },
+    {
+     "who": "tally",
+     "text": "You were a dented tin.",
+     "id": "l08",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.303,
+     0.7,
+     0.48
+    ],
+    [
+     "tally",
+     0.762,
+     0.635,
+     0.35
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "I've got more spots than yesterday. Don't you write that down.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "tally",
+     "text": "Already written, love. Two hundred and twelve.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "skye",
+     "text": "They took my sleeve off. It's just me now. No sleeve. No filter. I look like a cup. I kind of love her.",
+     "as": "POSTCARD FROM SKYE",
+     "id": "l11",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "I made a list of everyone's names. So when he comes back, he can take all of us.",
+     "id": "l12",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.26,
+     0.66,
+     0.36
+    ],
+    [
+     "button",
+     0.71,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "who": "button",
+     "text": "You're really shiny, miss.",
+     "id": "l13",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "Well. One does try.",
+     "id": "l14",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "button",
+     "text": "I can see me in you.",
+     "id": "l15",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "margo",
+     "text": "Oh. Oh, that is a lovely thing to say. Go away before I crack.",
+     "id": "l16",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The bear has made a list. Tomorrow, you will cross one off. Comment one name.",
+     "id": "l17",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [
+  "c078797f",
+  "84eca6cb",
+  "e7152d48"
+ ],
+ "hook": "THEY'RE PLOTTING BEHIND HIS BACK",
+ "end_card": [
+  "WHO GOES NEXT?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

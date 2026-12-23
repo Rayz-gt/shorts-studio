@@ -1,0 +1,66 @@
+{
+ "slug": "bin-night-voice-test",
+ "estimate_min": 22,
+ "max_min": 18,
+ "samples": {
+  "krispin_raw": "voices/krispin.rawref.audio",
+  "nana_peel_raw": "voices/nana_peel.rawref.audio"
+ },
+ "lines": [
+  {
+   "id": "krispin_G1",
+   "who": "krispin",
+   "take": 11,
+   "ref": "krispin_raw",
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!",
+   "enhance_out": 0.1
+  },
+  {
+   "id": "krispin_G2",
+   "who": "krispin",
+   "take": 12,
+   "ref": "krispin_raw_enh",
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!"
+  },
+  {
+   "id": "krispin_G3",
+   "who": "krispin",
+   "take": 13,
+   "ref": "krispin_raw_enh",
+   "model": "dia",
+   "text": "Who put man next to the banana?! Allow it, bruv, she's leaking! (laughs) Nah, I'm not having it!",
+   "enhance_out": 0.1
+  },
+  {
+   "id": "nana_peel_G1",
+   "who": "nana_peel",
+   "take": 11,
+   "ref": "nana_peel_raw",
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!",
+   "enhance_out": 0.1
+  },
+  {
+   "id": "nana_peel_G2",
+   "who": "nana_peel",
+   "take": 12,
+   "ref": "nana_peel_raw_enh",
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!"
+  },
+  {
+   "id": "nana_peel_G3",
+   "who": "nana_peel",
+   "take": 13,
+   "ref": "nana_peel_raw_enh",
+   "model": "dia",
+   "text": "I'm going brown, darling! Don't look at me like that. (laughs) It's not sad. It's just Tuesday!",
+   "enhance_out": 0.1
+  }
+ ],
+ "machine_shape": "",
+ "queue_wait_min": 40,
+ "run": 14
+}

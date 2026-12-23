@@ -1,0 +1,102 @@
+# Lines tied to one person, used when the votes call for them.
+#   diary: a quiet minute alone, used to fill days when votes have thinned the house.
+#   nerves: two each, for lorry nights.  react: what they say after someone else goes.  exit: how they leave, with the checked fact.
+== krispin
+nerves: I'm too young! I'm still in date! Look, it says March!
+nerves: If it's me, tell the multipack I loved them. Most of them. Three of them.
+react: Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.
+react: One less, yeah? So why does it feel bigger in here?
+exit: Hundreds of years I was gonna last, bruv. And I spent it arguing with a can.
+fact: Crisp packets cannot go in the recycling at home. But the supermarket would have taken him. He was two streets away.
+last: Everyone laughed at the crisp packet. Man's still here though, innit.
+diary: Day whatever. I've started talking to my own reflection. I'm foil. He's everywhere, bruv.
+diary: People hear a crisp packet and they go, shut up, I'm watching a film. My whole life. Shut up, I'm watching a film.
+diary: I act loud because I'm mostly air. That's not a metaphor. Read the packet. Contents may have settled.
+== nana_peel
+nerves: I've been picked last my whole life, darling. Bananas are always picked last.
+nerves: If I go, somebody hold the little one's paw.
+react: Oh, sweetheart. Come here, all of you. Mind the floor.
+react: That's another one gone. And I never got to tell them they were lovely.
+exit: Don't cry, darlings. I was only ever here for a good time.
+fact: She was in the wrong bin. In a food caddy, she would have helped grow something.
+last: I've gone completely brown. And I have never felt so loved.
+diary: I had a sticker once. Little blue one. I was somebody, darling. I was from Costa Rica.
+diary: They think I don't hear them whispering about the smell. I hear everything. I just choose peace.
+diary: You know what nobody tells you about going soft? You finally get comfortable.
+== dent
+nerves: I've been kicked harder than this. On my life. I've been kicked so much harder than this.
+nerves: I'm not scared. That's condensation.
+react: On my life, that was a proper one. That was a proper housemate.
+react: I called them a wasteman yesterday. I didn't mean it. I say that to everyone.
+exit: Wait. Before I go. Does the dent look good? Tell me the dent looks good.
+fact: Sixty days from now, he could be back on a shelf. No dent.
+last: Whole road kicked me. And look where I'm standing.
+diary: I've done two hundred press ups. I haven't got arms. I just thought about them really hard.
+diary: Somebody drank all of me in four seconds once. Four seconds. And then he burped. I think about that a lot.
+diary: I tell everyone I was kicked by mandem. It was a toddler. He had light up shoes.
+== margo
+nerves: I shall be going with dignity. (screams) That was dignity.
+nerves: Somebody hold my label. It's peeling. I will not be seen peeling.
+react: I never liked them. (sighs) That is a lie. Do not write that down.
+react: The house is getting very quiet. I used to want that.
+exit: It was damson. If anybody asks. Homemade, damson, two thousand and nineteen.
+fact: Glass can be melted and made into new glass, again and again. She will probably get a lid.
+last: I came here appalled by all of you. I find I am rather less appalled.
+diary: Somebody in this house has been touching my label. I won't say who. It was Krispin.
+diary: I was going to be a vase, you know. She said it out loud. Oh, that would make a lovely vase.
+diary: I have been empty for a long time. One gets rather good at looking full.
+== skye
+nerves: If I'm going out, I'm going out with good lighting. Is this my angle?
+nerves: I'm manifesting. I'm manifesting so hard I think I'm leaking.
+react: Not me crying real coffee. It's giving grief.
+react: I'd do a post about it, but I actually feel sad. Is this what that is?
+exit: Okay, truth. I'm plastic on the inside. But the lipstick was real.
+fact: Most paper cups have a plastic lining, so they cannot go in with ordinary paper. The coffee shop could have taken her back.
+last: No filter, no lid. This is just me. Is that enough?
+diary: Hey guys, so, a lot of you have been asking about my skincare. It's a cardboard sleeve.
+diary: She wrote Sky on me. No E. I added the E. I needed something that was mine.
+diary: I was held for eleven minutes. And then I was in a bin. And people wonder why I need attention.
+== tally
+nerves: I've kept a list of who's been nice to me. It's a short receipt, hun.
+nerves: Everything I know dies with me. So listen quick.
+react: I'll cross them off. (sighs) No. I'll leave them on.
+react: One item removed. And it doesn't feel like a saving.
+exit: Total. That's all that's left at the bottom, love. Just the total. And it was worth it.
+fact: Most till receipts are printed on thermal paper, and cannot be recycled. She knew. She had read herself.
+last: I came in here knowing the price of everything. Took me nineteen days to get the other bit.
+diary: Fourteen items, one carrier bag, and he paid with his mum's card. I'm saying nothing. I'm just saying it.
+diary: I'm fading, you know. That's what we do. In a year, nobody will be able to read a word of me.
+diary: I notice things because nobody ever looks at me. They go, do you want the receipt? And they go, nah.
+== watts
+nerves: Don't let them squash me! I'm begging you! Do not let them squash me!
+nerves: I'm at four percent. I've been at four percent since two thousand and twenty one.
+react: I didn't do it! I didn't touch them! I'm all the way over here!
+react: Everyone's leaving, and I'm still the dangerous one.
+exit: Tell them to take me to the shop. The little box by the tills. Please. Before the lorry.
+fact: Batteries in bins cause more than a thousand fires a year in Britain. Somebody listened. He is going in the little box by the tills.
+last: Nineteen days. And I never went off. Nobody thought I could do it.
+diary: I used to be a phone. I had two thousand photos in me. I didn't look. I looked at some.
+diary: I don't sleep. If I sleep I might roll. If I roll, I might press on something.
+diary: He dropped me in the bath once. He put me in a bag of rice. Nobody's ever put me in a bag of rice since.
+== button
+nerves: If it's me, will it be dark?
+nerves: I'll go if nobody else wants to. I don't mind.
+react: I put their name back on my list. In case.
+react: Goodbye. Thank you for having me in your bin.
+exit: Tell him I weren't scared. Even if I was.
+fact: He could have gone to a charity shop. He could have gone to another child. He was only one bag away.
+last: He's going to come. I know I keep saying it. But he is.
+diary: I counted the drips. There were four hundred. Then I lost count, so I started being brave instead.
+diary: He used to put me on the windowsill, so I could see him come home from school.
+diary: My other eye is under his bed. I hope somebody's looking after it.
+== pepper
+nerves: I'm not sweating. That's just how I look under this light.
+nerves: They can't take me. I haven't kissed anyone yet. Properly, I mean.
+react: I flirt when I'm sad. So. Hello, everyone.
+react: Nobody look at my stain. I'm having a moment.
+exit: Fine. Look at it. Look at the stain! That was the best pizza of that boy's life.
+fact: The greasy half cannot be recycled. The clean lid can be torn off and saved. So half of him made it.
+last: I came in with a stain and a lie. I've only got the stain now.
+diary: I walked in here thinking I was the main course. These people have been through things.
+diary: They only ever open me on the good nights. Birthdays. Break ups. I've never seen a Tuesday.
+diary: I flirted with the lamp today. The lamp. I'm not proud. She didn't even turn on.

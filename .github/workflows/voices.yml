@@ -1,0 +1,97 @@
+name: Voice bank (VoxCPM2 on CPU)
+
+# Records whatever an episode, or the whole season, still needs, on up to 18 of GitHub's own machines at once.
+# Push runs/voices.json: {"what": "season/ep001.json"} or {"what": "season"}; "redo": "b1,h1" records those lines again.
+# Every recording is checked (right words, same person, studio clean) and kept encrypted on the renders branch under voices/bank/.
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
+    paths: ["runs/voices.json"]
+  workflow_call:
+    inputs:
+      episode: {type: string, required: true}      # season/ep001.json, or show/epNNN.json on the renders branch
+
+permissions:
+  contents: write
+
+env:
+  VOICE_KEY: ${{ secrets.VOICE_KEY }}
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.jobs.outputs.shards }}
+      total: ${{ steps.jobs.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: jobs
+        run: |
+          what="${{ inputs.episode }}"; redo=""
+          if [ -z "$what" ]; then
+            what=$(python3 -c "import json;print(json.load(open('runs/voices.json'))['what'])")
+            redo=$(python3 -c "import json;print(json.load(open('runs/voices.json')).get('redo',''))"); fi
+          git fetch -q --depth=1 origin renders
+          case "$what" in show/*) mkdir -p show; git show "FETCH_HEAD:$what" > "$what";; esac
+          git show FETCH_HEAD:voices/bank/index.json > index.json 2>/dev/null || echo '{}' > index.json
+          python3 pipeline/voice_jobs.py need "$what" index.json jobs.json --redo=$redo
+          n=$(python3 -c "import json;n=len(json.load(open('jobs.json')));print(min(18, n if n < 25 else 18))")
+          echo "total=$n" >> $GITHUB_OUTPUT
+          echo "shards=$(python3 -c "print(list(range($n)))")" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: jobs, path: jobs.json, retention-days: 1}
+
+  voice:
+    needs: prep
+    if: needs.prep.outputs.total != '0'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {name: jobs}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-small-en-v1}
+      - run: bash pipeline/get_vox.sh
+      - name: Voice this shard
+        run: |
+          mkdir -p refs out
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voices/cast.enc | tar xz -C refs
+          python pipeline/vox.py jobs.json refs out --shard ${{ matrix.shard }}/${{ needs.prep.outputs.total }} --minutes 170 || echo '::warning::shard stopped early; publishing what it finished'
+          for w in out/*.wav; do [ -f "$w" ] || continue; ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done
+          tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out shard${{ matrix.shard }}.enc
+      - uses: actions/upload-artifact@v4
+        with: {name: "shard-${{ matrix.shard }}", path: "shard*.enc", retention-days: 3}
+
+  finish:
+    needs: [prep, voice]
+    if: ${{ !cancelled() && needs.prep.result == 'success' && needs.prep.outputs.total != '0' }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard-*", merge-multiple: true}
+      - name: Put the new recordings in the bank
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in 1 2 3; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/voices/bank
+            for f in shard*.enc; do
+              n=$GITHUB_RUN_ID-${f//[!0-9]/}; mkdir -p "u/$n"
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$f" | tar xz -C "u/$n"
+              cp "$f" "/tmp/rw/voices/bank/$n.enc"; done
+            python3 pipeline/bank_index.py u /tmp/rw/voices/bank
+            (cd /tmp/rw && git add voices && git commit -qm "voice bank (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders) && break; sleep 5; done

@@ -1,0 +1,245 @@
+{
+ "id": "ep015",
+ "day": 15,
+ "kind": "bin",
+ "title": "The kind vote",
+ "shots": [
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Tonight, for the first time, some of them are hoping it is them.",
+     "id": "l01",
+     "style": "slow, ominous"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "I'm not sweating. That's just how I look under this light.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "dent",
+     "text": "They're melting us on Thursday. It's fine. It's like a spa. I always wanted to go to a spa.",
+     "as": "POSTCARD FROM DENT",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "I've kept a list of who's been nice to me. It's a short receipt, hun.",
+     "id": "l04",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I caught myself laughing with them today. Out loud. With crisps. I do hope nobody at the farm shop hears of this.",
+     "id": "l05",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "They all think I'm the oldest one here. I'm nine days old, darling. It's just been a very busy nine days.",
+     "id": "l06",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "pepper",
+     0.2,
+     0.675,
+     0.37
+    ],
+    [
+     "krispin",
+     0.5,
+     0.675,
+     0.37
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.7,
+     0.355
+    ]
+   ],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The votes are in. The lorry takes Pepper.",
+     "card": [
+      "PEPPER",
+      "47% of your votes"
+     ],
+     "id": "l07",
+     "style": "tense"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "Fine. Look at it. Look at the stain! That was the best pizza of that boy's life.",
+     "id": "l08",
+     "style": "animated, confiding"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "The greasy half cannot be recycled. The clean lid can be torn off and saved. So half of him made it.",
+     "id": "l09",
+     "style": "slow, ominous"
+    }
+   ],
+   "where_now": "Pepper"
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.",
+     "id": "l10",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Upstairs, a boy has just asked his mum a question. Where is my bear?",
+     "id": "l11",
+     "style": "hushed, late at night"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "ef33ef24",
+  "fe2b45e6",
+  "8f5db50d"
+ ],
+ "hook": "ONE OF THEM WANTS TO GO",
+ "end_card": [
+  "DID WE GET IT RIGHT?",
+  "COMMENT BELOW"
+ ]
+}

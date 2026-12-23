@@ -1,0 +1,57 @@
+name: Bin Cam still (Cloudflare)
+
+# One Bin Cam still from each of two Cloudflare Workers AI models, through the usage guard.
+# Results go to the renders branch under bincam-cf/. Re-run by editing runs/still.txt.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
+    paths: ["runs/still.txt"]
+
+permissions:
+  contents: write
+
+concurrency: {group: usage-ledger, cancel-in-progress: false}
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          [ -n "$CF_ACCOUNT_ID" ] && [ -n "$CF_API_TOKEN" ] || { echo "::error::Add CF_ACCOUNT_ID and CF_API_TOKEN repo secrets first"; exit 1; }
+      - name: Setup
+        run: |
+          sudo apt-get -qq install -y fonts-inter fonts-jetbrains-mono >/dev/null || true
+          pip -q install pillow numpy
+      - name: Generate (guarded)
+        run: |
+          source pipeline/ledger.sh; ledger_pull
+          mkdir -p out
+          python pipeline/cf_image.py schnell pipeline/prompt_bincam.txt out/raw_schnell.jpg --ledger $LEDGER || st=$?
+          python pipeline/cf_image.py klein pipeline/prompt_bincam.txt out/raw_klein.jpg --w 576 --h 1024 --ledger $LEDGER || st=$?
+          python pipeline/usage_guard.py report --ledger $LEDGER | tee out/usage.txt
+          ledger_push "bincam still (run $GITHUB_RUN_ID)"
+          exit ${st:-0}
+      - name: Bin Cam look
+        if: always()
+        run: |
+          for m in schnell klein; do
+            [ -f out/raw_$m.jpg ] || continue
+            python pipeline/bincam_overlay.py out/raw_$m.jpg out/bincam_$m.jpg --day 1 --time 23:47:12 \
+              --speaker KRISPIN --caption "WHO PUT MAN NEXT TO THE BANANA?" --tags "KRISPIN@0.27,0.70" "NANA PEEL@0.72,0.74"
+          done
+          ls -la out
+      - name: Publish to renders branch
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          rm -rf /tmp/rw; git worktree prune
+          if git fetch -q origin renders; then git worktree add -q /tmp/rw FETCH_HEAD; else git worktree add -q --detach /tmp/rw; (cd /tmp/rw && git checkout -q --orphan renders && git rm -rfq .); fi
+          mkdir -p /tmp/rw/bincam-cf && cp out/* /tmp/rw/bincam-cf/
+          cd /tmp/rw && git add bincam-cf && git commit -qm "bincam-cf still (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders

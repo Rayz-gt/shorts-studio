@@ -1,0 +1,210 @@
+{
+ "id": "ep017",
+ "day": 17,
+ "kind": "vote",
+ "title": "Get the bear out",
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "who": "krispin",
+     "text": "Everybody shut up! The boy's coming back. We need to make some noise!",
+     "id": "l01",
+     "style": "shouting, panicked"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35
+    ],
+    [
+     "krispin",
+     0.693,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "You're being very nice, for a multipack.",
+     "id": "l02",
+     "style": "relaxed, conversational"
+    },
+    {
+     "who": "krispin",
+     "text": "Yeah, well. Nobody came back for man. Someone should come back for somebody.",
+     "id": "l03",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "Eleven years I have been a lid. I open. I close. Nobody has ever asked me which one I prefer.",
+     "id": "l04",
+     "style": "slow, ominous"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "still",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66
+    ]
+   ],
+   "lines": [
+    {
+     "who": "pepper",
+     "text": "They tell me I might come back as an egg box. Twelve little guests, every morning. I could get used to that.",
+     "as": "POSTCARD FROM PEPPER",
+     "id": "l05",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "who": "margo",
+     "text": "I have decided to forgive the woman who said vase. She meant it, at the time. People mostly do.",
+     "id": "l06",
+     "style": "hushed, late at night"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "You start off in a bunch. You think that's your lot. Then you end up in a bin, and you get another one.",
+     "id": "l07",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "who": "tally",
+     "text": "Half of me has faded now. Do you know which bit's left? The names. The prices went first.",
+     "id": "l08",
+     "style": "quiet, honest, confiding"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "who": "nana_peel",
+     "text": "I'm going soft now, darling. Properly soft. But I told myself I'd last until that bear was sorted. So I'm lasting.",
+     "id": "l09",
+     "style": "relaxed, conversational"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "who": "lid",
+     "text": "One more leaves tomorrow. If it is the bear, there is nobody left to find. Comment one name.",
+     "id": "l10",
+     "style": "slow, ominous"
+    }
+   ]
+  }
+ ],
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "c4e7400b",
+  "54d9092f",
+  "5291273d",
+  "bf39b747",
+  "48d82e70",
+  "a3bcbbe6"
+ ],
+ "hook": "THEY HAVE ONE DAY TO SAVE HIM",
+ "end_card": [
+  "WHO GOES NEXT?",
+  "COMMENT",
+  "ONE NAME"
+ ]
+}

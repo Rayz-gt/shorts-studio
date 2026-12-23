@@ -1,0 +1,329 @@
+{
+ "id": "casting",
+ "day": 1,
+ "title": "Pick the voices",
+ "shots": [
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l05",
+     "who": "dent",
+     "as": "DENT: VOICE A",
+     "text": "Oi, on my life, I run this bin. I got kicked down a whole road and I'm still standing!"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l05_alt",
+     "who": "dent",
+     "as": "DENT: VOICE B",
+     "text": "Oi, on my life, I run this bin. I got kicked down a whole road and I'm still standing!"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l03",
+     "who": "margo",
+     "as": "MARGO: VOICE A",
+     "text": "Excuse me. I held homemade damson jam. I am not sharing a bin with a crisp packet."
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l03_alt",
+     "who": "margo",
+     "as": "MARGO: VOICE B",
+     "text": "Excuse me. I held homemade damson jam. I am not sharing a bin with a crisp packet."
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l08",
+     "who": "skye",
+     "as": "SKYE: VOICE A",
+     "text": "(gasps) Babes. Is that a battery? Who puts a battery in a bin?!"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l08_alt",
+     "who": "skye",
+     "as": "SKYE: VOICE B",
+     "text": "(gasps) Babes. Is that a battery? Who puts a battery in a bin?!"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l06",
+     "who": "tally",
+     "as": "TALLY: VOICE A",
+     "text": "You were seventy nine pence, hun. Reduced. I've got it written down."
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l06_alt",
+     "who": "tally",
+     "as": "TALLY: VOICE B",
+     "text": "You were seventy nine pence, hun. Reduced. I've got it written down."
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l07",
+     "who": "watts",
+     "as": "WATTS: VOICE A",
+     "text": "Can everyone stop squeezing me? I'm not playing. I will actually go off."
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l07_alt",
+     "who": "watts",
+     "as": "WATTS: VOICE B",
+     "text": "Can everyone stop squeezing me? I'm not playing. I will actually go off."
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l10",
+     "who": "button",
+     "as": "BUTTON: VOICE A",
+     "text": "Hello. I think there's been a mistake. I've got a boy, you see. He'll be coming back for me."
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l10_alt",
+     "who": "button",
+     "as": "BUTTON: VOICE B",
+     "text": "Hello. I think there's been a mistake. I've got a boy, you see. He'll be coming back for me."
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "pepper",
+     "who": "pepper",
+     "as": "PEPPER: VOICE A",
+     "text": "Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.66,
+     0.52
+    ]
+   ],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "pepper_alt",
+     "who": "pepper",
+     "as": "PEPPER: VOICE B",
+     "text": "Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l09",
+     "who": "lid",
+     "as": "THE LID: VOICE A",
+     "text": "Good evening. One battery in the bin can set fire to the entire lorry. Do sit further apart."
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "tail": 0.35,
+   "lines": [
+    {
+     "id": "l09_alt",
+     "who": "lid",
+     "as": "THE LID: VOICE B",
+     "text": "Good evening. One battery in the bin can set fire to the entire lorry. Do sit further apart."
+    }
+   ]
+  }
+ ]
+}
