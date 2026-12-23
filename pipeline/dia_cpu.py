@@ -20,8 +20,23 @@ def log(*a):
     print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
 
 
+ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+        "eighteen nineteen").split()
+TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spell(n):
+    """79 -> seventy nine, so a number Whisper writes in digits still matches the script."""
+    if n >= 1000:
+        return spell(n // 1000) + " thousand" + (" " + spell(n % 1000) if n % 1000 else "")
+    if n >= 100:
+        return spell(n // 100) + " hundred" + (" " + spell(n % 100) if n % 100 else "")
+    return ONES[n] if n < 20 else TENS[n // 10] + (" " + ONES[n % 10] if n % 10 else "")
+
+
 def words(s):
     s = re.sub(r"\([^)]*\)", " ", s.lower()).replace("'", "")
+    s = re.sub(r"\d+", lambda m: f" {spell(int(m[0]))} ", re.sub(r"(?<=\d),(?=\d)", "", s))
     return re.findall(r"[a-z0-9]+", s)
 
 
