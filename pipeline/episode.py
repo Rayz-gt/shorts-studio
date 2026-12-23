@@ -522,7 +522,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             if g:
                 act = max((k for k, w in enumerate(g["t"]) if w <= lt), default=0)
                 who = CAST[line["who"]]
-                ci = caption_img(g["words"], act, who["label"], who["colour"])
+                ci = caption_img(g["words"], act, line.get("as", who["label"]), who["colour"])
                 pop = 1 + .10 * max(0, 1 - (lt - g["start"]) / .10)
                 if pop > 1.01:
                     ci = cv2.resize(ci, None, fx=pop, fy=pop)

@@ -67,7 +67,7 @@ jobs:
     needs: prep
     if: needs.prep.outputs.total != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -80,9 +80,9 @@ jobs:
         with: {name: bundle}
       - name: Install (exact versions tested before pushing)
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip -q install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu || pip -q install torch==2.16.0 torchaudio==2.11.1
-          pip -q install transformers==5.27.1 accelerate==1.16.0 soundfile==0.14.0 librosa==1.1.0 huggingface_hub==2.8.0 faster-whisper==1.2.1
+          which ffmpeg >/dev/null || (sudo apt-get -qq update && sudo timeout 240 apt-get -qq install -y ffmpeg >/dev/null)
+          timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu || timeout 300 pip -q install torch==2.16.0 torchaudio==2.11.1
+          timeout 300 pip -q install transformers==5.27.1 accelerate==1.16.0 soundfile==0.14.0 librosa==1.1.0 huggingface_hub==2.8.0 faster-whisper==1.2.1
       - uses: actions/cache@v4
         with: {path: ~/.cache/huggingface, key: dia-1.6b-0626-v1}
       - name: Voice this shard
