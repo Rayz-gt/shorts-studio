@@ -206,6 +206,15 @@
    "ts": "2026-12-23T14:08:31.280232+00:00",
    "note": "bin-night-voice-test",
    "run": "51351892690"
+  },
+  {
+   "id": "114c80eb85",
+   "service": "kaggle_gpu_minutes",
+   "amount": 30.4,
+   "estimate": false,
+   "ts": "2026-12-23T14:19:30.703728+00:00",
+   "note": "bin-night-voice-test",
+   "run": "51354227502"
   }
  ]
 }
