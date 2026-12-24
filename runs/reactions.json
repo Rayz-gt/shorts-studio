@@ -1,1 +1,1 @@
-{"try": 1}
+{"as": "crowd", "want": {"Cheering": 14, "Applause": 6, "Camera": 6}, "longest": 14, "skip": "dog|animal|goat|music|copyright"}
