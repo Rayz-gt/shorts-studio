@@ -368,6 +368,15 @@
    "ts": "2026-12-24T14:09:29.563159+00:00",
    "note": "record ep001",
    "run": "51601362103"
+  },
+  {
+   "id": "196e2cf30c",
+   "service": "gemini_requests",
+   "amount": 9.0,
+   "estimate": true,
+   "ts": "2026-12-24T14:47:18.807449+00:00",
+   "note": "record ep001",
+   "run": "51607830268"
   }
  ]
 }
