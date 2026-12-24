@@ -291,7 +291,33 @@
       "krispin": "scared",
       "nana_peel": "scared"
      }
-    },
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.3,
+     0.52,
+     0.44,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.73,
+     0.55,
+     0.46,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
     {
      "id": "f4",
      "who": "lid",

@@ -21,7 +21,7 @@ GLYPH = {
 # name, centre x, centre y, letter height (all in frame heights/widths), tilt in degrees
 LAYOUT = {
     "one": [("KRISPIN", .50, .50, .098, -4)],
-    "two": [("NANA PEEL", .47, .135, .050, 3), ("KRISPIN", .47, .28, .070, -3), ("BUTTON", .50, .60, .098, 3)],
+    "two": [("NANA PEEL", .47, .135, .050, 3), ("KRISPIN", .47, .28, .070, -3), ("BUTTON", .50, .60, .090, 3)],
     "all": [("NANA PEEL", .40, .13, .046, 3), ("KRISPIN", .56, .235, .058, -4), ("DENT", .30, .335, .056, 5), ("MARGO", .70, .375, .050, -3),
             ("SKYE", .32, .465, .054, -5), ("TALLY", .72, .515, .050, 4), ("WATTS", .34, .605, .054, 2), ("BUTTON", .62, .69, .058, -3), ("?", .52, .835, .075, -2)]}
 

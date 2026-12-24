@@ -255,16 +255,17 @@ def light_level(s, t):
     return 1.0 if a > .42 or .13 <= a < .20 else .9 if a < .05 else .30
 
 
-def headlights(frame, s, t):
+def headlights(frame, s, t, cx, cy, z):
     """The lorry pulls up: its beams swell and sweep over everything, and the picture shakes with the engine."""
     a = (t - s["start"]) / max(.1, s["end"] - s["start"])
     yy, xx = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
     k = .25 + .75 * ease(a * 1.3)
     g = np.zeros_like(xx)
+    mx, my = W * (.5 + (.231 - .5 - (cx - .5) * .72) * 1.06 * z), H * (.5 + (.55 - .5 - (cy - .5) * .72) * 1.06 * z)      # where the lorry is on screen
     for side in (-1, 1):
-        cx, cy = W * (.215 + side * .035 * (1 + a)), H * (.553 + .004 * math.sin(t * 40))
-        d2 = ((xx - cx) / (45 + 95 * k)) ** 2 + ((yy - cy) / (45 + 95 * k)) ** 2
-        g += k * np.exp(-d2) + .30 * k * np.exp(-np.abs(yy - cy) / (16 + 16 * k)) * np.exp(-np.abs(xx - cx) / 620)
+        x0, y0 = mx + side * W * .034 * z, my + 6 * math.sin(t * 40)
+        d2 = ((xx - x0) / (30 + 62 * k)) ** 2 + ((yy - y0) / (30 + 62 * k)) ** 2
+        g += k * np.exp(-d2) + .30 * k * np.exp(-np.abs(yy - y0) / (14 + 10 * k)) * np.exp(-np.abs(xx - x0) / 520)
     g = cv2.resize(np.minimum(g, 1.5), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
     red = .5 + .5 * math.sin(t * 9)
     return np.clip(frame * (1 - .25 * k) + g * np.float32([205, 232, 255]) + k * red * np.float32([0, 6, 26]), 0, 255).astype(np.uint8)
@@ -453,7 +454,7 @@ def camera(s, t, focus):
     p = (t - s["start"]) / max(dur, .1)
     if not n:
         if s["cam"] == "crash":                                           # push towards the lorry at the end of the street
-            return .5 - .14 * p, .5 + .02 * p + .0016 * math.sin(t * 70), 1.0 + .42 * p, 0
+            return .34 - .05 * p, .5 + .03 * p + .0016 * math.sin(t * 70), 1.26 + .70 * p, 0
         return .5, .5, 1.0 + .10 * p, 0
     wide = (.5, .5, 1.0 + .05 * p)
     li = focus["i"]
@@ -485,7 +486,7 @@ def camera(s, t, focus):
             return .5, .5 + .03 * u, z0 + .16 * u, 0
         return .5, .5, z0 + .10 * u, 0
     if l.get("look") == "you":
-        return .5, .565 + .01 * u, 1.05 + .13 * ease(u * 1.2), 0
+        return .5, .5 + .01 * u, 1.0 + .10 * ease(u * 1.2), 0
     if li == 0 and s["cam"] != "crash":
         return *wide, 0
     if s["cam"] == "creep":
@@ -585,7 +586,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             else:
                 frame = cv2.transform(frame, np.float32([[lit * 1.5, lit * .5, 0, 5], [0, lit * 1.3, lit * .3, 3], [0, 0, lit * 1.2, 1]]))
             if s["lorry"]:
-                frame = headlights(frame, s, t)
+                frame = headlights(frame, s, t, cx, cy, zb)
             ck = max([ease((t - c) / .5) * (1 - ease((t - c - 2.2) / .5)) for c in s["creaks"]] + [0])
             if ck > 0:                                                    # the lid opens: cold street light pours in
                 frame = np.clip(frame * (1 - .35 * ck) + glow[..., :1] * np.float32([7.5, 6.0, 4.6]) * ck, 0, 255).astype(np.uint8)
