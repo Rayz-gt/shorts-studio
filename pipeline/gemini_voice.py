@@ -11,6 +11,7 @@ import difflib, json, os, sys
 import numpy as np, soundfile as sf
 
 CAST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "gemini_voices.json")))
+NAMES = "Krispin, Nana Peel, Dent, Margo, Skye, Tally, Watts, Button, Pepper, The Lid, Gary, Bin Night"
 
 
 def lines(ep):
@@ -67,7 +68,8 @@ def cut(y, sr, heard, group):
             k = want[a + i][0]
             first.setdefault(k, got[b + i][1]); last[k] = got[b + i][2]; hits[k] = hits.get(k, 0) + 1
     for k, l in enumerate(group):
-        if hits.get(k, 0) < max(1, .6 * len(words(l["text"]))):
+        n = len(words(l["text"]))
+        if hits.get(k, 0) < (1 if n < 4 else .6 * n):
             return None, f"{l['id']}: heard {hits.get(k, 0)} of {len(words(l['text']))} words"
     edge = [0.0] + [quietest(y, sr, last[k], first[k + 1]) for k in range(len(group) - 1)] + [len(y) / sr]
     return [y[int(a * sr):int(b * sr)] for a, b in zip(edge, edge[1:])], ""
@@ -86,7 +88,7 @@ def split(ep, whole, out):
                 left.append(f"{name} (not recorded)")
             continue
         y, sr = sf.read(path, dtype="float32")
-        bits, why = cut(y, sr, ears.words(path), g)
+        bits, why = cut(y, sr, ears.words(path, NAMES), g)
         print(name, f"{len(y) / sr:.1f} s", why or "good")
         if not bits:
             left.append(f"{name} ({why})")

@@ -25,7 +25,7 @@ def one(src, dst, extra):
 
 def tighten(ears, wav, longest=.42, keep=(.18, .12)):
     """Cut the dead air a voice model leaves before the first word and between words. Returns the seconds removed.
-    Whisper says where the words are, so a gap full of breath or room noise goes too; anything as loud as speech stays."""
+    Whisper says where the words are, so a gap of silence or room noise goes; a gasp, a laugh or a breath stays."""
     y, sr = sf.read(wav, dtype="float32")
     w = ears.words(wav)
     if not w:
@@ -36,7 +36,7 @@ def tighten(ears, wav, longest=.42, keep=(.18, .12)):
     parts, at, gone = [], 0, 0.0
     for a, b in cuts:
         i, j = max(at, int(a * sr)), int(b * sr)
-        if j - i < .04 * sr or (np.sqrt(np.mean(y[i:j] ** 2)) > loud * .35):
+        if j - i < .04 * sr or (np.sqrt(np.mean(y[i:j] ** 2)) > loud * .12):
             continue
         parts.append(y[at:i]); at = j; gone += (j - i) / sr
     parts.append(y[at:])
