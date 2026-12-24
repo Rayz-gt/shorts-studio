@@ -49,6 +49,8 @@ jobs:
           mkdir -p refs out
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voices/cast.enc | tar xz -C refs
           a="${{ matrix.line }} refs out"
+          if [ ${{ matrix.engine }} = given ]; then     # recordings to convert wait in <folder>/given.enc on the renders branch
+            mkdir given; git fetch -q --depth=1 origin renders; git show "FETCH_HEAD:$TO/given.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C given; fi
           PYTHONPATH=pipeline timeout 2400 /tmp/act/bin/python pipeline/act_test.py make ${{ matrix.engine }} $a || ls out/*.wav
           [ ${{ matrix.engine }} = vox ] || /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "::warning::no conversion"
           /tmp/ear/bin/python pipeline/act_test.py judge $a

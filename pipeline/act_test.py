@@ -25,9 +25,15 @@ def line(i):
 
 
 def make(engine, i, refs, out):
-    import numpy as np, soundfile as sf, torch
+    if engine != "given":
+        import numpy as np, soundfile as sf, torch
     j, cast = line(i), json.load(open("season/voices.json"))
     ref, said = f"{refs}/{j['who']}.wav", cast[j["who"]]["prompt"]
+    if engine == "given":                            # recorded elsewhere (another service, or a person acting): only the voice is changed
+        import shutil
+        for t, f in enumerate(sorted(glob.glob(f"given/{i}.*"))):
+            shutil.copy(f, f"{out}/{i}.given{t}{os.path.splitext(f)[1]}")
+        return
     if engine == "vox":
         import vox                                     # first: it patches torch.jit for the package
         from voxcpm import VoxCPM
