@@ -291,7 +291,7 @@ def plan(ep, vdir):
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {},
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
-             "board": sh.get("board"), "jaws": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
+             "board": sh.get("board"), "board_says": sh.get("board_says"), "no": sh.get("no", "?"), "jaws": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
         if sh.get("wall"):
             cues += [("scratch", t)] if si == 0 else [("torch", t)]
         if sh.get("lorry"):
@@ -568,7 +568,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                     who = s["poster"][2] if len(s["poster"]) > 2 else s["cast"][0][0]
                     face = Puppet(who)
                     _caps[key] = show.Poster(face.draw("D", "smirk", [(0, .05)] * len(face.eyes), .6, 0, "calm", .8), CAST[who]["colour"], *s["poster"][:2],
-                                                  s["lines"][-1].get("no", "?"), secret=not s["cast"])
+                                                  s["lines"][-1].get("no", "?") if s["lines"] else s["no"], secret=not s["cast"])
                 img = _caps[key](t - s["snap"])
                 captions(img, line, lt, talking)
                 emit(img, i)
@@ -753,7 +753,7 @@ def captions(img, line, lt, talking, y=.262):
 def board(s, fin, f0, f1, emit, stills):
     """The vote board fills the screen while The Lid explains the rules."""
     faces = [(CAST[n]["label"], CAST[n]["colour"], Puppet(n)) for n in s["board"]]
-    b = show.Board([(n, c, p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0)) for n, c, p in faces])
+    b = show.Board([(n, c, p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0)) for n, c, p in faces], *(s["board_says"] or []))
     for i in range(f0, f1):
         if stills is not None and i not in stills:
             continue

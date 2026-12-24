@@ -35,7 +35,7 @@ def main():
             jobs = [{**job(l["who"], l["text"], l["style"]), "line": l["id"]} for l in lines(ep)]
         else:
             import build_episode
-            jobs = [job(*x) for x in build_episode.every_line()]
+            jobs = [job(x["who"], x["text"], x["style"]) for x in build_episode.every_line()]
         jobs = list({j["id"]: j for j in jobs if j["id"] not in index or j.get("line") in redo or j["id"] in redo}.values())
         json.dump(jobs, open(sys.argv[4], "w"), indent=1)
         print(len(jobs), "lines to record")

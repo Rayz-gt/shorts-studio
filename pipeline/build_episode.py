@@ -1,276 +1,362 @@
-"""Turn the season script plus the votes so far into one day's episode file.
+"""Turn the season script plus the votes so far into one night's episode file, and list everything that has to be recorded.
 
-usage: python pipeline/build_episode.py DAY season/state.json OUT.json
-state.json: {"out": [{"who": "dent", "day": 3, "votes": 41, "total": 90, "how": "votes"}], ...}
-Shots whose people have been voted out drop away, and their fallbacks step in. Day 1 is hand-placed in season/ep001.json.
+usage: python pipeline/build_episode.py DAY STATE.json OUT.json
+       python pipeline/build_episode.py takes        writes season/all_lines.json and season/takes/season1.json (every recording of nights 2 to 20)
+STATE: {"out": [{"who": "dent", "day": 3, "votes": 41, "total": 90, "how": "votes"}], "used": [...], "winner": "button"}
+Night 1 is hand-placed in season/ep001.json. season1.txt says what happens, scenes.txt and people.txt hold the words.
+A line keeps one id for the whole season, so one set of recordings serves every way the votes can go.
 """
-import hashlib, json, os, random, re, sys
+import json, os, random, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season")
 ALL = ["krispin", "nana_peel", "dent", "margo", "skye", "tally", "watts", "button", "pepper"]
-AIM = 74                       # seconds. TikTok only pays for videos over a minute; past about 85 people swipe away
-PACE = 2.75                    # words a second, measured on finished voices
 ARRIVES = {"pepper": 10}
+AIM = {"vote": (69, 82), "bin": (69, 80), "finale": (66, 86), "short": (32, 52)}       # seconds: fill up to the first, trim down to the second
+PACE = 2.75                    # words a second
 NAMES = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally",
          "watts": "Watts", "button": "Button", "pepper": "Pepper"}
+NUMBER = {"nana_peel": 1, "dent": 2, "margo": 3, "skye": 4, "tally": 5, "watts": 6, "krispin": 7, "button": 8, "pepper": 9}       # as introduced on night 1
 # natural size in a two-shot: width as a fraction of the frame, and where the middle of the body sits
 SIZE = {"krispin": (.50, .645), "nana_peel": (.48, .70), "dent": (.34, .66), "margo": (.36, .66), "skye": (.37, .67), "tally": (.35, .635),
         "watts": (.42, .67), "button": (.42, .69), "pepper": (.50, .675)}
 SOLO = {"krispin": .62, "nana_peel": .72, "dent": .44, "margo": .46, "skye": .50, "tally": .44, "watts": .56, "button": .54, "pepper": .66}
+# which of a housemate's lines are recorded together, about 25 seconds each
+TAKES = {"a": ("nerves", "after", "lie", "gossip", "hug"), "b": ("diary", "hurt", "nice", "confess", "shock"), "c": ("react", "last", "win", "lose", "found", "promise", "memory")}
+MOOD = {"nerves": "scared", "after": "sad", "react": "angry", "hurt": "angry", "confess": "sad", "shock": "scared", "win": "happy", "lose": "scared", "last": "scared", "found": "happy", "hug": "happy", "memory": "sad"}
+TORCH = {"ninth": [[0, .30, .55], [1.0, .55, .80], [2.4, .50, .84], [9, .54, .83]],
+         "all": [[0, .40, .16], [1.0, .60, .30], [2.0, .32, .46], [3.0, .66, .60], [4.4, .52, .82], [9, .54, .83]]}
+
+
+def rows(name):
+    return [l.rstrip("\n") for l in open(os.path.join(ROOT, name), encoding="utf-8") if l.strip() and not l.startswith("# ")]
+
+
+def line(lid, who, rest, take):
+    say, style = [x.strip() for x in rest.split(" | ")]
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", say)).strip()
+    return {"id": lid, "who": who, "text": text, "say": say, "style": style, "take": take}
 
 
 def read_people():
-    out, cur = {}, None
-    for l in open(os.path.join(ROOT, "people.txt")):
-        l = l.strip()
+    """{who: {key: [line, ...]}}, with "exit" as one list of six."""
+    out, cur, who, leaving = {}, None, None, False
+    for l in rows("people.txt"):
         if l.startswith("== "):
-            cur = out.setdefault(l[3:], {"nerves": [], "react": [], "diary": []})
-        elif l and l[0] != "#":
-            k, v = l.split(": ", 1)
-            if k in ("nerves", "react", "diary"):
-                cur[k].append(v)
+            who, leaving = l[3:].strip(), False
+            cur = out.setdefault(who, {})
+        elif l == "[exit]":
+            leaving = True
+        else:
+            key, rest = l.split(": ", 1)
+            if leaving:
+                cur.setdefault("exit", []).append(line(f"{who}-exit-{len(cur.get('exit', [])) + 1}", key, rest, f"{who}-x"))
             else:
-                cur[k] = v
+                take = next(t for t, keys in TAKES.items() if key in keys)
+                cur.setdefault(key, []).append(line(f"{who}-{key}-{len(cur.get(key, [])) + 1}", who, rest, f"{who}-{take}"))
+    return out
+
+
+def read_scenes():
+    """{name: {"room", "cam", "opts", "cast": [(who, mood)], "lines": [...], "needs": {who}}}"""
+    out, take, cur = {}, None, None
+    for l in rows("scenes.txt"):
+        if l.startswith("## "):
+            take = l[3:].strip()
+        elif l.startswith("= "):
+            name, how, cast = [x.strip() for x in (l[2:] + " ").split("|")]
+            room, cam, *opts = how.split()
+            opts = dict(o.split("=", 1) if "=" in o else (o, True) for o in opts)
+            cur = out[name] = {"name": name, "room": room, "cam": cam, "opts": opts, "cast": [tuple((c + "@").split("@")[:2]) for c in cast.split()], "lines": []}
+        else:
+            who, rest = l.split(": ", 1)
+            cur["lines"].append(line(f"{name.replace('.', '-')}-{len(cur['lines']) + 1}", who, rest, take))
+    for s in out.values():
+        s["needs"] = {w for w, _ in s["cast"] if w != "in"} | {l["who"] for l in s["lines"]} - {"lid"}
+        if s["name"].startswith("n11."):
+            s["needs"] |= {"pepper"}
     return out
 
 
 def read_day(day):
-    head, shots, on = None, [], False
-    for l in open(os.path.join(ROOT, "season1.txt")):
-        l = l.rstrip("\n")
+    head, steps, on = None, [], False
+    for l in rows("season1.txt"):
         if l.startswith("== "):
-            d, kind, title, hook, ask = [x.strip() for x in l[3:].split("|")]
+            d, kind, title, hook, card = [x.strip() for x in l[3:].split("|")]
             on = int(d) == day
             if on:
-                head = {"kind": kind, "title": title, "hook": hook, "ask": ask}
-        elif on and l.strip() and not l.startswith("#"):
-            m = re.match(r"(~?)(!?)\[(\w+) (\w+)\]\s*(.*)$", l)
-            if m:
-                shots.append({"alt": bool(m[1]), "cold": bool(m[2]), "room": m[3], "cam": m[4], "who": m[5].split(), "lines": []})
-            elif l.startswith("@"):
-                shots.append({"slot": l[1:].strip(), "alt": False, "cold": False})
-            else:
-                who, text = l.split(": ", 1)
-                shots[-1]["lines"].append((who, text))
-    return head, shots
+                head = {"kind": kind, "title": title, "hook": hook, "card": [x.strip() for x in card.split("/")]}
+        elif on:
+            steps.append(l.strip())
+    return head, steps
 
 
-def read_scenes():
-    """Spare scenes, as (key, room, cam, who, lines, tag). Tags: + kept for the last days, * a postcard from someone already voted out. The key is what state.json remembers, so none is ever repeated."""
-    out = []
-    for block in open(os.path.join(ROOT, "scenes.txt")).read().split("\n\n"):
-        rows = [l for l in block.splitlines() if l and l[0] != "#"]
-        if rows:
-            m = re.match(r"([+*]?)\[(\w+) (\w+)\]\s*(.*)$", rows[0])
-            lines = [tuple(l.split(": ", 1)) for l in rows[1:]]
-            out.append((hashlib.md5(lines[0][1].encode()).hexdigest()[:8], m[2], m[3], m[4].split(), lines, m[1]))
-    return out
-
-
-SOUND = {"(laughs)": "chuckling", "(gasps)": "gasping, shocked", "(screams)": "screaming", "(sighs)": "sighing", "(coughs)": "clearing the throat"}
-
-
-def manner(room, cam, text):
-    """How a line is said, read off where it happens and how it is written. Part of what identifies a recording, so change it with care."""
-    how = [v for k, v in SOUND.items() if k in text]
-    loud = text.count("!") > 1 or "?!" in text
-    if room == "street":
-        how.append("slow, ominous")
-    elif room == "diary":
-        how.append("animated, confiding" if "!" in text else "quiet, honest, confiding")
-    elif room == "bedroom" and cam == "creep":
-        how.append("hushed, late at night")
-    elif cam in ("crash", "shake"):
-        how.append("shouting, panicked" if loud else "urgent" if "!" in text else "tense")
-    elif loud:
-        how.append("loud, outraged")
-    elif "!" in text:
-        how.append("lively, animated")
-    else:
-        how.append("relaxed, conversational")
-    return ", ".join(how)
-
-
-def verdict(how, name):
-    """The Lid's announcement. The wording never changes with the numbers, so all of them can be recorded before the season starts."""
-    return {"votes": f"The votes are in. The lorry takes {name}.", "tie": f"You could not agree. So I flipped a bottle cap. The lorry takes {name}.",
-            "few": f"Not enough of you voted. So the bin decided. The lorry takes {name}."}[how]
-
-
-CHEER, HUSH = "Go on, little man! Go on! (laughs) Don't look back!", "He came back for him."
-STAYS = "You chose who stays. {}. The other two, step into the light."
-
-
-FINALE = [("lounge", "push", "button", "I can hear his shoes. Those are his shoes!"),
-          ("street", "creep", "lid", "The lid opens. A hand reaches in. It is shaking."),
-          ("diary", "still", "button", "You came back. I told them. I told all of them you'd come back."),
-          ("street", "creep", "lid", "Bear, one. Rescued. In eleven years, that is the first thing anyone has ever come back for."),
-          ("street", "creep", "lid", "The lid opens. A hand reaches in. It searches. It searches again."),
-          ("street", "still", "lid", "You voted for that. Good night.")]
+def kind_of(day):
+    return "vote" if day == 1 else read_day(day)[0]["kind"]
 
 
 def every_line():
-    """Everything anyone could say between day 2 and day 20, whatever the votes do: (who, text, manner)."""
-    out = []
-    add = lambda room, cam, who, text: out.append((who, text, manner(room, cam, text)))
-    for d in range(2, 21):
-        for s in read_day(d)[1]:
-            for w, t in s.get("lines", []):
-                add(s["room"], s["cam"], w, t)
-    for _, room, cam, _, lines, _ in read_scenes():
-        for w, t in lines:
-            add(room, cam, w, t)
-    for w, p in read_people().items():
-        for t in p["nerves"]:
-            add("bedroom", "push", w, t); add("diary", "still", w, t)
-        for t in p["react"]:
-            add("garden", "push", w, t)
-        for t in p["diary"] + [p["exit"]]:
-            add("diary", "still", w, t)
-        for room in ("lounge", "garden", "diary"):
-            add(room, "push", w, p["last"])
-        add("street", "creep", "lid", p["fact"])
-        add("lounge", "shake", "lid", STAYS.format(NAMES[w]))
-        for how in ("votes", "tie", "few"):
-            add("lounge", "shake", "lid", verdict(how, NAMES[w]))
-        add("garden", "shake", w, CHEER); add("lounge", "still", w, HUSH)
-    for room, cam, w, t in FINALE:
-        add(room, cam, w, t)
-    return list(dict.fromkeys(out))
+    """Every line of nights 2 to 20, whatever the votes do."""
+    return [l for s in read_scenes().values() for l in s["lines"]] + [l for p in read_people().values() for ls in p.values() for l in ls]
 
 
 def seconds(shots):
-    """How long this will run, near enough: speech, the breath after each line, the cut between shots, title and end card."""
-    say = [l["text"] for s in shots for l in s.get("lines", [])]
-    return sum(max(.7, len(re.sub(r"\([^)]*\)", "", t).split()) / PACE) for t in say) + .18 * len(say) + .4 * len(shots) + 3.2
+    """How long this will run, near enough: speech, sounds, the breath after each line, the cut between shots, posters, title and end card."""
+    ls = [l for s in shots for l in s.get("lines", [])]
+    talk = sum(max(.7, len(l["text"].split()) / PACE) + .45 * l["say"].count("<") for l in ls)
+    return talk + .18 * len(ls) + .4 * len(shots) + sum(.62 * bool(s.get("freeze")) + s.get("tail", 0) + 1.7 * bool(s.get("lands")) for s in shots) + 3.2
 
 
-def place(who):
+def place(cast):
+    """cast: [(who, mood)] -> positions on screen."""
+    who = [w for w, _ in cast]
+    mood = lambda m: [{"mood": m}] if m else []
     if len(who) == 1:
-        return [[who[0], .5, SIZE[who[0]][1], SOLO[who[0]]]]
+        return [[who[0], .5, SIZE[who[0]][1], SOLO[who[0]], *mood(cast[0][1])]]
     if len(who) == 2:
         a, b = (SIZE[w][0] for w in who)
         gap = max(0, .96 - a - b) / 3
-        return [[who[0], round(.02 + gap + a / 2, 3), SIZE[who[0]][1], a], [who[1], round(.98 - gap - b / 2, 3), SIZE[who[1]][1], b]]
-    k = .74
-    return [[w, x, SIZE[w][1] + (.03 if i == 1 else 0), round(SIZE[w][0] * k, 3)] for i, (w, x) in enumerate(zip(who, (.2, .5, .8)))]
+        return [[who[0], round(.02 + gap + a / 2, 3), SIZE[who[0]][1], a, *mood(cast[0][1])], [who[1], round(.98 - gap - b / 2, 3), SIZE[who[1]][1], b, *mood(cast[1][1])]]
+    return [[w, x, SIZE[w][1] + (.03 if i == 1 else 0), round(SIZE[w][0] * .74, 3), *mood(m)] for i, ((w, m), x) in enumerate(zip(cast, (.2, .5, .8)))]
 
 
-def main():
-    day, state, outp = int(sys.argv[1]), json.load(open(sys.argv[2])), sys.argv[3]
-    json.dump(build(day, state), open(outp, "w"), indent=1)
+class Night:
+    def __init__(self, day, state):
+        self.day, self.state = day, state
+        self.head, self.steps = read_day(day)
+        self.people, self.scenes, self.rng = read_people(), read_scenes(), random.Random(1000 + day)
+        self.today = next((o for o in state["out"] if o["day"] == day), None)
+        gone = {o["who"] for o in state["out"] if o["day"] < day}
+        self.here = [w for w in ALL if ARRIVES.get(w, 1) <= day and w not in gone]
+        self.left = [w for w in self.here if not self.today or w != self.today["who"]]
+        self.gone, self.used, self.uses = gone, set(state.get("used", [])), []
+        self.now, self.shots, self.seen, self.crossed = self.here, [], [], None
+        self.trailer, self.fill_at, self.fill_now = False, None, []                    # where spare scenes go, and who was in the house at that point
+
+    # ---- small helpers
+    def add(self, room, cam, cast, lines, **kw):
+        self.shots.append({"room": room, "cam": cam, "cast": place(cast), "lines": [dict(l) for l in lines], **kw})
+        self.seen += [w for w, _ in cast]
+        return self.shots[-1]
+
+    def order(self, who):
+        """Whoever has been on screen least tonight goes first; ties are drawn by lot."""
+        who = list(who); self.rng.shuffle(who)
+        return sorted(who, key=self.seen.count)
+
+    def can(self, name):
+        return self.scenes[name]["needs"] <= set(self.now) and name not in self.uses
+
+    def says(self, who, key):
+        """That person's next line of a kind, never one they have already said this season."""
+        ls = self.people[who].get(key, [])
+        return next((l for l in ls if l["id"] not in self.used and l["id"] not in self.uses), None)
+
+    def play(self, name, **kw):
+        s, o = self.scenes[name], self.scenes[name]["opts"]
+        cast = [c for c in s["cast"] if c[0] != "in"]
+        if any(c[0] == "in" for c in s["cast"]):
+            cast = [(w, "") for w in self.order(self.now)[:3]]
+        lines = [dict(l) for l in s["lines"]]
+        extra = {k: True for k in ("crowd", "lorry", "jaws", "freeze") if o.get(k)}
+        if o.get("dark"):
+            extra["light"] = "dark"
+        if o.get("wall"):
+            extra.update(wall=o["wall"], torch=TORCH[o["torch"]], lead=.25)
+        if o.get("board"):
+            faces = self.order(self.now)
+            if o["board"] == "out" and self.today:                # the red frame stops on whoever is going
+                faces = [w for w in faces if w != self.today["who"]] + [self.today["who"]]
+            extra.update(board=faces, board_says={"in": ["WHO GETS BINNED?", "YOU DECIDE"], "out": ["VOTE CLOSED", "NO GOING BACK"], "keep": ["WHO STAYS?", "SAVE ONE"]}[o["board"]])
+        if o.get("tail"):
+            extra["tail"] = float(o["tail"])
+        if o.get("lands"):
+            l = next(l for l in lines if l["who"] == o["lands"])
+            l.update(lands=[o["lands"]], pause=1.6, card=[NAMES[o["lands"]].upper(), "Pizza box. Behind the sofa."])
+            if o.get("creak"):
+                l.update(creak=True, pause=2.2)
+            extra["cam"] = "wide"
+        elif o.get("creak"):
+            lines[0].update(creak=True, pause=1.2)
+        self.uses.append(name)
+        cam = extra.pop("cam", s["cam"])
+        self.add(s["room"], cam, cast, lines, **{**extra, **kw})
+
+    # ---- the things a script line can ask for
+    def step(self, l):
+        if l == "sting":
+            self.shots.append({"sting": True}); return
+        if l == "@fill":
+            self.fill_at = len(self.shots); self.fill_now = list(self.now); return
+        if l.startswith("@"):
+            what, *args = l[1:].split()
+            return getattr(self, "do_" + what)(*args)
+        if l.startswith("! "):
+            return self.play(l[2:])
+        m = re.match(r"\+(\d?)\s+(.*)", l)
+        names = [x.strip() for x in (m[2] if m else l).split("/")]
+        for n in [n for n in names if self.can(n)][:int(m[1] or 2) if m else 1]:
+            self.play(n)
+
+    def do_say(self, key, n, room, cam):
+        n, who = int(n), [w for w in self.order(self.now) if self.says(w, key)]
+        if key == "nerves" and self.today and self.today["who"] in who:       # whoever goes tonight always gets a line first, so the exit lands
+            who.remove(self.today["who"]); who.insert(0, self.today["who"])
+        for w in who[:n]:
+            x = self.says(w, key)
+            self.uses.append(x["id"])
+            self.add(room, cam, [(w, MOOD.get(key, ""))], [x])
+
+    def do_result(self):
+        o = self.today
+        w, ex = o["who"], self.people[o["who"]]["exit"]
+        self.play(f"res.{o['how']}" if o["how"] != "votes" else ("res.votes", "res.votes2", "res.votes3")[(self.day // 3) % 3])
+        share = f"{round(100 * o['votes'] / max(1, o['total']))}% of your votes" if o["how"] == "votes" else "Unlucky."
+        self.add("lounge", "crash", [(w, "scared")], [{**ex[0], "card": [NAMES[w].upper(), share], "no": NUMBER[w]}], freeze=True, lead=.05, tail=.05)
+        self.add("lounge", "shake", [(w, "scared")], ex[1:3])
+        self.add("garden", "crash", [(w, "scared")], [ex[3]])
+        gary = {} if w == "watts" else {"jaws": True}                          # a battery must never go in the lorry
+        self.add("street", "crash", [], [ex[4]], lorry=True, **gary)
+        self.add("street", "push", [], [ex[5]])
+        self.now = self.left
+
+    def do_roast(self):
+        for w in self.order([x for x in self.now if x != "pepper"])[:5]:
+            self.play(f"n11.{w}")
+            self.shots[-1]["lines"].append(dict(self.people[w]["hurt"][0]))
+
+    def do_twist(self):
+        """The one who crossed the name out: always somebody who was there on night 7, and never the same story twice."""
+        who = [w for w in self.order(self.now) if w != "pepper"]
+        k = self.crossed = who[0]
+        rest = self.order([w for w in self.now if w != k])
+        self.shots.append({"room": "lounge", "cam": "crash", "cast": place([(k, "scared")]), "lines": [], "mystery": [NAMES[k].upper(), "KNEW ALL ALONG", k], "no": NUMBER[k], "tail": 1.0})
+        self.add("lounge", "shake", [(rest[0], "scared")], self.people[rest[0]]["shock"])
+        self.play("n13.why")
+        self.add("diary", "push", [(k, "sad")], self.people[k]["confess"])
+        self.add("garden", "shake", [(rest[1], "scared")], self.people[rest[1]]["shock"])
+
+    def do_posters(self):
+        who = self.order(self.now)[:1] + sorted(self.gone, key=ALL.index)
+        l = self.scenes["n16.poster"]["lines"]
+        self.uses.append("n16.poster")
+        for i, w in enumerate(who[:4]):
+            self.shots.append({"room": "lounge", "cam": "still", "cast": place([(w, "")]), "lines": [dict(l[0], no=NUMBER[w])] if i == 0 else [], "no": NUMBER[w],
+                               "mystery": [NAMES[w].upper(), "MISSING. PLEASE HELP ME FIND THEM", w], "lead": .1, "tail": .1 if i == 0 else .55})
+
+    def do_winner(self):
+        w = self.state["winner"]
+        l = dict(self.scenes["n20.you"]["lines"][0], card=[NAMES[w].upper(), "SAVED BY YOU"], no=NUMBER[w])
+        self.uses.append("n20.you")
+        self.add("lounge", "crash", [(w, "happy")], [l], freeze=True, lead=.05, tail=.05)
+        self.add("lounge", "shake", [(w, "happy")], self.people[w]["win"])
+        for x in [x for x in self.now if x != w]:
+            self.add("lounge", "shake", [(x, "scared")], self.people[x]["lose"])
+
+    def do_found(self):
+        w = self.state["winner"]
+        self.add("lounge", "crash", [(w, "happy")], self.people[w]["found"])
+
+    def do_hug(self):
+        w = self.state["winner"]
+        self.add("garden", "push", [(w, "happy")], self.people[w]["hug"], tail=.3)
+
+    def do_promise(self):
+        w = self.state["winner"]
+        self.add("lounge", "push", [(w, "calm")], self.people[w]["promise"], tail=.3)
+
+    def do_next(self):
+        self.trailer = True                                       # added last, once it is settled what tonight has used up
+
+    def next_time(self):
+        """Two loud lines from tomorrow's real episode, by people who are still here. Tomorrow never depends on a vote that is not counted yet."""
+        soon = Night(self.day + 1, {**self.state, "used": [*self.used, *self.uses]}).build(trailer=False)
+        pick = []
+        for s in soon["shots"][1:]:
+            for l in s.get("lines", []):
+                if (l["who"] in self.left or self.day == 13) and l["who"] not in ("lid", *[p[1]["who"] for p in pick]) and s["cast"] and not s.get("lands") \
+                        and 1 < len(l["text"].split()) <= 12 and l["text"][-1] in "!?" and "confess" not in l["id"]:
+                    pick.append((s, l))
+        loud = sorted(pick, key=lambda p: -sum(w.isupper() and len(w) > 1 for w in re.findall(r"[A-Za-z']+", p[1]["text"])))[:2]
+        for s, l in loud:
+            mood = next((c[4]["mood"] for c in s["cast"] if c[0] == l["who"] and len(c) > 4), "")
+            self.add(s["room"], "shake", [(l["who"], mood)], [{k: v for k, v in l.items() if k in ("id", "who", "text", "say", "style", "take")}],
+                     next=True, lead=.12, tail=.05, **({"light": "dark"} if s.get("light") else {}))
+
+    def fill(self):
+        """Spare scenes until the night is long enough: people who have hardly been on, two at a time, then private moments."""
+        low, high = AIM[self.head["kind"]]
+        at, who = self.fill_at, set(self.fill_now)
+        spare = [s for n, s in self.scenes.items() if n.startswith("any.") and s["needs"] <= who and n not in self.used]
+        while at is not None and seconds(self.shots) < low:
+            keep, self.shots = self.shots, []
+            if spare:
+                self.rng.shuffle(spare)
+                s = min(spare, key=lambda s: sum(self.seen.count(w) for w in s["needs"]))
+                spare.remove(s)
+                self.play(s["name"])
+            else:
+                self.now = list(who)
+                self.do_say("diary", 1, "diary", "push")
+                if not self.shots:
+                    self.do_say("gossip", 1, "diary", "push")
+            new, self.shots = self.shots, keep
+            if not new:
+                break
+            self.shots[at:at] = new
+            at += len(new)
+
+    def build(self, trailer=True):
+        maybe = []
+        for l in self.steps:
+            n = len(self.shots)
+            self.step(l[2:] if l.startswith("? ") else l)
+            if l.startswith("? "):
+                maybe += self.shots[n:]
+        low, high = AIM[self.head["kind"]]
+        for s in reversed(maybe):
+            if seconds(self.shots) > high:
+                self.shots = [x for x in self.shots if x is not s]
+                self.uses = [u for u in self.uses if u not in [l['id'] for l in s['lines']]]
+        self.fill()
+        if self.trailer and trailer:
+            self.next_time()
+        for s in self.shots:
+            for l in s.get("lines", []):
+                if l["who"] == "watts" and s["cam"] in ("shake", "crash"):
+                    l["fx"] = "sparks"
+                if l["who"] == "lid" and s.get("light") == "dark" and "LIGHTS" in l["text"]:
+                    l.update(fx="lights", pause=.8)
+        ep = {"id": f"ep{self.day:03d}", "day": self.day, "kind": self.head["kind"], "title": self.head["title"], "hook": self.head["hook"], "end_card": self.head["card"],
+              "short": self.head["kind"] == "short", "in": self.left, "uses": self.uses, "shots": self.shots}
+        if self.crossed:
+            ep["crossed"] = self.crossed
+        return ep
 
 
 def build(day, state):
     if day == 1:
-        return json.load(open(os.path.join(ROOT, "ep001.json")))
-    head, shots = read_day(day)
-    people, rng = read_people(), random.Random(1000 + day)
-    today = next((o for o in state["out"] if o["day"] == day), None)
-    gone_before = {o["who"] for o in state["out"] if o["day"] < day}
-    here = [w for w in ALL if ARRIVES.get(w, 1) <= day and w not in gone_before]
-    left = [w for w in here if not today or w != today["who"]]
-    bins = sum(1 for o in state["out"] if o["day"] < day)
-    out, ran = [], False
+        ep = json.load(open(os.path.join(ROOT, "ep001.json"), encoding="utf-8"))
+        return {"kind": "vote", "in": [w for w in ALL if w not in ARRIVES], "uses": [], **ep}
+    return Night(day, state).build()
 
-    def shot(room, cam, who, lines, **kw):
-        out.append({"room": room, "cam": cam, "cast": place(who), "lines": [{"who": w, "text": t} for w, t in lines], **kw})
 
-    for s in shots:
-        if "slot" not in s:
-            need = {w for w in s["who"]}
-            ok = need <= set(here)
-            if s["alt"] and ran:
-                continue
-            if ok:
-                shot(s["room"], s["cam"], s["who"], s["lines"])
-                if s["cold"]:
-                    out.append({"sting": True})
-            ran = ok
-            continue
-        k = s["slot"]
-        ran = True
-        if k == "nerves":
-            # whoever goes tonight always gets a line first, so the exit lands
-            others = [w for w in left]
-            rng.shuffle(others)
-            pair = ([today["who"]] if today else []) + others
-            for w, room in zip(pair[:2], ("bedroom", "diary")):
-                shot(room, "push" if room == "bedroom" else "still", [w], [(w, people[w]["nerves"][bins % 2])])
-        elif k == "result":
-            w, n = today["who"], NAMES[today["who"]]
-            shot("lounge", "shake", ([w] + [x for x in left if x != w])[:3], [("lid", verdict(today["how"], n))])
-            if today["how"] == "votes":
-                out[-1]["lines"][0]["card"] = [n.upper(), f"{round(100 * today['votes'] / max(1, today['total']))}% of your votes"]
-            shot("diary", "still", [w], [(w, people[w]["exit"])], tail=.5)
-            shot("street", "creep", [], [("lid", people[w]["fact"])], where_now=n)
-        elif k == "react":
-            pick = sorted(left, key=lambda w: (w not in ("nana_peel", "krispin", "margo", "dent"), rng.random()))
-            w = pick[bins % len(pick)]
-            shot("garden", "push", [w], [(w, people[w]["react"][bins % 2])])
-        elif k == "last3" or k.endswith("@last3"):
-            pass
-        elif k == "lastwords":
-            for i, w in enumerate(left[:3]):
-                shot(("lounge", "garden", "diary")[i], "push", [w], [(w, people[w]["last"])])
-                if i == 0:
-                    out.append({"sting": True})
-        elif k == "winner":
-            w, n = state["winner"], NAMES[state["winner"]]
-            rest = [x for x in left if x != w]
-            shot("lounge", "shake", left[:3], [("lid", STAYS.format(n))])
-            out.append({"sting": True})
-        elif k == "finale":
-            if "button" in here:
-                shot("lounge", "push", ["button"], [("button", FINALE[0][3])])
-                shot("street", "creep", [], [("lid", FINALE[1][3])])
-                shot("diary", "still", ["button"], [("button", FINALE[2][3])], tail=.8)
-                o = [x for x in left if x != "button"][:2]
-                if o:
-                    shot("garden", "shake", o, [(o[0], CHEER)])
-                shot("street", "creep", [], [("lid", FINALE[3][3])], tail=.8)
-            else:
-                shot("street", "creep", [], [("lid", FINALE[4][3])])
-                w = "tally" if "tally" in here else left[0]
-                shot("lounge", "still", [w], [(w, HUSH)], tail=1.4)
-                shot("street", "still", [], [("lid", FINALE[5][3])], tail=1.2)
-    out = [s for s in out if s.get("sting") or s["lines"]]
-    if not any(s.get("sting") for s in out):                 # both openings lost their people: the sting still follows shot one
-        out.insert(1, {"sting": True})
-    # fill up to length with spare scenes and private moments, never the same one twice in a season
-    used, uses = set(state.get("used", [])), []
-    seen = [c[0] for s in out for c in s.get("cast", [])]
-    spare = [x for x in read_scenes() if x[0] not in used and
-             (set(x[3]) <= gone_before if x[5] == "*" else set(x[3]) <= set(left) and (not x[5] or day >= 16))]
-    spare += [(f"{w}{i}", "diary", "still", [w], [(w, t)], "") for w in left for i, t in enumerate(people[w]["diary"]) if f"{w}{i}" not in used]
-    rng.shuffle(spare)
-    first = next(i for i, s in enumerate(out) if s.get("sting")) + 1
-    last = next((i for i, s in enumerate(out) if any(l["who"] == "lid" for l in s.get("lines", [])) and i >= first), len(out))      # before the Lid's news
-    at = min(first + 1, last)
-    while spare and seconds(out) < AIM - 4:
-        cards = sum(u[5] == "*" for u in uses)
-        # one postcard a day at most (two near the end), then two people talking beats one, then faces that have not been on yet
-        def rank(x):
-            card = x[5] == "*"
-            return (card and cards >= (2 if day >= 18 else 1), not card and cards == 0 and len(uses) == 1 and any(y[5] == "*" for y in spare),
-                    day >= 16 and not x[5], not x[3] and any(not u[3] for u in uses), len(x[3]) == 1, sum(seen.count(w) for w in x[3]) / max(1, len(x[3])))
-        best = min(spare, key=rank)
-        spare.remove(best); uses.append(best); seen += best[3]
-        out.insert(at, {"room": best[1], "cam": best[2], "cast": place(best[3]), "lines": [{"who": w, "text": t, **({"as": "POSTCARD FROM " + NAMES[w].upper()} if best[5] == "*" else {})} for w, t in best[4]]})
-        last += 1; at = at + 2 if at + 2 <= last else at + 1
-    uses = [u[0] for u in uses]
-    n = 0
-    for s in out:
-        for l in s.get("lines", []):
-            n += 1
-            l["id"] = f"l{n:02d}"
-            l["style"] = manner(s["room"], s["cam"], l["text"])
-            if l["who"] == "watts" and (s["cam"] in ("shake", "crash") or "spark" in l["text"]):
-                l["fx"] = "sparks"
-    ep = {"id": f"ep{day:03d}", "day": day, "kind": head["kind"], "title": head["title"], "shots": out, "in": left, "uses": uses, "hook": head["hook"]}
-    ep["end_card"] = [head["ask"], "COMMENT", "ONE NAME"] if head["kind"] == "vote" else [head["ask"], "COMMENT BELOW"]
-    return ep
+def write_takes():
+    """season/all_lines.json: every line, in recording order, in the shape gemini_voice.py cuts by. season/takes/season1.json: the same, for Google's own page."""
+    import gemini_voice as G
+    groups = {}
+    for l in every_line():
+        groups.setdefault(l["take"], []).append(l)
+    everything = {"id": "season1", "shots": [{"take": t, "lines": ls} for t, ls in groups.items()]}
+    json.dump(everything, open(os.path.join(ROOT, "all_lines.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(G.takes(everything), open(os.path.join(ROOT, "takes", "season1.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    for t, ls in groups.items():
+        n, who = sum(len(l["text"].split()) for l in ls), sorted({l["who"] for l in ls})
+        print(f"{t:12} {len(ls):2} lines {n:4} words, about {n / PACE + .45 * sum(l['say'].count('<') for l in ls) + .3 * len(ls):3.0f} s  {' + '.join(who)}")
+    print(len(groups), "recordings,", sum(map(len, groups.values())), "lines")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1] == "takes":
+        write_takes()
+    else:
+        json.dump(build(int(sys.argv[1]), json.load(open(sys.argv[2]))), open(sys.argv[3], "w", encoding="utf-8"), indent=1, ensure_ascii=False)

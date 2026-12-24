@@ -15,10 +15,11 @@ def check(ep, vdir):
     news = sorted({s["start"] for s in shots} | {x for s in shots for x in s.get("lands", {}).values()} | {l["start"] for l in lines} | {total})
     quiet = max([b[0] - a[1] for a, b in zip(words, words[1:])] + [0])
     still = max(b - a for a, b in zip(news, news[1:]))
-    hard = [(62 <= total <= 95, f"runs {total:.0f} s (TikTok pays over 60, people leave past about 90)"),
+    low, high, good = (24, 62, (30, 55)) if ep.get("short") else (62, 95, (65, 86))          # the in-between shorts are for being found, not for earning
+    hard = [(low <= total <= high, f"runs {total:.0f} s, allowed {low} to {high}" + ("" if ep.get("short") else " (TikTok pays over 60, people leave past about 90)")),
             (words[0][0] <= .8, f"first word at {words[0][0]:.1f} s"),
             (quiet <= 3.5, f"longest silence {quiet:.1f} s")]
-    soft = [(65 <= total <= 86, "length in the sweet spot"), (bool(ep.get("hook")), "hook text on screen"), (0 < sting <= 13, f"title at {sting:.0f} s, after the hook"),
+    soft = [(good[0] <= total <= good[1], "length in the sweet spot"), (bool(ep.get("hook")), "hook text on screen"), (0 < sting <= 13, f"title at {sting:.0f} s, after the hook"),
             (still <= 9.5, f"something new at least every {still:.0f} s"), (quiet <= 2.2, "no dead air"), ("?" in " ".join(ep.get("end_card", [])), "ends on a question to comment on")]
     for kind, rules in (("MUST", hard), ("nice", soft)):
         for ok, say in rules:

@@ -1,333 +1,230 @@
-# Bin Night, season one. Plain script format, read by pipeline/build_episode.py
-#   == DAY | kind | title | HOOK | QUESTION     kind: story, vote or bin (the lorry comes) or finale
-#   HOOK is the big text over the first seconds; QUESTION is what the end card asks people to comment on
-#   [room camera] who is on screen   camera: crash push shake still creep
-#   name: line                       (laughs) (gasps) (sighs) (screams) (coughs) are acted, not read out
-#   ~ in front of a shot             fallback: used only when the shot above it lost a housemate to a vote
-#   ! in front of a shot             the opening shot, before the title sting
-# A shot is dropped by itself when someone in it has been voted out.
-# Facts checked 23 Dec 2026: battery fires (Material Focus, 1,200+ a year), can back on sale in 60 days (Alupro), crisp packets to
-# supermarkets (Recycle Now), greasy boxes and cups (council guides), food waste collected separately (gov.uk).
+# Bin Night, season one: what happens each night. Read by pipeline/build_episode.py. The words are in scenes.txt and people.txt.
+#   == NIGHT | kind | title | HOOK over the first seconds | END CARD / IN / PIECES
+#       kind: vote (main episode, voting opens), short (under a minute, voting still open), bin (the lorry comes), finale
+#   one / two / three     the first of these scenes that everybody can still play
+#   + one / two / three   up to two of them, as many as can be played (+3: up to three)
+#   ? in front            left out first when a night runs long
+#   @say KEY N ROOM CAM   N housemates each say their own line of that kind (people.txt)
+#   @fill                 spare scenes go here until the night is long enough
+#   @result, @twist, @posters, @next   built by the code: who goes, who crossed the name out, the missing posters, the trailer
+#   ! in front            played whoever has been voted out (old tapes)
+# One clue a night. Night 1 is season/ep001.json. The secret: /mnt/project-files/shorts/bin-night/ep001-new-story.md
 
-== 2 | vote | Someone has to go | TOMORROW ONE OF THEM GETS CRUSHED | WHO GOES FIRST?
-![lounge crash] dent krispin
-dent: On my life, whoever's touching my ring pull, I will end you!
-krispin: Bruv, that's your own head. You're touching your own head.
-[lounge push] skye margo
-skye: Okay so I'm basically compostable. Spiritually. It's giving earth goddess.
-margo: You are a paper cup with lipstick on it, dear.
-[garden push] nana_peel button
-nana_peel: Come here, little one. You sit with your Nana. Mind the slippy bit.
-button: You smell like a fruit salad. I like it.
-nana_peel: That's called going off, darling. (laughs)
-[bedroom crash] tally krispin
-tally: Salt and vinegar, multipack of six. He's not even a real single, hun.
-krispin: (gasps) You take that back! Man was sold separately!
-[diary still] watts
-watts: Everyone keeps moving their bed away from mine. I've only sparked twice. Twice!
-[street push]
-lid: Tomorrow night, the lorry comes. One of them leaves. You decide. Comment one name.
+== 2 | short | The trust fall | DO NOT TRUST HIM | WHO GOES FIRST? / COMMENT / ONE NAME
+n2.fall
+sting
+n2.host
+n2.drop
+n2.glass
+n2.catch
+n2.ninth
+n2.vote
 
-== 3 | bin | The first Bin Night | THE BIN LORRY IS HERE. YOU VOTED. | WAS THAT FAIR?
-![lounge shake] krispin watts
-krispin: Do you hear that? What is that beeping?! Why is it getting closer?!
-watts: It's reversing! It's reversing! (screams)
-@nerves
+== 3 | bin | The first eviction | ONE OF THEM GETS CRUSHED TONIGHT | WAS THAT / THE RIGHT ONE?
+n3.beep
+sting
+n3.host
+n3.you
+? n3.things
+n3.time
+n3.boy
+@say nerves 2 bedroom push
 @result
-@react
-[street push]
-lid: The bin is lighter now. But there is something none of them have asked yet. Why were they all thrown out on the same night?
+? @say after 1 diary push
+n3.end
+@next
 
-== 4 | story | There's a fox outside | SOMETHING IS TRYING TO GET IN | WHO LIFTED THE LID?
-![lounge crash] tally
-tally: Nobody move. There is a fox outside. I repeat. There is a fox.
-[lounge shake] krispin dent
-krispin: I am seasoned! I am literally seasoned! He's gonna go for me first!
-dent: Let him in! On my life, let him in, I'll spin him!
-~[lounge shake] skye margo
-skye: Babes, he can smell my oat milk. This is actually my villain origin story.
-margo: Stay behind me. I am glass. I shall simply cut him.
-[bedroom push] nana_peel button
-button: Is the fox nice?
-nana_peel: He's hungry, darling. That's not the same as bad.
-[garden push] margo tally
-margo: I had a lid once. Gold. It popped when you pressed it. I don't talk about it.
-tally: You've talked about it four times today. I've itemised it.
-[lounge creep] watts skye
-watts: The fox is gone. But who left the lid open?
-[street push]
-lid: Somebody lifted me. From the outside. I have not told them.
+== 4 | vote | Something is scratching | SOMETHING IS IN THE WALL | WHO GETS BINNED? / COMMENT / ONE NAME
+n4.scratch1 / n4.scratch2
+sting
+n4.host
+n4.lid
+@fill
+@say diary 2 diary push
+n4.kid1 / n4.kid2
+n4.vote
+@next
 
-== 5 | vote | The secret alliance | THEY'RE PLOTTING BEHIND HIS BACK | WHO GOES NEXT?
-![diary crash] krispin
-krispin: Right, listen. Me and the battery. Secret alliance. You did not hear it from man.
-[bedroom creep] watts krispin
-watts: Why us?
-krispin: Because nobody wants a crisp packet, bruv. And nobody wants a bomb.
-watts: That's the nicest thing anyone's ever said to me.
-~[bedroom creep] margo tally
-margo: I propose an alliance. Purely strategic. I find you unbearable.
-tally: Same, hun. Sign here, here, and here.
-[garden push] dent skye
-dent: You ever think about, like, us? I'm metal, you're paper. We'd make a cute little sculpture.
-skye: That's so toxic. (laughs) Say it again.
-~[garden push] nana_peel tally
-nana_peel: I've got more spots than yesterday. Don't you write that down.
-tally: Already written, love. Two hundred and twelve.
-[diary still] button
-button: I made a list of everyone's names. So when he comes back, he can take all of us.
-[street push]
-lid: The bear has made a list. Tomorrow, you will cross one off. Comment one name.
+== 5 | short | Name that noise | THEY ALL KNOW THIS SOUND | WHO GETS BINNED? / COMMENT / ONE NAME
+n5.whale / n5.cow
+sting
+n5.host
+n5.cow / n5.whale
+@fill
+n5.boom
++ n5.party1 / n5.party2
+n5.vote
 
-== 6 | bin | Two empty beds | SOMEBODY'S BAG IS PACKED | WHO DO YOU MISS?
-![bedroom shake] dent tally
-dent: Who's packed my bag?! I haven't got a bag! Who's packed me a bag?!
-~![bedroom shake] margo krispin
-margo: That is the lorry. I would know that ghastly brake noise anywhere.
-@nerves
+== 6 | bin | There's a fox on the lid | SOMETHING IS ON THE LID | DID THEY / DESERVE IT?
+n6.roof1 / n6.roof2
+sting
+n6.host
++ n6.fox1 / n6.fox2
+@fill
+@say nerves 2 bedroom push
 @result
-@react
-[street creep]
-lid: I have held this house for eleven years. I remember every bag. And I remember the boy.
+? @say after 2 diary push
+n6.end
+@next
 
-== 7 | story | The plastic truth | SHE'S BEEN LYING THIS WHOLE TIME | DO YOU FORGIVE HER?
-![lounge crash] tally skye
-tally: Skye. Hun. Do you want to tell them, or shall I read it out?
-skye: Read what out? I'm an open cup. (laughs) Why's everyone looking at me?
-[lounge crash] tally skye
-tally: Paper cup. Lined with plastic. Plastic, babes. You've been wearing it the whole time.
-skye: (gasps) It's a very thin lining!
-~![lounge crash] margo krispin
-margo: Somebody in this bin is lying about what they are made of.
-krispin: Don't look at me! I'm foil and I'm proud! (coughs) Mostly plastic, actually.
-[garden push] dent skye
-dent: You told me you were compostable.
-skye: Spiritually! I said spiritually!
-~[garden push] nana_peel krispin
-nana_peel: We've all got something we're hiding, darling. I'm in completely the wrong bin.
-krispin: Hold on. What do you mean, the wrong bin?
-[diary still] margo
-margo: I laughed when it happened. Then I went to bed, and I thought. I miss my lid. That's plastic inside, too.
-~[diary still] watts
-watts: Everyone's got a secret. Mine's just printed on my front. In yellow. With a triangle.
-[street push]
-lid: This is a recycling bin. Most of them were never supposed to be in it. Tomorrow, you vote again.
+== 7 | vote | Who crossed out the name? | ONE OF THEM DID THIS | WHO DID IT? / COMMENT / ONE NAME
+n7.cold
+sting
+n7.host
++3 n7.hands / n7.asleep / n7.mirror / n7.promise
+@fill
+@say diary 2 diary push
+n7.vote
+n7.end
+@next
 
-== 8 | vote | Some of you come back | HE JUST ASKED WHERE THEY GO | WHO GOES NEXT?
-![garden crash] krispin margo
-krispin: I've got a question for the ceiling! Oi, Ceiling! What happens to us on the lorry?
-margo: One does not shout at the ceiling, Krispin.
-~![garden crash] tally watts
-tally: I've got a question for upstairs. Where does the lorry actually go?
-watts: Don't ask it! Why would you ask it?!
-[lounge still] nana_peel button
-lid: Some of you come back.
-nana_peel: What does he mean, some?
-~[lounge still] tally
-lid: Some of you come back.
-[bedroom push] dent tally
-dent: Come back as what? On my life, come back as what?!
-tally: It's not on the receipt, hun. I've checked both sides.
-~[bedroom push] skye krispin
-skye: Like, reincarnation? Because I'd be a yacht.
-krispin: You'd be a cup, bruv. You'd be a slightly worse cup.
-[diary still] krispin
-krispin: If some of us come back, then some of us don't. And I've read my own packet.
-[street push]
-lid: Now you know something they don't. Vote kindly. Or don't. Comment one name.
+== 8 | short | The lie detector | ONE OF THEM IS LYING | WHO'S THE LIAR? / COMMENT / ONE NAME
+@say lie 1 diary crash
+sting
+n8.host
+@say lie 1 diary push
+n8.lie1
+@say lie 1 diary push
+n8.lie2
+n8.last
+n8.end
 
-== 9 | bin | Mind the gap | SOMEONE IS NOT COMING BACK | WHAT'S IN THE BAG?
-![lounge shake] margo watts
-margo: If I go tonight, nobody is to use the word banter at my funeral.
-~![lounge shake] tally nana_peel
-tally: Lorry's at the end of the road. I can hear it judging us.
-@nerves
+== 9 | bin | Lights out | THERE'S ONE TOO MANY IN HERE | WHO WAS / THE EXTRA ONE?
+n9.many / n9.paw / n9.label / n9.match
+sting
+n9.host
+? + n9.paw / n9.match / n9.label
+n9.on
+@fill
+@say nerves 2 bedroom push
 @result
-@react
-[lounge creep]
-lid: There is a free bed now. And something large is being pushed through my gap.
+@say after 2 diary push
+n9.end
+@next
 
-== 10 | story | The bombshell | A STRANGER JUST WALKED IN | TRUST HIM?
-![lounge crash] pepper
-pepper: Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)
-[lounge push] krispin pepper
-krispin: Who is this? Who is this big square man?
-pepper: Pepper. Twelve inch. Stone baked. And who's this little snack?
-~[lounge push] tally pepper
-tally: Large pepperoni. Fourteen ninety nine. Delivered to the wrong house.
-pepper: Right house, darling. Wrong night.
-[garden push] margo pepper
-pepper: They told me there was glass in here. They didn't say it was crystal.
-margo: Oh. Well. It's only a jam jar. But go on.
-~[garden push] skye pepper
-pepper: You've got a little lipstick on your rim.
-skye: It's not even mine. That's how messy I am.
-[bedroom creep] nana_peel pepper
-nana_peel: What's that stain, love?
-pepper: What stain? There's no stain. Don't look at that side.
-~[bedroom creep] button pepper
-button: You've got a mark on you, mister.
-pepper: Shh. That's between me and you, little man.
-[street push]
-lid: Nobody ordered him. Which means somebody in that house is still awake.
+== 10 | vote | The bombshell | SHE KNOWS WHO DREW THEM | WHO GETS BINNED? / COMMENT / ONE NAME
+n10.in
+sting
+n10.host
+n10.sofa
++ n10.krispin / n10.margo / n10.dent / n10.nana
+@fill
+n10.ink
++ n10.krispin2 / n10.margo2 / n10.dent2 / n10.nana2
+n10.vote
+n10.end
+@next
 
-== 11 | vote | Everybody fancies the box | THE NEW ONE IS CAUSING TROUBLE | WHO GOES NEXT?
-![garden shake] pepper krispin
-krispin: He's in the hot tub! He's cardboard! He's in the hot tub!
-pepper: I'm fine. It's fine. I've gone a bit soft, but I'm fine.
-~![garden shake] pepper tally
-tally: You're cardboard, hun. That is a hot tub. Do the maths.
-[lounge push] dent pepper
-dent: Everyone's laughing at his jokes. I've got jokes! Knock knock! It's me, I've been kicked!
-~[lounge push] skye margo
-skye: He called me hot. I used to be hot. Do you know what that does to a cup?
-margo: Pull yourself together. He called me vintage.
-[bedroom push] watts nana_peel
-watts: Is it warm in here? I feel warm. Why am I warm?
-nana_peel: Deep breaths, darling. For all of us. Please.
-~[bedroom push] nana_peel pepper
-nana_peel: I've dated a box before. They always fold.
-[diary still] pepper
-pepper: I turn my good side to everyone. You know what's on the other side? Last Friday. The best night of my life.
-[street push]
-lid: One of them is getting very warm. Tomorrow the lorry comes. Comment one name.
+== 11 | short | Pepper roasts the house | SHE'S BEEN HERE ONE DAY | WHO GOT IT WORST? / VOTE NOW / ONE NAME
+n11.intro
+sting
+@roast
+n11.end
+n11.vote
 
-== 12 | bin | He forgot his good side | THIS MIGHT BE THE LAST PHOTO | WHO'S NEXT?
-![lounge shake] pepper margo
-pepper: Is that my ride? Nobody told me there'd be a lorry! I've only just moved in!
-~![lounge shake] pepper tally
-tally: Everyone smile. It might be the last photo.
-@nerves
+== 12 | bin | Nobody said there'd be a Gary | HER FIRST EVICTION NIGHT | WHO THREW / THEM AWAY?
+n12.gary
+sting
+n12.host
+n12.lost
+@fill
+@say nerves 2 bedroom push
 @result
-@react
-[street creep]
-lid: The upstairs light is on. The boy has started packing.
+@say after 2 diary push
+n12.end
+@next
 
-== 13 | story | Where the lorry goes | HE KNOWS WHERE THE LORRY GOES | WOULD YOU TELL THEM?
-![diary crash] tally
-tally: I've worked it out. I know where the lorry goes. And you're not going to like it.
-~![diary crash] krispin
-krispin: Man's worked it out. I know where the lorry goes. Sit down. Everybody sit down.
-[lounge push] tally dent
-tally: It goes to a big shed. They sort you. Cans one way, jars another.
-dent: And then what?
-tally: They melt you, hun. And sixty days later you could be on a shelf. Brand new.
-~[lounge push] tally margo
-tally: It goes to a big shed. They sort you. Glass goes and gets melted, and made into new glass.
-margo: New? With a lid?
-[lounge push] krispin nana_peel
-krispin: And what about the crisp packets?
-nana_peel: Come here, darling.
-~[lounge push] krispin
-krispin: Nobody's saying anything. Why is nobody saying anything about crisp packets?
-[diary still] krispin
-krispin: You lot get to come back as something. I just get picked out, and thrown away again. That's twice, bruv.
-~[diary still] pepper
-pepper: The clean half of me gets a new life. The other half's got a stain. Story of my life, that.
-[street push]
-lid: So now they know. For some of them, the lorry is the way out. For others, it is only the end. Vote carefully.
+== 13 | vote | The one who knew | ONE OF THEM KNEW ALL ALONG | FORGIVE THEM? / OR BIN THEM? / ONE NAME
+n13.cold
+sting
+n13.host
+@say diary 2 diary push
+@fill
+n13.drum
+@twist
+n13.vote
+n13.end
+@next
 
-== 14 | vote | Pick me | THEY'RE BEGGING TO BE VOTED OUT | WHO DO YOU SAVE?
-![lounge crash] dent
-dent: Vote for me! On my life, vote me out! I wanna be a new can! I wanna be a bike!
-~![lounge crash] margo
-margo: I should like to be voted out, please. I have manners, and I have a future.
-~![lounge crash] tally
-tally: Everything's changed. Half of them want to go now. The other half have gone very quiet.
-[bedroom push] krispin watts
-krispin: Do not vote for me. I will do anything. I will sing.
-watts: If I get in that lorry and I get squashed, everyone goes. The driver, everyone.
-~[bedroom push] krispin pepper
-krispin: Do not vote for me. I will do anything. I will sing.
-pepper: Please don't let him sing.
-[garden push] nana_peel button
-nana_peel: I should've been in the food bin, you know. They'd have made me into something lovely for the garden.
-button: You are something lovely for the garden.
-[diary still] button
-button: Nobody will tell me what happens to bears.
-~[diary still] skye
-skye: I'm not paper, and I'm not plastic. So nobody knows where to put me. It's giving lonely.
-[street push]
-lid: They have never needed you to be kind before. Comment one name.
+== 14 | short | The deleted tape | YOU'RE NOT MEANT TO SEE THIS | WHO IS HE? / VOTE NOW / ONE NAME
+n14.cold
+sting
+! n14.name
+! n14.who
+! n14.off
+n14.vote
 
-== 15 | bin | The kind vote | ONE OF THEM WANTS TO GO | DID WE GET IT RIGHT?
-![street push]
-lid: Tonight, for the first time, some of them are hoping it is them.
-@nerves
+== 15 | bin | There is no boy | THE LID IS HIDING SOMETHING | WHO'S OUTSIDE?
+@say nerves 1 lounge crash
+sting
+n15.host
+@fill
+n15.sorry
+@say nerves 1 bedroom push
 @result
-@react
-[bedroom creep]
-lid: Upstairs, a boy has just asked his mum a question. Where is my bear?
+@say after 2 diary push
+n15.end
+@next
 
-== 16 | story | Why they were all thrown away | THE BEAR JUST FOUND THE TRUTH | WILL HE COME BACK?
-![bedroom crash] tally button
-tally: Button. Sit down, love. I've got the whole receipt out. All of it.
-~![bedroom crash] button
-button: I found something on the floor. It's got his name on it.
-[bedroom push] tally button
-tally: Moving boxes. Bin bags. One suitcase. He's off to university in the morning. He cleared out his room.
-button: So he did throw me away.
-[bedroom creep] tally button
-tally: No, love. You're not on the list. You fell in the bag.
-~[lounge push] krispin nana_peel
-krispin: Hold on. He's off to uni. That's why we're all in here. We're his bedroom floor!
-nana_peel: I was under that bed since Tuesday.
-~[lounge push] krispin pepper
-krispin: He's off to uni. That's why we're all in here. We're his bedroom floor!
-pepper: I was his last supper. I'm honoured, actually.
-[lounge push] krispin
-krispin: Three years he had me behind that radiator. Man saw everything.
-[diary still] button
-button: It was an accident. It was an accident! He doesn't know I'm in here!
-~[diary still] nana_peel
-nana_peel: That boy cried when he dropped his ice cream. He didn't throw that bear away. I'd put my skin on it.
-[street push]
-lid: He leaves at nine in the morning. The lorry comes first.
+== 16 | vote | The boy with the torch | HE'S OUTSIDE RIGHT NOW | WHO GETS BINNED? / COMMENT / ONE NAME
+n16.cold
+sting
+n16.tell
+n16.every
+@say react 2 lounge shake
+n16.why
+@say react 1 garden shake
+@posters
+@fill
+n16.vote
+n16.end
 
-== 17 | vote | Get the bear out | THEY HAVE ONE DAY TO SAVE HIM | WHO GOES NEXT?
-![lounge crash] krispin button
-krispin: New plan! Everybody shut up! We are getting the bear out of this bin!
-~![lounge crash] krispin
-krispin: Everybody shut up! The boy's coming back. We need to make some noise!
-~![lounge crash] tally
-tally: Right. The boy's looking. We need to be loud, and we need to be quick.
-[lounge shake] watts krispin
-watts: I could spark. If I spark, he'll see the light.
-krispin: You could also blow us up, bruv.
-watts: I said I could spark!
-~[lounge shake] dent margo
-dent: I'll bang on the side! On my life, it's what I'm built for!
-margo: Bang me instead. I ring.
-~[lounge shake] pepper tally
-pepper: Fold me up. Make me a ladder. I've always wanted to be useful.
-[garden push] nana_peel button
-nana_peel: When you get out, don't you look back for me. I'll be brown by morning.
-button: I'll look back anyway.
-~[garden push] tally krispin
-tally: You're being very nice, for a multipack.
-krispin: Yeah, well. Nobody came back for man. Someone should come back for somebody.
-[street push]
-lid: One more leaves tomorrow. If it is the bear, there is nobody left to find. Comment one name.
+== 17 | short | Say something nice | THEY'VE NEVER BEEN NICE BEFORE | WHO DO YOU LOVE? / BIN SOMEBODY ELSE
+@say nice 1 lounge crash
+sting
+n17.host
+@say nice 2 lounge push
+n17.sob
+? @say nice 1 garden push
+n17.vote
 
-== 18 | bin | Hands off the bear | THE LORRY CAME EARLY | WHO SHOULD WIN?
-![lounge shake] krispin tally
-krispin: It's early! Why is it early?! It's not meant to be here yet!
-~![lounge shake] watts
-watts: It's here! It's here, it's here, it's here! (screams)
-@nerves
+== 18 | bin | The last eviction | THEY HAVE ONE CHANCE LEFT | WHO SHOULD WIN?
+@say nerves 1 lounge crash
+sting
+n18.host
+n18.drill
+n18.loud
+@fill
+@say nerves 1 bedroom push
 @result
-@react
-[street creep]
-lid: Three left. One lorry. And a light has just come on in the hall.
+@say after 2 diary push
+n18.end
+@next
 
-== 19 | vote | The last three | ONE STAYS. TWO GO. YOU CHOOSE. | WHO STAYS?
-@last3
-@lastwords
-[lounge creep]
-lid: Three of them. One last vote. This time, you are not choosing who goes. You are choosing who stays with me. Comment one name.
+== 19 | vote | Only one can be saved | THE WHOLE BIN GOES TOMORROW | WHO STAYS? / COMMENT / ONE NAME
+n19.cold
+sting
+n19.story
+n19.told
+@say memory 3 diary still
+@fill
+n19.beg
+@say last 3 lounge push
+n19.vote
+n19.end
 
-== 20 | finale | He came back | THE BOY IS AT THE DOOR | SEASON TWO?
-![street shake]
-lid: The lorry is at the kerb. The boy is at the door.
+== 20 | finale | He's here | IT'S HAPPENING NOW | WHO DO WE / SAVE FIRST?
+n20.cold
+sting
+n20.host
 @winner
-@finale
+n20.gone
+n20.light
+n20.sam
+@found
+n20.stop
+n20.open
+@hug
+n20.found
+@promise
+n20.end

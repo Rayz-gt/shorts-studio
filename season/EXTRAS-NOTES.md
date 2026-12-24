@@ -1,8 +1,10 @@
-# Daytime extras: where this stands (24 December 2026, paused until episode 1's new story is approved)
+# Season one after episode 1: how nights 2 to 20 work
 
-**Done:** draft scripts (`extras.txt`, `extras_people.txt`), three new sets in `cast/rooms` (game, set, lorry). Nothing is voiced, and nothing should be until the voices are settled. Scripts may need simplifying once episode 1's new clarity rules are known.
+**Scripts:** `season1.txt` is the running order, `scenes.txt` the scenes, `people.txt` each housemate's own lines. `python pipeline/build_episode.py takes` turns them into `takes/season1.json` (what to paste on Google's page) and `all_lines.json` (how to cut the recordings). Line ids are the same all season, so one voice pack covers every way the votes can go. `python pipeline/build_episode.py` picks each night's scenes from the votes.
 
-## Posting plan recommended to Aaryan (24 December, not yet confirmed)
+**The loop:** main episode opens the vote (nights 1, 4, 7, 10, 13, 16, 19), a short extra keeps it open (2, 5, 8, 11, 14, 17), the bin lorry comes (3, 6, 9, 12, 15, 18), night 20 is the finale. Votes are counted over the main episode and the short, one per person. In the finale people vote to keep someone, not to bin them.
+
+## Posting plan recommended to Aaryan (24 December)
 One upload a day at about 7pm UK, in a three-night loop that matches "every three nights, the lorry comes":
 1. **Night 1:** main episode, ends by opening the vote.
 2. **Night 2:** a short extra (under 45 s) that says the vote is still open.
@@ -18,8 +20,6 @@ Why
 
 Thin evidence: nothing found on brand-new accounts, on story series as a group, or on vote length. All of it is correlation.
 
-Changes this needs: the 20-night scripts are now story, vote, lorry (three main episodes a loop) and one extra every day; cut to two mains and one extra a loop. `tick.py`: vote closes on the night after next, and `nxt`/`votes` must read the vote episode, not simply yesterday's post. The new episode list has its first lorry in "Episode 6", which only fits "every three nights" if nights and episodes are counted separately: settle with the episode 1 thread.
-
 ## Research so far
 - YouTube Shorts: evenings, 7 to 9pm most days, Friday 4 to 7pm. Timing matters less than for long videos ([Buffer, 1.8M videos](https://buffer.com/resources/best-time-to-post-on-youtube/)).
 - YouTube's Shorts lead: no bonus for hitting a number of posts a day ([Benzinga, 2023](https://benzinga.com/z/34020532)).
@@ -27,10 +27,5 @@ Changes this needs: the 20-night scripts are now story, vote, lorry (three main 
 - TikTok times differ a lot by day and by source ([Buffer, 7M posts](https://buffer.com/resources/best-time-to-post-on-tiktok)). No solid UK-only data found.
 - Buffer free: 3 channels, 10 queued posts per channel, refilled as they publish ([plans](https://buffer.com/faq/plans-pricing/)). API: 150 requests per 15 min, 600 a day, 1,000 per channel per 30 days ([limits](https://developers.buffer.com/guides/api-limits.md)). `publish.py` polls too often for two posts a day: slow it down.
 
-## Design to build
-- `pipeline/extras.py`: `build(day, state)` picks who is in, seeded by day, never the same person's block twice; `every_line()` feeds the voice bank. (Written for a daily lunchtime extra; now one extra on night 2 of each loop.) Kept in `state["extras"]`, never in `posted` (that count drives the season).
-- Exit interview: whoever left on day N-1; nobody left, use a diary instead. "~" rows: first with somebody not yet seen in that extra. Test every combination of evictions.
-- `pipeline/extras_draw.py`, with small hooks in `episode.py`: shot kinds board (quiz card, 3 options, countdown, right one turns green), clap, stare (split screen, loser blinks), spot (before/after, red circle), and a dark shot with options. New sounds: tick, ding, clap. Own title and one-line explainer per format on the title sting.
-- Under 45 s on purpose; `algo_check.py` needs a separate rule for extras (it demands 62 s).
-- Then: `daily.yml` three-night loop, `show/status.json`, titles and descriptions, and backups on `renders` posted if the evening episode fails by about 10pm UK (the "0 | backup" script plus a few archive diaries).
-- Props still to make: `runs/cast.json` has them, but the image guard (1,000 units a day, resets midnight UTC) stopped them. Set `only` to the six `prop_` names and push.
+## Still to build
+`show/status.json` for a quick daily look, and a ready-made spare video for an evening when the episode fails. The three sets `game`, `set` and `lorry` in `cast/rooms` are not used yet.

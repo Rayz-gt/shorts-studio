@@ -1,0 +1,4528 @@
+{
+ "id": "season1",
+ "shots": [
+  {
+   "take": "KD",
+   "lines": [
+    {
+     "id": "n2-fall-1",
+     "who": "krispin",
+     "text": "If you drop me, I swear down!",
+     "say": "If you drop me, I swear down!",
+     "style": "nervous, bouncing on the spot, talking fast",
+     "take": "KD"
+    },
+    {
+     "id": "n2-fall-2",
+     "who": "dent",
+     "text": "Shut your eyes, crisps!",
+     "say": "<laugh> Shut your eyes, crisps!",
+     "style": "far too pleased with himself, up to something",
+     "take": "KD"
+    },
+    {
+     "id": "n2-drop-1",
+     "who": "krispin",
+     "text": "You said you'd CATCH me!",
+     "say": "<scream> You said you'd CATCH me!",
+     "style": "screams as he hits the floor, then outraged",
+     "take": "KD"
+    },
+    {
+     "id": "n2-drop-2",
+     "who": "dent",
+     "text": "I said I'd WATCH you!",
+     "say": "<laugh> I said I'd WATCH you!",
+     "style": "crying with laughter at his own joke",
+     "take": "KD"
+    },
+    {
+     "id": "n3-beep-1",
+     "who": "krispin",
+     "text": "What's that beeping? Why's it getting LOUDER?!",
+     "say": "<gasp> What's that beeping? Why's it getting LOUDER?!",
+     "style": "frozen, then panic rising",
+     "take": "KD"
+    },
+    {
+     "id": "n3-beep-2",
+     "who": "dent",
+     "text": "It's reversing. He's here.",
+     "say": "It's reversing. <whispers> He's here.",
+     "style": "tough voice cracking into a whisper",
+     "take": "KD"
+    },
+    {
+     "id": "n7-hands-1",
+     "who": "dent",
+     "text": "Oi, crisps! Show me your hands!",
+     "say": "Oi, crisps! Show me your hands!",
+     "style": "storming over, pointing the finger",
+     "take": "KD"
+    },
+    {
+     "id": "n7-hands-2",
+     "who": "krispin",
+     "text": "I haven't GOT hands! YOU haven't got hands! Who's got HANDS?!",
+     "say": "I haven't GOT hands! YOU haven't got hands! Who's got HANDS?!",
+     "style": "losing his mind, voice jumping higher each time",
+     "take": "KD"
+    },
+    {
+     "id": "any-snore-1",
+     "who": "dent",
+     "text": "Every time you roll over, you CRACKLE!",
+     "say": "Every time you roll over, you CRACKLE!",
+     "style": "no sleep for days, at the end of his rope",
+     "take": "KD"
+    },
+    {
+     "id": "any-snore-2",
+     "who": "krispin",
+     "text": "That's just my personality, bruv!",
+     "say": "That's just my personality, bruv!",
+     "style": "defensive, wounded pride",
+     "take": "KD"
+    }
+   ]
+  },
+  {
+   "take": "KN",
+   "lines": [
+    {
+     "id": "n4-scratch1-1",
+     "who": "krispin",
+     "text": "Nana. Nana! What's that scratching?",
+     "say": "<whispers> Nana. Nana! What's that scratching?",
+     "style": "urgent whisper in the dark, scared",
+     "take": "KN"
+    },
+    {
+     "id": "n4-scratch1-2",
+     "who": "nana_peel",
+     "text": "It's coming from the wall, darling.",
+     "say": "<whispers> It's coming from the wall, darling.",
+     "style": "hushed, enjoying the drama",
+     "take": "KN"
+    },
+    {
+     "id": "n4-kid1-1",
+     "who": "nana_peel",
+     "text": "Look how low down it is, darling. You'd have to kneel.",
+     "say": "Look how low down it is, darling. You'd have to kneel.",
+     "style": "squinting, working it out aloud",
+     "take": "KN"
+    },
+    {
+     "id": "n4-kid1-2",
+     "who": "krispin",
+     "text": "Or be little. Nana! A KID wrote this!",
+     "say": "Or be little. <gasp> Nana! A KID wrote this!",
+     "style": "slow, then it hits him and he shouts",
+     "take": "KN"
+    },
+    {
+     "id": "n5-party2-1",
+     "who": "krispin",
+     "text": "That's the noise from the sofa! Before the bin!",
+     "say": "<gasp> That's the noise from the sofa! Before the bin!",
+     "style": "sudden memory, excited and spooked",
+     "take": "KN"
+    },
+    {
+     "id": "n5-party2-2",
+     "who": "nana_peel",
+     "text": "There were balloons, darling. And so many FEET.",
+     "say": "There were balloons, darling. And so many FEET.",
+     "style": "far away, remembering, a bit sinister",
+     "take": "KN"
+    },
+    {
+     "id": "n6-fox2-1",
+     "who": "krispin",
+     "text": "I'm seasoned, Nana! I'm literally SEASONED!",
+     "say": "I'm seasoned, Nana! I'm literally SEASONED!",
+     "style": "pure panic, high voice",
+     "take": "KN"
+    },
+    {
+     "id": "n6-fox2-2",
+     "who": "nana_peel",
+     "text": "Get behind me, darling! Nobody eats a banana skin!",
+     "say": "Get behind me, darling! Nobody eats a banana skin!",
+     "style": "brave and bossy, rolling up her sleeves",
+     "take": "KN"
+    },
+    {
+     "id": "any-cuddle-1",
+     "who": "nana_peel",
+     "text": "Come here and give your Nana a squeeze!",
+     "say": "Come here and give your Nana a squeeze!",
+     "style": "thrilled, arms wide open",
+     "take": "KN"
+    },
+    {
+     "id": "any-cuddle-2",
+     "who": "krispin",
+     "text": "Allow it! You're all WET!",
+     "say": "Allow it! You're all WET!",
+     "style": "squirming away, disgusted, trying not to laugh",
+     "take": "KN"
+    },
+    {
+     "id": "any-cuddle-3",
+     "who": "nana_peel",
+     "text": "I'm RIPE, darling!",
+     "say": "<cackle> I'm RIPE, darling!",
+     "style": "proud, filthy cackle",
+     "take": "KN"
+    }
+   ]
+  },
+  {
+   "take": "DM",
+   "lines": [
+    {
+     "id": "n4-scratch2-1",
+     "who": "margo",
+     "text": "Dent! Is that YOU scratching?",
+     "say": "<whispers> Dent! Is that YOU scratching?",
+     "style": "furious whisper in the dark",
+     "take": "DM"
+    },
+    {
+     "id": "n4-scratch2-2",
+     "who": "dent",
+     "text": "With WHAT, Margo? I'm a can!",
+     "say": "<whispers> With WHAT, Margo? I'm a can!",
+     "style": "offended whisper",
+     "take": "DM"
+    },
+    {
+     "id": "n4-kid2-1",
+     "who": "margo",
+     "text": "The writing is DREADFUL. And it's right down by my knees.",
+     "say": "The writing is DREADFUL. And it's right down by my knees.",
+     "style": "inspecting it like a cheap painting",
+     "take": "DM"
+    },
+    {
+     "id": "n4-kid2-2",
+     "who": "dent",
+     "text": "You ain't got knees. Hang on. It's a kid! A KID did this!",
+     "say": "You ain't got knees. <gasp> Hang on. It's a kid! A KID did this!",
+     "style": "laughing at her, then the penny drops",
+     "take": "DM"
+    },
+    {
+     "id": "n5-whale-1",
+     "who": "dent",
+     "text": "Whale.",
+     "say": "Whale.",
+     "style": "instant, completely certain",
+     "take": "DM"
+    },
+    {
+     "id": "n5-whale-2",
+     "who": "margo",
+     "text": "I was going to say whale.",
+     "say": "<sigh> I was going to say whale.",
+     "style": "sickened to be agreeing with him",
+     "take": "DM"
+    },
+    {
+     "id": "n9-label-1",
+     "who": "margo",
+     "text": "Somebody is touching my LABEL.",
+     "say": "<whispers> Somebody is touching my LABEL.",
+     "style": "rigid with disgust in the dark",
+     "take": "DM"
+    },
+    {
+     "id": "n9-label-2",
+     "who": "dent",
+     "text": "That's me. I don't like the dark, all right?",
+     "say": "<whispers> That's me. I don't like the dark, all right?",
+     "style": "tiny ashamed whisper from a hard man",
+     "take": "DM"
+    },
+    {
+     "id": "any-manners-1",
+     "who": "dent",
+     "text": "Pull my ring! Go on! Pull it!",
+     "say": "<laugh> Pull my ring! Go on! Pull it!",
+     "style": "giggling like a schoolboy",
+     "take": "DM"
+    },
+    {
+     "id": "any-manners-2",
+     "who": "margo",
+     "text": "I would rather be SMASHED.",
+     "say": "I would rather be SMASHED.",
+     "style": "every word like ice",
+     "take": "DM"
+    }
+   ]
+  },
+  {
+   "take": "MS",
+   "lines": [
+    {
+     "id": "n2-glass-1",
+     "who": "margo",
+     "text": "I am made of GLASS. So concentrate.",
+     "say": "I am made of GLASS. So concentrate.",
+     "style": "bossy, secretly terrified",
+     "take": "MS"
+    },
+    {
+     "id": "n2-glass-2",
+     "who": "skye",
+     "text": "Hang on, babe, I'm just filming it.",
+     "say": "Hang on, babe, I'm just filming it.",
+     "style": "drawling, not listening at all",
+     "take": "MS"
+    },
+    {
+     "id": "n2-glass-3",
+     "who": "margo",
+     "text": "You useless CUP!",
+     "say": "<scream> You useless CUP!",
+     "style": "falls, one short scream, then livid",
+     "take": "MS"
+    },
+    {
+     "id": "n3-things-1",
+     "who": "margo",
+     "text": "If I go tonight, nobody touches my things.",
+     "say": "If I go tonight, nobody touches my things.",
+     "style": "grand, like reading out a will",
+     "take": "MS"
+    },
+    {
+     "id": "n3-things-2",
+     "who": "skye",
+     "text": "You're an empty jar, babe. You haven't GOT things.",
+     "say": "You're an empty jar, babe. You haven't GOT things.",
+     "style": "bored, examining her nails",
+     "take": "MS"
+    },
+    {
+     "id": "any-famous-1",
+     "who": "skye",
+     "text": "Do you want a selfie with me? Everyone does.",
+     "say": "Do you want a selfie with me? Everyone does.",
+     "style": "generous, flicking her hair",
+     "take": "MS"
+    },
+    {
+     "id": "any-famous-2",
+     "who": "margo",
+     "text": "I'd rather have a picture of the DRAIN.",
+     "say": "I'd rather have a picture of the DRAIN.",
+     "style": "withering, no hesitation",
+     "take": "MS"
+    },
+    {
+     "id": "any-famous-3",
+     "who": "skye",
+     "text": "Jealous.",
+     "say": "<gasp> Jealous.",
+     "style": "delighted to have a hater",
+     "take": "MS"
+    }
+   ]
+  },
+  {
+   "take": "WB",
+   "lines": [
+    {
+     "id": "n2-catch-1",
+     "who": "watts",
+     "text": "Everybody MOVE! If I land on my end, we ALL go!",
+     "say": "Everybody MOVE! If I land on my end, we ALL go!",
+     "style": "wild-eyed, shouting everyone back",
+     "take": "WB"
+    },
+    {
+     "id": "n2-catch-2",
+     "who": "button",
+     "text": "Got you!",
+     "say": "<giggle> Got you!",
+     "style": "proud, tiny",
+     "take": "WB"
+    },
+    {
+     "id": "n2-catch-3",
+     "who": "watts",
+     "text": "Nobody's ever caught me before.",
+     "say": "<gasp> Nobody's ever caught me before.",
+     "style": "stunned, suddenly soft",
+     "take": "WB"
+    },
+    {
+     "id": "n3-boy-1",
+     "who": "watts",
+     "text": "Who are you talking to?",
+     "say": "<whispers> Who are you talking to?",
+     "style": "spooked whisper from the next bed",
+     "take": "WB"
+    },
+    {
+     "id": "n3-boy-2",
+     "who": "button",
+     "text": "My boy. He's coming back.",
+     "say": "<whispers> My boy. He's coming back.",
+     "style": "sweet, calm, very creepy",
+     "take": "WB"
+    },
+    {
+     "id": "n3-boy-3",
+     "who": "watts",
+     "text": "What BOY?!",
+     "say": "What BOY?!",
+     "style": "loses the whisper completely",
+     "take": "WB"
+    },
+    {
+     "id": "n5-cow-1",
+     "who": "watts",
+     "text": "BOMB! It's a BOMB!",
+     "say": "BOMB! It's a BOMB!",
+     "style": "screaming, already running",
+     "take": "WB"
+    },
+    {
+     "id": "n5-cow-2",
+     "who": "button",
+     "text": "It's a cow, Mister Watts.",
+     "say": "<giggle> It's a cow, Mister Watts.",
+     "style": "patient, giggling",
+     "take": "WB"
+    },
+    {
+     "id": "n6-roof1-1",
+     "who": "watts",
+     "text": "There's something on the lid! It's WALKING on the lid!",
+     "say": "There's something on the lid! It's WALKING on the lid!",
+     "style": "shrieking whisper turning into a shout",
+     "take": "WB"
+    },
+    {
+     "id": "n6-roof1-2",
+     "who": "button",
+     "text": "Is it him?",
+     "say": "<gasp> Is it him?",
+     "style": "hopeful, breathless",
+     "take": "WB"
+    },
+    {
+     "id": "n7-promise-1",
+     "who": "button",
+     "text": "I know who did it. But I promised.",
+     "say": "I know who did it. But I promised.",
+     "style": "matter of fact, very innocent",
+     "take": "WB"
+    },
+    {
+     "id": "n7-promise-2",
+     "who": "watts",
+     "text": "Promised?! Promised WHO?!",
+     "say": "Promised?! Promised WHO?!",
+     "style": "brain melting",
+     "take": "WB"
+    }
+   ]
+  },
+  {
+   "take": "NT",
+   "lines": [
+    {
+     "id": "n2-ninth-1",
+     "who": "tally",
+     "text": "Nana, you've knocked the muck off! There's another NAME!",
+     "say": "<gasp> Nana, you've knocked the muck off! There's another NAME!",
+     "style": "thrilled, gossip of the century",
+     "take": "NT"
+    },
+    {
+     "id": "n2-ninth-2",
+     "who": "nana_peel",
+     "text": "That's not a name, darling. Somebody's scratched it OUT.",
+     "say": "That's not a name, darling. Somebody's scratched it OUT.",
+     "style": "lower, suddenly serious",
+     "take": "NT"
+    },
+    {
+     "id": "n3-time-1",
+     "who": "tally",
+     "text": "I've read myself, Nana. We got binned at eleven forty eight.",
+     "say": "I've read myself, Nana. We got binned at eleven forty eight.",
+     "style": "conspiratorial, fast",
+     "take": "NT"
+    },
+    {
+     "id": "n3-time-2",
+     "who": "nana_peel",
+     "text": "So what, darling?",
+     "say": "So what, darling?",
+     "style": "not bothered, still munching",
+     "take": "NT"
+    },
+    {
+     "id": "n3-time-3",
+     "who": "tally",
+     "text": "So did EVERYONE! All of us! In ten MINUTES!",
+     "say": "So did EVERYONE! All of us! In ten MINUTES!",
+     "style": "bursting, building to a shout",
+     "take": "NT"
+    },
+    {
+     "id": "any-gossip-1",
+     "who": "tally",
+     "text": "Do you want to know who fancies who?",
+     "say": "Do you want to know who fancies who?",
+     "style": "bursting to tell",
+     "take": "NT"
+    },
+    {
+     "id": "any-gossip-2",
+     "who": "nana_peel",
+     "text": "Go on, darling! Is one of them me?",
+     "say": "<cackle> Go on, darling! Is one of them me?",
+     "style": "thrilled, shameless",
+     "take": "NT"
+    },
+    {
+     "id": "any-gossip-3",
+     "who": "tally",
+     "text": "It's never you, Nana.",
+     "say": "<sigh> It's never you, Nana.",
+     "style": "flat, a bit sorry for her",
+     "take": "NT"
+    }
+   ]
+  },
+  {
+   "take": "ST",
+   "lines": [
+    {
+     "id": "n4-lid-1",
+     "who": "skye",
+     "text": "Okay, WHO has been wearing my lid?",
+     "say": "Okay, WHO has been wearing my lid?",
+     "style": "outraged, hand on hip",
+     "take": "ST"
+    },
+    {
+     "id": "n4-lid-2",
+     "who": "tally",
+     "text": "I'm not saying who, love. It was ALL of us.",
+     "say": "I'm not saying who, love. <snicker> It was ALL of us.",
+     "style": "lasts half a second before spilling",
+     "take": "ST"
+    },
+    {
+     "id": "n4-lid-3",
+     "who": "skye",
+     "text": "I put my MOUTH on that!",
+     "say": "<gasp> I put my MOUTH on that!",
+     "style": "horrified, rising to a squeal",
+     "take": "ST"
+    },
+    {
+     "id": "n5-party1-1",
+     "who": "skye",
+     "text": "I know that song. Why do I KNOW that song?",
+     "say": "<gasp> I know that song. Why do I KNOW that song?",
+     "style": "the drawl gone, frightened",
+     "take": "ST"
+    },
+    {
+     "id": "n5-party1-2",
+     "who": "tally",
+     "text": "It was playing when we got binned, love. It was a PARTY.",
+     "say": "It was playing when we got binned, love. <whispers> It was a PARTY.",
+     "style": "slow, putting it together, then a whisper",
+     "take": "ST"
+    },
+    {
+     "id": "any-price-1",
+     "who": "skye",
+     "text": "How much was I, then? Go on.",
+     "say": "How much was I, then? Go on.",
+     "style": "sure it was a fortune",
+     "take": "ST"
+    },
+    {
+     "id": "any-price-2",
+     "who": "tally",
+     "text": "You were FREE, love. He had a loyalty card.",
+     "say": "You were FREE, love. He had a loyalty card.",
+     "style": "savouring every word",
+     "take": "ST"
+    },
+    {
+     "id": "any-price-3",
+     "who": "skye",
+     "text": "TAKE THAT BACK!",
+     "say": "<scream> TAKE THAT BACK!",
+     "style": "total meltdown",
+     "take": "ST"
+    }
+   ]
+  },
+  {
+   "take": "DS",
+   "lines": [
+    {
+     "id": "n3-you-1",
+     "who": "dent",
+     "text": "It was YOU! You told them all to vote for me!",
+     "say": "It was YOU! You told them all to vote for me!",
+     "style": "exploding, pointing",
+     "take": "DS"
+    },
+    {
+     "id": "n3-you-2",
+     "who": "skye",
+     "text": "Babe, nobody had to TELL them.",
+     "say": "Babe, nobody had to TELL them.",
+     "style": "not even looking up",
+     "take": "DS"
+    },
+    {
+     "id": "n6-fox1-1",
+     "who": "skye",
+     "text": "He's staring at me. He's, like, obsessed.",
+     "say": "He's staring at me. He's, like, obsessed.",
+     "style": "flattered, then not flattered",
+     "take": "DS"
+    },
+    {
+     "id": "n6-fox1-2",
+     "who": "dent",
+     "text": "OI! FOX! Come down 'ere and say that!",
+     "say": "OI! FOX! Come down 'ere and say that!",
+     "style": "bellowing up at the roof",
+     "take": "DS"
+    },
+    {
+     "id": "n6-fox1-3",
+     "who": "skye",
+     "text": "Don't INVITE him!",
+     "say": "<scream> Don't INVITE him!",
+     "style": "shrieking",
+     "take": "DS"
+    },
+    {
+     "id": "any-gym-1",
+     "who": "dent",
+     "text": "Two hundred press ups. This morning.",
+     "say": "Two hundred press ups. This morning.",
+     "style": "puffed up, waiting for applause",
+     "take": "DS"
+    },
+    {
+     "id": "any-gym-2",
+     "who": "skye",
+     "text": "You haven't got ARMS, babe.",
+     "say": "You haven't got ARMS, babe.",
+     "style": "confused, squinting at him",
+     "take": "DS"
+    },
+    {
+     "id": "any-gym-3",
+     "who": "dent",
+     "text": "Don't matter. I felt it.",
+     "say": "Don't matter. I felt it.",
+     "style": "dead serious, a little hurt",
+     "take": "DS"
+    }
+   ]
+  },
+  {
+   "take": "MN",
+   "lines": [
+    {
+     "id": "n6-roof2-1",
+     "who": "margo",
+     "text": "There is somebody on the roof.",
+     "say": "<whispers> There is somebody on the roof.",
+     "style": "stiff with fear, trying to stay posh",
+     "take": "MN"
+    },
+    {
+     "id": "n6-roof2-2",
+     "who": "nana_peel",
+     "text": "Ooh! Is it Father Christmas?",
+     "say": "Ooh! Is it Father Christmas?",
+     "style": "delighted, full volume",
+     "take": "MN"
+    },
+    {
+     "id": "any-old-1",
+     "who": "nana_peel",
+     "text": "We're the same, you and me, darling. Past our best.",
+     "say": "We're the same, you and me, darling. Past our best.",
+     "style": "cosy, patting her",
+     "take": "MN"
+    },
+    {
+     "id": "any-old-2",
+     "who": "margo",
+     "text": "I am VINTAGE.",
+     "say": "<gasp> I am VINTAGE.",
+     "style": "mortally offended",
+     "take": "MN"
+    },
+    {
+     "id": "any-smell-1",
+     "who": "margo",
+     "text": "Something in this room has DIED.",
+     "say": "Something in this room has DIED.",
+     "style": "sniffing, appalled",
+     "take": "MN"
+    },
+    {
+     "id": "any-smell-2",
+     "who": "nana_peel",
+     "text": "Not yet, darling!",
+     "say": "<giggle> Not yet, darling!",
+     "style": "cheerful, waving",
+     "take": "MN"
+    }
+   ]
+  },
+  {
+   "take": "MT",
+   "lines": [
+    {
+     "id": "n7-asleep-1",
+     "who": "margo",
+     "text": "Tally sees everything! ASK her!",
+     "say": "Tally sees everything! ASK her!",
+     "style": "throwing her under the bus with glee",
+     "take": "MT"
+    },
+    {
+     "id": "n7-asleep-2",
+     "who": "tally",
+     "text": "I was asleep, love. Which is EXACTLY what I'd say.",
+     "say": "I was asleep, love. <snicker> Which is EXACTLY what I'd say.",
+     "style": "enjoying being a suspect",
+     "take": "MT"
+    },
+    {
+     "id": "any-list-1",
+     "who": "tally",
+     "text": "I've made a list of what everyone's said about you.",
+     "say": "I've made a list of what everyone's said about you.",
+     "style": "sing-song, waving it",
+     "take": "MT"
+    },
+    {
+     "id": "any-list-2",
+     "who": "margo",
+     "text": "Read it. No! DON'T read it. How long is it?",
+     "say": "Read it. No! DON'T read it. How long is it?",
+     "style": "pride and panic fighting",
+     "take": "MT"
+    },
+    {
+     "id": "any-list-3",
+     "who": "tally",
+     "text": "It's got CHAPTERS.",
+     "say": "It's got CHAPTERS.",
+     "style": "relishing it",
+     "take": "MT"
+    }
+   ]
+  },
+  {
+   "take": "SN",
+   "lines": [
+    {
+     "id": "n7-mirror-1",
+     "who": "nana_peel",
+     "text": "I saw them, darling! Tall, shiny, thick as a brick!",
+     "say": "I saw them, darling! Tall, shiny, thick as a brick!",
+     "style": "star witness, very sure of herself",
+     "take": "SN"
+    },
+    {
+     "id": "n7-mirror-2",
+     "who": "skye",
+     "text": "Nana. That was a MIRROR.",
+     "say": "Nana. That was a MIRROR.",
+     "style": "long suffering",
+     "take": "SN"
+    },
+    {
+     "id": "n7-mirror-3",
+     "who": "nana_peel",
+     "text": "No wonder I fancied them!",
+     "say": "<cackle> No wonder I fancied them!",
+     "style": "dirty cackle",
+     "take": "SN"
+    },
+    {
+     "id": "any-advice-1",
+     "who": "skye",
+     "text": "Nana, how do I get more followers?",
+     "say": "Nana, how do I get more followers?",
+     "style": "whining, quite serious",
+     "take": "SN"
+    },
+    {
+     "id": "any-advice-2",
+     "who": "nana_peel",
+     "text": "Go off a bit, darling! I've got HUNDREDS of flies!",
+     "say": "Go off a bit, darling! I've got HUNDREDS of flies!",
+     "style": "proud, sincere advice",
+     "take": "SN"
+    }
+   ]
+  },
+  {
+   "take": "KT",
+   "lines": [
+    {
+     "id": "n9-many-1",
+     "who": "tally",
+     "text": "I've counted us. In the dark. There's one too many.",
+     "say": "<whispers> I've counted us. In the dark. There's one too many.",
+     "style": "slow and terrified for once",
+     "take": "KT"
+    },
+    {
+     "id": "n9-many-2",
+     "who": "krispin",
+     "text": "What d'you mean, ONE TOO MANY?!",
+     "say": "<scream> What d'you mean, ONE TOO MANY?!",
+     "style": "one sharp scream, then panicking",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-1",
+     "who": "krispin",
+     "text": "Be honest. How much was I worth?",
+     "say": "Be honest. How much was I worth?",
+     "style": "puffed up, nervous underneath",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-2",
+     "who": "tally",
+     "text": "You were two for one, love.",
+     "say": "You were two for one, love.",
+     "style": "gently, like bad news from a doctor",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-3",
+     "who": "krispin",
+     "text": "There's ANOTHER one?!",
+     "say": "<gasp> There's ANOTHER one?!",
+     "style": "jealous, betrayed",
+     "take": "KT"
+    }
+   ]
+  },
+  {
+   "take": "NB",
+   "lines": [
+    {
+     "id": "n9-paw-1",
+     "who": "button",
+     "text": "Nana, thank you for holding my paw.",
+     "say": "<whispers> Nana, thank you for holding my paw.",
+     "style": "sleepy, trusting whisper",
+     "take": "NB"
+    },
+    {
+     "id": "n9-paw-2",
+     "who": "nana_peel",
+     "text": "That's not me, darling.",
+     "say": "<whispers> That's not me, darling.",
+     "style": "slow, blood running cold",
+     "take": "NB"
+    },
+    {
+     "id": "n9-paw-3",
+     "who": "button",
+     "text": "Oh.",
+     "say": "<gasp> Oh.",
+     "style": "one tiny gasp",
+     "take": "NB"
+    },
+    {
+     "id": "any-old2-1",
+     "who": "button",
+     "text": "Nana, are you a hundred?",
+     "say": "Nana, are you a hundred?",
+     "style": "innocent, wide-eyed",
+     "take": "NB"
+    },
+    {
+     "id": "any-old2-2",
+     "who": "nana_peel",
+     "text": "I'm not even a MONTH, you cheeky monkey!",
+     "say": "I'm not even a MONTH, you cheeky monkey!",
+     "style": "mock outrage, cackling",
+     "take": "NB"
+    }
+   ]
+  },
+  {
+   "take": "SW",
+   "lines": [
+    {
+     "id": "n9-match-1",
+     "who": "watts",
+     "text": "Nobody light a match! NOBODY light a match!",
+     "say": "Nobody light a match! NOBODY light a match!",
+     "style": "shouting in the dark, frantic",
+     "take": "SW"
+    },
+    {
+     "id": "n9-match-2",
+     "who": "skye",
+     "text": "Relax, babe. It's only my ring light.",
+     "say": "Relax, babe. It's only my ring light.",
+     "style": "bored, drawling",
+     "take": "SW"
+    },
+    {
+     "id": "n9-match-3",
+     "who": "watts",
+     "text": "Is it PLUGGED IN?!",
+     "say": "Is it PLUGGED IN?!",
+     "style": "even worse now",
+     "take": "SW"
+    },
+    {
+     "id": "any-calm-1",
+     "who": "skye",
+     "text": "Breathe in, babe. And let it all go.",
+     "say": "Breathe in, babe. And let it all go.",
+     "style": "fake yoga teacher",
+     "take": "SW"
+    },
+    {
+     "id": "any-calm-2",
+     "who": "watts",
+     "text": "I must NOT let it all go! That's the LAST thing we want!",
+     "say": "I must NOT let it all go! That's the LAST thing we want!",
+     "style": "horrified, begging her",
+     "take": "SW"
+    }
+   ]
+  },
+  {
+   "take": "KB",
+   "lines": [
+    {
+     "id": "any-hide-1",
+     "who": "button",
+     "text": "You're very good at hide and seek.",
+     "say": "You're very good at hide and seek.",
+     "style": "sincere, admiring",
+     "take": "KB"
+    },
+    {
+     "id": "any-hide-2",
+     "who": "krispin",
+     "text": "Really?",
+     "say": "Really?",
+     "style": "touched, hopeful",
+     "take": "KB"
+    },
+    {
+     "id": "any-hide-3",
+     "who": "button",
+     "text": "No. You're REALLY loud.",
+     "say": "No. You're REALLY loud.",
+     "style": "kindly, honest",
+     "take": "KB"
+    },
+    {
+     "id": "any-brave-1",
+     "who": "button",
+     "text": "Are you scared of the dark?",
+     "say": "Are you scared of the dark?",
+     "style": "whispery, curious",
+     "take": "KB"
+    },
+    {
+     "id": "any-brave-2",
+     "who": "krispin",
+     "text": "Me? Nah! What was THAT?!",
+     "say": "Me? Nah! <gasp> What was THAT?!",
+     "style": "big talk, collapsing instantly",
+     "take": "KB"
+    }
+   ]
+  },
+  {
+   "take": "KW",
+   "lines": [
+    {
+     "id": "any-poke-1",
+     "who": "krispin",
+     "text": "What happens if I press that end?",
+     "say": "What happens if I press that end?",
+     "style": "cheeky, already reaching",
+     "take": "KW"
+    },
+    {
+     "id": "any-poke-2",
+     "who": "watts",
+     "text": "The whole house goes UP!",
+     "say": "The whole house goes UP!",
+     "style": "high-pitched panic",
+     "take": "KW"
+    },
+    {
+     "id": "any-poke-3",
+     "who": "krispin",
+     "text": "What if I press it a LITTLE bit?",
+     "say": "What if I press it a LITTLE bit?",
+     "style": "can't help himself, giggling",
+     "take": "KW"
+    },
+    {
+     "id": "any-warm-1",
+     "who": "watts",
+     "text": "Do I feel warm to you?",
+     "say": "Do I feel warm to you?",
+     "style": "very quiet, staring ahead",
+     "take": "KW"
+    },
+    {
+     "id": "any-warm-2",
+     "who": "krispin",
+     "text": "EVERYBODY OUT!",
+     "say": "<gasp> EVERYBODY OUT!",
+     "style": "one gasp, then yelling",
+     "take": "KW"
+    }
+   ]
+  },
+  {
+   "take": "DB",
+   "lines": [
+    {
+     "id": "any-soft-1",
+     "who": "button",
+     "text": "Will you tuck me in?",
+     "say": "Will you tuck me in?",
+     "style": "sweet, holding out a blanket",
+     "take": "DB"
+    },
+    {
+     "id": "any-soft-2",
+     "who": "dent",
+     "text": "I'm a HARD MAN. Which side d'you sleep on?",
+     "say": "I'm a HARD MAN. <sigh> Which side d'you sleep on?",
+     "style": "gruff, melting halfway through",
+     "take": "DB"
+    },
+    {
+     "id": "any-growl-1",
+     "who": "dent",
+     "text": "Oi! Show me your scariest face!",
+     "say": "Oi! Show me your scariest face!",
+     "style": "training him up like a boxing coach",
+     "take": "DB"
+    },
+    {
+     "id": "any-growl-2",
+     "who": "button",
+     "text": "Raaar.",
+     "say": "Raaar.",
+     "style": "tiny, trying hard",
+     "take": "DB"
+    },
+    {
+     "id": "any-growl-3",
+     "who": "dent",
+     "text": "All right! That'll do!",
+     "say": "<scream> All right! That'll do!",
+     "style": "actually frightened",
+     "take": "DB"
+    }
+   ]
+  },
+  {
+   "take": "DW",
+   "lines": [
+    {
+     "id": "any-fight-1",
+     "who": "dent",
+     "text": "Come on, then! Hit me!",
+     "say": "Come on, then! Hit me!",
+     "style": "bouncing, squaring up",
+     "take": "DW"
+    },
+    {
+     "id": "any-fight-2",
+     "who": "watts",
+     "text": "If I hit you, there's no more STREET!",
+     "say": "If I hit you, there's no more STREET!",
+     "style": "begging him to stop",
+     "take": "DW"
+    },
+    {
+     "id": "any-fight-3",
+     "who": "dent",
+     "text": "Fair enough.",
+     "say": "<gasp> Fair enough.",
+     "style": "backing down very fast",
+     "take": "DW"
+    },
+    {
+     "id": "any-guard-1",
+     "who": "watts",
+     "text": "Dent. Will you stay awake with me?",
+     "say": "<whispers> Dent. Will you stay awake with me?",
+     "style": "embarrassed whisper",
+     "take": "DW"
+    },
+    {
+     "id": "any-guard-2",
+     "who": "dent",
+     "text": "I weren't asleep. I heard a SPIDER.",
+     "say": "<whispers> I weren't asleep. I heard a SPIDER.",
+     "style": "equally embarrassed",
+     "take": "DW"
+    }
+   ]
+  },
+  {
+   "take": "MB",
+   "lines": [
+    {
+     "id": "any-tea-1",
+     "who": "button",
+     "text": "Would you like to come to my tea party?",
+     "say": "Would you like to come to my tea party?",
+     "style": "very polite",
+     "take": "MB"
+    },
+    {
+     "id": "any-tea-2",
+     "who": "margo",
+     "text": "I do not attend PARTIES. What time?",
+     "say": "I do not attend PARTIES. <sigh> What time?",
+     "style": "sniffy, then giving in",
+     "take": "MB"
+    },
+    {
+     "id": "any-posh-1",
+     "who": "margo",
+     "text": "Say it properly. The RAIN in SPAIN.",
+     "say": "Say it properly. The RAIN in SPAIN.",
+     "style": "elocution teacher, crisp",
+     "take": "MB"
+    },
+    {
+     "id": "any-posh-2",
+     "who": "button",
+     "text": "The bin in bin!",
+     "say": "<giggle> The bin in bin!",
+     "style": "delighted with himself",
+     "take": "MB"
+    }
+   ]
+  },
+  {
+   "take": "TW",
+   "lines": [
+    {
+     "id": "any-odds-1",
+     "who": "tally",
+     "text": "I've worked out the odds of you exploding.",
+     "say": "I've worked out the odds of you exploding.",
+     "style": "licking a pencil, far too cheerful",
+     "take": "TW"
+    },
+    {
+     "id": "any-odds-2",
+     "who": "watts",
+     "text": "Are they GOOD?!",
+     "say": "Are they GOOD?!",
+     "style": "desperate",
+     "take": "TW"
+    },
+    {
+     "id": "any-odds-3",
+     "who": "tally",
+     "text": "They're really exciting, love.",
+     "say": "They're really exciting, love.",
+     "style": "dodging it, sing-song",
+     "take": "TW"
+    },
+    {
+     "id": "any-percent-1",
+     "who": "watts",
+     "text": "I'm at one per cent. Is that BAD?",
+     "say": "I'm at one per cent. Is that BAD?",
+     "style": "wobbly, wide-eyed",
+     "take": "TW"
+    },
+    {
+     "id": "any-percent-2",
+     "who": "tally",
+     "text": "It was TWO this morning, love.",
+     "say": "It was TWO this morning, love.",
+     "style": "casually dropping a bomb",
+     "take": "TW"
+    },
+    {
+     "id": "any-percent-3",
+     "who": "watts",
+     "text": "WHO'S BEEN USING ME?!",
+     "say": "<scream> WHO'S BEEN USING ME?!",
+     "style": "one scream, then raving",
+     "take": "TW"
+    }
+   ]
+  },
+  {
+   "take": "LP",
+   "lines": [
+    {
+     "id": "n10-in-1",
+     "who": "lid",
+     "text": "Everybody look UP! Here comes a BOMBSHELL!",
+     "say": "Everybody look UP! Here comes a BOMBSHELL!",
+     "style": "screaming it over the crowd like a boxing announcer",
+     "take": "LP"
+    },
+    {
+     "id": "n10-in-2",
+     "who": "pepper",
+     "text": "All right, losers? Who's DIED?",
+     "say": "<laugh> All right, losers? Who's DIED?",
+     "style": "crash lands and owns the room, cackling",
+     "take": "LP"
+    },
+    {
+     "id": "n10-sofa-1",
+     "who": "lid",
+     "text": "Pizza box! Housemate NINE! Where have you BEEN?",
+     "say": "Pizza box! Housemate NINE! Where have you BEEN?",
+     "style": "loving her already",
+     "take": "LP"
+    },
+    {
+     "id": "n10-sofa-2",
+     "who": "pepper",
+     "text": "Behind the sofa! Since the PARTY! Nobody even looked!",
+     "say": "Behind the sofa! Since the PARTY! Nobody even looked!",
+     "style": "outraged and laughing at once",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-1",
+     "who": "lid",
+     "text": "Hang on. Pepper. Your face. The ink's still WET.",
+     "say": "Hang on. Pepper. Your face. The ink's still WET.",
+     "style": "the showman drops, quick and suspicious",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-2",
+     "who": "pepper",
+     "text": "Well, yeah. He only drew it on this MORNING.",
+     "say": "Well, yeah. He only drew it on this MORNING.",
+     "style": "as if everybody knows this",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-3",
+     "who": "lid",
+     "text": "WHO did?",
+     "say": "<gasp> WHO did?",
+     "style": "sharp gasp, off script",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-4",
+     "who": "pepper",
+     "text": "The little lad! Why? Who did YOURS?",
+     "say": "The little lad! <laugh> Why? Who did YOURS?",
+     "style": "cheerful, no idea what she has just said",
+     "take": "LP"
+    }
+   ]
+  },
+  {
+   "take": "PK",
+   "lines": [
+    {
+     "id": "n10-krispin-1",
+     "who": "pepper",
+     "text": "Ooh, salt and vinegar! Are you SINGLE?",
+     "say": "Ooh, salt and vinegar! Are you SINGLE?",
+     "style": "flirting like a bulldozer",
+     "take": "PK"
+    },
+    {
+     "id": "n10-krispin-2",
+     "who": "krispin",
+     "text": "I'm from a multipack. It's complicated.",
+     "say": "I'm from a multipack. It's complicated.",
+     "style": "flustered, trying to be smooth",
+     "take": "PK"
+    },
+    {
+     "id": "n10-krispin2-1",
+     "who": "krispin",
+     "text": "So he's still making FACES?!",
+     "say": "<gasp> So he's still making FACES?!",
+     "style": "spooked, putting it together",
+     "take": "PK"
+    },
+    {
+     "id": "n10-krispin2-2",
+     "who": "pepper",
+     "text": "He's done the toaster, lad! It's got EYEBROWS!",
+     "say": "He's done the toaster, lad! It's got EYEBROWS!",
+     "style": "thrilled, cracking herself up",
+     "take": "PK"
+    },
+    {
+     "id": "any-wind-1",
+     "who": "pepper",
+     "text": "Is that you rustling, or are you nervous?",
+     "say": "Is that you rustling, or are you nervous?",
+     "style": "teasing, circling him",
+     "take": "PK"
+    },
+    {
+     "id": "any-wind-2",
+     "who": "krispin",
+     "text": "It's BOTH! It's always BOTH!",
+     "say": "It's BOTH! It's always BOTH!",
+     "style": "caught out, squeaky",
+     "take": "PK"
+    }
+   ]
+  },
+  {
+   "take": "PM",
+   "lines": [
+    {
+     "id": "n10-margo-1",
+     "who": "margo",
+     "text": "There is a STAIN on her!",
+     "say": "There is a STAIN on her!",
+     "style": "pointing, scandalised",
+     "take": "PM"
+    },
+    {
+     "id": "n10-margo-2",
+     "who": "pepper",
+     "text": "That's not a stain, love! That's a FRIDAY!",
+     "say": "<laugh> That's not a stain, love! That's a FRIDAY!",
+     "style": "proudest moment of her life",
+     "take": "PM"
+    },
+    {
+     "id": "n10-margo2-1",
+     "who": "margo",
+     "text": "You mean he has REPLACED us?",
+     "say": "<gasp> You mean he has REPLACED us?",
+     "style": "wounded, forgetting to be posh",
+     "take": "PM"
+    },
+    {
+     "id": "n10-margo2-2",
+     "who": "pepper",
+     "text": "With a slipper, love! Named KEVIN!",
+     "say": "With a slipper, love! Named KEVIN!",
+     "style": "trying to help, making it worse",
+     "take": "PM"
+    },
+    {
+     "id": "any-class-1",
+     "who": "pepper",
+     "text": "You and me should be best mates!",
+     "say": "You and me should be best mates!",
+     "style": "arm round her, sincere",
+     "take": "PM"
+    },
+    {
+     "id": "any-class-2",
+     "who": "margo",
+     "text": "I should sooner befriend GARY.",
+     "say": "I should sooner befriend GARY.",
+     "style": "through her teeth",
+     "take": "PM"
+    }
+   ]
+  },
+  {
+   "take": "PD",
+   "lines": [
+    {
+     "id": "n10-dent-1",
+     "who": "dent",
+     "text": "This is MY house!",
+     "say": "This is MY house!",
+     "style": "squaring up to the new girl",
+     "take": "PD"
+    },
+    {
+     "id": "n10-dent-2",
+     "who": "pepper",
+     "text": "I can tell! Look at the STATE of it!",
+     "say": "<laugh> I can tell! Look at the STATE of it!",
+     "style": "not scared one bit",
+     "take": "PD"
+    },
+    {
+     "id": "n10-dent2-1",
+     "who": "dent",
+     "text": "So he's in there? Right NOW?",
+     "say": "So he's in there? Right NOW?",
+     "style": "hushed, nearly hopeful",
+     "take": "PD"
+    },
+    {
+     "id": "n10-dent2-2",
+     "who": "pepper",
+     "text": "Thirty foot that way, big man!",
+     "say": "Thirty foot that way, big man!",
+     "style": "casual, pointing",
+     "take": "PD"
+    },
+    {
+     "id": "any-arm-1",
+     "who": "pepper",
+     "text": "Arm wrestle! Loser does the bins!",
+     "say": "Arm wrestle! Loser does the bins!",
+     "style": "daring him, giggling",
+     "take": "PD"
+    },
+    {
+     "id": "any-arm-2",
+     "who": "dent",
+     "text": "We ARE the bins!",
+     "say": "We ARE the bins!",
+     "style": "shouting, then thinking about it",
+     "take": "PD"
+    }
+   ]
+  },
+  {
+   "take": "PN",
+   "lines": [
+    {
+     "id": "n10-nana-1",
+     "who": "nana_peel",
+     "text": "Ooh, I like HER! She smells of cheese!",
+     "say": "Ooh, I like HER! She smells of cheese!",
+     "style": "instantly in love",
+     "take": "PN"
+    },
+    {
+     "id": "n10-nana-2",
+     "who": "pepper",
+     "text": "You smell of the BEACH, love!",
+     "say": "<laugh> You smell of the BEACH, love!",
+     "style": "big warm laugh",
+     "take": "PN"
+    },
+    {
+     "id": "n10-nana2-1",
+     "who": "nana_peel",
+     "text": "The little boy? Is he eating properly?",
+     "say": "<gasp> The little boy? Is he eating properly?",
+     "style": "sudden real worry",
+     "take": "PN"
+    },
+    {
+     "id": "n10-nana2-2",
+     "who": "pepper",
+     "text": "He's eating PIZZA, love! How d'you think I got here?",
+     "say": "He's eating PIZZA, love! How d'you think I got here?",
+     "style": "laughing, patting her",
+     "take": "PN"
+    },
+    {
+     "id": "any-dance-1",
+     "who": "pepper",
+     "text": "Come on, Nana! Dance with us!",
+     "say": "Come on, Nana! Dance with us!",
+     "style": "clapping a beat",
+     "take": "PN"
+    },
+    {
+     "id": "any-dance-2",
+     "who": "nana_peel",
+     "text": "I'll SLIP, darling! It's what I DO!",
+     "say": "I'll SLIP, darling! <cackle> It's what I DO!",
+     "style": "already dancing",
+     "take": "PN"
+    }
+   ]
+  },
+  {
+   "take": "PX",
+   "lines": [
+    {
+     "id": "any-sky-1",
+     "who": "pepper",
+     "text": "Are you famous, love? What for?",
+     "say": "Are you famous, love? What for?",
+     "style": "genuinely asking",
+     "take": "PX"
+    },
+    {
+     "id": "any-sky-2",
+     "who": "skye",
+     "text": "For being, like, ME?",
+     "say": "For being, like, ME?",
+     "style": "baffled by the question",
+     "take": "PX"
+    },
+    {
+     "id": "any-sky-3",
+     "who": "pepper",
+     "text": "So that's a no!",
+     "say": "<laugh> So that's a no!",
+     "style": "wheezing with laughter",
+     "take": "PX"
+    },
+    {
+     "id": "any-selfie-1",
+     "who": "skye",
+     "text": "Can you NOT stand in my shot?",
+     "say": "Can you NOT stand in my shot?",
+     "style": "snippy, holding the phone up",
+     "take": "PX"
+    },
+    {
+     "id": "any-selfie-2",
+     "who": "pepper",
+     "text": "Love, I'm wider than your SHOT!",
+     "say": "Love, I'm wider than your SHOT!",
+     "style": "howling, not moving an inch",
+     "take": "PX"
+    }
+   ]
+  },
+  {
+   "take": "PW",
+   "lines": [
+    {
+     "id": "any-oven-1",
+     "who": "pepper",
+     "text": "I've been in an oven at two hundred and fifty degrees, me!",
+     "say": "I've been in an oven at two hundred and fifty degrees, me!",
+     "style": "showing off a war story",
+     "take": "PW"
+    },
+    {
+     "id": "any-oven-2",
+     "who": "watts",
+     "text": "Don't say numbers like that near ME!",
+     "say": "Don't say numbers like that near ME!",
+     "style": "covering his ears, jittery",
+     "take": "PW"
+    },
+    {
+     "id": "any-toast-1",
+     "who": "pepper",
+     "text": "Do us a favour, lad. Warm me up a BIT.",
+     "say": "Do us a favour, lad. Warm me up a BIT.",
+     "style": "hopeful, cuddling closer",
+     "take": "PW"
+    },
+    {
+     "id": "any-toast-2",
+     "who": "watts",
+     "text": "There is no BIT! There's off, and there's CRATER!",
+     "say": "There is no BIT! There's off, and there's CRATER!",
+     "style": "begging her to move away",
+     "take": "PW"
+    }
+   ]
+  },
+  {
+   "take": "PB",
+   "lines": [
+    {
+     "id": "any-lid-1",
+     "who": "button",
+     "text": "Can I sleep in your box?",
+     "say": "Can I sleep in your box?",
+     "style": "hopeful, holding his blanket",
+     "take": "PB"
+    },
+    {
+     "id": "any-lid-2",
+     "who": "pepper",
+     "text": "Get IN, soft lad! Mind the cheese!",
+     "say": "Get IN, soft lad! Mind the cheese!",
+     "style": "melting instantly, big sister",
+     "take": "PB"
+    },
+    {
+     "id": "any-joke-1",
+     "who": "pepper",
+     "text": "What do you call a bear with no teeth?",
+     "say": "What do you call a bear with no teeth?",
+     "style": "setting up her favourite joke",
+     "take": "PB"
+    },
+    {
+     "id": "any-joke-2",
+     "who": "button",
+     "text": "Button. My name's Button.",
+     "say": "Button. My name's Button.",
+     "style": "polite, slightly worried about her",
+     "take": "PB"
+    },
+    {
+     "id": "any-joke-3",
+     "who": "pepper",
+     "text": "Oh, I LOVE him!",
+     "say": "<laugh> Oh, I LOVE him!",
+     "style": "destroyed with laughter",
+     "take": "PB"
+    }
+   ]
+  },
+  {
+   "take": "PT",
+   "lines": [
+    {
+     "id": "any-receipt-1",
+     "who": "tally",
+     "text": "Your lot cost twelve ninety nine. With a side.",
+     "say": "Your lot cost twelve ninety nine. With a side.",
+     "style": "showing off her records",
+     "take": "PT"
+    },
+    {
+     "id": "any-receipt-2",
+     "who": "pepper",
+     "text": "I was the side, love!",
+     "say": "<laugh> I was the side, love!",
+     "style": "no shame at all",
+     "take": "PT"
+    },
+    {
+     "id": "any-snoop-1",
+     "who": "pepper",
+     "text": "Were you reading my BOX?",
+     "say": "Were you reading my BOX?",
+     "style": "mock shock, hands on hips",
+     "take": "PT"
+    },
+    {
+     "id": "any-snoop-2",
+     "who": "tally",
+     "text": "It says do not eat. So I'm not judging anybody, love.",
+     "say": "It says do not eat. So I'm not judging anybody, love. <snicker>",
+     "style": "caught, styling it out",
+     "take": "PT"
+    }
+   ]
+  },
+  {
+   "take": "ROAST",
+   "lines": [
+    {
+     "id": "n11-intro-1",
+     "who": "pepper",
+     "text": "Right! I've been here ONE day, and I've got NOTES!",
+     "say": "Right! I've been here ONE day, and I've got NOTES!",
+     "style": "cracking her knuckles, loving it",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-krispin-1",
+     "who": "pepper",
+     "text": "Krispin! You're ninety per cent AIR, lad! And the rest is SCREAMING!",
+     "say": "Krispin! You're ninety per cent AIR, lad! And the rest is SCREAMING!",
+     "style": "fast stand-up comic, laughing at her own joke",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-nana_peel-1",
+     "who": "pepper",
+     "text": "Nana! You're so old, your sticker's in LATIN!",
+     "say": "Nana! You're so old, your sticker's in LATIN!",
+     "style": "affectionate, fast",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-dent-1",
+     "who": "pepper",
+     "text": "Dent! Hard man? You got beat up by a PAVEMENT!",
+     "say": "Dent! Hard man? You got beat up by a PAVEMENT!",
+     "style": "going in for the kill",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-margo-1",
+     "who": "pepper",
+     "text": "Margo! Looking down your nose? You're a JAR, love! You haven't GOT one!",
+     "say": "Margo! Looking down your nose? You're a JAR, love! You haven't GOT one!",
+     "style": "posh impression at the start, then cackling",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-skye-1",
+     "who": "pepper",
+     "text": "Skye! Famous? I've seen more followers behind a CHIP VAN!",
+     "say": "Skye! Famous? I've seen more followers behind a CHIP VAN!",
+     "style": "sing-song and savage",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-tally-1",
+     "who": "pepper",
+     "text": "Tally! That's a big mouth, for something that lives in a PURSE!",
+     "say": "Tally! That's a big mouth, for something that lives in a PURSE!",
+     "style": "quick jab",
+     "take": "ROAST"
+    },
+    {
+     "id": "n11-watts-1",
+     "who": "pepper",
+     "text": "Watts! One per cent! Is that your battery, or your CHAT?",
+     "say": "Watts! One per cent! Is that your battery, or your CHAT?",
+     "style": "deadpan, then a snort",
+     "take": "ROAST"
+    }
+   ]
+  },
+  {
+   "take": "LN",
+   "lines": [
+    {
+     "id": "n14-name-1",
+     "who": "lid",
+     "text": "Is this on? Testing! Welcome to... what do we call it?",
+     "say": "Is this on? Testing! Welcome to... what do we call it?",
+     "style": "nervous amateur, nothing like the big host yet",
+     "take": "LN"
+    },
+    {
+     "id": "n14-name-2",
+     "who": "nana_peel",
+     "text": "It's a bin, darling. And it's night.",
+     "say": "It's a bin, darling. And it's night.",
+     "style": "patient, sipping something",
+     "take": "LN"
+    },
+    {
+     "id": "n14-name-3",
+     "who": "lid",
+     "text": "BIN NIGHT! You're a GENIUS!",
+     "say": "<gasp> BIN NIGHT! You're a GENIUS!",
+     "style": "tiny gasp, blown away",
+     "take": "LN"
+    },
+    {
+     "id": "n14-who-1",
+     "who": "nana_peel",
+     "text": "And who's going to watch it?",
+     "say": "And who's going to watch it?",
+     "style": "fond, curious",
+     "take": "LN"
+    },
+    {
+     "id": "n14-who-2",
+     "who": "lid",
+     "text": "Well, if I'm loud enough, maybe HE'LL hear it.",
+     "say": "Well, if I'm loud enough, maybe HE'LL hear it.",
+     "style": "giddy, forgets himself",
+     "take": "LN"
+    },
+    {
+     "id": "n14-who-3",
+     "who": "nana_peel",
+     "text": "Maybe WHO will, darling?",
+     "say": "<gasp> Maybe WHO will, darling?",
+     "style": "sharp, not so daft now",
+     "take": "LN"
+    },
+    {
+     "id": "n14-off-1",
+     "who": "lid",
+     "text": "Nobody! Forget it! Turn it OFF! Turn it OFF!",
+     "say": "Nobody! Forget it! Turn it OFF! Turn it OFF!",
+     "style": "panicking, scrambling for the switch",
+     "take": "LN"
+    }
+   ]
+  },
+  {
+   "take": "L1",
+   "lines": [
+    {
+     "id": "n2-host-1",
+     "who": "lid",
+     "text": "It's the TRUST FALL! One falls, one catches! What could POSSIBLY go wrong?",
+     "say": "It's the TRUST FALL! One falls, one catches! What could POSSIBLY go wrong?",
+     "style": "bouncing off the walls, loving it",
+     "take": "L1"
+    },
+    {
+     "id": "n2-vote-1",
+     "who": "lid",
+     "text": "Nine names. EIGHT housemates! So who's missing? Vote closes TOMORROW, seven o'clock!",
+     "say": "Nine names. EIGHT housemates! So who's missing? Vote closes TOMORROW, seven o'clock!",
+     "style": "whips from spooky to game show",
+     "take": "L1"
+    },
+    {
+     "id": "n3-host-1",
+     "who": "lid",
+     "text": "It's EVICTION NIGHT! Gary's outside, and he has NOT had his tea!",
+     "say": "It's EVICTION NIGHT! Gary's outside, and he has NOT had his tea!",
+     "style": "roaring over a huge crowd",
+     "take": "L1"
+    },
+    {
+     "id": "n3-end-1",
+     "who": "lid",
+     "text": "Seven left! And nobody's asked the BIG question. Who bins eight housemates in ten MINUTES?",
+     "say": "Seven left! And nobody's asked the BIG question. Who bins eight housemates in ten MINUTES?",
+     "style": "victorious, then sly and close to the microphone",
+     "take": "L1"
+    },
+    {
+     "id": "n4-host-1",
+     "who": "lid",
+     "text": "LIGHTS ON! Morning, you filthy animals!",
+     "say": "<laugh> LIGHTS ON! Morning, you filthy animals!",
+     "style": "bursts in like an alarm clock",
+     "take": "L1"
+    },
+    {
+     "id": "n4-vote-1",
+     "who": "lid",
+     "text": "A child wrote on my WALL! While you work that out, VOTE! One name! Two nights!",
+     "say": "A child wrote on my WALL! While you work that out, VOTE! One name! Two nights!",
+     "style": "scandalised, then rapid game show patter",
+     "take": "L1"
+    }
+   ]
+  },
+  {
+   "take": "L2",
+   "lines": [
+    {
+     "id": "n5-host-1",
+     "who": "lid",
+     "text": "It's time to NAME THAT NOISE! Here we go! Moooooo!",
+     "say": "It's time to NAME THAT NOISE! Here we go! Moooooo!",
+     "style": "terrible, committed cow impression at the end",
+     "take": "L2"
+    },
+    {
+     "id": "n5-boom-1",
+     "who": "lid",
+     "text": "Next one! Boom. Boom. Boom. Boom.",
+     "say": "Next one! Boom. Boom. Boom. Boom.",
+     "style": "being a loud bass speaker, enjoying himself, slowing down",
+     "take": "L2"
+    },
+    {
+     "id": "n5-vote-1",
+     "who": "lid",
+     "text": "A PARTY? The family said nobody was HOME! Somebody's lying! And YOU'VE got till tomorrow to vote!",
+     "say": "A PARTY? The family said nobody was HOME! Somebody's lying! And YOU'VE got till tomorrow to vote!",
+     "style": "gleeful detective, speeding up",
+     "take": "L2"
+    },
+    {
+     "id": "n6-host-1",
+     "who": "lid",
+     "text": "It's a FOX! It's eviction night, and there's a FOX! I LOVE this job!",
+     "say": "<laugh> It's a FOX! It's eviction night, and there's a FOX! I LOVE this job!",
+     "style": "beside himself with joy",
+     "take": "L2"
+    },
+    {
+     "id": "n6-end-1",
+     "who": "lid",
+     "text": "Hang on. The fox has dropped something. It's a party hat. There WAS a party!",
+     "say": "Hang on. The fox has dropped something. It's a party hat. There WAS a party!",
+     "style": "curious, hushed, then a triumphant shout",
+     "take": "L2"
+    },
+    {
+     "id": "n7-cold-1",
+     "who": "lid",
+     "text": "Nobody MOVE! Somebody's been at my WALL!",
+     "say": "<gasp> Nobody MOVE! Somebody's been at my WALL!",
+     "style": "one shocked gasp, then sirens blaring",
+     "take": "L2"
+    },
+    {
+     "id": "n7-host-1",
+     "who": "lid",
+     "text": "That name was crossed out LAST NIGHT! It wasn't the kid! It was one of YOU!",
+     "say": "That name was crossed out LAST NIGHT! It wasn't the kid! It was one of YOU!",
+     "style": "prosecuting, thrilled, pointing at each of them",
+     "take": "L2"
+    }
+   ]
+  },
+  {
+   "take": "L3",
+   "lines": [
+    {
+     "id": "n7-vote-1",
+     "who": "lid",
+     "text": "Who's the SCRATCHER? Is it the shifty one? They're ALL shifty! VOTE!",
+     "say": "Who's the SCRATCHER? Is it the shifty one? They're ALL shifty! VOTE!",
+     "style": "quick-fire patter, laughing",
+     "take": "L3"
+    },
+    {
+     "id": "n7-end-1",
+     "who": "lid",
+     "text": "I know which one it was. So vote... carefully.",
+     "say": "<whispers> I know which one it was. So vote... carefully.",
+     "style": "delicious whisper, right on the microphone",
+     "take": "L3"
+    },
+    {
+     "id": "n8-host-1",
+     "who": "lid",
+     "text": "It's the LIE DETECTOR! Easy one first! Do you LIKE your housemates?",
+     "say": "It's the LIE DETECTOR! Easy one first! Do you LIKE your housemates?",
+     "style": "slick quizmaster with an evil grin",
+     "take": "L3"
+    },
+    {
+     "id": "n8-lie1-1",
+     "who": "lid",
+     "text": "LIAR! Look at that needle GO!",
+     "say": "<laugh> LIAR! Look at that needle GO!",
+     "style": "howling with laughter",
+     "take": "L3"
+    },
+    {
+     "id": "n8-lie2-1",
+     "who": "lid",
+     "text": "It's on FIRE! The machine's on FIRE!",
+     "say": "It's on FIRE! The machine's on FIRE!",
+     "style": "over the moon, gasping for breath",
+     "take": "L3"
+    },
+    {
+     "id": "n8-last-1",
+     "who": "lid",
+     "text": "Last question. Did YOU scratch out that name?",
+     "say": "Last question. Did YOU scratch out that name?",
+     "style": "all the fun gone, slow and quiet",
+     "take": "L3"
+    },
+    {
+     "id": "n8-end-1",
+     "who": "lid",
+     "text": "It's gone RED! And I'm not telling you who! Vote closes TOMORROW!",
+     "say": "<gasp> It's gone RED! And I'm not telling you who! Vote closes TOMORROW!",
+     "style": "one gasp, then teasing, sing-song",
+     "take": "L3"
+    }
+   ]
+  },
+  {
+   "take": "L4",
+   "lines": [
+    {
+     "id": "n9-host-1",
+     "who": "lid",
+     "text": "Eviction night, and we've had a POWER CUT! Nobody panic! Actually, DO!",
+     "say": "Eviction night, and we've had a POWER CUT! Nobody panic! Actually, DO!",
+     "style": "fighting to stay professional, then giving up",
+     "take": "L4"
+    },
+    {
+     "id": "n9-on-1",
+     "who": "lid",
+     "text": "LIGHTS! Count yourselves! Oh. So who was the EXTRA one?",
+     "say": "LIGHTS! Count yourselves! Oh. So who was the EXTRA one?",
+     "style": "booming, then a genuinely unsettled mutter",
+     "take": "L4"
+    },
+    {
+     "id": "n9-end-1",
+     "who": "lid",
+     "text": "And somebody new is on their way in! They know about the PARTY!",
+     "say": "And somebody new is on their way in! They know about the PARTY!",
+     "style": "huge tease, like the end of a live show",
+     "take": "L4"
+    },
+    {
+     "id": "n10-host-1",
+     "who": "lid",
+     "text": "She's loud! She's greasy! She is ALREADY my favourite!",
+     "say": "She's loud! She's greasy! She is ALREADY my favourite!",
+     "style": "boxing announcer in love",
+     "take": "L4"
+    },
+    {
+     "id": "n10-vote-1",
+     "who": "lid",
+     "text": "So he's making NEW friends! Does he even MISS this lot? Would YOU? Vote!",
+     "say": "So he's making NEW friends! Does he even MISS this lot? Would YOU? Vote!",
+     "style": "poking the wound, then upbeat",
+     "take": "L4"
+    },
+    {
+     "id": "n10-end-1",
+     "who": "lid",
+     "text": "Eight faces. Eight names. ONE little boy. So why did he throw them AWAY?",
+     "say": "Eight faces. Eight names. ONE little boy. So why did he throw them AWAY?",
+     "style": "building it up line by line, suddenly serious",
+     "take": "L4"
+    },
+    {
+     "id": "n11-vote-1",
+     "who": "lid",
+     "text": "She's ONLY just got here! Too much? Vote closes tomorrow, seven o'clock!",
+     "say": "She's ONLY just got here! Too much? Vote closes tomorrow, seven o'clock!",
+     "style": "breathless from laughing",
+     "take": "L4"
+    }
+   ]
+  },
+  {
+   "take": "L5",
+   "lines": [
+    {
+     "id": "n12-host-1",
+     "who": "lid",
+     "text": "Eviction night! Gary's had a wash! He thinks it's a DATE!",
+     "say": "Eviction night! Gary's had a wash! He thinks it's a DATE!",
+     "style": "giggling, warm-up comedian",
+     "take": "L5"
+    },
+    {
+     "id": "n12-end-1",
+     "who": "lid",
+     "text": "He thinks they're LOST. So he didn't bin them! Then WHO did?",
+     "say": "He thinks they're LOST. So he didn't bin them! Then WHO did?",
+     "style": "thinking out loud, faster and faster",
+     "take": "L5"
+    },
+    {
+     "id": "n13-cold-1",
+     "who": "lid",
+     "text": "One of them crossed out that name. And tonight, I'm telling you WHO!",
+     "say": "One of them crossed out that name. And tonight, I'm telling you WHO!",
+     "style": "hushed, then a trumpet blast of a voice",
+     "take": "L5"
+    },
+    {
+     "id": "n13-host-1",
+     "who": "lid",
+     "text": "House meeting! Sofa! NOW! I've watched the TAPE!",
+     "say": "House meeting! Sofa! NOW! I've watched the TAPE!",
+     "style": "furious headteacher having the time of his life",
+     "take": "L5"
+    },
+    {
+     "id": "n13-drum-1",
+     "who": "lid",
+     "text": "It was dark. It was sneaky. It was...",
+     "say": "It was dark. It was sneaky. It was...",
+     "style": "drawing it out, quieter and quieter",
+     "take": "L5"
+    },
+    {
+     "id": "n13-why-1",
+     "who": "lid",
+     "text": "Why didn't you TELL them?!",
+     "say": "Why didn't you TELL them?!",
+     "style": "really shocked, the act slipping",
+     "take": "L5"
+    },
+    {
+     "id": "n13-vote-1",
+     "who": "lid",
+     "text": "So! Do we FORGIVE them? Or do we feed them to GARY?",
+     "say": "So! Do we FORGIVE them? Or do we feed them to GARY?",
+     "style": "snapping back to showbiz",
+     "take": "L5"
+    }
+   ]
+  },
+  {
+   "take": "L6",
+   "lines": [
+    {
+     "id": "n13-end-1",
+     "who": "lid",
+     "text": "And don't ask how I got that tape. Do NOT ask about the tapes.",
+     "say": "<whispers> And don't ask how I got that tape. Do NOT ask about the tapes.",
+     "style": "suddenly shifty, covering the microphone",
+     "take": "L6"
+    },
+    {
+     "id": "n14-cold-1",
+     "who": "lid",
+     "text": "Who put THIS tape in? You're not meant to SEE this!",
+     "say": "<gasp> Who put THIS tape in? You're not meant to SEE this!",
+     "style": "caught red-handed, flapping",
+     "take": "L6"
+    },
+    {
+     "id": "n14-vote-1",
+     "who": "lid",
+     "text": "That was NOTHING! There is no boy! Vote! Quickly! Look over THERE!",
+     "say": "That was NOTHING! There is no boy! Vote! Quickly! Look over THERE!",
+     "style": "sweating, talking far too fast",
+     "take": "L6"
+    },
+    {
+     "id": "n15-host-1",
+     "who": "lid",
+     "text": "Eviction night! And there is NO boy! Who said boy? Did I say BOY?",
+     "say": "Eviction night! And there is NO boy! Who said boy? Did I say BOY?",
+     "style": "huge smile, cracking up under pressure",
+     "take": "L6"
+    },
+    {
+     "id": "n15-sorry-1",
+     "who": "lid",
+     "text": "I'm a professional. I have NOTHING to hide. Stop looking at me.",
+     "say": "I'm a professional. I have NOTHING to hide. <sigh> Stop looking at me.",
+     "style": "trying to be calm, very guilty",
+     "take": "L6"
+    }
+   ]
+  },
+  {
+   "take": "L7",
+   "lines": [
+    {
+     "id": "n15-end-1",
+     "who": "lid",
+     "text": "Four left. And... oh no. There's somebody in the road. With a TORCH.",
+     "say": "Four left. And... <gasp> oh no. There's somebody in the road. With a TORCH.",
+     "style": "routine wrap-up that turns to real fear",
+     "take": "L7"
+    },
+    {
+     "id": "n16-cold-1",
+     "who": "lid",
+     "text": "Shh! He's out there again. Don't tell THEM.",
+     "say": "<whispers> Shh! He's out there again. Don't tell THEM.",
+     "style": "frightened whisper, very close",
+     "take": "L7"
+    },
+    {
+     "id": "n16-tell-1",
+     "who": "lid",
+     "text": "FINE! There IS a boy! He's six! He made you, and he LOST you!",
+     "say": "FINE! There IS a boy! He's six! He made you, and he LOST you!",
+     "style": "cracks under pressure, all in a rush",
+     "take": "L7"
+    },
+    {
+     "id": "n16-every-1",
+     "who": "lid",
+     "text": "He looks for you every single night. He checks every bin on the street. Except OURS.",
+     "say": "He looks for you every single night. He checks every bin on the street. Except OURS.",
+     "style": "ashamed, slower",
+     "take": "L7"
+    },
+    {
+     "id": "n16-why-1",
+     "who": "lid",
+     "text": "Because if he finds you, I've got no SHOW! I'm a LID! Nobody CLAPS for a lid!",
+     "say": "Because if he finds you, I've got no SHOW! I'm a LID! Nobody CLAPS for a lid!",
+     "style": "defensive, voice breaking, funny and sad",
+     "take": "L7"
+    }
+   ]
+  },
+  {
+   "take": "L8",
+   "lines": [
+    {
+     "id": "n16-poster-1",
+     "who": "lid",
+     "text": "He's even made POSTERS. Look at the little drawings.",
+     "say": "He's even made POSTERS. Look at the little drawings.",
+     "style": "guilty, trying to laugh it off",
+     "take": "L8"
+    },
+    {
+     "id": "n16-end-1",
+     "who": "lid",
+     "text": "And it gets worse. His sister binned you. And she's just booked the BIG lorry.",
+     "say": "And it gets worse. His sister binned you. And she's just booked the BIG lorry.",
+     "style": "dread, each sentence lower",
+     "take": "L8"
+    },
+    {
+     "id": "n16-vote-1",
+     "who": "lid",
+     "text": "You can hate me LATER! Right now, somebody's going to Gary! VOTE!",
+     "say": "You can hate me LATER! Right now, somebody's going to Gary! VOTE!",
+     "style": "cornered, hiding behind the show",
+     "take": "L8"
+    },
+    {
+     "id": "n17-host-1",
+     "who": "lid",
+     "text": "New game! Say something NICE about each other! No insults! This'll be a DISASTER!",
+     "say": "New game! Say something NICE about each other! No insults! This'll be a DISASTER!",
+     "style": "rubbing his hands",
+     "take": "L8"
+    },
+    {
+     "id": "n17-sob-1",
+     "who": "lid",
+     "text": "Stop it! STOP it! I've got something in my HINGE!",
+     "say": "Stop it! STOP it! I've got something in my HINGE!",
+     "style": "fighting tears, furious about it",
+     "take": "L8"
+    },
+    {
+     "id": "n17-vote-1",
+     "who": "lid",
+     "text": "And now you've got to vote one of them OUT! Tomorrow! Seven o'clock! I hate this bit.",
+     "say": "And now you've got to vote one of them OUT! Tomorrow! Seven o'clock! <sigh> I hate this bit.",
+     "style": "starts big, deflates completely",
+     "take": "L8"
+    }
+   ]
+  },
+  {
+   "take": "L9",
+   "lines": [
+    {
+     "id": "n18-host-1",
+     "who": "lid",
+     "text": "Last eviction before the BIG lorry! And they've got a plan! They're going to SHOUT!",
+     "say": "Last eviction before the BIG lorry! And they've got a plan! They're going to SHOUT!",
+     "style": "half host, half fan now",
+     "take": "L9"
+    },
+    {
+     "id": "n18-loud-1",
+     "who": "lid",
+     "text": "It won't work! Do you know how loud GARY is?!",
+     "say": "It won't work! Do you know how loud GARY is?!",
+     "style": "shouting over an engine",
+     "take": "L9"
+    },
+    {
+     "id": "n18-end-1",
+     "who": "lid",
+     "text": "Three left. And I've changed my mind. I'm going to HELP them.",
+     "say": "Three left. <whispers> And I've changed my mind. I'm going to HELP them.",
+     "style": "tired, then a determined whisper",
+     "take": "L9"
+    },
+    {
+     "id": "n19-cold-1",
+     "who": "lid",
+     "text": "Tomorrow, the WHOLE bin gets emptied! And I can only save ONE!",
+     "say": "Tomorrow, the WHOLE bin gets emptied! And I can only save ONE!",
+     "style": "alarm bells, straight in",
+     "take": "L9"
+    },
+    {
+     "id": "n19-story-1",
+     "who": "lid",
+     "text": "Here's the truth. He made them all. His sister had a party, panicked, and binned the lot.",
+     "say": "Here's the truth. He made them all. His sister had a party, panicked, and binned the lot.",
+     "style": "clear and quick, no jokes",
+     "take": "L9"
+    },
+    {
+     "id": "n19-told-1",
+     "who": "lid",
+     "text": "She told him they were lost. So he's been looking for them, EVERY night, for three weeks.",
+     "say": "She told him they were lost. So he's been looking for them, EVERY night, for three weeks.",
+     "style": "gentle, then a lump in his throat",
+     "take": "L9"
+    },
+    {
+     "id": "n18-drill-1",
+     "who": "lid",
+     "text": "Practice SHOUT! Three, two, one! That was PATHETIC! I've heard louder YOGHURT!",
+     "say": "Practice SHOUT! Three, two, one! <gasp> That was PATHETIC! I've heard louder YOGHURT!",
+     "style": "drill sergeant who secretly cares",
+     "take": "L9"
+    }
+   ]
+  },
+  {
+   "take": "L10",
+   "lines": [
+    {
+     "id": "n19-beg-1",
+     "who": "lid",
+     "text": "There's room for ONE under my handle! So BEG!",
+     "say": "There's room for ONE under my handle! So BEG!",
+     "style": "back on the horse, big and urgent",
+     "take": "L10"
+    },
+    {
+     "id": "n19-vote-1",
+     "who": "lid",
+     "text": "This time, you vote to KEEP somebody! One name! You've got ONE night!",
+     "say": "This time, you vote to KEEP somebody! One name! You've got ONE night!",
+     "style": "crystal clear, urgent, every word counts",
+     "take": "L10"
+    },
+    {
+     "id": "n19-end-1",
+     "who": "lid",
+     "text": "His light's still on. Come on, little man. One more look.",
+     "say": "<whispers> His light's still on. Come on, little man. One more look.",
+     "style": "tender whisper, hoping",
+     "take": "L10"
+    },
+    {
+     "id": "n20-cold-1",
+     "who": "lid",
+     "text": "He's HERE! Gary's EARLY! It's happening NOW!",
+     "say": "He's HERE! Gary's EARLY! It's happening NOW!",
+     "style": "full emergency, no showbiz left",
+     "take": "L10"
+    },
+    {
+     "id": "n20-host-1",
+     "who": "lid",
+     "text": "The nation has VOTED! The one I'm saving is...",
+     "say": "The nation has VOTED! The one I'm saving is...",
+     "style": "racing the clock, still milking the pause",
+     "take": "L10"
+    }
+   ]
+  },
+  {
+   "take": "L11",
+   "lines": [
+    {
+     "id": "n20-you-1",
+     "who": "lid",
+     "text": "YOU! Under my handle! GO GO GO!",
+     "say": "YOU! Under my handle! GO GO GO!",
+     "style": "screaming over engine noise",
+     "take": "L11"
+    },
+    {
+     "id": "n20-gone-1",
+     "who": "lid",
+     "text": "NO! Gary! WAIT!",
+     "say": "NO! Gary! WAIT!",
+     "style": "desperate, for once not funny",
+     "take": "L11"
+    },
+    {
+     "id": "n20-light-1",
+     "who": "lid",
+     "text": "Hang on. There's a light in the road. It's HIM! He's got his little TORCH!",
+     "say": "Hang on. There's a light in the road. <gasp> It's HIM! He's got his little TORCH!",
+     "style": "stops dead, hardly daring to believe it",
+     "take": "L11"
+    },
+    {
+     "id": "n20-stop-1",
+     "who": "lid",
+     "text": "Gary, STOP! STOP THE LORRY! He's only LITTLE! Let him LOOK!",
+     "say": "Gary, STOP! STOP THE LORRY! He's only LITTLE! Let him LOOK!",
+     "style": "throwing himself in front of the lorry",
+     "take": "L11"
+    },
+    {
+     "id": "n20-sam-1",
+     "who": "lid",
+     "text": "He's right THERE! I know his name! It was on the wall! SAM! SAM! DOWN HERE!",
+     "say": "He's right THERE! I know his name! It was on the wall! SAM! SAM! DOWN HERE!",
+     "style": "realising mid-sentence, then yelling with everything he has",
+     "take": "L11"
+    },
+    {
+     "id": "n20-open-1",
+     "who": "lid",
+     "text": "The lid's opening. Hang on. I'M the lid. I'm OPENING!",
+     "say": "<whispers> The lid's opening. Hang on. I'M the lid. I'm OPENING!",
+     "style": "awe, confusion, then joy",
+     "take": "L11"
+    },
+    {
+     "id": "n20-found-1",
+     "who": "lid",
+     "text": "He's FOUND them! I'm not crying! It's CONDENSATION!",
+     "say": "He's FOUND them! I'm not crying! It's CONDENSATION!",
+     "style": "sobbing and cheering at once",
+     "take": "L11"
+    },
+    {
+     "id": "n20-end-1",
+     "who": "lid",
+     "text": "The rest are on their way to THE TIP! So who do we save FIRST?",
+     "say": "The rest are on their way to THE TIP! So who do we save FIRST?",
+     "style": "wiping his eyes, the grin coming back, huge finish",
+     "take": "L11"
+    }
+   ]
+  },
+  {
+   "take": "pepper-b",
+   "lines": [
+    {
+     "id": "n11-button-1",
+     "who": "pepper",
+     "text": "Button! You are... Nah. I can't. LOOK at him.",
+     "say": "Button! You are... <sigh> Nah. I can't. LOOK at him.",
+     "style": "winds up for a big one, then melts",
+     "take": "pepper-b"
+    },
+    {
+     "id": "n11-end-1",
+     "who": "pepper",
+     "text": "And me? I'm GORGEOUS! You're WELCOME!",
+     "say": "And me? I'm GORGEOUS! <laugh> You're WELCOME!",
+     "style": "taking a bow",
+     "take": "pepper-b"
+    },
+    {
+     "id": "pepper-diary-1",
+     "who": "pepper",
+     "text": "This house is MENTAL. I've been here five minutes, and I'd DIE for them.",
+     "say": "This house is MENTAL. I've been here five minutes, and I'd DIE for them.",
+     "style": "laughing, surprised at herself",
+     "take": "pepper-b"
+    },
+    {
+     "id": "pepper-diary-2",
+     "who": "pepper",
+     "text": "I've started a rumour about ME. Nobody else was BOTHERING!",
+     "say": "I've started a rumour about ME. Nobody else was BOTHERING!",
+     "style": "cackling",
+     "take": "pepper-b"
+    },
+    {
+     "id": "pepper-hurt-1",
+     "who": "pepper",
+     "text": "Oh, that's GOOD, that!",
+     "say": "Oh, that's GOOD, that!",
+     "style": "clapping",
+     "take": "pepper-b"
+    },
+    {
+     "id": "pepper-nice-1",
+     "who": "pepper",
+     "text": "I came in here a stain and a bad attitude. You lot gave me a SOFA.",
+     "say": "I came in here a stain and a bad attitude. You lot gave me a SOFA.",
+     "style": "laughing through a wobble",
+     "take": "pepper-b"
+    },
+    {
+     "id": "pepper-shock-1",
+     "who": "pepper",
+     "text": "You sneaky little GET!",
+     "say": "You sneaky little GET!",
+     "style": "impressed and appalled",
+     "take": "pepper-b"
+    }
+   ]
+  },
+  {
+   "take": "pepper-x",
+   "lines": [
+    {
+     "id": "n12-gary-1",
+     "who": "pepper",
+     "text": "What's THAT? What's that NOISE?!",
+     "say": "<gasp> What's THAT? What's that NOISE?!",
+     "style": "first time she isn't laughing",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-gary-2",
+     "who": "lid",
+     "text": "That's GARY, Pepper!",
+     "say": "<laugh> That's GARY, Pepper!",
+     "style": "roaring with joy",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-gary-3",
+     "who": "pepper",
+     "text": "Nobody SAID there'd be a Gary!",
+     "say": "Nobody SAID there'd be a Gary!",
+     "style": "furious, wants her money back",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-lost-1",
+     "who": "pepper",
+     "text": "He talks about yous, you know. He thinks you're all LOST.",
+     "say": "He talks about yous, you know. He thinks you're all LOST.",
+     "style": "softer, no jokes for once",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-lost-2",
+     "who": "lid",
+     "text": "Lost? They're not lost! They're in a BIN!",
+     "say": "Lost? They're not lost! They're in a BIN!",
+     "style": "blurts it out, then realises",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-1",
+     "who": "lid",
+     "text": "It's PEPPER! Last one IN, and straight back OUT!",
+     "say": "It's PEPPER! Last one IN, and straight back OUT!",
+     "style": "revolving door voice",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-2",
+     "who": "pepper",
+     "text": "You cheeky GETS! I've only just UNPACKED!",
+     "say": "<laugh> You cheeky GETS! I've only just UNPACKED!",
+     "style": "laughing, outraged",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-3",
+     "who": "lid",
+     "text": "You're a BOX, Pepper! You ARE the packing!",
+     "say": "You're a BOX, Pepper! You ARE the packing!",
+     "style": "very pleased with himself",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-4",
+     "who": "pepper",
+     "text": "Listen! There's POSTERS up! All down the street! With YOUR faces on!",
+     "say": "Listen! There's POSTERS up! All down the street! With YOUR faces on!",
+     "style": "urgent, shouting back to the house",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-5",
+     "who": "pepper",
+     "text": "Oh, Gary, lad! You're in for a TREAT!",
+     "say": "Oh, Gary, lad! You're in for a TREAT! <laugh>",
+     "style": "unbothered, cackling",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-6",
+     "who": "lid",
+     "text": "She's THIN crust now!",
+     "say": "She's THIN crust now!",
+     "style": "can't resist",
+     "take": "pepper-x"
+    }
+   ]
+  },
+  {
+   "take": "L12",
+   "lines": [
+    {
+     "id": "res-votes-1",
+     "who": "lid",
+     "text": "The vote is CLOSED! And the housemate meeting GARY is...",
+     "say": "The vote is CLOSED! And the housemate meeting GARY is...",
+     "style": "big live-show drama, holding the pause",
+     "take": "L12"
+    },
+    {
+     "id": "res-votes2-1",
+     "who": "lid",
+     "text": "You have been BRUTAL! And the one going to Gary is...",
+     "say": "You have been BRUTAL! And the one going to Gary is...",
+     "style": "shocked and delighted, holding the pause",
+     "take": "L12"
+    },
+    {
+     "id": "res-votes3-1",
+     "who": "lid",
+     "text": "Hands off your phones! It's over! Tonight's dinner is...",
+     "say": "Hands off your phones! It's over! Tonight's dinner is...",
+     "style": "fast, then a long wicked pause",
+     "take": "L12"
+    },
+    {
+     "id": "res-tie-1",
+     "who": "lid",
+     "text": "It's a TIE! So I'm flipping a bottle cap! And it lands on...",
+     "say": "It's a TIE! So I'm flipping a bottle cap! And it lands on...",
+     "style": "thrilled by the chaos",
+     "take": "L12"
+    },
+    {
+     "id": "res-few-1",
+     "who": "lid",
+     "text": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "say": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "style": "telling off the viewers, then giddy",
+     "take": "L12"
+    }
+   ]
+  },
+  {
+   "take": "krispin-a",
+   "lines": [
+    {
+     "id": "krispin-nerves-1",
+     "who": "krispin",
+     "text": "If Gary touches me, I'm telling my MULTIPACK!",
+     "say": "If Gary touches me, I'm telling my MULTIPACK!",
+     "style": "big threats, tiny voice",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-nerves-2",
+     "who": "krispin",
+     "text": "Not me. Please not me. I've still got half a crisp in here!",
+     "say": "Not me. Please not me. I've still got half a crisp in here!",
+     "style": "bargaining fast",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-after-1",
+     "who": "krispin",
+     "text": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
+     "say": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
+     "style": "can't believe nobody else is bothered",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-after-2",
+     "who": "krispin",
+     "text": "I'm still here. Don't smile. Don't smile. I'm STILL HERE!",
+     "say": "<exhales> I'm still here. Don't smile. Don't smile. <laugh> I'm STILL HERE!",
+     "style": "trying to be respectful and failing",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-lie-1",
+     "who": "krispin",
+     "text": "Yeah! Love them! All of them! Is it red? Why's it RED?!",
+     "say": "Yeah! Love them! All of them! <exhales> Is it red? Why's it RED?!",
+     "style": "confident, then sweating",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-gossip-1",
+     "who": "krispin",
+     "text": "Somebody left a crisp on my pillow. That's so SWEET! Wait. Is that MINE?!",
+     "say": "Somebody left a crisp on my pillow. <laugh> That's so SWEET! <gasp> Wait. Is that MINE?!",
+     "style": "touched, then the penny drops",
+     "take": "krispin-a"
+    },
+    {
+     "id": "krispin-hug-1",
+     "who": "krispin",
+     "text": "Careful! I'm fragile! Oh. Oh, that's NICE, that is.",
+     "say": "Careful! I'm fragile! <exhales> Oh. Oh, that's NICE, that is.",
+     "style": "jumpy, then melting",
+     "take": "krispin-a"
+    }
+   ]
+  },
+  {
+   "take": "krispin-b",
+   "lines": [
+    {
+     "id": "krispin-diary-1",
+     "who": "krispin",
+     "text": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
+     "say": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
+     "style": "ranting to a mate",
+     "take": "krispin-b"
+    },
+    {
+     "id": "krispin-diary-2",
+     "who": "krispin",
+     "text": "I've got a plan. It's not a good plan. It's mostly hiding.",
+     "say": "<whispers> I've got a plan. It's not a good plan. It's mostly hiding.",
+     "style": "leaning into the camera",
+     "take": "krispin-b"
+    },
+    {
+     "id": "krispin-hurt-1",
+     "who": "krispin",
+     "text": "ALLOW it!",
+     "say": "ALLOW it!",
+     "style": "squeaky, wounded",
+     "take": "krispin-b"
+    },
+    {
+     "id": "krispin-nice-1",
+     "who": "krispin",
+     "text": "Everyone in here makes me feel safe, yeah? Don't clip that! DON'T clip that!",
+     "say": "<sigh> Everyone in here makes me feel safe, yeah? Don't clip that! DON'T clip that!",
+     "style": "sincere, then horrified with himself",
+     "take": "krispin-b"
+    },
+    {
+     "id": "krispin-confess-1",
+     "who": "krispin",
+     "text": "All right, it was me! He's just a kid, bruv! He drew my FACE on! If I told you that, you'd ask why he binned us!",
+     "say": "All right, it was me! He's just a kid, bruv! He drew my FACE on! If I told you that, you'd ask why he binned us!",
+     "style": "bursting out, guilty and upset",
+     "take": "krispin-b"
+    },
+    {
+     "id": "krispin-shock-1",
+     "who": "krispin",
+     "text": "You KNEW? I told you about my MULTIPACK!",
+     "say": "<gasp> You KNEW? I told you about my MULTIPACK!",
+     "style": "betrayed",
+     "take": "krispin-b"
+    }
+   ]
+  },
+  {
+   "take": "krispin-c",
+   "lines": [
+    {
+     "id": "krispin-react-1",
+     "who": "krispin",
+     "text": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "say": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "style": "outraged, voice breaking upwards",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-last-1",
+     "who": "krispin",
+     "text": "Keep me in! I'm loud, I'm annoying, and I am NOT getting in that lorry!",
+     "say": "Keep me in! I'm loud, I'm annoying, and I am NOT getting in that lorry!",
+     "style": "begging at top speed",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-win-1",
+     "who": "krispin",
+     "text": "ME? The CRISP packet? GET IN!",
+     "say": "<scream> ME? The CRISP packet? <laugh> GET IN!",
+     "style": "disbelief, then screaming joy",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-lose-1",
+     "who": "krispin",
+     "text": "Nah! Nah nah nah! Gary! We can TALK about this!",
+     "say": "Nah! Nah nah nah! Gary! We can TALK about this!",
+     "style": "backing away, shouting",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-found-1",
+     "who": "krispin",
+     "text": "That's HIM! That's the kid! OI! DOWN HERE!",
+     "say": "That's HIM! That's the kid! OI! DOWN HERE!",
+     "style": "yelling with everything he has",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-promise-1",
+     "who": "krispin",
+     "text": "Listen, yeah? We are getting ALL of them back.",
+     "say": "Listen, yeah? We are getting ALL of them back.",
+     "style": "serious for the first time all season",
+     "take": "krispin-c"
+    },
+    {
+     "id": "krispin-memory-1",
+     "who": "krispin",
+     "text": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
+     "say": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
+     "style": "quiet, amazed by it",
+     "take": "krispin-c"
+    }
+   ]
+  },
+  {
+   "take": "krispin-x",
+   "lines": [
+    {
+     "id": "krispin-exit-1",
+     "who": "lid",
+     "text": "It's KRISPIN! Crisp packet, you are OUT!",
+     "say": "<laugh> It's KRISPIN! Crisp packet, you are OUT!",
+     "style": "jackpot voice",
+     "take": "krispin-x"
+    },
+    {
+     "id": "krispin-exit-2",
+     "who": "krispin",
+     "text": "ME?! I'm the main CHARACTER!",
+     "say": "<gasp> ME?! I'm the main CHARACTER!",
+     "style": "truly stunned",
+     "take": "krispin-x"
+    },
+    {
+     "id": "krispin-exit-3",
+     "who": "lid",
+     "text": "Not any more, mate! Gary! DINNER!",
+     "say": "Not any more, mate! Gary! DINNER!",
+     "style": "ringing the dinner bell",
+     "take": "krispin-x"
+    },
+    {
+     "id": "krispin-exit-4",
+     "who": "krispin",
+     "text": "Wait! That night, I heard somebody CRYING! They kept saying SORRY!",
+     "say": "Wait! That night, I heard somebody CRYING! They kept saying SORRY!",
+     "style": "yelling it out before it's too late",
+     "take": "krispin-x"
+    },
+    {
+     "id": "krispin-exit-5",
+     "who": "krispin",
+     "text": "He's got TEETH!",
+     "say": "<scream> He's got TEETH!",
+     "style": "one big scream",
+     "take": "krispin-x"
+    },
+    {
+     "id": "krispin-exit-6",
+     "who": "lid",
+     "text": "Salt and vinegar, Gary! Your FAVOURITE!",
+     "say": "Salt and vinegar, Gary! Your FAVOURITE!",
+     "style": "waving him off",
+     "take": "krispin-x"
+    }
+   ]
+  },
+  {
+   "take": "nana_peel-a",
+   "lines": [
+    {
+     "id": "nana_peel-nerves-1",
+     "who": "nana_peel",
+     "text": "Ooh, I hope it's quick, darlings. I've got a cake in.",
+     "say": "Ooh, I hope it's quick, darlings. I've got a cake in.",
+     "style": "sing-song, not worried at all",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-nerves-2",
+     "who": "nana_peel",
+     "text": "If I go, somebody keep my seat warm. And don't ask why it's WET.",
+     "say": "If I go, somebody keep my seat warm. And don't ask why it's WET.",
+     "style": "cheeky wink in the voice",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-after-1",
+     "who": "nana_peel",
+     "text": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
+     "say": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
+     "style": "dabbing her eyes, then perking up",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-after-2",
+     "who": "nana_peel",
+     "text": "I hadn't finished cuddling that one.",
+     "say": "<sigh> I hadn't finished cuddling that one.",
+     "style": "small and sad",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-lie-1",
+     "who": "nana_peel",
+     "text": "I ADORE them, darling! Except that one.",
+     "say": "I ADORE them, darling! <giggle> Except that one.",
+     "style": "sweet as sugar, then a nod to the side",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-gossip-1",
+     "who": "nana_peel",
+     "text": "I've been proposed to TWICE in here, darling. Both times by the lamp.",
+     "say": "I've been proposed to TWICE in here, darling. <giggle> Both times by the lamp.",
+     "style": "girlish, thrilled",
+     "take": "nana_peel-a"
+    },
+    {
+     "id": "nana_peel-hug-1",
+     "who": "nana_peel",
+     "text": "Oh, hello, sweetheart! Haven't you GROWN!",
+     "say": "<gasp> Oh, hello, sweetheart! Haven't you GROWN!",
+     "style": "brimming over with love",
+     "take": "nana_peel-a"
+    }
+   ]
+  },
+  {
+   "take": "nana_peel-b",
+   "lines": [
+    {
+     "id": "nana_peel-diary-1",
+     "who": "nana_peel",
+     "text": "They all think I'm asleep, darling. I've heard EVERYTHING. And it's FILTHY!",
+     "say": "They all think I'm asleep, darling. I've heard EVERYTHING. <cackle> And it's FILTHY!",
+     "style": "leaning in, wicked",
+     "take": "nana_peel-b"
+    },
+    {
+     "id": "nana_peel-diary-2",
+     "who": "nana_peel",
+     "text": "I slipped a man up once. Outside the bank. Best day of my life!",
+     "say": "I slipped a man up once. Outside the bank. <giggle> Best day of my life!",
+     "style": "naughty confession",
+     "take": "nana_peel-b"
+    },
+    {
+     "id": "nana_peel-hurt-1",
+     "who": "nana_peel",
+     "text": "She's not WRONG!",
+     "say": "<cackle> She's not WRONG!",
+     "style": "delighted",
+     "take": "nana_peel-b"
+    },
+    {
+     "id": "nana_peel-nice-1",
+     "who": "nana_peel",
+     "text": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
+     "say": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
+     "style": "warm, meaning every word",
+     "take": "nana_peel-b"
+    },
+    {
+     "id": "nana_peel-confess-1",
+     "who": "nana_peel",
+     "text": "It was me, darlings. He's only little. He drew us all our faces. I couldn't bear you thinking he threw you AWAY.",
+     "say": "It was me, darlings. He's only little. He drew us all our faces. I couldn't bear you thinking he threw you AWAY.",
+     "style": "soft, ashamed, voice shaking",
+     "take": "nana_peel-b"
+    },
+    {
+     "id": "nana_peel-shock-1",
+     "who": "nana_peel",
+     "text": "You told me you were at BINGO!",
+     "say": "<gasp> You told me you were at BINGO!",
+     "style": "scandalised",
+     "take": "nana_peel-b"
+    }
+   ]
+  },
+  {
+   "take": "nana_peel-c",
+   "lines": [
+    {
+     "id": "nana_peel-react-1",
+     "who": "nana_peel",
+     "text": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "say": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "style": "the sweet nan turns fierce",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-last-1",
+     "who": "nana_peel",
+     "text": "Pick me, darlings! I'm going off, but I'm going off HAPPY!",
+     "say": "Pick me, darlings! I'm going off, but I'm going off HAPPY!",
+     "style": "cheerful, arms out",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-win-1",
+     "who": "nana_peel",
+     "text": "ME? Ooh! I'd have worn my good sticker!",
+     "say": "<scream> ME? Ooh! <cackle> I'd have worn my good sticker!",
+     "style": "shriek, then giggling",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-lose-1",
+     "who": "nana_peel",
+     "text": "Budge up, Gary! Nana's coming aboard!",
+     "say": "Budge up, Gary! Nana's coming aboard!",
+     "style": "rolling up her sleeves, unafraid",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-found-1",
+     "who": "nana_peel",
+     "text": "There he is! There's my boy! COO-EE! DOWN HERE, DARLING!",
+     "say": "There he is! There's my boy! COO-EE! DOWN HERE, DARLING!",
+     "style": "overjoyed, hollering",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-promise-1",
+     "who": "nana_peel",
+     "text": "We're not leaving ANYBODY behind. Get your coat, sweetheart.",
+     "say": "We're not leaving ANYBODY behind. Get your coat, sweetheart.",
+     "style": "gentle and made of steel",
+     "take": "nana_peel-c"
+    },
+    {
+     "id": "nana_peel-memory-1",
+     "who": "nana_peel",
+     "text": "He used to say goodnight to me, darling. To a BANANA SKIN.",
+     "say": "He used to say goodnight to me, darling. To a BANANA SKIN.",
+     "style": "tender, chuckling through it",
+     "take": "nana_peel-c"
+    }
+   ]
+  },
+  {
+   "take": "nana_peel-x",
+   "lines": [
+    {
+     "id": "nana_peel-exit-1",
+     "who": "lid",
+     "text": "It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN!",
+     "say": "It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN!",
+     "style": "horrified and thrilled",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-2",
+     "who": "nana_peel",
+     "text": "About time! My bottom's gone NUMB!",
+     "say": "<cackle> About time! My bottom's gone NUMB!",
+     "style": "delighted",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-3",
+     "who": "lid",
+     "text": "Any last secrets, Nana?",
+     "say": "Any last secrets, Nana?",
+     "style": "hungry for gossip",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-4",
+     "who": "nana_peel",
+     "text": "The one who binned us, darling? PINK TRAINERS! And she was RUNNING!",
+     "say": "The one who binned us, darling? PINK TRAINERS! And she was RUNNING!",
+     "style": "gossiping at full volume",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-5",
+     "who": "nana_peel",
+     "text": "Ooh, Gary! What big TEETH you've got!",
+     "say": "Ooh, Gary! What big TEETH you've got! <cackle>",
+     "style": "flirting",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-6",
+     "who": "lid",
+     "text": "She's FLIRTING with him! Somebody STOP her!",
+     "say": "She's FLIRTING with him! Somebody STOP her!",
+     "style": "appalled, crying with laughter",
+     "take": "nana_peel-x"
+    }
+   ]
+  },
+  {
+   "take": "dent-a",
+   "lines": [
+    {
+     "id": "dent-nerves-1",
+     "who": "dent",
+     "text": "I ain't scared. This is CONDENSATION.",
+     "say": "I ain't scared. This is CONDENSATION.",
+     "style": "jaw clenched, sniffing",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-nerves-2",
+     "who": "dent",
+     "text": "Pick me! Go on! I DARE you! Please don't.",
+     "say": "Pick me! Go on! I DARE you! <exhales> Please don't.",
+     "style": "roaring, then a tiny voice",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-after-1",
+     "who": "dent",
+     "text": "On my life, that was a proper housemate. I hated them.",
+     "say": "On my life, that was a proper housemate. I hated them.",
+     "style": "choked up, fighting it",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-after-2",
+     "who": "dent",
+     "text": "Who's NEXT? Eh? No, seriously, who IS it? Is it me?",
+     "say": "Who's NEXT? Eh? <exhales> No, seriously, who IS it? Is it me?",
+     "style": "squaring up, then worried",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-lie-1",
+     "who": "dent",
+     "text": "I hate them ALL! What d'you mean, red? It's BROKEN!",
+     "say": "I hate them ALL! <exhales> What d'you mean, red? It's BROKEN!",
+     "style": "roaring, then caught out",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-gossip-1",
+     "who": "dent",
+     "text": "I've started doing yoga. Tell ANYONE and I'll fold you in HALF.",
+     "say": "I've started doing yoga. Tell ANYONE and I'll fold you in HALF.",
+     "style": "shifty, threatening",
+     "take": "dent-a"
+    },
+    {
+     "id": "dent-hug-1",
+     "who": "dent",
+     "text": "Oi, watch the DENT! Nah. Go on. Hug me.",
+     "say": "Oi, watch the DENT! <sigh> Nah. Go on. Hug me.",
+     "style": "gruff, then giving in completely",
+     "take": "dent-a"
+    }
+   ]
+  },
+  {
+   "take": "dent-b",
+   "lines": [
+    {
+     "id": "dent-diary-1",
+     "who": "dent",
+     "text": "I had a cry in the garden. If you show this, I'll find where you LIVE.",
+     "say": "I had a cry in the garden. If you show this, I'll find where you LIVE.",
+     "style": "sniffing, threatening",
+     "take": "dent-b"
+    },
+    {
+     "id": "dent-diary-2",
+     "who": "dent",
+     "text": "Everyone asks who dented me. It was a TODDLER. All right? He had light-up SHOES.",
+     "say": "Everyone asks who dented me. It was a TODDLER. All right? He had light-up SHOES.",
+     "style": "ashamed, daring you to laugh",
+     "take": "dent-b"
+    },
+    {
+     "id": "dent-hurt-1",
+     "who": "dent",
+     "text": "You WHAT?! Say that AGAIN!",
+     "say": "You WHAT?! Say that AGAIN!",
+     "style": "exploding",
+     "take": "dent-b"
+    },
+    {
+     "id": "dent-nice-1",
+     "who": "dent",
+     "text": "You lot are the only people who ever picked me UP. Shut up. SHUT UP!",
+     "say": "You lot are the only people who ever picked me UP. Shut up. SHUT UP!",
+     "style": "mumbling it, then shouting to cover",
+     "take": "dent-b"
+    },
+    {
+     "id": "dent-confess-1",
+     "who": "dent",
+     "text": "Yeah, it was ME! He's a little KID! He gave me a face when all I had was a DENT! I weren't having you hate him!",
+     "say": "Yeah, it was ME! He's a little KID! He gave me a face when all I had was a DENT! I weren't having you hate him!",
+     "style": "shouting so he doesn't cry",
+     "take": "dent-b"
+    },
+    {
+     "id": "dent-shock-1",
+     "who": "dent",
+     "text": "You LIAR! I shared my CORNER with you!",
+     "say": "You LIAR! I shared my CORNER with you!",
+     "style": "gutted, furious",
+     "take": "dent-b"
+    }
+   ]
+  },
+  {
+   "take": "dent-c",
+   "lines": [
+    {
+     "id": "dent-react-1",
+     "who": "dent",
+     "text": "He's out there on his OWN? Move! I'm coming THROUGH that lid!",
+     "say": "He's out there on his OWN? Move! I'm coming THROUGH that lid!",
+     "style": "ready to break the door down",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-last-1",
+     "who": "dent",
+     "text": "I've been kicked by EVERYONE. Don't you kick me an' all.",
+     "say": "I've been kicked by EVERYONE. Don't you kick me an' all.",
+     "style": "dropping the tough act",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-win-1",
+     "who": "dent",
+     "text": "YES! GET IN! Who's crying? YOU'RE crying!",
+     "say": "YES! <scream> GET IN! Who's crying? YOU'RE crying!",
+     "style": "football goal scream, then sobbing",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-lose-1",
+     "who": "dent",
+     "text": "Come on then, Gary! Let's 'AVE it!",
+     "say": "Come on then, Gary! Let's 'AVE it!",
+     "style": "charging in",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-found-1",
+     "who": "dent",
+     "text": "OI! LITTLE MAN! OVER HERE! IT'S DENT!",
+     "say": "OI! LITTLE MAN! OVER HERE! IT'S DENT!",
+     "style": "bellowing like a foghorn",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-promise-1",
+     "who": "dent",
+     "text": "Right. Nobody eats MY housemates. We're going after them.",
+     "say": "Right. Nobody eats MY housemates. We're going after them.",
+     "style": "low, dangerous, a man with a mission",
+     "take": "dent-c"
+    },
+    {
+     "id": "dent-memory-1",
+     "who": "dent",
+     "text": "He put a plaster on my dent. It didn't do NOTHING. I never took it off.",
+     "say": "He put a plaster on my dent. It didn't do NOTHING. I never took it off.",
+     "style": "holding back tears",
+     "take": "dent-c"
+    }
+   ]
+  },
+  {
+   "take": "dent-x",
+   "lines": [
+    {
+     "id": "dent-exit-1",
+     "who": "lid",
+     "text": "It's DENT! The hard man is OUT!",
+     "say": "It's DENT! The hard man is OUT!",
+     "style": "boxing announcer",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-2",
+     "who": "dent",
+     "text": "You WHAT?! Come here and say that!",
+     "say": "You WHAT?! Come here and say that!",
+     "style": "roaring",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-3",
+     "who": "lid",
+     "text": "I'm a LID, Dent! I can't come ANYWHERE!",
+     "say": "I'm a LID, Dent! I can't come ANYWHERE!",
+     "style": "giggling helplessly",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-4",
+     "who": "dent",
+     "text": "It was a PARTY, all right? Loads of kids! I was on the table! Best night of my LIFE!",
+     "say": "<sigh> It was a PARTY, all right? Loads of kids! I was on the table! Best night of my LIFE!",
+     "style": "finally admitting it, shouting so he doesn't cry",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-5",
+     "who": "dent",
+     "text": "Come on then, Gary!",
+     "say": "Come on then, Gary! <scream>",
+     "style": "brave, then one big scream",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-6",
+     "who": "lid",
+     "text": "He went in hard! He came out FLAT!",
+     "say": "He went in hard! He came out FLAT!",
+     "style": "delighted with that one",
+     "take": "dent-x"
+    }
+   ]
+  },
+  {
+   "take": "margo-a",
+   "lines": [
+    {
+     "id": "margo-nerves-1",
+     "who": "margo",
+     "text": "I shall leave with DIGNITY. That was dignity.",
+     "say": "I shall leave with DIGNITY. <scream> That was dignity.",
+     "style": "regal, one shriek, regal again",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-nerves-2",
+     "who": "margo",
+     "text": "They wouldn't DARE. Would they? They WOULDN'T.",
+     "say": "They wouldn't DARE. Would they? They WOULDN'T.",
+     "style": "grand, less sure each time",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-after-1",
+     "who": "margo",
+     "text": "I never liked them. Don't you DARE write that down.",
+     "say": "I never liked them. <sigh> Don't you DARE write that down.",
+     "style": "cold, then wobbling",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-after-2",
+     "who": "margo",
+     "text": "One fewer. More room for ME. It's horrid.",
+     "say": "One fewer. More room for ME. <sigh> It's horrid.",
+     "style": "trying to gloat, failing",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-lie-1",
+     "who": "margo",
+     "text": "They're perfectly CHARMING. Turn that light OFF!",
+     "say": "They're perfectly CHARMING. <gasp> Turn that light OFF!",
+     "style": "smooth as silk, then flustered",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-gossip-1",
+     "who": "margo",
+     "text": "I have decided to be NICE today. It's been a minute. I'm exhausted.",
+     "say": "I have decided to be NICE today. <exhales> It's been a minute. I'm exhausted.",
+     "style": "grand, then shattered",
+     "take": "margo-a"
+    },
+    {
+     "id": "margo-hug-1",
+     "who": "margo",
+     "text": "Mind the glass, you'll... Oh, you DARLING boy.",
+     "say": "Mind the glass, you'll... <gasp> Oh, you DARLING boy.",
+     "style": "scolding, then undone",
+     "take": "margo-a"
+    }
+   ]
+  },
+  {
+   "take": "margo-b",
+   "lines": [
+    {
+     "id": "margo-diary-1",
+     "who": "margo",
+     "text": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
+     "say": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
+     "style": "whispering, scandalised",
+     "take": "margo-b"
+    },
+    {
+     "id": "margo-diary-2",
+     "who": "margo",
+     "text": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "say": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "style": "confessing something shameful",
+     "take": "margo-b"
+    },
+    {
+     "id": "margo-hurt-1",
+     "who": "margo",
+     "text": "How DARE you!",
+     "say": "How DARE you!",
+     "style": "strangled with rage",
+     "take": "margo-b"
+    },
+    {
+     "id": "margo-nice-1",
+     "who": "margo",
+     "text": "You are the worst people I've ever met. And I'd miss you DREADFULLY.",
+     "say": "You are the worst people I've ever met. <sigh> And I'd miss you DREADFULLY.",
+     "style": "haughty, then cracking",
+     "take": "margo-b"
+    },
+    {
+     "id": "margo-confess-1",
+     "who": "margo",
+     "text": "Yes! It was I! He's six! He washed me out and drew me a SMILE! I couldn't let you think he'd thrown us out like RUBBISH!",
+     "say": "Yes! It was I! He's six! He washed me out and drew me a SMILE! I couldn't let you think he'd thrown us out like RUBBISH!",
+     "style": "the poshness falling apart",
+     "take": "margo-b"
+    },
+    {
+     "id": "margo-shock-1",
+     "who": "margo",
+     "text": "And I let you hold my LABEL!",
+     "say": "<gasp> And I let you hold my LABEL!",
+     "style": "utterly betrayed",
+     "take": "margo-b"
+    }
+   ]
+  },
+  {
+   "take": "margo-c",
+   "lines": [
+    {
+     "id": "margo-react-1",
+     "who": "margo",
+     "text": "That child has been out in the COLD? Open yourself this INSTANT!",
+     "say": "That child has been out in the COLD? Open yourself this INSTANT!",
+     "style": "headmistress fury",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-last-1",
+     "who": "margo",
+     "text": "Do keep me. I'd say please. Fine. PLEASE!",
+     "say": "Do keep me. I'd say please. <sigh> Fine. PLEASE!",
+     "style": "dragged out of her, then desperate",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-win-1",
+     "who": "margo",
+     "text": "Naturally! I've WON! I've never won ANYTHING!",
+     "say": "<gasp> Naturally! <scream> I've WON! I've never won ANYTHING!",
+     "style": "composed for one second only",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-lose-1",
+     "who": "margo",
+     "text": "Unhand me! Do you know who I AM?",
+     "say": "Unhand me! Do you know who I AM?",
+     "style": "outraged, being carried off",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-found-1",
+     "who": "margo",
+     "text": "YOU there! Small boy! DOWN HERE! It's MARGO!",
+     "say": "YOU there! Small boy! DOWN HERE! It's MARGO!",
+     "style": "calling for a waiter, then breaking",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-promise-1",
+     "who": "margo",
+     "text": "We shall fetch every last one of them. Even the CAN.",
+     "say": "We shall fetch every last one of them. Even the CAN.",
+     "style": "drawing herself up, magnificent",
+     "take": "margo-c"
+    },
+    {
+     "id": "margo-memory-1",
+     "who": "margo",
+     "text": "He kept a DAISY in me once. I pretended to be annoyed.",
+     "say": "He kept a DAISY in me once. I pretended to be annoyed.",
+     "style": "proud, wistful",
+     "take": "margo-c"
+    }
+   ]
+  },
+  {
+   "take": "margo-x",
+   "lines": [
+    {
+     "id": "margo-exit-1",
+     "who": "lid",
+     "text": "It's MARGO! Down off that shelf, your LADYSHIP!",
+     "say": "It's MARGO! Down off that shelf, your LADYSHIP!",
+     "style": "bowing and sniggering",
+     "take": "margo-x"
+    },
+    {
+     "id": "margo-exit-2",
+     "who": "margo",
+     "text": "There's been a mistake. Count them AGAIN!",
+     "say": "<gasp> There's been a mistake. Count them AGAIN!",
+     "style": "icy disbelief",
+     "take": "margo-x"
+    },
+    {
+     "id": "margo-exit-3",
+     "who": "lid",
+     "text": "We did! It got WORSE!",
+     "say": "We did! It got WORSE!",
+     "style": "howling",
+     "take": "margo-x"
+    },
+    {
+     "id": "margo-exit-4",
+     "who": "margo",
+     "text": "Then hear THIS! The girl who binned us said, he must NEVER find out!",
+     "say": "Then hear THIS! The girl who binned us said, he must NEVER find out!",
+     "style": "playing her ace, theatrical",
+     "take": "margo-x"
+    },
+    {
+     "id": "margo-exit-5",
+     "who": "margo",
+     "text": "Take your filthy teeth off my LABEL!",
+     "say": "Take your filthy teeth off my LABEL! <scream>",
+     "style": "commanding, then one scream",
+     "take": "margo-x"
+    },
+    {
+     "id": "margo-exit-6",
+     "who": "lid",
+     "text": "Best before... just NOW!",
+     "say": "Best before... just NOW!",
+     "style": "wicked punchline",
+     "take": "margo-x"
+    }
+   ]
+  },
+  {
+   "take": "skye-a",
+   "lines": [
+    {
+     "id": "skye-nerves-1",
+     "who": "skye",
+     "text": "I can't go. I haven't even picked an OUTFIT.",
+     "say": "I can't go. I haven't even picked an OUTFIT.",
+     "style": "whining, close to tears",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-nerves-2",
+     "who": "skye",
+     "text": "If I cry, does it look pretty? Be honest. No, DON'T!",
+     "say": "If I cry, does it look pretty? Be honest. No, DON'T!",
+     "style": "sniffing, checking her reflection",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-after-1",
+     "who": "skye",
+     "text": "That was SO sad. Did you get it on camera?",
+     "say": "That was SO sad. <exhales> Did you get it on camera?",
+     "style": "fake sob that stops dead",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-after-2",
+     "who": "skye",
+     "text": "Okay, I'm actually crying. Like, REAL ones. What IS this?",
+     "say": "Okay, I'm actually crying. Like, REAL ones. What IS this?",
+     "style": "confused by having a feeling",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-lie-1",
+     "who": "skye",
+     "text": "They're, like, my best friends? Shut UP! It's NOT red!",
+     "say": "They're, like, my best friends? <gasp> Shut UP! It's NOT red!",
+     "style": "sugary, then squealing",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-gossip-1",
+     "who": "skye",
+     "text": "I did a poll. Who's the prettiest? I got ONE vote. It was me.",
+     "say": "I did a poll. Who's the prettiest? I got ONE vote. <giggle> It was me.",
+     "style": "pleased with the result",
+     "take": "skye-a"
+    },
+    {
+     "id": "skye-hug-1",
+     "who": "skye",
+     "text": "Wait, my hair! Oh. He doesn't even CARE about my hair.",
+     "say": "Wait, my hair! <gasp> Oh. He doesn't even CARE about my hair.",
+     "style": "fussing, then moved",
+     "take": "skye-a"
+    }
+   ]
+  },
+  {
+   "take": "skye-b",
+   "lines": [
+    {
+     "id": "skye-diary-1",
+     "who": "skye",
+     "text": "Everyone's obsessed with me. Nobody's SAID it. I can just tell.",
+     "say": "Everyone's obsessed with me. Nobody's SAID it. I can just tell.",
+     "style": "smug, to camera",
+     "take": "skye-b"
+    },
+    {
+     "id": "skye-diary-2",
+     "who": "skye",
+     "text": "I don't NEED a lid. Has anyone seen my lid?",
+     "say": "I don't NEED a lid. <exhales> Has anyone seen my lid?",
+     "style": "breezy, then small",
+     "take": "skye-b"
+    },
+    {
+     "id": "skye-hurt-1",
+     "who": "skye",
+     "text": "BLOCKED!",
+     "say": "<gasp> BLOCKED!",
+     "style": "furious",
+     "take": "skye-b"
+    },
+    {
+     "id": "skye-nice-1",
+     "who": "skye",
+     "text": "You're all, like, really ugly. And I'd still save you a seat.",
+     "say": "You're all, like, really ugly. And I'd still save you a seat.",
+     "style": "meaning it kindly, wobbling at the end",
+     "take": "skye-b"
+    },
+    {
+     "id": "skye-confess-1",
+     "who": "skye",
+     "text": "Okay, it was ME! He's a little kid! He wrote my name with an E, when nobody EVER does! I didn't want you to hate him!",
+     "say": "Okay, it was ME! He's a little kid! He wrote my name with an E, when nobody EVER does! I didn't want you to hate him!",
+     "style": "mascara running, blurting it out",
+     "take": "skye-b"
+    },
+    {
+     "id": "skye-shock-1",
+     "who": "skye",
+     "text": "You're literally FAKE! And I'm made of PLASTIC!",
+     "say": "<gasp> You're literally FAKE! And I'm made of PLASTIC!",
+     "style": "shrieking",
+     "take": "skye-b"
+    }
+   ]
+  },
+  {
+   "take": "skye-c",
+   "lines": [
+    {
+     "id": "skye-react-1",
+     "who": "skye",
+     "text": "He's made POSTERS? Of ME? We have to get OUT!",
+     "say": "He's made POSTERS? Of ME? <gasp> We have to get OUT!",
+     "style": "flattered for a second, then urgent",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-last-1",
+     "who": "skye",
+     "text": "I know I'm a lot. But, like, please don't let me be NOBODY.",
+     "say": "I know I'm a lot. But, like, please don't let me be NOBODY.",
+     "style": "the drawl gone, honest",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-win-1",
+     "who": "skye",
+     "text": "SHUT UP! SHUT UP! I actually WON!",
+     "say": "<scream> SHUT UP! <laugh> SHUT UP! I actually WON!",
+     "style": "squealing over and over",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-lose-1",
+     "who": "skye",
+     "text": "Not the hair! NOT THE HAIR!",
+     "say": "Not the hair! NOT THE HAIR!",
+     "style": "shrieking, dragged away",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-found-1",
+     "who": "skye",
+     "text": "Oh my days, it's HIM! HEY! HEY! LOOK DOWN!",
+     "say": "Oh my days, it's HIM! HEY! HEY! LOOK DOWN!",
+     "style": "jumping up and down",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-promise-1",
+     "who": "skye",
+     "text": "We're getting them ALL back. And, like, I'm not even filming it.",
+     "say": "We're getting them ALL back. And, like, I'm not even filming it.",
+     "style": "quiet, grown up all of a sudden",
+     "take": "skye-c"
+    },
+    {
+     "id": "skye-memory-1",
+     "who": "skye",
+     "text": "He wrote BEST CUP on me. In felt tip. I never told anyone that.",
+     "say": "He wrote BEST CUP on me. In felt tip. I never told anyone that.",
+     "style": "shy, no drawl at all",
+     "take": "skye-c"
+    }
+   ]
+  },
+  {
+   "take": "skye-x",
+   "lines": [
+    {
+     "id": "skye-exit-1",
+     "who": "lid",
+     "text": "It's SKYE! Unfollowed by the entire NATION!",
+     "say": "It's SKYE! Unfollowed by the entire NATION!",
+     "style": "gleeful",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-2",
+     "who": "skye",
+     "text": "Shut UP! I've got, like, SO many fans!",
+     "say": "<gasp> Shut UP! I've got, like, SO many fans!",
+     "style": "offended to her core",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-3",
+     "who": "lid",
+     "text": "Not tonight, babe!",
+     "say": "Not tonight, babe!",
+     "style": "doing her voice back at her",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-4",
+     "who": "skye",
+     "text": "Okay! There were PHOTOS of that night! And she deleted ALL of them!",
+     "say": "Okay! There were PHOTOS of that night! And she deleted ALL of them!",
+     "style": "dropping a bombshell in a panic",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-5",
+     "who": "skye",
+     "text": "Wait! Get my good SIDE!",
+     "say": "Wait! Get my good SIDE! <scream>",
+     "style": "posing, then one scream",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-6",
+     "who": "lid",
+     "text": "She's FLAT now! They're BOTH good sides!",
+     "say": "She's FLAT now! They're BOTH good sides!",
+     "style": "cackling",
+     "take": "skye-x"
+    }
+   ]
+  },
+  {
+   "take": "tally-a",
+   "lines": [
+    {
+     "id": "tally-nerves-1",
+     "who": "tally",
+     "text": "I've added it up. It could be me. I'll add it up again.",
+     "say": "I've added it up. It could be me. <exhales> I'll add it up again.",
+     "style": "muttering fast, worried",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-nerves-2",
+     "who": "tally",
+     "text": "If I go, all your SECRETS go public! Just so you know!",
+     "say": "If I go, all your SECRETS go public! Just so you know!",
+     "style": "sweet blackmail",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-after-1",
+     "who": "tally",
+     "text": "One item REMOVED. It doesn't feel like a saving.",
+     "say": "One item REMOVED. <sigh> It doesn't feel like a saving.",
+     "style": "professional, then sad",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-after-2",
+     "who": "tally",
+     "text": "I'm not being funny, love, but I had a LOT of dirt on that one.",
+     "say": "I'm not being funny, love, but I had a LOT of dirt on that one.",
+     "style": "gossipy, slightly disappointed",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-lie-1",
+     "who": "tally",
+     "text": "Love them, love. Oh, is that me? Is that ME going off?",
+     "say": "Love them, love. <snicker> Oh, is that me? Is that ME going off?",
+     "style": "sly, then not sly",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-gossip-1",
+     "who": "tally",
+     "text": "Somebody's been stealing biscuits. I know who. It's ME.",
+     "say": "Somebody's been stealing biscuits. I know who. <snicker> It's ME.",
+     "style": "building it up like a detective",
+     "take": "tally-a"
+    },
+    {
+     "id": "tally-hug-1",
+     "who": "tally",
+     "text": "Ooh, your hands are FREEZING! You've been out here every NIGHT, haven't you?",
+     "say": "Ooh, your hands are FREEZING! <gasp> You've been out here every NIGHT, haven't you?",
+     "style": "nagging, then realising",
+     "take": "tally-a"
+    }
+   ]
+  },
+  {
+   "take": "tally-b",
+   "lines": [
+    {
+     "id": "tally-diary-1",
+     "who": "tally",
+     "text": "I know who snores, who cries, and who KISSES the lamp.",
+     "say": "I know who snores, who cries, and who KISSES the lamp.",
+     "style": "counting on her fingers, thrilled",
+     "take": "tally-b"
+    },
+    {
+     "id": "tally-diary-2",
+     "who": "tally",
+     "text": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
+     "say": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
+     "style": "knowing, a bit hurt",
+     "take": "tally-b"
+    },
+    {
+     "id": "tally-hurt-1",
+     "who": "tally",
+     "text": "That's going on the LIST!",
+     "say": "That's going on the LIST!",
+     "style": "hissing",
+     "take": "tally-b"
+    },
+    {
+     "id": "tally-nice-1",
+     "who": "tally",
+     "text": "I've totted you all up. You're worth more than you COST.",
+     "say": "I've totted you all up. You're worth more than you COST.",
+     "style": "brisk, then her voice catches",
+     "take": "tally-b"
+    },
+    {
+     "id": "tally-confess-1",
+     "who": "tally",
+     "text": "It was ME, love. He's a little lad. He kept me in his POCKET. I knew if I told you, you'd stop liking him.",
+     "say": "It was ME, love. He's a little lad. He kept me in his POCKET. I knew if I told you, you'd stop liking him.",
+     "style": "the gossip gone, quiet and guilty",
+     "take": "tally-b"
+    },
+    {
+     "id": "tally-shock-1",
+     "who": "tally",
+     "text": "And you never told ME?!",
+     "say": "<gasp> And you never told ME?!",
+     "style": "not angry about the lie, angry about missing it",
+     "take": "tally-b"
+    }
+   ]
+  },
+  {
+   "take": "tally-c",
+   "lines": [
+    {
+     "id": "tally-react-1",
+     "who": "tally",
+     "text": "So he never threw us AWAY? You had that, and you SAT on it?!",
+     "say": "So he never threw us AWAY? <gasp> You had that, and you SAT on it?!",
+     "style": "furious at the wasted gossip, tearful",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-last-1",
+     "who": "tally",
+     "text": "Keep me! I've got the best bit of gossip saved for the LAST day!",
+     "say": "Keep me! I've got the best bit of gossip saved for the LAST day!",
+     "style": "bargaining, winking",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-win-1",
+     "who": "tally",
+     "text": "I DIDN'T see that coming! I see EVERYTHING coming!",
+     "say": "<scream> I DIDN'T see that coming! I see EVERYTHING coming!",
+     "style": "shocked and thrilled",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-lose-1",
+     "who": "tally",
+     "text": "No refunds! NO REFUNDS!",
+     "say": "No refunds! NO REFUNDS!",
+     "style": "yelling as she goes",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-found-1",
+     "who": "tally",
+     "text": "That's him! That's his WALK! OVER HERE, LOVE!",
+     "say": "That's him! That's his WALK! OVER HERE, LOVE!",
+     "style": "shrieking, overjoyed",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-promise-1",
+     "who": "tally",
+     "text": "I've got every name written down. We're not missing ONE.",
+     "say": "I've got every name written down. We're not missing ONE.",
+     "style": "tapping the list, determined",
+     "take": "tally-c"
+    },
+    {
+     "id": "tally-memory-1",
+     "who": "tally",
+     "text": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
+     "say": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
+     "style": "laughing and nearly crying",
+     "take": "tally-c"
+    }
+   ]
+  },
+  {
+   "take": "tally-x",
+   "lines": [
+    {
+     "id": "tally-exit-1",
+     "who": "lid",
+     "text": "It's TALLY! Your total is ZERO!",
+     "say": "It's TALLY! Your total is ZERO!",
+     "style": "ker-ching",
+     "take": "tally-x"
+    },
+    {
+     "id": "tally-exit-2",
+     "who": "tally",
+     "text": "I KNEW it! I've got it written DOWN!",
+     "say": "<snicker> I KNEW it! I've got it written DOWN!",
+     "style": "more pleased than upset",
+     "take": "tally-x"
+    },
+    {
+     "id": "tally-exit-3",
+     "who": "lid",
+     "text": "Then read us something good! QUICK!",
+     "say": "Then read us something good! QUICK!",
+     "style": "rubbing his hands",
+     "take": "tally-x"
+    },
+    {
+     "id": "tally-exit-4",
+     "who": "tally",
+     "text": "Top of me! Forty SAUSAGE ROLLS! Twelve fizzy drinks! That's not a shop, love! That's a PARTY!",
+     "say": "Top of me! Forty SAUSAGE ROLLS! Twelve fizzy drinks! That's not a shop, love! That's a PARTY!",
+     "style": "reading at top speed",
+     "take": "tally-x"
+    },
+    {
+     "id": "tally-exit-5",
+     "who": "tally",
+     "text": "No refunds!",
+     "say": "No refunds! <scream>",
+     "style": "pointing a finger, then one scream",
+     "take": "tally-x"
+    },
+    {
+     "id": "tally-exit-6",
+     "who": "lid",
+     "text": "Thank you for shopping with GARY!",
+     "say": "Thank you for shopping with GARY!",
+     "style": "supermarket announcement",
+     "take": "tally-x"
+    }
+   ]
+  },
+  {
+   "take": "watts-a",
+   "lines": [
+    {
+     "id": "watts-nerves-1",
+     "who": "watts",
+     "text": "Do NOT squash me! I'll take the whole STREET with me!",
+     "say": "Do NOT squash me! I'll take the whole STREET with me!",
+     "style": "frantic warning",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-nerves-2",
+     "who": "watts",
+     "text": "I'm calm. I'm calm. I'm a calm wee RECTANGLE.",
+     "say": "I'm calm. I'm calm. I'm a calm wee RECTANGLE.",
+     "style": "through his teeth, vibrating",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-after-1",
+     "who": "watts",
+     "text": "I didn't touch them! I was ALL the way over HERE!",
+     "say": "I didn't touch them! I was ALL the way over HERE!",
+     "style": "shouting before anyone has asked",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-after-2",
+     "who": "watts",
+     "text": "Did you HEAR that crunch?! I can still HEAR the crunch!",
+     "say": "Did you HEAR that crunch?! I can still HEAR the crunch!",
+     "style": "haunted, wide awake",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-lie-1",
+     "who": "watts",
+     "text": "Aye! Love them! Who plugged me INTO this?!",
+     "say": "Aye! Love them! <gasp> Who plugged me INTO this?!",
+     "style": "shouting, then realising",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-gossip-1",
+     "who": "watts",
+     "text": "I had a dream I was a WATCH. Tick. Tick. Tick. I woke up SCREAMING!",
+     "say": "I had a dream I was a WATCH. Tick. Tick. Tick. I woke up SCREAMING!",
+     "style": "wide-eyed, very fast",
+     "take": "watts-a"
+    },
+    {
+     "id": "watts-hug-1",
+     "who": "watts",
+     "text": "Don't squeeze me! Don't... Aye. Squeeze me. It's FINE.",
+     "say": "Don't squeeze me! Don't... <exhales> Aye. Squeeze me. It's FINE.",
+     "style": "panic draining away into peace",
+     "take": "watts-a"
+    }
+   ]
+  },
+  {
+   "take": "watts-b",
+   "lines": [
+    {
+     "id": "watts-diary-1",
+     "who": "watts",
+     "text": "I've not slept in NINE days! I've never felt BETTER!",
+     "say": "I've not slept in NINE days! I've never felt BETTER!",
+     "style": "manic, much too loud",
+     "take": "watts-b"
+    },
+    {
+     "id": "watts-diary-2",
+     "who": "watts",
+     "text": "Group hugs. They all pile IN. And I'm stood there going, careful. Careful. CAREFUL!",
+     "say": "Group hugs. They all pile IN. And I'm stood there going, careful. Careful. CAREFUL!",
+     "style": "reliving it, rising",
+     "take": "watts-b"
+    },
+    {
+     "id": "watts-hurt-1",
+     "who": "watts",
+     "text": "Is she allowed to SAY that?!",
+     "say": "Is she allowed to SAY that?!",
+     "style": "spinning round, panicking",
+     "take": "watts-b"
+    },
+    {
+     "id": "watts-nice-1",
+     "who": "watts",
+     "text": "Nobody here ever treated me like I was DANGEROUS. You should have.",
+     "say": "Nobody here ever treated me like I was DANGEROUS. <exhales> You should have.",
+     "style": "touched, then honest",
+     "take": "watts-b"
+    },
+    {
+     "id": "watts-confess-1",
+     "who": "watts",
+     "text": "It was ME! He's a wee BOY! I was in his TORCH! I didn't want you to be ANGRY with him!",
+     "say": "It was ME! He's a wee BOY! I was in his TORCH! I didn't want you to be ANGRY with him!",
+     "style": "confessing like pulling off a plaster, shaking",
+     "take": "watts-b"
+    },
+    {
+     "id": "watts-shock-1",
+     "who": "watts",
+     "text": "I TRUSTED you! I don't trust ANYONE!",
+     "say": "<gasp> I TRUSTED you! I don't trust ANYONE!",
+     "style": "shattered",
+     "take": "watts-b"
+    }
+   ]
+  },
+  {
+   "take": "watts-c",
+   "lines": [
+    {
+     "id": "watts-react-1",
+     "who": "watts",
+     "text": "He's out there with a TORCH?! That's MY torch! I should be IN that torch!",
+     "say": "He's out there with a TORCH?! That's MY torch! I should be IN that torch!",
+     "style": "pacing, desperate",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-last-1",
+     "who": "watts",
+     "text": "Twenty nights, and I NEVER went off! That's got to count for something!",
+     "say": "Twenty nights, and I NEVER went off! That's got to count for something!",
+     "style": "pleading, proud",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-win-1",
+     "who": "watts",
+     "text": "Nobody clap! NOBODY CLAP! Oh, go ON then!",
+     "say": "<scream> Nobody clap! NOBODY CLAP! <laugh> Oh, go ON then!",
+     "style": "terrified joy",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-lose-1",
+     "who": "watts",
+     "text": "Tell Gary to stand BACK! I'm SERIOUS!",
+     "say": "Tell Gary to stand BACK! I'm SERIOUS!",
+     "style": "shouting safety advice as he's dragged off",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-found-1",
+     "who": "watts",
+     "text": "It's HIM! It's the wee man! FLASH the light! FLASH IT!",
+     "say": "It's HIM! It's the wee man! FLASH the light! FLASH IT!",
+     "style": "ecstatic",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-promise-1",
+     "who": "watts",
+     "text": "We'll get them out. All of them. CAREFULLY.",
+     "say": "We'll get them out. All of them. CAREFULLY.",
+     "style": "taking a deep breath, brave",
+     "take": "watts-c"
+    },
+    {
+     "id": "watts-memory-1",
+     "who": "watts",
+     "text": "He built dens. I was the TORCH. I kept the dark away for him.",
+     "say": "He built dens. I was the TORCH. I kept the dark away for him.",
+     "style": "proud, steady for once",
+     "take": "watts-c"
+    }
+   ]
+  },
+  {
+   "take": "watts-x",
+   "lines": [
+    {
+     "id": "watts-exit-1",
+     "who": "lid",
+     "text": "It's WATTS! Everybody stand BACK!",
+     "say": "It's WATTS! Everybody stand BACK!",
+     "style": "sounding the alarm",
+     "take": "watts-x"
+    },
+    {
+     "id": "watts-exit-2",
+     "who": "watts",
+     "text": "I'll go OFF! I will go OFF!",
+     "say": "<scream> I'll go OFF! I will go OFF!",
+     "style": "one scream, then frantic",
+     "take": "watts-x"
+    },
+    {
+     "id": "watts-exit-3",
+     "who": "lid",
+     "text": "He's RIGHT! Not the lorry! Put him in the little battery box!",
+     "say": "He's RIGHT! Not the lorry! Put him in the little battery box!",
+     "style": "really worried for a second",
+     "take": "watts-x"
+    },
+    {
+     "id": "watts-exit-4",
+     "who": "watts",
+     "text": "I was in the TORCH! I saw who wrote the names! The hand was TINY!",
+     "say": "I was in the TORCH! I saw who wrote the names! The hand was TINY!",
+     "style": "yelling it over his shoulder",
+     "take": "watts-x"
+    },
+    {
+     "id": "watts-exit-5",
+     "who": "watts",
+     "text": "Is this box SAFE?! Who TESTED this box?!",
+     "say": "Is this box SAFE?! Who TESTED this box?!",
+     "style": "muffled, still going",
+     "take": "watts-x"
+    },
+    {
+     "id": "watts-exit-6",
+     "who": "lid",
+     "text": "NOBODY! Good NIGHT!",
+     "say": "NOBODY! Good NIGHT!",
+     "style": "slamming the lid on it",
+     "take": "watts-x"
+    }
+   ]
+  },
+  {
+   "take": "button-a",
+   "lines": [
+    {
+     "id": "button-nerves-1",
+     "who": "button",
+     "text": "If it's me, will it be DARK?",
+     "say": "If it's me, will it be DARK?",
+     "style": "very small voice",
+     "take": "button-a"
+    },
+    {
+     "id": "button-nerves-2",
+     "who": "button",
+     "text": "I'll go, if nobody else wants to. I don't mind.",
+     "say": "I'll go, if nobody else wants to. I don't mind.",
+     "style": "kind, trying to be brave",
+     "take": "button-a"
+    },
+    {
+     "id": "button-after-1",
+     "who": "button",
+     "text": "They didn't say goodbye. I'll say it for them. Goodbye!",
+     "say": "They didn't say goodbye. <sigh> I'll say it for them. Goodbye!",
+     "style": "sad, then a cheerful wave",
+     "take": "button-a"
+    },
+    {
+     "id": "button-after-2",
+     "who": "button",
+     "text": "Is Gary their FRIEND now?",
+     "say": "Is Gary their FRIEND now?",
+     "style": "hopeful, wide-eyed",
+     "take": "button-a"
+    },
+    {
+     "id": "button-lie-1",
+     "who": "button",
+     "text": "I love them ALL! It went GREEN!",
+     "say": "I love them ALL! <gasp> It went GREEN!",
+     "style": "sincere, amazed",
+     "take": "button-a"
+    },
+    {
+     "id": "button-gossip-1",
+     "who": "button",
+     "text": "I won at arm wrestling! Nobody's got arms. We just looked at each other.",
+     "say": "I won at arm wrestling! <whispers> Nobody's got arms. We just looked at each other.",
+     "style": "sharing a big secret",
+     "take": "button-a"
+    },
+    {
+     "id": "button-hug-1",
+     "who": "button",
+     "text": "You found me! It's YOUR turn to hide now!",
+     "say": "<gasp> You found me! It's YOUR turn to hide now!",
+     "style": "pure joy",
+     "take": "button-a"
+    }
+   ]
+  },
+  {
+   "take": "button-b",
+   "lines": [
+    {
+     "id": "button-diary-1",
+     "who": "button",
+     "text": "Everyone says I'm creepy. I only watched them sleep ONCE. All night.",
+     "say": "Everyone says I'm creepy. <giggle> I only watched them sleep ONCE. All night.",
+     "style": "cheerful, not understanding the problem",
+     "take": "button-b"
+    },
+    {
+     "id": "button-diary-2",
+     "who": "button",
+     "text": "I've got a secret. But I pinky promised. And I haven't got a pinky.",
+     "say": "I've got a secret. <whispers> But I pinky promised. And I haven't got a pinky.",
+     "style": "loving the attention",
+     "take": "button-b"
+    },
+    {
+     "id": "button-hurt-1",
+     "who": "button",
+     "text": "Do me AGAIN!",
+     "say": "<giggle> Do me AGAIN!",
+     "style": "thrilled",
+     "take": "button-b"
+    },
+    {
+     "id": "button-nice-1",
+     "who": "button",
+     "text": "I had one friend. Now I've got to use my OTHER paw to count!",
+     "say": "I had one friend. Now I've got to use my OTHER paw to count!",
+     "style": "bursting with pride",
+     "take": "button-b"
+    },
+    {
+     "id": "button-confess-1",
+     "who": "button",
+     "text": "It was me. I crossed it out. He's my BOY. I didn't want you to be cross with him.",
+     "say": "It was me. I crossed it out. He's my BOY. I didn't want you to be cross with him.",
+     "style": "tiny and guilty, near tears",
+     "take": "button-b"
+    },
+    {
+     "id": "button-shock-1",
+     "who": "button",
+     "text": "You told a FIB!",
+     "say": "<gasp> You told a FIB!",
+     "style": "the worst thing he can imagine",
+     "take": "button-b"
+    }
+   ]
+  },
+  {
+   "take": "button-c",
+   "lines": [
+    {
+     "id": "button-react-1",
+     "who": "button",
+     "text": "He's LOOKING for me? I KNEW it! I told you! I TOLD you!",
+     "say": "He's LOOKING for me? <gasp> I KNEW it! I told you! I TOLD you!",
+     "style": "joy bursting out of him",
+     "take": "button-c"
+    },
+    {
+     "id": "button-last-1",
+     "who": "button",
+     "text": "Please can I stay? He'll come. I know he'll come.",
+     "say": "Please can I stay? He'll come. I know he'll come.",
+     "style": "certain, pleading",
+     "take": "button-c"
+    },
+    {
+     "id": "button-win-1",
+     "who": "button",
+     "text": "Me? I'm going to see my BOY!",
+     "say": "Me? <gasp> I'm going to see my BOY!",
+     "style": "overwhelmed, breathless",
+     "take": "button-c"
+    },
+    {
+     "id": "button-lose-1",
+     "who": "button",
+     "text": "It's all right, Mister Gary. I'm not very heavy.",
+     "say": "It's all right, Mister Gary. I'm not very heavy.",
+     "style": "polite, brave",
+     "take": "button-c"
+    },
+    {
+     "id": "button-found-1",
+     "who": "button",
+     "text": "SAM! SAM! It's ME! I'm down HERE!",
+     "say": "SAM! SAM! It's ME! I'm down HERE!",
+     "style": "calling with all his might",
+     "take": "button-c"
+    },
+    {
+     "id": "button-promise-1",
+     "who": "button",
+     "text": "Can we get my friends now? ALL of them?",
+     "say": "Can we get my friends now? ALL of them?",
+     "style": "hopeful, holding out a paw",
+     "take": "button-c"
+    },
+    {
+     "id": "button-memory-1",
+     "who": "button",
+     "text": "He told me ALL his secrets. I'm still keeping them.",
+     "say": "He told me ALL his secrets. I'm still keeping them.",
+     "style": "serious little promise",
+     "take": "button-c"
+    }
+   ]
+  },
+  {
+   "take": "button-x",
+   "lines": [
+    {
+     "id": "button-exit-1",
+     "who": "lid",
+     "text": "It's... oh no. It's BUTTON. You voted out the TEDDY?!",
+     "say": "It's... oh no. It's BUTTON. You voted out the TEDDY?!",
+     "style": "delight collapsing into horror",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-2",
+     "who": "button",
+     "text": "That's all right. I've had a LOVELY time.",
+     "say": "That's all right. I've had a LOVELY time.",
+     "style": "sweet, sincere",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-3",
+     "who": "lid",
+     "text": "Don't be NICE about it! You'll set me OFF!",
+     "say": "Don't be NICE about it! You'll set me OFF!",
+     "style": "choking up, cross about it",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-4",
+     "who": "button",
+     "text": "A girl put me in here. She was crying. She said, sorry, Button. Then she shut the lid.",
+     "say": "A girl put me in here. She was crying. She said, sorry, Button. Then she shut the lid.",
+     "style": "telling it simply, like a bedtime story",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-5",
+     "who": "button",
+     "text": "Mister Gary? Can I sit in the FRONT?",
+     "say": "Mister Gary? Can I sit in the FRONT?",
+     "style": "excited about the lorry",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-6",
+     "who": "lid",
+     "text": "He said YES. Somebody cut to something else!",
+     "say": "<sigh> He said YES. Somebody cut to something else!",
+     "style": "openly sobbing",
+     "take": "button-x"
+    }
+   ]
+  },
+  {
+   "take": "pepper-a",
+   "lines": [
+    {
+     "id": "pepper-nerves-1",
+     "who": "pepper",
+     "text": "They wouldn't bin ME! I've only just got the place smelling NICE!",
+     "say": "They wouldn't bin ME! I've only just got the place smelling NICE!",
+     "style": "laughing it off, nervous",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-nerves-2",
+     "who": "pepper",
+     "text": "If I'm going, I'm taking the REMOTE!",
+     "say": "If I'm going, I'm taking the REMOTE!",
+     "style": "defiant",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-after-1",
+     "who": "pepper",
+     "text": "One minute they're here, next minute, CRUNCH! Sorry! Nervous laugh!",
+     "say": "One minute they're here, next minute, CRUNCH! <laugh> Sorry! Nervous laugh!",
+     "style": "giggling, mortified",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-after-2",
+     "who": "pepper",
+     "text": "I LIKED that one! They were the only one who laughed at me jokes!",
+     "say": "I LIKED that one! They were the only one who laughed at me jokes!",
+     "style": "cross and upset",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-lie-1",
+     "who": "pepper",
+     "text": "Ah, they're SOUND! Is it meant to SMOKE like that?",
+     "say": "Ah, they're SOUND! <laugh> Is it meant to SMOKE like that?",
+     "style": "breezy, then concerned",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-gossip-1",
+     "who": "pepper",
+     "text": "I asked the Lid out for a drink. He said he's CLOSED.",
+     "say": "I asked the Lid out for a drink. He said he's CLOSED. <laugh>",
+     "style": "wheezing at her own joke",
+     "take": "pepper-a"
+    },
+    {
+     "id": "pepper-hug-1",
+     "who": "pepper",
+     "text": "Come HERE, you! Mind the cheese!",
+     "say": "Come HERE, you! <laugh> Mind the cheese!",
+     "style": "scooping him up, laughing and crying",
+     "take": "pepper-a"
+    }
+   ]
+  },
+  {
+   "take": "pepper-c",
+   "lines": [
+    {
+     "id": "pepper-react-1",
+     "who": "pepper",
+     "text": "He's been round every bin on the STREET?! Open UP, you big plastic COWARD!",
+     "say": "He's been round every bin on the STREET?! Open UP, you big plastic COWARD!",
+     "style": "furious scouse mum",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-last-1",
+     "who": "pepper",
+     "text": "Keep us in! Who else is going to make you LAUGH?",
+     "say": "Keep us in! Who else is going to make you LAUGH?",
+     "style": "big grin, begging underneath",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-win-1",
+     "who": "pepper",
+     "text": "ME?! I only came in for a LAUGH!",
+     "say": "<scream> ME?! <laugh> I only came in for a LAUGH!",
+     "style": "shrieking with laughter",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-lose-1",
+     "who": "pepper",
+     "text": "Gary! Shift over, lad! And turn that RADIO up!",
+     "say": "Gary! Shift over, lad! And turn that RADIO up!",
+     "style": "going out like a queen",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-found-1",
+     "who": "pepper",
+     "text": "SAM, LAD! IT'S PEPPER! LOOK DOWN!",
+     "say": "SAM, LAD! IT'S PEPPER! LOOK DOWN!",
+     "style": "screaming across a car park",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-promise-1",
+     "who": "pepper",
+     "text": "Right! Nobody gets left on MY watch! Which way's the TIP?",
+     "say": "Right! Nobody gets left on MY watch! Which way's the TIP?",
+     "style": "sleeves up",
+     "take": "pepper-c"
+    },
+    {
+     "id": "pepper-memory-1",
+     "who": "pepper",
+     "text": "He drew me a face, and he said, now you're not on your own. Soft lad.",
+     "say": "He drew me a face, and he said, now you're not on your own. <sigh> Soft lad.",
+     "style": "trying to joke, failing",
+     "take": "pepper-c"
+    }
+   ]
+  }
+ ]
+}

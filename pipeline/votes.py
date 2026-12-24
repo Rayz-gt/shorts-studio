@@ -1,4 +1,4 @@
-"""Count a Vote Day. One vote per account: the first housemate each account names. Nothing else is looked at, nothing is made up.
+"""Count a vote. One vote per account: the first housemate each account names. Nothing else is looked at, nothing is made up.
 
 usage: python pipeline/votes.py YOUTUBE_VIDEO_ID CLOSES_ISO name1,name2,... OUT.json
 Needs YOUTUBE_API_KEY (reads public comments only; about 1 quota unit per 100 comments).
@@ -18,8 +18,10 @@ ALIASES = {
 MIN = 15
 
 
-def named(text, allowed):
-    """The first housemate mentioned, or None. 'not Button' and 'save Button' style comments don't count as votes against."""
+def named(text, allowed, keep=False):
+    """The first housemate mentioned, or None. 'not Button' and 'save Button' style comments don't count as votes against.
+    In the final the vote is for who stays, so there 'save Button' is a vote for Button and only 'not Button' is not."""
+    no = {"not", "dont", "never"} if keep else {"not", "save", "keep", "dont", "protect", "never", "justice", "love"}
     t = " " + re.sub(r"[^a-z| ]+", " ", re.sub(r"[.,;!?\n]+", " | ", text.lower().replace("'", "").replace("’", ""))) + " "
     hits = []
     for who in allowed:
@@ -28,18 +30,18 @@ def named(text, allowed):
                 continue                                        # "can we vote" is not a vote for the can
             for m in re.finditer(rf"\b{a}\b", t):
                 before = t[:m.start()].split("|")[-1].split()[-3:]
-                if set(before) & {"not", "save", "keep", "dont", "protect", "never", "justice", "love"}:
+                if set(before) & no:
                     continue
                 hits.append((m.start(), who))
     return min(hits)[1] if hits else None
 
 
-def tally(comments, allowed, closes):
+def tally(comments, allowed, closes, keep=False):
     votes, seen = {w: 0 for w in allowed}, set()
     for c in sorted(comments, key=lambda c: c["at"]):
         if c["at"] >= closes or c["by"] in seen:
             continue
-        w = named(c["text"], allowed)
+        w = named(c["text"], allowed, keep)
         if w:
             seen.add(c["by"]); votes[w] += 1
     total = sum(votes.values())
