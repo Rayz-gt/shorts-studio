@@ -3,7 +3,8 @@ usage: act.py make|convert|judge SHARD SHARDS      in/jobs.json: [{id, who, voic
 import glob, json, os, sys, time
 mode, s, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 jobs, T0 = json.load(open("in/jobs.json"))[s::n], time.time()
-cast = not os.path.isdir("in/refs")
+clone = os.path.isdir("in/model")  # spoken natively in a character's own voice, nothing swapped
+cast = not os.path.isdir("in/refs") and not clone
 
 
 def log(*a): print(f"[{time.time() - T0:6.0f}s]", *a, flush=True)
@@ -12,6 +13,17 @@ def log(*a): print(f"[{time.time() - T0:6.0f}s]", *a, flush=True)
 def make():
     import soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
+    if clone:
+        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32); log("ready"); seen = {}
+        for j in jobs:
+            for t in range(j["takes"]):
+                k, said = j["like"][t % len(j["like"])]
+                if k not in seen: seen[k] = m.create_voice_clone_prompt(ref_audio=sf.read(f"in/model/{k}.flac", dtype="float32"), ref_text=said, x_vector_only_mode=False)
+                torch.manual_seed(j["seed"] + t)
+                y, sr = m.generate_voice_clone(text=j["text"], language="English", voice_clone_prompt=seen[k], max_new_tokens=int(12.5 * (len(j["text"].split()) / 1.3 + 4)))
+                sf.write(f"out/{j['id']}.{t}.wav", y[0], sr)
+            log(j["id"])
+        return
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
     log("ready")
     for j in jobs:
@@ -53,14 +65,14 @@ def judge():
         mine = []
         for p in sorted(glob.glob(f"out/{j['id']}.*.wav")):
             name = os.path.basename(p)[:-4]
-            if not cast and not name.endswith("v"): continue
+            if not cast and not clone and not name.endswith("v"): continue
             try:
                 w = ears.words(p); got = " ".join(x.word.strip() for x in w); ovr = mos(p)[2]
                 gap = max([b.start - a.end for a, b in zip(w, w[1:])] + [0])
                 rate = len(words(j["text"])) / max(.1, w[-1].end - w[0].start) if w else 9
                 row = {"id": j["id"], "take": name, "words": round(closeness(j["text"], got), 2), "end": finished(j["text"], got), "mos": ovr, "gap": round(gap, 2), "rate": round(rate, 1), **movement(p), "heard": got,
                        "at": [[x.word.strip(), round(x.start, 2), round(x.end, 2)] for x in w]}
-                row["same"] = None if cast else who.same(f"in/refs/{j['who']}.wav", p)
+                row["same"] = None if cast else round(sum(who.same(f"in/model/{k}.flac", p) for k, _ in j["like"]) / len(j["like"]), 2) if clone else who.same(f"in/refs/{j['who']}.wav", p)
                 # Right words first, then the right person, then a voice that moves, then cleanness.
                 row["score"] = round(row["words"] - (0 if row["end"] else .15) + .8 * min(0, (row["same"] or 1) - .62) + .02 * min(row["pitch"], 9) + .12 * (ovr - 3) - .1 * max(0, gap - 1.1) - (.2 if rate > 5 or rate < 1.1 else 0), 3)
                 mine.append(row)
@@ -69,7 +81,7 @@ def judge():
         rows += mine
         if mine and not cast:
             best = max(mine, key=lambda r: r["score"]); best["chosen"] = True
-            keep = {best["take"], best["take"][:-1]}
+            keep = {best["take"]} if clone else {best["take"], best["take"][:-1]}
             runner = sorted(mine, key=lambda r: -r["score"])[1:2]
             keep |= {r["take"] for r in runner}
             for p in glob.glob(f"out/{j['id']}.*.wav"):
