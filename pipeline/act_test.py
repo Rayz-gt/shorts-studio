@@ -10,9 +10,6 @@ VOICE = {"krispin": "a young man from south London, about nineteen, cheeky, ligh
          "nana_peel": "a very old English grandmother from the East End of London, wobbly, warm, mischievous voice, strong London accent",
          "lid": "a middle-aged Englishman, deep velvet voice, refined British accent, close to the microphone, unnervingly calm and friendly",
          "button": "a small English boy, about six years old, sweet high voice, British accent"}
-# Higgs TTS 3: free for creators' own monetised videos if the caption credits it (its licence, section II-A).
-# This is Boson's checkpoint with a small loader, whose code was read before pinning this revision.
-HIGGS = ("multimodalart/higgs-audio-v3-tts-4b-transformers", "30f01593ee6a12efa586c92455afe4b76e45095d")
 T0 = time.time()
 
 
@@ -25,20 +22,6 @@ def line(i):
     if isinstance(d, dict):                          # an episode: the delivery note is its "style", sounds like (gasps) sit in "dia"
         d = [{**l, "how": l["style"], "dia": l.get("dia", l["text"])} for sh in d["shots"] for l in sh.get("lines", [])]
     return next(x for x in d if x["id"] == i)
-
-
-def lighten(m):
-    """Whole numbers instead of fractions in the big layers, one at a time: it fits a 16 GB machine and runs several times faster."""
-    import torch
-    from torch.ao.nn.quantized.dynamic import Linear
-    from torch.ao.quantization import per_channel_dynamic_qconfig
-    for part in list(m.modules()):
-        for name, lin in list(part.named_children()):
-            if type(lin) is torch.nn.Linear:
-                lin = lin.float()
-                lin.qconfig = per_channel_dynamic_qconfig
-                setattr(part, name, Linear.from_float(lin))
-    return m.float()
 
 
 def make(engine, i, refs, out):
@@ -70,11 +53,8 @@ def make(engine, i, refs, out):
             sf.write(f"{out}/{i}.qwen{t}.wav", y[0], sr); log(engine, t)
     elif engine == "higgs":
         import librosa
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-        repo, rev = HIGGS
-        tok = AutoTokenizer.from_pretrained(repo, revision=rev)
-        m = AutoModelForCausalLM.from_pretrained(repo, revision=rev, trust_remote_code=True, dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
-        lighten(m.model); m.float(); log("loaded")
+        from higgs import load
+        m, tok = load(); log("loaded")
         y = torch.from_numpy(librosa.load(ref, sr=24000)[0][:240000])
         for t in range(6):
             torch.manual_seed(500 + t)
