@@ -146,7 +146,9 @@
      }
     }
    ],
-   "cam": "push"
+   "cam": "push",
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "lounge",
@@ -171,7 +173,9 @@
      "mood": "scared"
     }
    ],
-   "cam": "push"
+   "cam": "push",
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "lounge",
@@ -403,7 +407,8 @@
     "???",
     "Running late.",
     "button"
-   ]
+   ],
+   "tail": 0.08
   },
   {
    "room": "lounge",
@@ -427,7 +432,9 @@
     "tally",
     "watts",
     "krispin"
-   ]
+   ],
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "street",
@@ -451,7 +458,9 @@
    ],
    "cam": "crash",
    "lorry": true,
-   "jaws": true
+   "jaws": true,
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "lounge",
@@ -488,7 +497,9 @@
      }
     }
    ],
-   "cam": "push"
+   "cam": "push",
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "diary",
@@ -514,29 +525,9 @@
      ]
     }
    ],
-   "cam": "push"
-  },
-  {
-   "room": "diary",
-   "cast": [
-    [
-     "nana_peel",
-     0.5,
-     0.66,
-     0.6
-    ]
-   ],
-   "lines": [
-    {
-     "id": "f3",
-     "who": "nana_peel",
-     "text": "He screamed in my face. I love him.",
-     "style": "dreamy, delighted",
-     "take": "T2",
-     "say": "He screamed in my face. <giggle> I love him."
-    }
-   ],
-   "cam": "still"
+   "cam": "push",
+   "lead": 0.08,
+   "tail": 0.08
   },
   {
    "room": "diary",
@@ -559,7 +550,8 @@
     }
    ],
    "cam": "push",
-   "tail": 0.35
+   "tail": 0.3,
+   "lead": 0.08
   },
   {
    "room": "wall",
@@ -650,7 +642,7 @@
       "button"
      ],
      "creak": true,
-     "pause": 2.3,
+     "pause": 2.05,
      "moods": {
       "krispin": "scared",
       "nana_peel": "scared"

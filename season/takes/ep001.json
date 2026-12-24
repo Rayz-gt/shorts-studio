@@ -1,6 +1,6 @@
 [
  {
-  "id": "a1+a2+b1+d0+d6+e1+e2+e3+n3",
+  "id": "a1-n3",
   "blocks": [
    {
     "voice": "Puck",
@@ -50,7 +50,7 @@
   ]
  },
  {
-  "id": "c1+c2+c3+c4+c5+f2+f3+g1",
+  "id": "c1-g1",
   "blocks": [
    {
     "voice": "Gacrux",
@@ -95,7 +95,7 @@
   ]
  },
  {
-  "id": "d1+d2+f1+g2+n1",
+  "id": "d1-n1",
   "blocks": [
    {
     "voice": "Algenib",
@@ -125,7 +125,7 @@
   ]
  },
  {
-  "id": "d3+d4+f4",
+  "id": "d3-f4",
   "blocks": [
    {
     "voice": "Zephyr",
@@ -145,7 +145,7 @@
   ]
  },
  {
-  "id": "d5+h1+n2",
+  "id": "d5-n2",
   "blocks": [
    {
     "voice": "Enceladus",

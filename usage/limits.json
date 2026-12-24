@@ -23,11 +23,5 @@
   "window": "day_pacific",
   "cap": 2000,
   "source": "YouTube Data API 10,000 units/day. One upload costs 1,600 units on its own (16%), so this is the one cap above 10%: one upload a day plus vote counting."
- },
- "gemini_requests": {
-  "free_limit": 10,
-  "window": "day_pacific",
-  "cap": 9,
-  "source": "Gemini 3.8 Flash TTS free plan: users report 10 recordings a day, 3 a minute; the real figure shows in AI Studio. The key's project has no billing, so it cannot charge. An episode needs 3 to 8, which is why this cap is above 10%."
  }
 }
