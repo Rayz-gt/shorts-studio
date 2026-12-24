@@ -3,7 +3,7 @@
  "_real": "Messy and real, caught on camera, never like reading aloud.",
  "krispin": {"voice": "Puck", "who": "Nineteen year old lad from Peckham, South London street accent, cheeky and easily rattled."},
  "nana_peel": {"voice": "Gacrux", "who": "Very old cheeky English granny from the East End, raspy, wobbly voice."},
- "lid": {"voice": "Fenrir", "who": "Over-excited British Saturday night TV host, enjoying everyone's misery far too much."},
+ "lid": {"voice": "Fenrir", "fx": "aecho=0.85:0.5:42|77:0.14|0.08", "who": "Over-excited British Saturday night TV host, enjoying everyone's misery far too much."},
  "dent": {"voice": "Algenib", "who": "Gruff, aggressive bloke from Essex, looking for a fight."},
  "margo": {"voice": "Kore", "who": "Very posh, snobbish Englishwoman, disgusted by everyone."},
  "skye": {"voice": "Zephyr", "who": "Vain young influencer from Essex, bored, drawls her vowels."},

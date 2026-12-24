@@ -1,7 +1,7 @@
 """Final polish for every line, plus word timings for the captions.
 
 usage: python pipeline/finish_voices.py EPISODE.json TAKES_DIR OUT_DIR [--words] [--skip-missing]
-TAKES_DIR has <line id>.flac from vox.py. OUT_DIR gets <line id>.wav, ready to render.
+TAKES_DIR has <line id>.flac from gemini_voice.py. OUT_DIR gets <line id>.wav, ready to render.
 --skip-missing drops up to two lines that could not be voiced, so a stubborn line never costs a day.
 --words needs faster-whisper; without it captions are timed by word length.
 """
@@ -18,7 +18,7 @@ POLISH = ("highpass=f=75,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=1:g
 
 
 def one(src, dst, extra):
-    """No pitch tricks: the voice is already the character. Only `extra` from voices.json (the Lid's room echo) is added."""
+    """No pitch tricks: the voice is already the character. Only `extra` from gemini_voices.json (the Lid's room echo) is added."""
     chain = ",".join(x for x in ("aresample=48000", TRIM, extra, POLISH) if x)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-af", chain, "-ar", "48000", dst], check=True)
 
@@ -81,7 +81,7 @@ def times(ears, wav, text):
 
 def main():
     ep, src, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
-    v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "voices.json")))
+    v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "gemini_voices.json")))
     os.makedirs(out, exist_ok=True)
     lines = [l for s in ep["shots"] for l in s.get("lines", [])]
     jobs = [(f"{src}/{l['id']}.flac", f"{out}/{l['id']}.wav", v[l["who"]].get("fx", "")) for l in lines if os.path.exists(f"{src}/{l['id']}.flac")]

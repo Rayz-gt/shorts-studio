@@ -43,20 +43,14 @@ jobs:
           cd /tmp/rw && git add show && (git diff --cached --quiet || (git commit -qm "next episode" && git push -q origin HEAD:renders))
       - id: ok
         run: echo "ok=yes" >> $GITHUB_OUTPUT
-  voice:
-    needs: due
-    if: ${{ needs.due.outputs.episode != '' }}
-    uses: ./.github/workflows/voices.yml
-    with: {episode: "${{ needs.due.outputs.episode }}"}
-    secrets: inherit
   render:
-    needs: [due, voice]
+    needs: due
     if: ${{ !cancelled() && needs.due.outputs.episode != '' }}
     uses: ./.github/workflows/render.yml
     with: {episode: "${{ needs.due.outputs.episode }}", publish: "${{ github.event_name != 'push' }}"}
     secrets: inherit
   alert:
-    needs: [due, voice, render]
+    needs: [due, render]
     if: ${{ !cancelled() && github.event_name != 'push' && (needs.due.outputs.ok != 'yes' || (needs.due.outputs.episode != '' && needs.render.outputs.ok != 'yes')) }}
     runs-on: ubuntu-latest
     continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost

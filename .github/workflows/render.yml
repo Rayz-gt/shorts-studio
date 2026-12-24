@@ -53,12 +53,9 @@ jobs:
             name=$(python -c "import json;print(json.load(open('runs/render.json')).get('as') or '$name')"); fi
           echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
-          if [ -n "$pack" ]; then mkdir -p takes/raw; git show "FETCH_HEAD:$pack" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes/raw; else
-            git show FETCH_HEAD:voices/bank/index.json > index.json
-            for p in $(python pipeline/voice_jobs.py packs "$ep" index.json); do
-              git show "FETCH_HEAD:voices/bank/$p.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes; done
-            python pipeline/voice_jobs.py lay "$ep" takes takes/raw
-          fi
+          # night 1 has its own recordings; every other night takes its lines from the season's
+          if [ -z "$pack" ]; then case "$(basename "$ep")" in ep001.json) pack=voices/gemini/ep001.enc;; *) pack=voices/gemini/season1.enc;; esac; fi
+          mkdir -p takes/raw; git show "FETCH_HEAD:$pack" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes/raw
           t=takes/raw
           late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late
