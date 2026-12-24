@@ -6,7 +6,6 @@ on:
     branches-ignore: [claude/project-thread-n7vkvw]
     paths: ["runs/act-test.json"]
 permissions: {contents: write}
-env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
 jobs:
   prep:
     runs-on: ubuntu-latest
@@ -40,21 +39,26 @@ jobs:
           case ${{ matrix.engine }} in
             vox) export PATH=/tmp/act/bin:$PATH; bash pipeline/get_vox.sh ;;
             qwen) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu qwen-tts==0.1.1 $CPU ;;
+            higgs) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu "transformers>=5.5,<6" librosa soundfile accelerate $CPU ;;
             dia) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu transformers==4.57.3 librosa soundfile accelerate $CPU ;;
           esac
-          [ ${{ matrix.engine }} = vox ] || timeout 600 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU
+          case ${{ matrix.engine }} in vox|higgs) false ;; esac && timeout 600 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU || true
           timeout 300 /tmp/ear/bin/pip -q install faster-whisper==1.2.1 onnxruntime sherpa-onnx==2.0.4 librosa soundfile
-      - name: Act, convert, judge
+      - name: Unlock the reference voices
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}      # only here and in the last step: the model code never sees the key
         run: |
           mkdir -p refs out
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voices/cast.enc | tar xz -C refs
-          a="${{ matrix.line }} refs out"
           if [ ${{ matrix.engine }} = given ]; then     # recordings to convert wait in <folder>/given.enc on the renders branch
             mkdir given; git fetch -q --depth=1 origin renders; git show "FETCH_HEAD:$TO/given.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C given; fi
+      - name: Act, convert, judge
+        run: |
+          a="${{ matrix.line }} refs out"
           PYTHONPATH=pipeline timeout 2400 /tmp/act/bin/python pipeline/act_test.py make ${{ matrix.engine }} $a || ls out/*.wav
-          [ ${{ matrix.engine }} = vox ] || /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "::warning::no conversion"
+          case ${{ matrix.engine }} in vox|higgs) false ;; esac && /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "not converted"
           /tmp/ear/bin/python pipeline/act_test.py judge $a
       - name: Publish (encrypted)
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
         run: |
           n=${{ matrix.engine }}-${{ matrix.line }}
           for w in out/*.wav; do ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done

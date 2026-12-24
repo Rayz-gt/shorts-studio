@@ -1,8 +1,58 @@
 [
- {"id":"v1","who":"krispin","text":"Why is my name on the wall?","dia":"","how":""},
- {"id":"v2","who":"lid","text":"Welcome to Bin Night.","dia":"","how":""},
- {"id":"v3","who":"nana_peel","text":"Ooh, lovely! Company!","dia":"","how":""},
- {"id":"v4","who":"krispin","text":"Argh! You're a banana!","dia":"","how":""},
- {"id":"v5","who":"nana_peel","text":"And you're a crisp packet, my darling.","dia":"","how":""},
- {"id":"v6","who":"krispin","text":"No. No, no, no! Two minutes ago, I was on a sofa!","dia":"","how":""}
+ {
+  "id": "h1",
+  "who": "krispin",
+  "text": "Yo. Why's my name on this wall?",
+  "dia": "Yo. Why's my name on this wall?",
+  "how": "",
+  "higgs": "<|emotion:confusion|>Yo. <|prosody:pause|> <|style:whispering|>Why's my name on this wall?"
+ },
+ {
+  "id": "h2",
+  "who": "lid",
+  "text": "Because you're a housemate, Krispin! Welcome to Bin Night!",
+  "dia": "Because you're a housemate, Krispin! Welcome to Bin Night!",
+  "how": "",
+  "higgs": "<|emotion:amusement|>Because you're a housemate, Krispin! <|emotion:enthusiasm|><|prosody:expressive_high|>Welcome to Bin Night!"
+ },
+ {
+  "id": "h3",
+  "who": "krispin",
+  "text": "Nah. Nah, nah, nah! Who said that, bruv?",
+  "dia": "Nah. Nah, nah, nah! Who said that, bruv?",
+  "how": "",
+  "higgs": "<|emotion:fear|><|sfx:screaming|>Aah! Nah. <|prosody:speed_fast|>Nah, nah, nah! <|emotion:fear|>Who said that, bruv?"
+ },
+ {
+  "id": "h4",
+  "who": "nana_peel",
+  "text": "Ooh, lovely! Company!",
+  "dia": "Ooh, lovely! Company!",
+  "how": "",
+  "higgs": "<|emotion:elation|><|prosody:expressive_high|>Ooh, lovely! Company!"
+ },
+ {
+  "id": "h5",
+  "who": "krispin",
+  "text": "Bruv. You're a banana!",
+  "dia": "Bruv. You're a banana!",
+  "how": "",
+  "higgs": "<|emotion:surprise|>Bruv. <|prosody:pause|> <|emotion:surprise|><|prosody:expressive_high|>You're a banana!"
+ },
+ {
+  "id": "h6",
+  "who": "nana_peel",
+  "text": "And you're a crisp packet, my darling.",
+  "dia": "And you're a crisp packet, my darling.",
+  "how": "",
+  "higgs": "<|emotion:amusement|><|sfx:laughter|>Hehe, and you're a crisp packet, my darling."
+ },
+ {
+  "id": "h7",
+  "who": "krispin",
+  "text": "I swear down, two minutes ago, man was on a sofa!",
+  "dia": "I swear down, two minutes ago, man was on a sofa!",
+  "how": "",
+  "higgs": "<|emotion:helplessness|><|prosody:expressive_high|>I swear down, two minutes ago, man was on a sofa!"
+ }
 ]
