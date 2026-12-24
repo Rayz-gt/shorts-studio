@@ -112,9 +112,9 @@ class Bits:
             cv2.fillPoly(frame, [np.int32(q)], c, cv2.LINE_AA)
 
 
-def scene(s, plate, body, food, frames, stills, dress):
+def scene(s, plate, body, food, frames, stills, dress, says):
     """s["gary"]: named = when he is introduced, eat = when the food lands (or None).
-    food is the Puppet he eats. dress(frame, i, t) adds the camera look, captions and name card, and saves the frame."""
+    stands = the food is in the road from the start, saying its last words. food is the Puppet he eats, says(t) its mouth. dress(frame, i, t) adds the camera look, captions and name card, and saves the frame."""
     g, plan = Gary(body), s["gary"]
     named, eat = plan["named"], plan.get("eat")
     bits = Bits(s["seed"], plan.get("crumbs") or [(120, 190, 226), (90, 160, 205), (225, 232, 236), (52, 84, 120)])
@@ -137,8 +137,10 @@ def scene(s, plate, body, food, frames, stills, dress):
             j = 1.1 * math.exp(-a * 3.2)
             look = [(j * math.sin(a * 31 + q), .1 + j * math.cos(a * 27 + q)) for q in (0, 1.7)]
             mood = "happy"
+        if plan["stands"] and a > .7 and e <= 0:                  # he stares down at his dinner, and dribbles
+            look, wide = [(0, .95)] * 2, .12 + .06 * math.sin(t * 5)
         if e > 0:
-            dn = ease((e - LAND) / .2)
+            dn = ease((e - LAND) / .2) if not plan["stands"] else 1
             look, mood = [(0, .95 * dn)] * 2, "calm"
             if e < BITE:
                 wide = .10 + .25 * dn + .65 * ease((e - INHALE + .35) / .4)
@@ -155,13 +157,17 @@ def scene(s, plate, body, food, frames, stills, dress):
             if BITE - .01 <= e < BITE + .3:
                 shake += 34 * math.exp(-(e - BITE) * 11) * math.sin(e * 85)
         pic = None
-        if food is not None and e > -.3 and e < BITE:            # lands in the road, looks up, screams, gets sucked in
+        if food is not None and (e > -.3 or plan["stands"]) and e < BITE:            # lands in the road, looks up, screams, gets sucked in
             pull = ease((e - INHALE) / (BITE - INHALE)) ** 1.5
-            scream = e > .42
-            px = food.draw("D" if scream else "X", None, [(0, -.9)] * len(food.eyes), 1.0, 0, "scared", .4 if scream else 0)
+            scream = e > (.42 if not plan["stands"] else INHALE - .1)
+            talk = says(t)
+            shape, m = ("D", 1.0) if scream else talk or ("X", 0)
+            px = food.draw(shape, food.c["rest"], [(0, -.9)] * len(food.eyes), m, 0, "scared", .4 if scream else .3 * m)
             fk = min(W * .50 / food.w, H * .21 / food.h) * (1 - .50 * pull)
-            y0 = H * .925 - (max(0, LAND - e) / LAND) ** 1 * H * .75
+            y0 = H * .925 - max(0, LAND - e) / LAND * H * .75
             mouth = foot - (g.h * (1 - SPLIT) + g.gap * .38) * k
+            y0 = H * .925 if plan["stands"] else y0
+            y0 -= 26 * m * (not scream)
             quake = (10 * math.sin(e * 88) if scream else 0) * (1 - pull)
             pic = (px, W / 2 + quake, y0 + (mouth + food.h * fk * .5 - y0) * pull, fk)
             if pull > .86:

@@ -311,8 +311,9 @@ def plan(ep, vdir):
             c = json.load(open(wav + ".cues.json"))
             s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
                                "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
-            if sh.get("gary") and s["gary"] is None and l["who"] == "lid":     # he opens his eyes on his name
-                s["gary"] = {"named": t + .1, "eat": None, "food": sh["gary"] if sh["gary"] in CAST else None, "meet": sh.get("meet")}
+            if sh.get("gary") and s["gary"] is None and l["who"] in ("lid", sh["gary"]):     # he opens his eyes on his name
+                s["gary"] = {"named": t + .1 if l["who"] == "lid" else s["start"] + .12, "eat": None, "food": sh["gary"] if sh["gary"] in CAST else None,
+                             "meet": sh.get("meet"), "stands": l["who"] == sh["gary"]}
             for who in l.get("lands", []):                                # thrown in from above, just before this line
                 s["lands"][who] = t - .55
                 cues += [("fall", t - .55 - FALL_S), ("thud", t - .55)]
@@ -337,13 +338,16 @@ def plan(ep, vdir):
         t += sh.get("tail", 0.18)
         if sh.get("gary"):
             g = s["gary"]
-            if g["food"] and g["eat"] is None:
+            if g["stands"]:                                               # the loser is already in the road, and has just had the last word
+                g["eat"] = t - gary.INHALE + .2
+            elif g["food"] and g["eat"] is None:
                 g["eat"] = t
             t = max(t, g["eat"] + gary.EAT_S) if g["eat"] is not None else t
             cues += [("horn", g["named"]), ("clang", g["named"] + .02)]
             if g["eat"] is not None:
                 e = g["eat"]
-                cues += [("fall", e + gary.LAND - FALL_S), ("thud", e + gary.LAND), ("scream", e + .42), ("slurp", e + gary.INHALE - .05),
+                cues += [("scream", e + gary.INHALE - .1)] if g["stands"] else [("fall", e + gary.LAND - FALL_S), ("thud", e + gary.LAND), ("scream", e + .42)]
+                cues += [("slurp", e + gary.INHALE - .05),
                          ("clang", e + gary.BITE), ("crunch", e + gary.BITE), ("crunch", e + gary.BITE + .33), ("crunch", e + gary.BITE + .66), ("burp", e + gary.BURP)]
         if sh.get("board"):
             cues += [("tick", a) for a in show.hops(s["start"], t)]
@@ -764,10 +768,17 @@ def meet_gary(s, plate, fin, frames, emit, stills):
         shown = s["gary"]["meet"] and 0 <= a < 2.2 and (s["gary"]["eat"] is None or t < s["gary"]["eat"])
         if shown:
             name_card(img, {"id": "gary", "who": "lid", "card": ["GARY", "Bin lorry. Eats whoever loses."]}, a, 2.0)
-        captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .262 if a < 0 else .775)
+        captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .585 if s["gary"]["stands"] else .262 if a < 0 else .775)
         emit(img, i)
+    def says(t):
+        """The mouth of whoever stands in front of him."""
+        l = next((l for l in s["lines"] if s["gary"]["stands"] and l["start"] <= t < l["end"]), None)
+        if l is None:
+            return None
+        lt = t - l["start"]
+        return next((c["value"] for c in l["cues"] if c["start"] <= lt < c["end"]), "X"), float(l["lv"][min(len(l["lv"]) - 1, int(lt * FPS))])
     food = s["gary"]["food"]
-    gary.scene(s, plate, Puppet("gary"), Puppet(food) if food else None, frames, stills, dress)
+    gary.scene(s, plate, Puppet("gary"), Puppet(food) if food else None, frames, stills, dress, says)
 
 
 def captions(img, line, lt, talking, y=.262):
