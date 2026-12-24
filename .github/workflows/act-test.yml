@@ -1,0 +1,70 @@
+name: Acting test
+# Push runs/act-test.json {"engines":["vox","qwen","dia"],"lines":["t1"]}: the exchange in season/act_test.json on each voice model.
+# "file": "season/ep001.json" acts an episode's lines instead, and "as": "ep001" names its folder. Results are encrypted on the renders branch under act-test/.
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]
+    paths: ["runs/act-test.json"]
+permissions: {contents: write}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.m.outputs.m }}", file: "${{ steps.m.outputs.file }}", as: "${{ steps.m.outputs.as }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'E'
+          import json
+          d = json.load(open('runs/act-test.json')); f = d.get('file', '')
+          ids = d.get('lines') or [l['id'] for s in json.load(open(f))['shots'] for l in s.get('lines', [])]
+          print('m=' + json.dumps({'line': ids, 'engine': d['engines']})); print('file=' + f); print('as=' + d.get('as', ''))
+          E
+  act:
+    needs: prep
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 75
+    env: {ACT_FILE: "${{ needs.prep.outputs.file }}", TO: "act-test/${{ needs.prep.outputs.as }}"}
+    strategy: {fail-fast: false, matrix: "${{ fromJSON(needs.prep.outputs.m) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.engine == 'vox' && '3.13' || '3.11' }}"}      # VoxCPM2's librosa needs a newer Python, Chatterbox an older one
+      - name: Install
+        run: |
+          bash pipeline/get_ffmpeg.sh
+          CPU="--extra-index-url https://download.pytorch.org/whl/cpu"
+          for v in act vc ear; do python -m venv /tmp/$v; done
+          case ${{ matrix.engine }} in
+            vox) export PATH=/tmp/act/bin:$PATH; bash pipeline/get_vox.sh ;;
+            qwen) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu qwen-tts==0.1.1 $CPU ;;
+            higgs*) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu "transformers>=5.5,<6" librosa soundfile accelerate $CPU ;;
+            dia) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu transformers==4.57.3 librosa soundfile accelerate $CPU ;;
+          esac
+          case ${{ matrix.engine }} in given) ;; *) false ;; esac && timeout 600 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU || true
+          timeout 300 /tmp/ear/bin/pip -q install faster-whisper==1.2.1 onnxruntime sherpa-onnx==2.0.4 librosa soundfile
+      - name: Unlock the reference voices
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}      # only here and in the last step: the model code never sees the key
+        run: |
+          mkdir -p refs out
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in voices/cast.enc | tar xz -C refs
+          if [ ${{ matrix.engine }} = given ]; then     # recordings to convert wait in <folder>/given.enc on the renders branch
+            mkdir given; git fetch -q --depth=1 origin renders; git show "FETCH_HEAD:$TO/given.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C given; fi
+      - name: Act, convert, judge
+        run: |
+          a="${{ matrix.line }} refs out"
+          PYTHONPATH=pipeline timeout 2400 /tmp/act/bin/python pipeline/act_test.py make ${{ matrix.engine }} $a || ls out/*.wav
+          case ${{ matrix.engine }} in given) ;; *) false ;; esac && /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "not converted"
+          /tmp/ear/bin/python pipeline/act_test.py judge $a
+      - name: Publish (encrypted)
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
+        run: |
+          n=${{ matrix.engine }}-${{ matrix.line }}
+          for w in out/*.wav; do ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done
+          tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out $n.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/$TO && cp $n.enc /tmp/rw/$TO/
+            (cd /tmp/rw && git add . && git commit -qm "acting test $n" && git push -q origin HEAD:renders) && break; sleep $((RANDOM % 20 + 3)); done

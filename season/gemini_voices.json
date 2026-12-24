@@ -1,0 +1,14 @@
+{
+ "_note": "Who plays whom on Gemini. voice: one of Google's 30 standard voices (the free plan has no others). who: how that person talks, sent with every line. Krispin (Puck) and Nana Peel (Gacrux) were approved by Aaryan on 24 Dec; the rest still need his ear.",
+ "_real": "Messy and real, caught on camera, never like reading aloud.",
+ "krispin": {"voice": "Puck", "who": "Nineteen year old lad from Peckham, South London street accent, cheeky and easily rattled."},
+ "nana_peel": {"voice": "Gacrux", "who": "Very old cheeky English granny from the East End, raspy, wobbly voice."},
+ "lid": {"voice": "Fenrir", "who": "Over-excited British Saturday night TV host, enjoying everyone's misery far too much."},
+ "dent": {"voice": "Algenib", "who": "Gruff, aggressive bloke from Essex, looking for a fight."},
+ "margo": {"voice": "Kore", "who": "Very posh, snobbish Englishwoman, disgusted by everyone."},
+ "skye": {"voice": "Zephyr", "who": "Vain young influencer from Essex, bored, drawls her vowels."},
+ "tally": {"voice": "Achernar", "who": "Fast-talking gossip from Manchester, always about to tell a secret."},
+ "watts": {"voice": "Enceladus", "who": "Twitchy, wired Scottish man, one fright away from exploding."},
+ "button": {"voice": "Leda", "who": "Sweet, very innocent little English child."},
+ "pepper": {"voice": "Sulafat", "who": "Fiery woman from Liverpool, laughs at her own jokes."}
+}

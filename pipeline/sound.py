@@ -1,5 +1,5 @@
-"""All of Bin Night's sound beds, made from scratch in numpy, so there is nothing to license."""
-import subprocess
+"""All of Bin Night's sound beds, made from scratch in numpy, plus the free recordings in sfx/, so there is nothing to license."""
+import os, subprocess
 import numpy as np
 
 SR = 48000
@@ -67,6 +67,91 @@ def click():
     return _norm(_band(_r.normal(size=n), 1800, 7000) * _env(n, .0005, .006) + np.sin(2 * np.pi * 240 * t) * _env(n, .001, .03) * .3, .26)
 
 
+def scratch():
+    """Something sharp dragged through plastic, three strokes. The first thing anyone hears."""
+    n = int(.62 * SR); y = np.zeros(n)
+    for a, d in ((.0, .15), (.19, .13), (.35, .24)):
+        m = int(d * SR); t = np.linspace(0, 1, m)
+        grit = np.repeat(_r.random(m // 90 + 1), 90)[:m]
+        y[int(a * SR):int(a * SR) + m] += (_band(_r.normal(size=m), 1500, 6500) * (.3 + grit) + np.sin(2 * np.pi * np.cumsum(900 + 500 * t) / SR) * .10) * np.sin(np.pi * t) ** .6
+    return _norm(y, .34)
+
+
+def torch():
+    n = int(.5 * SR); y = np.zeros(n); c = click(); y[:len(c)] += c
+    t = np.arange(n) / SR
+    return y + _norm(np.sin(2 * np.pi * 41 * t) * _env(n, .02, .2), .22)
+
+
+def creak():
+    """An old plastic hinge."""
+    n = int(1.05 * SR); t = np.linspace(0, 1, n)
+    f = 95 + 70 * np.sin(np.pi * t) + 18 * np.sin(2 * np.pi * 3.1 * t)
+    saw = 2 * (np.cumsum(f) / SR % 1) - 1
+    return _norm(_band(saw * (.6 + .4 * np.repeat(_r.random(n // 700 + 1), 700)[:n]), 350, 2600) * np.sin(np.pi * t) ** .5, .20)
+
+
+def lorry():
+    """A diesel pulling up, air brakes, then two reverse beeps."""
+    n = int(5.2 * SR); t = np.arange(n) / SR
+    f = 34 + 9 * np.sin(np.pi * np.minimum(1, t / 2.6))
+    p = np.cumsum(f) / SR
+    eng = sum(np.sin(2 * np.pi * p * h) / h for h in (1, 2, 3, 5)) * (1 + .25 * np.sin(2 * np.pi * p / 2))
+    y = _norm(eng + _band(_r.normal(size=n), 60, 500) * 1.2, .30) * np.minimum(1, t / 1.0) * np.minimum(1, (5.2 - t) / 1.2)
+    a, m = int(2.0 * SR), int(.55 * SR)
+    y[a:a + m] += _norm(_band(_r.normal(size=m), 1800, 9000) * _env(m, .02, .16), .14)
+    for q in (2.9, 3.9):
+        a, m = int(q * SR), int(.42 * SR); u = np.arange(m) / SR
+        y[a:a + m] += np.sin(2 * np.pi * 1180 * u) * np.minimum(1, np.minimum(u, .42 - u) / .01) * .06
+    return y
+
+
+def clang():
+    """Two steel plates meeting: a heavy knock and a ringing edge that dies slowly."""
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((187, 1, .30), (431, .7, .34), (764, .5, .26), (1193, .35, .20), (2210, .2, .11)))
+    knock = np.sin(2 * np.pi * (44 * t + 50 * (1 - np.exp(-t * 24)) / 24)) * _env(n, .001, .16)
+    return _norm(knock * 1.5 + ring * np.minimum(1, t / .001) * .5 + _band(_r.normal(size=n), 900, 6000) * _env(n, .0005, .03) * .5, .85)
+
+
+def tick():
+    n = int(.07 * SR); t = np.arange(n) / SR
+    return _norm(np.sin(2 * np.pi * 1320 * t) * _env(n, .0008, .012) + np.sin(2 * np.pi * 330 * t) * _env(n, .001, .02) * .8, .17)
+
+
+def hit():
+    """The brass-and-drum stab under every freeze-frame."""
+    n = int(.8 * SR); t = np.arange(n) / SR
+    stab = sum(np.sin(2 * np.pi * f * h * t + h) * np.exp(-t * (4 + 2.2 * h)) / h for f in (73.42, 110.0, 146.83, 174.61) for h in range(1, 9))
+    return _norm(stab * np.minimum(1, t / .006) + 5 * np.sin(2 * np.pi * (50 * t + 60 * (1 - np.exp(-t * 20)) / 20)) * _env(n, .001, .15), .42)
+
+
+def rewind():
+    """Tape being spooled forward into the trailer."""
+    n = int(.42 * SR); t = np.linspace(0, 1, n)
+    f = 500 + 2300 * t ** 1.6 + 240 * np.sign(np.sin(2 * np.pi * 19 * t))
+    return _norm(_band(np.sin(2 * np.pi * np.cumsum(f) / SR) + _r.normal(size=n) * .5, 400, 5200) * np.sin(np.pi * t) ** .5, .22)
+
+
+def recorded(name, peak):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx", name + ".flac"),
+                          "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return _norm(np.frombuffer(raw, np.float32).astype(np.float64), peak)
+
+
+def dread(total):
+    """Under the dark bits: a low, slightly wrong chord and a slow heartbeat."""
+    n = int(total * SR); t = np.arange(n) / SR
+    pad = sum(a * np.sin(2 * np.pi * f * t + .7 * np.sin(2 * np.pi * .13 * t + f)) for f, a in ((55, 1), (58.3, .7), (110.6, .35), (164.8, .16), (233.1, .06)))
+    out = pad * .05
+    for k in range(int(total / .92) + 1):
+        for off, a in ((0, 1), (.24, .65)):
+            i, m = int((k * .92 + off) * SR), int(.22 * SR)
+            if i + m < n:
+                u = np.arange(m) / SR; out[i:i + m] += a * .30 * np.sin(2 * np.pi * (48 * u + 20 * (1 - np.exp(-u * 40)) / 40)) * _env(m, .004, .07)
+    return out
+
+
 def music(total):
     """Sneaky reality-TV pulse in D minor, 100 bpm: plucked bass, brushed hats, a ticking clock. Sits well under the voices."""
     n = int(total * SR); out = np.zeros(n + SR * 2)
@@ -102,7 +187,10 @@ def mix(shots, cues, total, load):
     for s in shots:
         for l in s.get("lines", []):
             y = load(l["wav"]); a = int(l["start"] * SR); voice[a:a + len(y)] += y
-    make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click}
+    make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click,
+            "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry,
+            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind,
+            "crowd": lambda: recorded("crowd", .50), "shutter": lambda: recorded("shutter", .30)}
     for k, t in cues:
         if k in make:
             y = make[k](); a = int(t * SR); y = y[:n - a]; fx[a:a + len(y)] += y
@@ -113,14 +201,18 @@ def mix(shots, cues, total, load):
         tgt = 1.0 if v > .02 else 0.0
         cur += (tgt - cur) * (.35 if tgt > cur else .06); g[i] = cur
     duck = 1 - .78 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)
+    dark = np.zeros(n)
     quiet = np.ones(n)                                         # the diary room has no music: it is the honest bit
     for s in shots:
-        if s.get("room") in ("diary",) or s.get("light") == "dark":
-            a, b = int(s["start"] * SR), int(s["end"] * SR); quiet[a:b] = .0
+        if s.get("room") in ("diary",) or s.get("light") == "dark" or s.get("wall") or s.get("lorry") or s.get("creaks"):
+            a, b = int((min(s["creaks"]) if s.get("creaks") else s["start"]) * SR), int(s["end"] * SR); quiet[a:b] = .0
+            if s.get("room") != "diary":
+                dark[a:b] = 1
     quiet = np.convolve(quiet[::480], np.ones(20) / 20, "same").repeat(480)[:n]
     quiet = np.pad(quiet, (0, n - len(quiet)), constant_values=1)
+    dark = np.convolve(dark[::480], np.ones(20) / 20, "same").repeat(480)[:n]
     fx *= 1 - .45 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)          # nothing is allowed to sit on top of a word
-    out = voice + fx + music(total + 1)[:n] * duck * quiet * .55 + ambience(total + 1)[:n]
+    out = voice + fx + music(total + 1)[:n] * duck * quiet * .55 + dread(total + 1)[:n] * dark * (.45 + .55 * duck) + ambience(total + 1)[:n]
     return np.tanh(out[: int(total * SR)] * .95)
 
 

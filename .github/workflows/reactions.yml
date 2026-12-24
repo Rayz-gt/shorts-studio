@@ -1,0 +1,21 @@
+name: Fetch real reactions
+# Push runs/reactions.json: gathers gasps, screams and laughs given away for any use, onto the renders branch under reactions/.
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]
+    paths: ["runs/reactions.json"]
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install huggingface_hub soundfile
+          python pipeline/reactions.py /tmp/reactions
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in 1 2 3 4 5 6; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            D=/tmp/rw/reactions/$(python3 -c "import json;print(json.load(open('runs/reactions.json')).get('as',''))"); mkdir -p "$D" && cp /tmp/reactions/* "$D/"
+            (cd /tmp/rw && git add . && git commit -qm "real reactions" && git push -q origin HEAD:renders) && break; sleep $((RANDOM % 20 + 3)); done

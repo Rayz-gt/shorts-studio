@@ -47,12 +47,18 @@ jobs:
           ep="${{ inputs.episode }}"; [ -n "$ep" ] || ep=$(python -c "import json;print(json.load(open('runs/render.json'))['episode'])")
           git fetch -q --depth=1 origin renders
           case "$ep" in show/*) mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
-          name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
+          name=$(basename "$ep" .json); pack=""
+          if [ -z "${{ inputs.episode }}" ]; then        # a try with other voices: "voices" is a pack on the renders branch, "as" names the result
+            pack=$(python -c "import json;print(json.load(open('runs/render.json')).get('voices',''))")
+            name=$(python -c "import json;print(json.load(open('runs/render.json')).get('as') or '$name')"); fi
+          echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
-          git show FETCH_HEAD:voices/bank/index.json > index.json
-          for p in $(python pipeline/voice_jobs.py packs "$ep" index.json); do
-            git show "FETCH_HEAD:voices/bank/$p.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes; done
-          python pipeline/voice_jobs.py lay "$ep" takes takes/raw
+          if [ -n "$pack" ]; then mkdir -p takes/raw; git show "FETCH_HEAD:$pack" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes/raw; else
+            git show FETCH_HEAD:voices/bank/index.json > index.json
+            for p in $(python pipeline/voice_jobs.py packs "$ep" index.json); do
+              git show "FETCH_HEAD:voices/bank/$p.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes; done
+            python pipeline/voice_jobs.py lay "$ep" takes takes/raw
+          fi
           t=takes/raw
           late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late

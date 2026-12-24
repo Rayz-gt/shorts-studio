@@ -1,0 +1,74 @@
+[
+ {
+  "id": "s1",
+  "who": "krispin",
+  "text": "Hang on. Hang on, hang on... that's... that's my name.",
+  "dia": "Hang on. Hang on, hang on... that's... that's my name.",
+  "how": "He is alone in the dark, whispering to himself, slowly realising, voice shaking a little",
+  "higgs": "<|emotion:confusion|><|style:whispering|>Hang on. Hang on, hang on... <|prosody:pause|> that's... that's my name."
+ },
+ {
+  "id": "s2",
+  "who": "krispin",
+  "text": "Why's that my... WHY is my name on the wall?!",
+  "dia": "Why's that my... WHY is my name on the wall?!",
+  "how": "Starts as a nervous mutter, then panics halfway and his voice cracks and goes high",
+  "higgs": "<|emotion:fear|>Why's that my... <|prosody:pause|> why is my name on the wall?!"
+ },
+ {
+  "id": "s3",
+  "who": "lid",
+  "text": "Because you're a housemate, Krispin! Welcome... to BIN NIGHT!",
+  "dia": "Because you're a housemate, Krispin! Welcome... to BIN NIGHT!",
+  "how": "Bursts in like a live Saturday night show, laughing at him, then booms the show's name to a roaring crowd",
+  "higgs": "<|emotion:amusement|><|prosody:expressive_high|>Because you're a housemate, Krispin! <|emotion:elation|><|style:shouting|>Welcome... to Bin Night!"
+ },
+ {
+  "id": "s4",
+  "who": "krispin",
+  "text": "Who's... nah. Nah, nah, nah, nah. Who SAID that?!",
+  "dia": "Who's... nah. Nah, nah, nah, nah. Who SAID that?!",
+  "how": "Out of breath, backing away, words tumbling out faster and faster, then shouts the question",
+  "higgs": "<|emotion:fear|><|prosody:speed_fast|>Who's... nah. Nah, nah, nah, nah. <|style:shouting|>Who said that?!"
+ },
+ {
+  "id": "s5",
+  "who": "nana_peel",
+  "text": "Ooh! Is it a party?",
+  "dia": "Ooh! Is it a party?",
+  "how": "Pops up out of nowhere, thrilled to bits, giggling",
+  "higgs": "<|emotion:elation|>Ooh! Is it a party?"
+ },
+ {
+  "id": "s6",
+  "who": "krispin",
+  "text": "What the... why have you got a FACE?!",
+  "dia": "What the... why have you got a FACE?!",
+  "how": "Just screamed, gasping for air, completely freaked out, voice breaking",
+  "higgs": "<|emotion:fear|><|prosody:expressive_high|>What the... why have you got a face?!"
+ },
+ {
+  "id": "s7",
+  "who": "nana_peel",
+  "text": "Why've I got a face? Have you SEEN yours?",
+  "dia": "Why've I got a face? Have you SEEN yours?",
+  "how": "Offended, then cannot help cackling at her own joke",
+  "higgs": "<|emotion:amusement|>Why've I got a face? <|sfx:laughter|>Haha, have you seen yours?"
+ },
+ {
+  "id": "s8",
+  "who": "krispin",
+  "text": "No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? I was on a SOFA!",
+  "dia": "No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? I was on a SOFA!",
+  "how": "Talking over her, begging, half laughing because he is losing his mind",
+  "higgs": "<|emotion:helplessness|><|prosody:speed_fast|>No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? <|prosody:expressive_high|>I was on a sofa!"
+ },
+ {
+  "id": "s9",
+  "who": "nana_peel",
+  "text": "We were all on a sofa, darling.",
+  "dia": "We were all on a sofa, darling.",
+  "how": "The laughter drains away. Very quiet, slow and sad, as if she remembers something",
+  "higgs": "<|emotion:sadness|><|prosody:speed_slow|>We were all on a sofa, darling."
+ }
+]
