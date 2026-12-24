@@ -1,0 +1,15 @@
+name: ABYSSAL voice keys
+on: {push: {branches: [claude/abyssal-voices], paths: [keys.txt]}}
+permissions: {contents: write}
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -n "$VOICE_KEY"
+          openssl req -x509 -newkey rsa:3072 -nodes -days 3650 -subj /CN=in -keyout /tmp/in.key -out in.crt 2>/dev/null
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in /tmp/in.key -out in.key.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add in.crt in.key.enc && git commit -qm "Keys for private voice jobs" && git push -q

@@ -1,0 +1,54 @@
+name: ABYSSAL voices
+# run.json {"tag":"cast1","shards":8}. jobs.enc holds the private work; results go, locked, to the -out branch.
+on: {push: {branches: [claude/abyssal-voices], paths: [run.json]}}
+permissions: {contents: write}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: {s: "${{ steps.m.outputs.s }}", tag: "${{ steps.m.outputs.tag }}", n: "${{ steps.m.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'P'
+          import json
+          d = json.load(open('run.json'))
+          print('s=' + json.dumps(d.get('only') or list(range(d['shards'])))); print('tag=' + d['tag']); print('n=%d' % d['shards'])
+          P
+  make:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}", S: "${{ matrix.s }}", N: "${{ needs.prep.outputs.n }}", T: "${{ needs.prep.outputs.tag }}"}
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {s: "${{ fromJSON(needs.prep.outputs.s) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          bash pipeline/get_ffmpeg.sh
+          CPU="--extra-index-url https://download.pytorch.org/whl/cpu"
+          for v in act vc ear; do python -m venv /tmp/$v; done
+          timeout 900 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu qwen-tts==0.1.1 $CPU
+          timeout 900 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU
+          timeout 600 /tmp/ear/bin/pip -q install faster-whisper==1.2.1 onnxruntime sherpa-onnx==2.0.4 librosa soundfile numpy
+      - name: Work (log kept private)
+        run: |
+          mkdir -p in out
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in in.key.enc -out /tmp/in.key
+          openssl cms -decrypt -binary -inform DER -inkey /tmp/in.key -in jobs.enc | tar xz -C in; rm /tmp/in.key; unset VOICE_KEY
+          export PYTHONPATH=pipeline
+          { timeout 13000 /tmp/act/bin/python pipeline/act.py make $S $N
+            [ -d in/refs ] && /tmp/vc/bin/python pipeline/act.py convert $S $N
+            /tmp/ear/bin/python pipeline/act.py judge $S $N; } > out/log.txt 2>&1 || echo "::warning::part of the work failed"
+      - name: Publish (locked)
+        if: always()
+        run: |
+          for w in out/*.wav; do [ -f "$w" ] && ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done
+          tar cz -C out . | openssl cms -encrypt -binary -outform DER -aes256 -out $S.enc out.crt
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in $(seq 15); do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin claude/abyssal-voices-out && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/$T && cp $S.enc /tmp/rw/$T/
+            (cd /tmp/rw && git add . && git commit -qm "$T $S" && git push -q origin HEAD:claude/abyssal-voices-out) && break; sleep $((RANDOM % 20 + 3)); done
