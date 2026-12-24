@@ -431,6 +431,33 @@
    "ts": "2026-12-24T15:38:58.976402+00:00",
    "note": "schnell toaster_2.jpg",
    "run": "51616513991"
+  },
+  {
+   "id": "25a351ec66",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:40:26.477837+00:00",
+   "note": "schnell sofa_1.jpg",
+   "run": "51616846099"
+  },
+  {
+   "id": "50fc15db22",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:41:06.082684+00:00",
+   "note": "schnell sofa_2.jpg",
+   "run": "51616846099"
+  },
+  {
+   "id": "013008f88a",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:41:10.162311+00:00",
+   "note": "schnell sofa_3.jpg",
+   "run": "51616846099"
   }
  ]
 }
