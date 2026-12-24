@@ -377,6 +377,60 @@
    "ts": "2026-12-24T14:47:18.807449+00:00",
    "note": "record ep001",
    "run": "51607830268"
+  },
+  {
+   "id": "19dcaf2716",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:18.710397+00:00",
+   "note": "schnell gary_1.jpg",
+   "run": "51616513991"
+  },
+  {
+   "id": "6e3a9c313e",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:45.116589+00:00",
+   "note": "schnell gary_2.jpg",
+   "run": "51616513991"
+  },
+  {
+   "id": "92f1a3494c",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:49.740384+00:00",
+   "note": "schnell gary_3.jpg",
+   "run": "51616513991"
+  },
+  {
+   "id": "f1f1d2cd74",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:52.918335+00:00",
+   "note": "schnell gary_4.jpg",
+   "run": "51616513991"
+  },
+  {
+   "id": "170a89afb5",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:56.310579+00:00",
+   "note": "schnell toaster_1.jpg",
+   "run": "51616513991"
+  },
+  {
+   "id": "01b42bb2b9",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-24T15:38:58.976402+00:00",
+   "note": "schnell toaster_2.jpg",
+   "run": "51616513991"
   }
  ]
 }
