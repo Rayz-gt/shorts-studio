@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 import bincam_overlay as B
 import composite as C
 import gary
+import moves
 import show
 import sound as S
 from paint import over, to_bgra
@@ -362,6 +363,8 @@ def plan(ep, vdir):
         if sh.get("crowd"):
             cues.append(("crowd", s["start"]))
         s["end"] = t
+        s["moves"] = moves.block(s, next((x for x in reversed(shots) if x["kind"] == "scene"), None))
+        cues += moves.sounds(s["moves"])
         cues.append(("whoosh", s["start"]) if si and not ep["shots"][si - 1].get("sting") else ("none", 0))
         if s["cam"] == "crash" and s["lines"]:
             cues.append(("boom", s["lines"][0]["start"]))
@@ -502,6 +505,7 @@ def camera(s, t, focus):
     who = next((c for c in s["cast"] if c[0] == l["who"]), None)
     if who is None:                                                       # The Lid speaks: everyone looks up, camera tilts up
         return .5, .5 - .045 * ease(u * 3), 1.04 + .03 * u, 0
+    who = (who[0], moves.where(s["moves"], who[0], who[1], t)[0], *who[2:4])
     close = closeup(who)
     close = (close[0], close[1], close[2] * (1 + .05 * u))
     if l.get("card"):                                                     # leave room for the name card under the face
@@ -640,9 +644,10 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             if lid:                                                       # the light under the lid breathes with its voice
                 frame = np.clip(frame + glow * (0.15 + 0.50 * m), 0, 255).astype(np.uint8)
         speaker_x = next((c[1] for c in s["cast"] if line and c[0] == line["who"]), None)
-        order = sorted(range(len(pups)), key=lambda k: bool(line) and s["cast"][k][0] == line["who"])
+        order = sorted(range(len(pups)), key=lambda k: (bool(line) and s["cast"][k][0] == line["who"], s["cast"][k][2]))     # nearer ones stand in front
         for k in order:
             p, (name, x, y, wfrac) = pups[k], s["cast"][k]
+            x, tilt, lift_, give, moving = moves.where(s["moves"], name, x, t)
             land = s["lands"].get(name)
             if land is not None and t < land - FALL_S:
                 continue
@@ -657,9 +662,11 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             shiver = 5 * math.sin(t * 74 + sd) if (name == "watts" and (me or s["cam"] == "shake")) else 0
             if other is not None and 0 <= t - other < .30:                # the floor jumps when someone lands
                 bob += 46 * math.sin(math.pi * (t - other) / .30)
-            bob += high * H
+            bob += (high + lift_) * H
             kick = (.022 * wobble(t * 2.2, sd) + shiver * .02, -(bob - prev_bob[k]) * .045)
             prev_bob[k] = bob
+            if moving:
+                kick = (kick[0] + .05 * math.sin(t * 40 + sd), kick[1])
             if line and line.get("look") == "you":                        # straight down the lens, at the person holding the phone
                 look = (0, .04)
             elif any(c <= t < c + 1.4 for c in s["creaks"]) or line and line["who"] == "lid":
@@ -703,17 +710,22 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             breathe = .012 * math.sin(2 * math.pi * .42 * t + sd)
             sy = 1 + breathe + .055 * mm + .035 * start
             sx = 1 - breathe * .6 - .028 * mm + squash * .8
-            sy -= squash
+            sy -= squash + give
+            sx += give * .7
             lean = 1.5 * wobble(t, sd) + 3.4 * mm * math.sin(2 * math.pi * 1.25 * t + sd) - (3.5 * start * (1 if (speaker_x or .5) > x else -1))
             base_w = W * wfrac
             u = base_w / p.w * z
             foot_x = (x - cx) * W * z + W / 2 + shiver * z
             foot_y = ((y * H + p.h * base_w / p.w / 2) - cy * H) * z + H / 2
-            a = math.radians(lean)
+            a = math.radians(-tilt if moving else lean)
             ca, sa = math.cos(a), math.sin(a)
             M = np.float32([[ca * sx * u, sa * sy * u, 0], [-sa * sx * u, ca * sy * u, 0]])
             piv = M[:, :2] @ np.float32([p.w / 2, p.h * .97])
             M[:, 2] = [foot_x - piv[0], foot_y - bob * z - piv[1]]
+            if abs(tilt) > 25:                                            # over and over: turn about the middle, resting on whatever is lowest
+                mid = M[:, :2] @ np.float32([p.w / 2, p.h / 2])
+                low = (abs(sa) * p.w + abs(ca) * p.h) * u / 2
+                M[:, 2] = [foot_x - mid[0], foot_y - bob * z - low - mid[1]]
             sw, sh = base_w * z * .56, 40 * z                             # contact shadow stays on the floor
             x0, x1 = int(max(0, foot_x - sw * 1.5)), int(min(W, foot_x + sw * 1.5))
             y0, y1 = int(max(0, foot_y - sh * 2.6)), int(min(H, foot_y + sh * 2.6))
@@ -748,7 +760,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         if age < 0.10 and s["seed"]:                                      # a two-frame camera glitch on every cut
             img = glitch(img, i, 1 - age / .10)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
-            if not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
+            if not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and all(t > b for w, _, b, *_ in s["moves"] if w == c[0]) and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
                 fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))

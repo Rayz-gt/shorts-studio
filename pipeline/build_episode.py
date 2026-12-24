@@ -116,7 +116,7 @@ def place(cast):
         a, b = (SIZE[w][0] for w in who)
         gap = max(0, .96 - a - b) / 3
         return [[who[0], round(.02 + gap + a / 2, 3), SIZE[who[0]][1], a, *mood(cast[0][1])], [who[1], round(.98 - gap - b / 2, 3), SIZE[who[1]][1], b, *mood(cast[1][1])]]
-    return [[w, x, SIZE[w][1] + (.03 if i == 1 else 0), round(SIZE[w][0] * .74, 3), *mood(m)] for i, ((w, m), x) in enumerate(zip(cast, (.2, .5, .8)))]
+    return [[w, x, round(SIZE[w][1] + (.045 if i == 1 else -.02), 3), round(SIZE[w][0] * (.84 if i == 1 else .66), 3), *mood(m)] for i, ((w, m), x) in enumerate(zip(cast, (.2, .5, .8)))]
 
 
 class Night:

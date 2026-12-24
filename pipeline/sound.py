@@ -156,6 +156,29 @@ def scream():
     return y
 
 
+def step(gait):
+    """The small noise somebody makes getting about: foil, tin, wet skin, glass, card, paper, plastic, cloth."""
+    if gait == "roll":                                             # an empty can going over and over
+        n = int(.62 * SR); t = np.arange(n) / SR
+        y = _band(_r.normal(size=n), 260, 1500) * (.55 + .45 * np.sin(2 * np.pi * 13 * t)) + .35 * np.sin(2 * np.pi * 612 * t) * (np.sin(2 * np.pi * 6.5 * t) > .8)
+        return _norm(y * np.minimum(1, t / .04) * np.minimum(1, (.62 - t) / .12), .20)
+    if gait in ("shuffle", "flutter"):                             # crackles
+        n = int((.13 if gait == "shuffle" else .5) * SR); y = np.zeros(n)
+        for _ in range(9 if gait == "shuffle" else 16):
+            a = int(_r.random() * n * .8); m = min(n - a, int(.012 * SR))
+            y[a:a + m] += _band(_r.normal(size=m), 2600, 9500) * _env(m, .0004, .003) * (.4 + _r.random())
+        return _norm(y, .15 if gait == "shuffle" else .11)
+    n = int(.22 * SR); t = np.arange(n) / SR
+    noise = lambda lo, hi, d: _band(_r.normal(size=n), lo, hi) * _env(n, .0008, d)
+    tone = lambda f, d: np.sin(2 * np.pi * f * t) * _env(n, .0006, d)
+    y, g = {"flop": (noise(200, 1400, .025) + np.sin(2 * np.pi * (150 * t - 260 * t * t)) * _env(n, .002, .05), .26),
+            "clink": (tone(2480, .05) + .6 * tone(3910, .035) + .3 * tone(6240, .02), .10),
+            "rock": (tone(430, .018) + .5 * noise(500, 2600, .012), .15),
+            "stomp": (tone(66, .06) * 1.4 + noise(80, 700, .02), .30),
+            "flip": (noise(250, 2600, .018) + tone(140, .03), .24)}.get(gait, (noise(180, 1100, .02), .12))
+    return _norm(y, g)
+
+
 def pop():
     """A name strip slides in and sticks."""
     n = int(.16 * SR); t = np.arange(n) / SR
@@ -248,6 +271,8 @@ def mix(shots, cues, total, load):
             "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry,
             "clang": clang, "tick": tick, "hit": hit, "rewind": rewind, "horn": horn, "pop": pop, "bleep": bleep, "slurp": slurp, "crunch": crunch, "burp": burp, "scream": scream,
             "crowd": lambda: recorded("crowd", .50), "shutter": lambda: recorded("shutter", .30)}
+    for k in ("shuffle", "flop", "roll", "clink", "rock", "flutter", "stomp", "waddle", "flip"):
+        make[k] = lambda k=k: step(k)
     for k, t in cues:
         if k in make:
             y = make[k](); a = int(t * SR); y = y[:n - a]; fx[a:a + len(y)] += y
