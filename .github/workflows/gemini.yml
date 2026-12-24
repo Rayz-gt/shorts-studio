@@ -47,7 +47,7 @@ jobs:
       - name: Publish (encrypted)
         env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
         run: |
-          ls out/*.flac
+          ls out/*.flac || { echo "::warning::nothing was recorded, see the step above"; exit 0; }
           tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out o.enc
           for t in 1 2 3 4 5 6; do
             rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
