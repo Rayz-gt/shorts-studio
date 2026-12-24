@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bincam_overlay as B
 import composite as C
+import gary
 import show
 import sound as S
 from paint import over, to_bgra
@@ -291,7 +292,7 @@ def plan(ep, vdir):
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {},
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
-             "board": sh.get("board"), "board_says": sh.get("board_says"), "no": sh.get("no", "?"), "jaws": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
+             "board": sh.get("board"), "board_says": sh.get("board_says"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
         if sh.get("wall"):
             cues += [("scratch", t)] if si == 0 else [("torch", t)]
         if sh.get("lorry"):
@@ -299,6 +300,9 @@ def plan(ep, vdir):
         t += sh.get("lead", 0.10 if si == 0 else 0.22)
         for li, l in enumerate(sh.get("lines", [])):
             t += l.get("pause", 0)
+            if l.get("fed"):                                              # said once Gary has bitten
+                s["gary"]["eat"] = t
+                t += gary.BITE + .25
             wav = os.path.join(vdir, l["id"] + ".wav")
             y = load_wav(wav)
             wj = os.path.join(vdir, l["id"] + ".words.json")
@@ -307,12 +311,16 @@ def plan(ep, vdir):
             c = json.load(open(wav + ".cues.json"))
             s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
                                "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
+            if sh.get("gary") and s["gary"] is None and l["who"] == "lid":     # he opens his eyes on his name
+                s["gary"] = {"named": t + .1, "eat": None, "food": sh["gary"] if sh["gary"] in CAST else None, "meet": sh.get("meet")}
             for who in l.get("lands", []):                                # thrown in from above, just before this line
                 s["lands"][who] = t - .55
                 cues += [("fall", t - .55 - FALL_S), ("thud", t - .55)]
                 if l.get("creak"):                                        # the lid opens first, and everyone looks up
                     s["creaks"].append(t - .55 - FALL_S - 1.15)
                     cues += [("creak", t - .55 - FALL_S - 1.15)]
+            if l.get("card"):
+                cues.append(("pop", t - .02))
             if l.get("fx") == "lights":                                   # somebody finds the light
                 s["lit"] = t - .75
                 cues += [("click", t - .75), ("click", t - .62), ("click", t - .42)]
@@ -322,12 +330,21 @@ def plan(ep, vdir):
         if sh.get("freeze"):                                              # the picture freezes into a poster of whoever just spoke
             s["snap"], s["poster"] = t, s["lines"][-1].pop("card")
             t += show.POSTER_S
+        if si == 0 or s["room"] in ("diary", "wall"):                      # a camera starts recording
+            cues.append(("bleep", s["start"] + .06))
         if s["snap"] is not None:
             cues += [("shutter", s["snap"]), ("hit", s["snap"])]
         t += sh.get("tail", 0.18)
-        if sh.get("jaws"):                                                # one snap when he is named, then they shut on the camera
-            s["jaws"] = (s["lines"][-1]["start"] + .1, t - .12)
-            cues += [("clang", s["jaws"][0] + .12), ("clang", s["jaws"][1])]
+        if sh.get("gary"):
+            g = s["gary"]
+            if g["food"] and g["eat"] is None:
+                g["eat"] = t
+            t = max(t, g["eat"] + gary.EAT_S) if g["eat"] is not None else t
+            cues += [("horn", g["named"]), ("clang", g["named"] + .02)]
+            if g["eat"] is not None:
+                e = g["eat"]
+                cues += [("fall", e + gary.LAND - FALL_S), ("thud", e + gary.LAND), ("scream", e + .42), ("slurp", e + gary.INHALE - .05),
+                         ("clang", e + gary.BITE), ("crunch", e + gary.BITE), ("crunch", e + gary.BITE + .33), ("crunch", e + gary.BITE + .66), ("burp", e + gary.BURP)]
         if sh.get("board"):
             cues += [("tick", a) for a in show.hops(s["start"], t)]
         if sh.get("next") and not ep["shots"][si - 1].get("next"):
@@ -418,7 +435,8 @@ def caption_img(words, active, speaker, colour):
     lines.append((cur, x - space))
     im = Image.new("RGBA", (W, 90 + 112 * len(lines) + 30), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    B.outlined(d, (W / 2, 40), speaker, B.font(B.BLACK, 48), colour, "black", 7, anchor="mm")
+    if speaker:
+        B.outlined(d, (W / 2, 40), speaker, B.font(B.BLACK, 48), colour, "black", 7, anchor="mm")
     for li, (ws, tot) in enumerate(lines):
         for i, w, x in ws:
             B.outlined(d, ((W - tot) / 2 + x, 84 + 112 * li), w, f, "#FFE44D" if i == active else "white", "black", 11, anchor="lt")
@@ -535,6 +553,8 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     plate = cv2.cvtColor(np.asarray(plate), cv2.COLOR_RGB2BGR)
     small = cv2.resize(plate, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
     soft = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (plate.shape[1], plate.shape[0]), interpolation=cv2.INTER_CUBIC)
+    if s["gary"]:
+        return meet_gary(s, soft, fin, range(f0, f1), emit, stills)
     glow = np.zeros((H // 4, W // 4), np.float32)
     cv2.ellipse(glow, (W // 8, 0), (W // 7, H // 14), 0, 0, 360, 1.0, -1)
     glow = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 26), (W, H))
@@ -715,7 +735,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         if age < 0.10 and s["seed"]:                                      # a two-frame camera glitch on every cut
             img = glitch(img, i, 1 - age / .10)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
-            if z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
+            if not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
                 fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
@@ -728,12 +748,26 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             out_ = min(1, max(0, (HOOK_S - t) / .15))
             c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
             over(img, c, (W - c.shape[1]) // 2, int(H * .765 - c.shape[0] / 2))
-        if s["jaws"]:
-            show.jaws(img, t, *s["jaws"])
         if s["next"]:
             show.next_time(img, t - s["start"], ep["shots"][s["seed"] - 1].get("next"))
         captions(img, line, lt, talking)
         emit(img, i)
+
+
+def meet_gary(s, plate, fin, frames, emit, stills):
+    """The bin lorry has a whole scene to himself."""
+    def dress(frame, i, t):
+        img = fin(frame, i, ROOM[s["room"]])
+        clock(img, i)
+        line = next((l for l in s["lines"] if l["start"] <= t < l["end"] + GAP), None)
+        a = t - s["gary"]["named"]
+        shown = s["gary"]["meet"] and 0 <= a < 2.2 and (s["gary"]["eat"] is None or t < s["gary"]["eat"])
+        if shown:
+            name_card(img, {"id": "gary", "who": "lid", "card": ["GARY", "Bin lorry. Eats whoever loses."]}, a, 2.0)
+        captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .262 if a < 0 else .775)
+        emit(img, i)
+    food = s["gary"]["food"]
+    gary.scene(s, plate, Puppet("gary"), Puppet(food) if food else None, frames, stills, dress)
 
 
 def captions(img, line, lt, talking, y=.262):
@@ -743,7 +777,8 @@ def captions(img, line, lt, talking, y=.262):
     if g:
         act = max((k for k, w in enumerate(g["t"]) if w <= lt), default=0)
         who = CAST[line["who"]]
-        ci = caption_img(g["words"], act, line.get("as", who["label"]), who["colour"])
+        named = line.get("card", [None])[0] == who["label"]                # the strip already says who this is
+        ci = caption_img(g["words"], act, "" if named else line.get("as", who["label"]), who["colour"])
         pop = 1 + .10 * max(0, 1 - (lt - g["start"]) / .10)
         if pop > 1.01:
             ci = cv2.resize(ci, None, fx=pop, fy=pop)

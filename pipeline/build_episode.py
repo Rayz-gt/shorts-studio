@@ -157,7 +157,7 @@ class Night:
         if any(c[0] == "in" for c in s["cast"]):
             cast = [(w, "") for w in self.order(self.now)[:3]]
         lines = [dict(l) for l in s["lines"]]
-        extra = {k: True for k in ("crowd", "lorry", "jaws", "freeze") if o.get(k)}
+        extra = {k: True for k in ("crowd", "lorry", "gary", "freeze") if o.get(k)}
         if o.get("dark"):
             extra["light"] = "dark"
         if o.get("wall"):
@@ -214,7 +214,7 @@ class Night:
         self.add("lounge", "crash", [(w, "scared")], [{**ex[0], "card": [NAMES[w].upper(), share], "no": NUMBER[w]}], freeze=True, lead=.05, tail=.05)
         self.add("lounge", "shake", [(w, "scared")], ex[1:3])
         self.add("garden", "crash", [(w, "scared")], [ex[3]])
-        gary = {} if w == "watts" else {"jaws": True}                          # a battery must never go in the lorry
+        gary = {} if w == "watts" else {"gary": w}                             # a battery must never go in the lorry
         self.add("street", "crash", [], [ex[4]], lorry=True, **gary)
         self.add("street", "push", [], [ex[5]])
         self.now = self.left

@@ -23,7 +23,7 @@ def one(src, dst, extra):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-af", chain, "-ar", "48000", dst], check=True)
 
 
-def tighten(ears, wav, longest=.42, keep=(.18, .12)):
+def tighten(ears, wav, longest=.32, keep=(.14, .10)):
     """Cut the dead air a voice model leaves before the first word and between words. Returns the seconds removed.
     Whisper says where the words are, so a gap of silence or room noise goes; a gasp, a laugh or a breath stays."""
     y, sr = sf.read(wav, dtype="float32")

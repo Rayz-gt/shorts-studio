@@ -1,7 +1,7 @@
 # Every scene that two people, or the Lid, can play. Nights pick from here by name (season1.txt).
 #   ## TAKE            one recording; everything until the next ## is recorded together, two voices at most
 #   = name | room camera options | who is on screen (name@mood)
-#       options: dark crowd lorry jaws creak freeze board=in wall=all torch=name|ninth|all tail=.3 lands=name
+#       options: dark crowd lorry gary creak freeze board=in wall=all torch=name|ninth|all tail=.3 lands=name
 #       a name starting with "any." is a spare: it fits any night and fills an episode up to length, once a season
 #   who: words, with <gasp> <scream> <laugh> <giggle> <cackle> <sigh> <whispers> | how it is said
 
@@ -506,7 +506,7 @@ lid: The nation has VOTED! The one I'm saving is... | racing the clock, still mi
 ## L11
 = n20.you | lounge crash |
 lid: YOU! Under my handle! GO GO GO! | screaming over engine noise
-= n20.gone | street crash lorry jaws |
+= n20.gone | street crash lorry gary |
 lid: NO! Gary! WAIT! | desperate, for once not funny
 = n20.light | street push |
 lid: Hang on. There's a light in the road. <gasp> It's HIM! He's got his little TORCH! | stops dead, hardly daring to believe it

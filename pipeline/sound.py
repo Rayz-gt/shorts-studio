@@ -114,6 +114,63 @@ def clang():
     return _norm(knock * 1.5 + ring * np.minimum(1, t / .001) * .5 + _band(_r.normal(size=n), 900, 6000) * _env(n, .0005, .03) * .5, .85)
 
 
+def horn():
+    """An air horn, two notes that never quite agree."""
+    n = int(.62 * SR); t = np.arange(n) / SR
+    y = sum(np.tanh(2.5 * np.sin(2 * np.pi * f * t + .4 * np.sin(2 * np.pi * 5.5 * t))) for f in (155.6, 196.0, 233.1))
+    return _norm(_band(y, 120, 3200) * np.minimum(1, t / .03) * np.minimum(1, (.62 - t) / .12), .34)
+
+
+def slurp():
+    """Air rushing into a very large mouth."""
+    n = int(.36 * SR); t = np.linspace(0, 1, n)
+    f = 160 + 900 * t ** 2
+    return _norm(_band(_r.normal(size=n), 250, 5000) * t ** 1.5 + np.sin(2 * np.pi * np.cumsum(f) / SR) * t * .9, .38) * np.minimum(1, (1 - t) / .06)
+
+
+def crunch():
+    """Wood and springs between steel teeth."""
+    n = int(.30 * SR); y = np.zeros(n)
+    for _ in range(26):
+        a = int(_r.random() ** 1.6 * .24 * SR); m = min(n - a, int((.004 + .02 * _r.random()) * SR))
+        lo = 200 + 1500 * _r.random()
+        y[a:a + m] += _band(_r.normal(size=m), lo, lo * 3.2) * _env(m, .0004, .006) * (.4 + _r.random())
+    t = np.arange(n) / SR
+    return _norm(y, .5) + np.sin(2 * np.pi * 78 * t) * _env(n, .002, .06) * .25
+
+
+def burp():
+    """Forty tonnes of satisfaction."""
+    n = int(.62 * SR); t = np.arange(n) / SR
+    f = 74 - 26 * t / .62 + 7 * np.convolve(_r.normal(size=n // 480 + 1), [.3, .4, .3], "same").repeat(480)[:n]
+    p = np.cumsum(f) / SR
+    pulse = np.maximum(0, np.sin(2 * np.pi * p)) ** 6 * (.6 + .4 * np.sin(2 * np.pi * p / 3)) + _r.normal(size=n) * .02
+    y = sum(_band(pulse, lo, hi) * g for lo, hi, g in ((60, 260, .7), (380, 700, 1.0), (850, 1250, .6), (2200, 3000, .12)))
+    return _norm(y * np.minimum(1, t / .03) * np.minimum(1, (.62 - t) / .16), .5)
+
+
+def scream():
+    """Whatever Gary is about to eat, cut off as he bites."""
+    y = recorded("scream", .55)[: int(.80 * SR)].copy()
+    y *= np.minimum(1, (len(y) - np.arange(len(y))) / (.05 * SR))
+    return y
+
+
+def pop():
+    """A name strip slides in and sticks."""
+    n = int(.16 * SR); t = np.arange(n) / SR
+    y = _band(_r.normal(size=n), 900, 6000) * np.minimum(1, t / .09) * (t < .1) * .5
+    a = int(.1 * SR); u = np.arange(n - a) / SR
+    y[a:] += np.sin(2 * np.pi * (420 * u + 900 * u * u)) * _env(n - a, .001, .014) * 1.4
+    return _norm(y, .20)
+
+
+def bleep():
+    """The recorder starting: two short tones."""
+    n = int(.20 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * 1900 * t) * (((t % .1) < .055) * np.minimum(1, np.minimum(t % .1, np.maximum(0, .055 - t % .1)) / .004)) * .07
+
+
 def tick():
     n = int(.07 * SR); t = np.arange(n) / SR
     return _norm(np.sin(2 * np.pi * 1320 * t) * _env(n, .0008, .012) + np.sin(2 * np.pi * 330 * t) * _env(n, .001, .02) * .8, .17)
@@ -189,7 +246,7 @@ def mix(shots, cues, total, load):
             y = load(l["wav"]); a = int(l["start"] * SR); voice[a:a + len(y)] += y
     make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click,
             "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry,
-            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind,
+            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind, "horn": horn, "pop": pop, "bleep": bleep, "slurp": slurp, "crunch": crunch, "burp": burp, "scream": scream,
             "crowd": lambda: recorded("crowd", .50), "shutter": lambda: recorded("shutter", .30)}
     for k, t in cues:
         if k in make:

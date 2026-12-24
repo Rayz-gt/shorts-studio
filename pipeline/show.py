@@ -1,4 +1,4 @@
-"""The graphics that make it a TV show: freeze-frame posters, the live vote board, Gary's jaws and the "next time" strap."""
+"""The graphics that make it a TV show: freeze-frame posters, the live vote board and the "next time" strap."""
 import math
 import cv2
 import numpy as np
@@ -7,7 +7,7 @@ import bincam_overlay as B
 from paint import over, to_bgra
 
 W, H = 1080, 1920
-POSTER_S = .62                                                   # how long a housemate stays frozen after their line
+POSTER_S = .52                                                   # how long a housemate stays frozen after their line
 
 
 def bgr(colour):
@@ -128,54 +128,6 @@ class Board:
             over(img, self.live, W // 2 - 210, 140)
         age = t - start
         return zoomed(img, 1 + .5 * math.exp(-age * 18) + .012 * age)
-
-
-_jaw = {}
-
-
-def jaw():
-    """The bottom half of the crusher; the top half is this one upside down."""
-    if "j" not in _jaw:
-        h, deep = H // 2 + 150, 190
-        im = Image.new("RGBA", (W, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        for k in range(-1, 5):
-            x = k * W / 4
-            d.polygon([(x, deep + 4), (x + W / 8, 0), (x + W / 4, deep + 4)], fill="#AEB7B4")
-            d.polygon([(x + W / 8, 0), (x + W / 4, deep + 4), (x + W / 8, deep + 4)], fill="#6D7774")
-        d.rectangle([0, deep, W, h], fill="#39423F")
-        for x in range(-120, W, 160):
-            d.polygon([(x, deep + 130), (x + 80, deep + 130), (x + 190, deep + 20), (x + 110, deep + 20)], fill="#FFC21A")
-        d.line([(0, deep + 16), (W, deep + 16)], fill="#111", width=10); d.line([(0, deep + 134), (W, deep + 134)], fill="#111", width=10)
-        for x in range(70, W, 235):
-            for y in range(deep + 230, h, 210):
-                d.ellipse([x - 24, y - 24, x + 24, y + 24], fill="#202624"); d.ellipse([x - 18, y - 20, x + 14, y + 12], fill="#5C6764")
-        a = np.asarray(im).astype(np.float32)
-        a[..., :3] *= np.linspace(1.15, .45, h)[:, None, None]
-        rust = cv2.resize(np.random.default_rng(4).normal(1, .13, (h // 24, W // 24)).astype(np.float32), (W, h), interpolation=cv2.INTER_CUBIC)
-        a[..., :3] *= rust[..., None]
-        _jaw["j"] = cv2.cvtColor(np.clip(a, 0, 255).astype(np.uint8), cv2.COLOR_RGBA2BGRA)
-        _jaw["t"] = np.roll(_jaw["j"][::-1], W // 8, 1)
-    return _jaw["t"], _jaw["j"]
-
-
-def jaws(img, t, bite, shut):
-    """Gary: the jaws snap once when he is named, open again, and then close on the camera."""
-    if t < bite:
-        return
-    a, b = t - bite, shut - t
-    if b < .16:
-        gap = max(0.0, b / .16) ** 2 * .74
-    elif a < .12:
-        gap = 1 - .72 * (a / .12) ** 2
-    else:
-        gap = .28 + .46 * (1 - math.exp(-(a - .12) * 6))
-    top, bottom = jaw()
-    g, sh = int(gap * H / 2), int(14 * math.sin(t * 80) * max(math.exp(-abs(a - .12) * 9), math.exp(-abs(b) * 9)))
-    red = .25 + .2 * math.sin(t * 16)
-    img[:] = cv2.addWeighted(img, 1 - red * .5, np.full_like(img, (0, 0, 200)), red * .5, 0)
-    over(img, top, sh, H // 2 + 95 - g - top.shape[0])
-    over(img, bottom, -sh, H // 2 - 95 + g)
 
 
 _strap = {}

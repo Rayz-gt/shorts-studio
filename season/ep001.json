@@ -202,43 +202,7 @@
     }
    ],
    "cam": "still",
-   "tail": 0.45
-  },
-  {
-   "room": "garden",
-   "cast": [
-    [
-     "skye",
-     0.2,
-     0.64,
-     0.3
-    ],
-    [
-     "dent",
-     0.5,
-     0.62,
-     0.32
-    ],
-    [
-     "watts",
-     0.8,
-     0.64,
-     0.3
-    ]
-   ],
-   "lines": [
-    {
-     "id": "d0",
-     "who": "lid",
-     "text": "Meet your housemates!",
-     "style": "shouting over a cheering crowd, loving it",
-     "take": "T1"
-    }
-   ],
-   "cam": "shake",
-   "lead": 0.05,
-   "tail": 0,
-   "crowd": true
+   "tail": 0.3
   },
   {
    "room": "lounge",
@@ -392,29 +356,6 @@
    "cast": [],
    "lines": [
     {
-     "id": "d6",
-     "who": "lid",
-     "text": "And housemate eight, is running late!",
-     "style": "sing-song, clearly hiding something",
-     "take": "T1",
-     "say": "And housemate eight... <chuckle> is running late!",
-     "no": 8
-    }
-   ],
-   "cam": "still",
-   "lead": 0.05,
-   "mystery": [
-    "???",
-    "Running late.",
-    "button"
-   ],
-   "tail": 0.08
-  },
-  {
-   "room": "lounge",
-   "cast": [],
-   "lines": [
-    {
      "id": "e1",
      "who": "lid",
      "text": "Every three nights, you lot at home vote. And whoever loses, meets Gary!",
@@ -456,11 +397,12 @@
      "say": "<laugh> THAT'S Gary!"
     }
    ],
-   "cam": "crash",
+   "cam": "still",
    "lorry": true,
-   "jaws": true,
    "lead": 0.08,
-   "tail": 0.08
+   "tail": 0.08,
+   "gary": "sofa",
+   "meet": true
   },
   {
    "room": "lounge",
@@ -505,34 +447,6 @@
    "room": "diary",
    "cast": [
     [
-     "krispin",
-     0.5,
-     0.64,
-     0.6
-    ]
-   ],
-   "lines": [
-    {
-     "id": "f2",
-     "who": "krispin",
-     "text": "I've been here four minutes, and I've got an enemy.",
-     "style": "to the camera, fed up, talking fast like telling a mate",
-     "take": "T2",
-     "say": "<exhales> I've been here four minutes, and I've got an ENEMY.",
-     "card": [
-      "BIN DIARY",
-      "Nobody else can hear this."
-     ]
-    }
-   ],
-   "cam": "push",
-   "lead": 0.08,
-   "tail": 0.08
-  },
-  {
-   "room": "diary",
-   "cast": [
-    [
      "tally",
      0.5,
      0.64,
@@ -546,11 +460,15 @@
      "text": "Somebody in there is lying about how they got here.",
      "style": "whispering, checking over her shoulder, deadly serious",
      "take": "T4",
-     "say": "<whispers> Somebody in there is lying about how they got here."
+     "say": "<whispers> Somebody in there is lying about how they got here.",
+     "card": [
+      "BIN DIARY",
+      "Nobody else can hear this."
+     ]
     }
    ],
    "cam": "push",
-   "tail": 0.3,
+   "tail": 0.12,
    "lead": 0.08
   },
   {
@@ -571,7 +489,7 @@
      "style": "counting slowly, the snobbery gone, suddenly frightened",
      "take": "T3",
      "say": "There's seven of us. <gasp> And eight names.",
-     "pause": 0.5
+     "pause": 0.3
     }
    ],
    "wall": "all",
@@ -602,8 +520,8 @@
      0.81
     ]
    ],
-   "lead": 0.25,
-   "tail": 0.3
+   "lead": 0.15,
+   "tail": 0.2
   },
   {
    "room": "lounge",
@@ -642,7 +560,7 @@
       "button"
      ],
      "creak": true,
-     "pause": 2.05,
+     "pause": 1.75,
      "moods": {
       "krispin": "scared",
       "nana_peel": "scared"
@@ -654,47 +572,7 @@
     }
    ],
    "cam": "wide",
-   "tail": 0.3
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "dent",
-     0.32,
-     0.62,
-     0.5,
-     {
-      "mood": "angry"
-     }
-    ],
-    [
-     "skye",
-     0.72,
-     0.64,
-     0.44,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "n1",
-     "who": "dent",
-     "text": "It was you!",
-     "style": "exploding, accusing someone",
-     "take": "T3",
-     "mood": "angry",
-     "moods": {
-      "skye": "scared"
-     }
-    }
-   ],
-   "cam": "shake",
-   "next": true,
-   "lead": 0.35,
-   "tail": 0.05
+   "tail": 0.12
   },
   {
    "room": "bedroom",
@@ -716,29 +594,10 @@
      "say": "<whispers> My boy's coming back."
     }
    ],
-   "cam": "push",
-   "light": "dark",
-   "next": true,
-   "lead": 0.1,
-   "tail": 0.2
-  },
-  {
-   "room": "street",
-   "cast": [],
-   "lines": [
-    {
-     "id": "n3",
-     "who": "lid",
-     "text": "First eviction, in three nights!",
-     "style": "booming, thrilled, like the end of a live show",
-     "take": "T1"
-    }
-   ],
    "cam": "crash",
-   "lorry": true,
-   "next": true,
-   "lead": 0.05,
-   "crowd": true
+   "light": "dark",
+   "lead": 0.1,
+   "tail": 0.35
   }
  ],
  "end_card": [
