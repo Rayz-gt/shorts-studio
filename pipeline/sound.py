@@ -1,5 +1,5 @@
-"""All of Bin Night's sound beds, made from scratch in numpy, so there is nothing to license."""
-import subprocess
+"""All of Bin Night's sound beds, made from scratch in numpy, plus the free recordings in sfx/, so there is nothing to license."""
+import os, subprocess
 import numpy as np
 
 SR = 48000
@@ -106,6 +106,39 @@ def lorry():
     return y
 
 
+def clang():
+    """Two steel plates meeting: a heavy knock and a ringing edge that dies slowly."""
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((187, 1, .30), (431, .7, .34), (764, .5, .26), (1193, .35, .20), (2210, .2, .11)))
+    knock = np.sin(2 * np.pi * (44 * t + 50 * (1 - np.exp(-t * 24)) / 24)) * _env(n, .001, .16)
+    return _norm(knock * 1.5 + ring * np.minimum(1, t / .001) * .5 + _band(_r.normal(size=n), 900, 6000) * _env(n, .0005, .03) * .5, .85)
+
+
+def tick():
+    n = int(.07 * SR); t = np.arange(n) / SR
+    return _norm(np.sin(2 * np.pi * 1320 * t) * _env(n, .0008, .012) + np.sin(2 * np.pi * 330 * t) * _env(n, .001, .02) * .8, .17)
+
+
+def hit():
+    """The brass-and-drum stab under every freeze-frame."""
+    n = int(.8 * SR); t = np.arange(n) / SR
+    stab = sum(np.sin(2 * np.pi * f * h * t + h) * np.exp(-t * (4 + 2.2 * h)) / h for f in (73.42, 110.0, 146.83, 174.61) for h in range(1, 9))
+    return _norm(stab * np.minimum(1, t / .006) + 5 * np.sin(2 * np.pi * (50 * t + 60 * (1 - np.exp(-t * 20)) / 20)) * _env(n, .001, .15), .42)
+
+
+def rewind():
+    """Tape being spooled forward into the trailer."""
+    n = int(.42 * SR); t = np.linspace(0, 1, n)
+    f = 500 + 2300 * t ** 1.6 + 240 * np.sign(np.sin(2 * np.pi * 19 * t))
+    return _norm(_band(np.sin(2 * np.pi * np.cumsum(f) / SR) + _r.normal(size=n) * .5, 400, 5200) * np.sin(np.pi * t) ** .5, .22)
+
+
+def recorded(name, peak):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx", name + ".flac"),
+                          "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return _norm(np.frombuffer(raw, np.float32).astype(np.float64), peak)
+
+
 def dread(total):
     """Under the dark bits: a low, slightly wrong chord and a slow heartbeat."""
     n = int(total * SR); t = np.arange(n) / SR
@@ -155,7 +188,9 @@ def mix(shots, cues, total, load):
         for l in s.get("lines", []):
             y = load(l["wav"]); a = int(l["start"] * SR); voice[a:a + len(y)] += y
     make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click,
-            "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry}
+            "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry,
+            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind,
+            "crowd": lambda: recorded("crowd", .50), "shutter": lambda: recorded("shutter", .30)}
     for k, t in cues:
         if k in make:
             y = make[k](); a = int(t * SR); y = y[:n - a]; fx[a:a + len(y)] += y

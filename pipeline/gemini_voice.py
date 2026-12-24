@@ -57,8 +57,8 @@ def ask(body, key):
         d = json.load(urllib.request.urlopen(r, timeout=300))
     except urllib.error.HTTPError as e:
         why = e.read().decode(errors="replace")[:600].replace(key, "***")
-        if e.code == 429:
-            raise Limit(why)
+        if e.code in (400, 401, 403, 404, 429):                   # used up, or refused: asking again today would not help
+            raise Limit(f"HTTP {e.code}: {why}")
         raise RuntimeError(f"HTTP {e.code}: {why}")
     part = next((p["inlineData"] for c in d.get("candidates", []) for p in c.get("content", {}).get("parts", []) if "inlineData" in p), None)
     if not part:
@@ -121,7 +121,7 @@ def record(ep, out, most):
                 used += 1
                 y, sr = ask(request(g), key)
             except Limit as e:
-                print("daily limit:", e); most = 0; break
+                why = str(e); print("Google said no:", why); most = 0; break
             except Exception as e:
                 why = str(e); print(name, "failed:", why); continue
             tmp = f"{out}/_whole.wav"

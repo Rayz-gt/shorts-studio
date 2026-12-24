@@ -256,7 +256,8 @@
      "card": [
       "DENT",
       "Drinks can. Kicked down a road."
-     ]
+     ],
+     "no": 2
     }
    ],
    "cam": "crash",
@@ -284,7 +285,8 @@
      "card": [
       "MARGO",
       "Jam jar. Homemade, actually."
-     ]
+     ],
+     "no": 3
     }
    ],
    "cam": "crash",
@@ -312,7 +314,8 @@
      "card": [
       "SKYE",
       "Coffee cup. Large. Oat milk."
-     ]
+     ],
+     "no": 4
     }
    ],
    "cam": "crash",
@@ -341,7 +344,8 @@
      "card": [
       "TALLY",
       "Receipt. Remembers everything."
-     ]
+     ],
+     "no": 5
     }
    ],
    "cam": "crash",
@@ -370,7 +374,8 @@
      "card": [
       "WATTS",
       "Battery. One per cent."
-     ]
+     ],
+     "no": 6
     }
    ],
    "cam": "crash",
@@ -388,12 +393,17 @@
      "text": "And housemate eight, is running late!",
      "style": "sing-song, clearly hiding something",
      "take": "T1",
-     "say": "And housemate eight... <chuckle> is running late!"
+     "say": "And housemate eight... <chuckle> is running late!",
+     "no": 8
     }
    ],
    "cam": "still",
    "lead": 0.05,
-   "mystery": true
+   "mystery": [
+    "???",
+    "Running late.",
+    "button"
+   ]
   },
   {
    "room": "lounge",
@@ -409,7 +419,15 @@
     }
    ],
    "cam": "still",
-   "board": true
+   "board": [
+    "nana_peel",
+    "dent",
+    "margo",
+    "skye",
+    "tally",
+    "watts",
+    "krispin"
+   ]
   },
   {
    "room": "street",
@@ -489,11 +507,14 @@
      "text": "I've been here four minutes, and I've got an enemy.",
      "style": "to the camera, fed up, talking fast like telling a mate",
      "take": "T2",
-     "say": "<exhales> I've been here four minutes, and I've got an ENEMY."
+     "say": "<exhales> I've been here four minutes, and I've got an ENEMY.",
+     "card": [
+      "BIN DIARY",
+      "Nobody else can hear this."
+     ]
     }
    ],
-   "cam": "push",
-   "diary": true
+   "cam": "push"
   },
   {
    "room": "diary",
@@ -515,8 +536,7 @@
      "say": "He screamed in my face. <giggle> I love him."
     }
    ],
-   "cam": "still",
-   "diary": true
+   "cam": "still"
   },
   {
    "room": "diary",
@@ -539,7 +559,6 @@
     }
    ],
    "cam": "push",
-   "diary": true,
    "tail": 0.35
   },
   {

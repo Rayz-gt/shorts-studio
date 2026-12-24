@@ -14,7 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bincam_overlay as B
 import composite as C
+import show
 import sound as S
+from paint import over, to_bgra
 from wall import Wall, torch
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -90,24 +92,6 @@ def caption_groups(text, dur, y, words=None):
 
 
 # ---------- puppets ----------
-def to_bgra(img):
-    return cv2.cvtColor(np.asarray(img.convert("RGBA")), cv2.COLOR_RGBA2BGRA)
-
-
-def over(dst, src, x, y):
-    """Alpha-paste a BGRA sprite onto a BGR or BGRA image, in place."""
-    h, w = src.shape[:2]
-    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, dst.shape[1]), min(y + h, dst.shape[0])
-    if x0 >= x1 or y0 >= y1:
-        return
-    s = src[y0 - y:y1 - y, x0 - x:x1 - x]
-    a = s[..., 3:4].astype(np.uint16)
-    d = dst[y0:y1, x0:x1]
-    d[..., :3] = ((s[..., :3].astype(np.uint16) * a + d[..., :3].astype(np.uint16) * (255 - a) + 127) // 255).astype(np.uint8)
-    if d.shape[2] == 4:
-        d[..., 3] = np.maximum(d[..., 3], s[..., 3])
-
-
 # mood: brow tilt (+ is angry, - is worried), how far the lids rest shut, how high the brows sit
 MOODS = {"calm": (0, .0, 0), "angry": (.42, .16, -.7), "scared": (-.45, 0, 1.0), "sad": (-.42, .20, .2), "smug": (.10, .36, .2), "happy": (-.12, 0, .7),
          "posh": (.05, .42, .9)}
@@ -306,7 +290,8 @@ def plan(ep, vdir):
             continue
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {},
-             "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": []}
+             "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
+             "board": sh.get("board"), "jaws": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
         if sh.get("wall"):
             cues += [("scratch", t)] if si == 0 else [("torch", t)]
         if sh.get("lorry"):
@@ -334,7 +319,21 @@ def plan(ep, vdir):
             if l.get("fx") == "sparks":
                 cues += [("zap", t + 0.1), ("zap", t + dur * 0.6)]
             t += dur + l.get("gap", GAP)
+        if sh.get("freeze"):                                              # the picture freezes into a poster of whoever just spoke
+            s["snap"], s["poster"] = t, s["lines"][-1].pop("card")
+            t += show.POSTER_S
+        if s["snap"] is not None:
+            cues += [("shutter", s["snap"]), ("hit", s["snap"])]
         t += sh.get("tail", 0.18)
+        if sh.get("jaws"):                                                # one snap when he is named, then they shut on the camera
+            s["jaws"] = (s["lines"][-1]["start"] + .1, t - .12)
+            cues += [("clang", s["jaws"][0] + .12), ("clang", s["jaws"][1])]
+        if sh.get("board"):
+            cues += [("tick", a) for a in show.hops(s["start"], t)]
+        if sh.get("next") and not ep["shots"][si - 1].get("next"):
+            cues.append(("rewind", s["start"]))
+        if sh.get("crowd"):
+            cues.append(("crowd", s["start"]))
         s["end"] = t
         cues.append(("whoosh", s["start"]) if si and not ep["shots"][si - 1].get("sting") else ("none", 0))
         if s["cam"] == "crash" and s["lines"]:
@@ -528,6 +527,8 @@ def render_shot(args):
 
 
 def scene(ep, s, fin, f0, f1, emit, stills):
+    if s["board"]:
+        return board(s, fin, f0, f1, emit, stills)
     wall = Wall(s["wall"], W, H) if s["wall"] else None
     path = os.path.join(HERE, "..", "cast", "rooms", f"room_{'lounge' if wall else s['room']}.jpg")
     plate = C.cover(Image.open(path).convert("RGB")).resize((int(W * 1.16), int(H * 1.16)), Image.LANCZOS)
@@ -560,6 +561,18 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         talking = line is not None and 0 <= lt < line["end"] - line["start"]
         m = float(line["lv"][min(int(lt * FPS), len(line["lv"]) - 1)]) if talking else 0.0
         want = stills is None or i in stills
+        if s["snap"] is not None and t >= s["snap"]:
+            if want:
+                key = ("poster", s["seed"])
+                if key not in _caps:
+                    who = s["poster"][2] if len(s["poster"]) > 2 else s["cast"][0][0]
+                    face = Puppet(who)
+                    _caps[key] = show.Poster(face.draw("D", "smirk", [(0, .05)] * len(face.eyes), .6, 0, "calm", .8), CAST[who]["colour"], *s["poster"][:2],
+                                                  s["lines"][-1].get("no", "?"), secret=not s["cast"])
+                img = _caps[key](t - s["snap"])
+                captions(img, line, lt, talking)
+                emit(img, i)
+            continue
         cx, cy, z, blur = camera(s, t, {"i": li})
         loud = max(0, m - .72) * 3
         amp = (1.0 + 1.6 * (s["cam"] == "shake")) * (1 + 2.2 * loud)
@@ -702,7 +715,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         if age < 0.10 and s["seed"]:                                      # a two-frame camera glitch on every cut
             img = glitch(img, i, 1 - age / .10)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
-            if z < 1.16 and lit > .5 and len(pups) < 5 and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
+            if z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
                 fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
@@ -715,16 +728,39 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             out_ = min(1, max(0, (HOOK_S - t) / .15))
             c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
             over(img, c, (W - c.shape[1]) // 2, int(H * .765 - c.shape[0] / 2))
-        if talking:
-            g = next((g for g in line["caps"] if g["start"] <= lt < g["end"]), None)
-            if g:
-                act = max((k for k, w in enumerate(g["t"]) if w <= lt), default=0)
-                who = CAST[line["who"]]
-                ci = caption_img(g["words"], act, line.get("as", who["label"]), who["colour"])
-                pop = 1 + .10 * max(0, 1 - (lt - g["start"]) / .10)
-                if pop > 1.01:
-                    ci = cv2.resize(ci, None, fx=pop, fy=pop)
-                over(img, ci, (W - ci.shape[1]) // 2, int(H * .262 - (pop - 1) * 80))
+        if s["jaws"]:
+            show.jaws(img, t, *s["jaws"])
+        if s["next"]:
+            show.next_time(img, t - s["start"], ep["shots"][s["seed"] - 1].get("next"))
+        captions(img, line, lt, talking)
+        emit(img, i)
+
+
+def captions(img, line, lt, talking, y=.262):
+    if not talking:
+        return
+    g = next((g for g in line["caps"] if g["start"] <= lt < g["end"]), None)
+    if g:
+        act = max((k for k, w in enumerate(g["t"]) if w <= lt), default=0)
+        who = CAST[line["who"]]
+        ci = caption_img(g["words"], act, line.get("as", who["label"]), who["colour"])
+        pop = 1 + .10 * max(0, 1 - (lt - g["start"]) / .10)
+        if pop > 1.01:
+            ci = cv2.resize(ci, None, fx=pop, fy=pop)
+        over(img, ci, (W - ci.shape[1]) // 2, int(H * y - (pop - 1) * 80))
+
+
+def board(s, fin, f0, f1, emit, stills):
+    """The vote board fills the screen while The Lid explains the rules."""
+    faces = [(CAST[n]["label"], CAST[n]["colour"], Puppet(n)) for n in s["board"]]
+    b = show.Board([(n, c, p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0)) for n, c, p in faces])
+    for i in range(f0, f1):
+        if stills is not None and i not in stills:
+            continue
+        t = i / FPS
+        line = next((l for l in s["lines"] if l["start"] <= t < l["end"]), None)
+        img = b(t, s["start"], s["end"])
+        captions(img, line, t - line["start"] if line else 0, line is not None, .222)
         emit(img, i)
 
 
