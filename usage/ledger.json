@@ -364,7 +364,7 @@
    "id": "216cf01e26",
    "service": "gemini_requests",
    "amount": 9.0,
-   "estimate": true,
+   "estimate": false,
    "ts": "2026-12-24T14:09:29.563159+00:00",
    "note": "record ep001",
    "run": "51601362103"
