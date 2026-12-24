@@ -37,7 +37,7 @@
   "text": "Bruv. You're a banana!",
   "dia": "Bruv. You're a banana!",
   "how": "",
-  "higgs": "<|emotion:surprise|>Bruv. <|prosody:pause|> <|emotion:surprise|><|prosody:expressive_high|>You're a banana!"
+  "higgs": "<|emotion:surprise|><|prosody:expressive_high|>Bruv! <|prosody:pause|>You're a banana!"
  },
  {
   "id": "h6",

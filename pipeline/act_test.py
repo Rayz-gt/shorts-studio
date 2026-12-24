@@ -59,7 +59,7 @@ def make(engine, i, refs, out):
         for t in range(6):
             torch.manual_seed(500 + t)
             w = m.generate_speech(j["higgs"], tok, reference_audio=y, reference_sample_rate=24000, reference_text=said,
-                                  max_new_tokens=int(25 * (len(j["text"].split()) / 1.4 + 5)), temperature=(.8, 1.0)[t % 2], top_p=.95)
+                                  max_new_tokens=int(25 * (len(j["text"].split()) / 1.4 + 5)), temperature=.8, top_k=50)
             sf.write(f"{out}/{i}.higgs{t}.wav", w.numpy(), 24000); log(engine, t, f"{len(w) / 24000:.1f} s")
     else:
         import librosa
