@@ -1,7 +1,7 @@
-name: Record with Gemini
-# Push runs/gemini.json {"episode": "season/ep001.json", "as": "ep001"}: records the episode's voices on Google's free plan.
-# "again": ["a1"] records those lines once more. Result, encrypted: renders:voices/gemini/<as>.enc (use it as "voices" in runs/render.json).
-# What today's free recordings don't cover is kept back; pushing again carries on from there.
+name: Cut Gemini voices
+# Push runs/gemini.json {"episode": "season/ep001.json", "as": "ep001"} with voices/raw/ep001.enc (whole recordings, encrypted):
+# cuts them into lines. Result, encrypted: renders:voices/gemini/<as>.enc (use it as "voices" in runs/render.json) and <as>.json,
+# which says if anything has to be recorded again.
 on:
   push:
     branches-ignore: [claude/project-thread-n7vkvw]
@@ -9,7 +9,7 @@ on:
 permissions: {contents: write}
 concurrency: {group: gemini, cancel-in-progress: false}
 jobs:
-  record:
+  cut:
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 45
@@ -23,31 +23,22 @@ jobs:
         run: |
           bash pipeline/get_ffmpeg.sh
           pip -q install numpy faster-whisper==1.2.1 soundfile
-      - name: Fetch what is already recorded
+      - name: Fetch
         env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
         run: |
-          mkdir -p out
-          python -c "import json;d=json.load(open('runs/gemini.json'));print('EP='+d['episode']);print('AS='+d['as']);print('AGAIN='+' '.join(d.get('again',[])))" >> $GITHUB_ENV
-          AS=$(python -c "import json;print(json.load(open('runs/gemini.json'))['as'])"); AGAIN=$(python -c "import json;print(' '.join(json.load(open('runs/gemini.json')).get('again',[])))")
+          mkdir -p out whole
+          python -c "import json;d=json.load(open('runs/gemini.json'));print('EP='+d['episode']);print('AS='+d['as'])" >> $GITHUB_ENV
+          AS=$(python -c "import json;print(json.load(open('runs/gemini.json'))['as'])")
+          open() { openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C "$1"; }
+          open whole < "voices/raw/$AS.enc"
           git fetch -q --depth=1 origin renders
-          if git cat-file -e "FETCH_HEAD:voices/gemini/$AS.enc" 2>/dev/null; then
-            git show "FETCH_HEAD:voices/gemini/$AS.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C out; fi
-          for i in $AGAIN; do rm -f "out/$i.flac"; done
-      - name: Record
-        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
-        run: |
-          [ -n "$GEMINI_API_KEY" ] || { echo "::error::GEMINI_API_KEY is not in the repository secrets yet"; exit 1; }
-          source pipeline/ledger.sh
-          ledger_pull
-          left=$(python pipeline/usage_guard.py left gemini_requests --ledger $LEDGER); echo "requests left today: $left"
-          id=$(python pipeline/usage_guard.py reserve gemini_requests $left --ledger $LEDGER --note "record $AS"); ledger_push "gemini: reserve $left for $AS"
-          python pipeline/gemini_voice.py record "$EP" out $left || echo "::warning::not everything is recorded yet"
-          ledger_pull
-          python pipeline/usage_guard.py settle $id $(python -c "import json;print(json.load(open('out/report.json'))['used'])") --ledger $LEDGER; ledger_push "gemini: used for $AS"
+          if git cat-file -e "FETCH_HEAD:voices/gemini/$AS.enc" 2>/dev/null; then git show "FETCH_HEAD:voices/gemini/$AS.enc" | open out; fi
+      - name: Cut into lines
+        run: python pipeline/gemini_voice.py split "$EP" whole out
       - name: Publish (encrypted)
         env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
         run: |
-          ls out/*.flac || { echo "::warning::nothing was recorded, see the step above"; exit 0; }
+          ls out/*.flac || { echo "::warning::nothing could be cut, see the step above"; exit 0; }
           tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out o.enc
           for t in 1 2 3 4 5 6; do
             rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD

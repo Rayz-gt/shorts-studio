@@ -1,22 +1,16 @@
-"""Record an episode with Google's Gemini voices, whole scenes at a time, and cut them into lines.
+"""Lay an episode out as whole scenes for Google's Gemini voices, and cut the finished recordings into lines.
 
-usage: python pipeline/gemini_voice.py plan  EPISODE.json                 which lines are recorded together
-       python pipeline/gemini_voice.py record EPISODE.json OUT [MAX]       records what OUT does not have yet, at most MAX requests
+usage: python pipeline/gemini_voice.py takes EPISODE.json TAKES.json      the recordings to make on aistudio.google.com/generate-speech
+       python pipeline/gemini_voice.py split EPISODE.json WHOLE OUT       WHOLE/<take id>.ogg -> OUT/<line id>.flac
 
-A line's words are in "text"; "say" is the same line with Gemini's sound tags (<gasp>, <scream>, |mhm| for a listener's reaction)
-and "style" is how it is said. "take" groups lines into one recording. Two people at most fit in one, so without it a new
-recording starts at the third voice. Free plan: about 10 recordings a day, so anything left over waits for the next run (exit code 4).
+The recordings are made by Claude on Google's own page, a batch at a time, because the free plan of the API is closed to this account.
+A line's words are in "text"; "say" is the same line with Gemini's sound tags (<gasp>, <scream>, <laugh>) and "style" is how it is said.
+"take" groups lines into one recording. Two people at most fit in one, so without it a new recording starts at the third voice.
 """
-import base64, difflib, io, json, os, re, sys, time, urllib.error, urllib.request
+import difflib, json, os, sys
 import numpy as np, soundfile as sf
 
-MODEL = "gemini-3.8-flash-tts"
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 CAST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "gemini_voices.json")))
-
-
-class Limit(Exception):
-    """Today's free recordings are used up."""
 
 
 def lines(ep):
@@ -42,32 +36,8 @@ def plan(ep):
     return out
 
 
-def request(group):
-    who = list(dict.fromkeys(l["who"] for l in group))
-    voice = lambda w: {"prebuiltVoiceConfig": {"voiceName": CAST[w]["voice"]}}
-    style = lambda l: " ".join(x for x in (CAST[l["who"]]["who"], l.get("style", "").rstrip(".") + ".", CAST["_real"]) if x != ".")
-    parts = [{"text": l.get("say", l["text"]), "speech_metadata": {"style": style(l), **({"speaker": l["who"]} if len(who) > 1 else {})}} for l in group]
-    speech = {"voiceConfig": voice(who[0])} if len(who) == 1 else {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": w, "voiceConfig": voice(w)} for w in who]}}
-    return {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
-
-
-def ask(body, key):
-    r = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
-    try:
-        d = json.load(urllib.request.urlopen(r, timeout=300))
-    except urllib.error.HTTPError as e:
-        why = e.read().decode(errors="replace")[:600].replace(key, "***")
-        if e.code in (400, 401, 402, 403, 404, 429):                   # used up, or refused: asking again today would not help
-            raise Limit(f"HTTP {e.code}: {why}")
-        raise RuntimeError(f"HTTP {e.code}: {why}")
-    part = next((p["inlineData"] for c in d.get("candidates", []) for p in c.get("content", {}).get("parts", []) if "inlineData" in p), None)
-    if not part:
-        raise RuntimeError("no sound came back: " + json.dumps(d)[:300])
-    raw = base64.b64decode(part["data"])
-    if raw[:4] == b"RIFF":
-        y, sr = sf.read(io.BytesIO(raw), dtype="float32", always_2d=True)
-        return y.mean(1), sr
-    return np.frombuffer(raw, "<i2").astype(np.float32) / 32768, int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
+def key(group):
+    return f"{group[0]['id']}-{group[-1]['id']}"
 
 
 def quietest(y, sr, a, b):
@@ -103,61 +73,40 @@ def cut(y, sr, heard, group):
     return [y[int(a * sr):int(b * sr)] for a, b in zip(edge, edge[1:])], ""
 
 
-def record(ep, out, most):
+def split(ep, whole, out):
+    """Cut the whole recordings in WHOLE into OUT/<line id>.flac. Says which ones have to be recorded again."""
     from ears import Ears
-    key, ears, used, left = os.environ["GEMINI_API_KEY"].strip(), None, 0, []
+    ears, left = Ears(), []
     os.makedirs(out, exist_ok=True)
     for g in plan(ep):
         name = "+".join(l["id"] for l in g)
-        if all(os.path.exists(f"{out}/{l['id']}.flac") for l in g):
+        path = next((f"{whole}/{key(g)}{e}" for e in (".ogg", ".flac", ".wav") if os.path.exists(f"{whole}/{key(g)}{e}")), None)
+        if not path:
+            if not all(os.path.exists(f"{out}/{l['id']}.flac") for l in g):
+                left.append(f"{name} (not recorded)")
             continue
-        done, why = False, "today's recordings are used up"
-        for t in range(2):
-            if used >= most:
-                break
-            if used:
-                time.sleep(21)                                 # the free plan takes three a minute
-            try:
-                used += 1
-                y, sr = ask(request(g), key)
-            except Limit as e:
-                why = str(e); used -= 1; most = 0; print("Google said no:", why); break      # a refusal records nothing and uses nothing up
-            except Exception as e:
-                why = str(e); print(name, "failed:", why); continue
-            tmp = f"{out}/_whole.wav"
-            sf.write(tmp, y, sr)
-            ears = ears or Ears()
-            bits, why = cut(y, sr, ears.words(tmp), g)
-            os.remove(tmp)
-            print(name, f"{len(y) / sr:.1f} s", why or "good")
-            if bits:
-                for l, b in zip(g, bits):
-                    sf.write(f"{out}/{l['id']}.flac", b, sr)
-                done = True
-                break
-        if not done:
+        y, sr = sf.read(path, dtype="float32")
+        bits, why = cut(y, sr, ears.words(path), g)
+        print(name, f"{len(y) / sr:.1f} s", why or "good")
+        if not bits:
             left.append(f"{name} ({why})")
-    print("used", used, "requests;", "all recorded" if not left else "still to do: " + "; ".join(left))
-    json.dump({"used": used, "left": left}, open(f"{out}/report.json", "w"))
-    return 4 if left else 0
+            continue
+        for l, b in zip(g, bits):
+            sf.write(f"{out}/{l['id']}.flac", b, sr)
+            print("  ", l["id"], f"{len(b) / sr:.1f} s")
+    print("all there" if not left else "record again: " + "; ".join(left))
+    json.dump({"left": left}, open(f"{out}/report.json", "w"))
 
 
 def takes(ep):
-    """The same recordings, laid out for Google's own page: one block per line, each with its voice, words and style."""
-    out = []
-    for g in plan(ep):
-        parts = request(g)["contents"][0]["parts"]
-        out.append({"id": "+".join(l["id"] for l in g), "blocks": [{"voice": CAST[l["who"]]["voice"], "text": p["text"], "style": p["speech_metadata"]["style"]} for l, p in zip(g, parts)]})
-    return out
+    """The recordings laid out for Google's speech page: one block per line, each with its voice, words and style."""
+    style = lambda l: " ".join(x for x in (CAST[l["who"]]["who"], l.get("style", "").rstrip(".") + ".", CAST["_real"]) if x != ".")
+    return [{"id": key(g), "blocks": [{"voice": CAST[l["who"]]["voice"], "text": l.get("say", l["text"]), "style": style(l)} for l in g]} for g in plan(ep)]
 
 
 if __name__ == "__main__":
     episode = json.load(open(sys.argv[2]))
     if sys.argv[1] == "takes":
         json.dump(takes(episode), open(sys.argv[3], "w"), indent=1, ensure_ascii=False)
-        sys.exit()
-    if sys.argv[1] == "plan":
-        for g in plan(episode):
-            print(" + ".join(f"{l['id']}:{l['who']}" for l in g))
     else:
-        sys.exit(record(episode, sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 9))
+        split(episode, sys.argv[3], sys.argv[4])
