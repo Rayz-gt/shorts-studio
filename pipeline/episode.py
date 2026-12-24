@@ -852,7 +852,7 @@ def hook_img(text):
 
 def name_card(img, line, lt, dur):
     """The reality-show introduction: a strip with who they are and what they were."""
-    who = CAST[line["who"]]
+    who = next((c for c in CAST.values() if isinstance(c, dict) and c.get("label") == line["card"][0]), CAST[line["who"]])      # sometimes it introduces someone else
     key = ("card", line["id"])
     if key not in _caps:
         w, h = W - 120, 250
