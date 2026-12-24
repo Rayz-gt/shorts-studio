@@ -15,10 +15,11 @@ sys.path.insert(0, HERE)
 import bincam_overlay as B
 import composite as C
 import sound as S
+from wall import Wall, torch
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 CAST = json.load(open(os.path.join(HERE, "..", "cast", "cast.json")))
-ROOM = {"lounge": "LOUNGE CAM", "bedroom": "BEDROOM CAM", "diary": "BIN DIARY", "garden": "GARDEN CAM", "street": "STREET CAM"}
+ROOM = {"lounge": "LOUNGE CAM", "bedroom": "BEDROOM CAM", "diary": "BIN DIARY", "garden": "GARDEN CAM", "street": "STREET CAM", "wall": "WALL CAM"}
 GAP, STING_S = 0.16, 1.15
 cv2.setNumThreads(1)
 
@@ -254,6 +255,21 @@ def light_level(s, t):
     return 1.0 if a > .42 or .13 <= a < .20 else .9 if a < .05 else .30
 
 
+def headlights(frame, s, t):
+    """The lorry pulls up: its beams swell and sweep over everything, and the picture shakes with the engine."""
+    a = (t - s["start"]) / max(.1, s["end"] - s["start"])
+    yy, xx = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
+    k = .25 + .75 * ease(a * 1.3)
+    g = np.zeros_like(xx)
+    for side in (-1, 1):
+        cx, cy = W * (.215 + side * .035 * (1 + a)), H * (.553 + .004 * math.sin(t * 40))
+        d2 = ((xx - cx) / (45 + 95 * k)) ** 2 + ((yy - cy) / (45 + 95 * k)) ** 2
+        g += k * np.exp(-d2) + .30 * k * np.exp(-np.abs(yy - cy) / (16 + 16 * k)) * np.exp(-np.abs(xx - cx) / 620)
+    g = cv2.resize(np.minimum(g, 1.5), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    red = .5 + .5 * math.sin(t * 9)
+    return np.clip(frame * (1 - .25 * k) + g * np.float32([205, 232, 255]) + k * red * np.float32([0, 6, 26]), 0, 255).astype(np.uint8)
+
+
 def drop(land, t):
     """Height above the floor (frame heights), squash, and dust age for someone thrown in at `land`."""
     if land is None or t >= land + 1.1:
@@ -288,7 +304,12 @@ def plan(ep, vdir):
             cues.append(("slam", t + 0.18)); t += STING_S
             continue
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
-             "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {}}
+             "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {},
+             "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": []}
+        if sh.get("wall"):
+            cues += [("scratch", t)] if si == 0 else [("torch", t)]
+        if sh.get("lorry"):
+            cues += [("lorry", t)]
         t += sh.get("lead", 0.10 if si == 0 else 0.22)
         for li, l in enumerate(sh.get("lines", [])):
             t += l.get("pause", 0)
@@ -303,6 +324,9 @@ def plan(ep, vdir):
             for who in l.get("lands", []):                                # thrown in from above, just before this line
                 s["lands"][who] = t - .55
                 cues += [("fall", t - .55 - FALL_S), ("thud", t - .55)]
+                if l.get("creak"):                                        # the lid opens first, and everyone looks up
+                    s["creaks"].append(t - .55 - FALL_S - 1.15)
+                    cues += [("creak", t - .55 - FALL_S - 1.15)]
             if l.get("fx") == "lights":                                   # somebody finds the light
                 s["lit"] = t - .75
                 cues += [("click", t - .75), ("click", t - .62), ("click", t - .42)]
@@ -428,6 +452,8 @@ def camera(s, t, focus):
     dur = s["end"] - s["start"]
     p = (t - s["start"]) / max(dur, .1)
     if not n:
+        if s["cam"] == "crash":                                           # push towards the lorry at the end of the street
+            return .5 - .14 * p, .5 + .02 * p + .0016 * math.sin(t * 70), 1.0 + .42 * p, 0
         return .5, .5, 1.0 + .10 * p, 0
     wide = (.5, .5, 1.0 + .05 * p)
     li = focus["i"]
@@ -458,6 +484,8 @@ def camera(s, t, focus):
         if s["cam"] == "still":
             return .5, .5 + .03 * u, z0 + .16 * u, 0
         return .5, .5, z0 + .10 * u, 0
+    if l.get("look") == "you":
+        return .5, .565 + .01 * u, 1.05 + .13 * ease(u * 1.2), 0
     if li == 0 and s["cam"] != "crash":
         return *wide, 0
     if s["cam"] == "creep":
@@ -499,7 +527,8 @@ def render_shot(args):
 
 
 def scene(ep, s, fin, f0, f1, emit, stills):
-    path = os.path.join(HERE, "..", "cast", "rooms", f"room_{s['room']}.jpg")
+    wall = Wall(s["wall"], W, H) if s["wall"] else None
+    path = os.path.join(HERE, "..", "cast", "rooms", f"room_{'lounge' if wall else s['room']}.jpg")
     plate = C.cover(Image.open(path).convert("RGB")).resize((int(W * 1.16), int(H * 1.16)), Image.LANCZOS)
     plate = cv2.cvtColor(np.asarray(plate), cv2.COLOR_RGB2BGR)
     small = cv2.resize(plate, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
@@ -544,11 +573,23 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             oy = H / 2 - (plate.shape[0] / 2 + (cy - .5) * .72 * plate.shape[0] / 1.16) * sc
             frame = cv2.warpAffine(src, np.float32([[sc, 0, ox], [0, sc, oy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             lit = light_level(s, t)
-            if lit > .5:
+            if wall:
+                a = t - s["start"]
+                flick = .35 if s["seed"] and (0 < a < .05 or .10 < a < .14) else 1.0
+                frame = wall(*torch(s["torch"], a), flick)
+                zz = 1.0 + .10 * ease(a / max(.1, s["end"] - s["start"]))
+                fx, fy = .5, torch(s["torch"], 99)[1]
+                frame = cv2.warpAffine(frame, np.float32([[zz, 0, fx * W * (1 - zz) + 8 * wobble(t, 3)], [0, zz, fy * H * (1 - zz) + 8 * wobble(t, 5)]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+            elif lit > .5:
                 frame = cv2.add(frame, beam)
             else:
                 frame = cv2.transform(frame, np.float32([[lit * 1.5, lit * .5, 0, 5], [0, lit * 1.3, lit * .3, 3], [0, 0, lit * 1.2, 1]]))
-            lid = line is not None and line["who"] == "lid"
+            if s["lorry"]:
+                frame = headlights(frame, s, t)
+            ck = max([ease((t - c) / .5) * (1 - ease((t - c - 2.2) / .5)) for c in s["creaks"]] + [0])
+            if ck > 0:                                                    # the lid opens: cold street light pours in
+                frame = np.clip(frame * (1 - .35 * ck) + glow[..., :1] * np.float32([7.5, 6.0, 4.6]) * ck, 0, 255).astype(np.uint8)
+            lid = line is not None and line["who"] == "lid" and not wall
             if lid:                                                       # the light under the lid breathes with its voice
                 frame = np.clip(frame + glow * (0.15 + 0.50 * m), 0, 255).astype(np.uint8)
         speaker_x = next((c[1] for c in s["cast"] if line and c[0] == line["who"]), None)
@@ -572,7 +613,9 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             bob += high * H
             kick = (.022 * wobble(t * 2.2, sd) + shiver * .02, -(bob - prev_bob[k]) * .045)
             prev_bob[k] = bob
-            if line and line["who"] == "lid":
+            if line and line.get("look") == "you":                        # straight down the lens, at the person holding the phone
+                look = (0, .04)
+            elif any(c <= t < c + 1.4 for c in s["creaks"]) or line and line["who"] == "lid":
                 look = (.15 * wobble(t, sd), -.92)
             elif me or speaker_x is None or len(pups) == 1:
                 look = (.12 * wobble(t * .9, sd), .10 + .10 * wobble(t * .7, sd + 5))
@@ -591,6 +634,8 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             if not me and line and (start > 0 or line.get("fx") == "sparks" or (s["cam"] == "shake" and line["who"] != name)):
                 shape = "E" if start > 0 or s["cam"] == "shake" and lt < 1.0 else shape
             mood = line.get("moods", {}).get(name) or (line.get("mood") if line["who"] == name else None) if line else None
+            if any(c <= t for c in s["creaks"]) and land is None:
+                mood = "scared"
             mood = "scared" if other is not None or (land is not None and t < land + .35) else mood or extra[k].get("mood") or NATURE.get(name, "calm")
             if other is not None and t < other + .5:
                 shape = "D"
@@ -649,7 +694,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         if blur:
             kb = 31
             frame = cv2.addWeighted(cv2.blur(frame, (1, kb)), .6, cv2.blur(frame, (kb, 1)), .4, 0)
-        motes(frame, t, cx, cy, z, lit)
+        motes(frame, t, cx, cy, z, lit * (not wall))
         img = fin(frame, i, ROOM[s["room"]])
         clock(img, i)
         age = t - s["start"]
