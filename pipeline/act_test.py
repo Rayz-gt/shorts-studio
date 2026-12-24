@@ -7,7 +7,9 @@ usage: python pipeline/act_test.py make ENGINE LINE_ID REFS OUT     ENGINE: vox,
 import glob, json, os, sys, time
 
 VOICE = {"krispin": "a young man from south London, about nineteen, cheeky, light and quick voice, strong London accent",
-         "nana_peel": "a very old English grandmother from the East End of London, wobbly, warm, mischievous voice, strong London accent"}
+         "nana_peel": "a very old English grandmother from the East End of London, wobbly, warm, mischievous voice, strong London accent",
+         "lid": "a middle-aged Englishman, deep velvet voice, refined British accent, close to the microphone, unnervingly calm and friendly",
+         "button": "a small English boy, about six years old, sweet high voice, British accent"}
 T0 = time.time()
 
 
@@ -16,7 +18,10 @@ def log(*a):
 
 
 def line(i):
-    return next(x for x in json.load(open("season/act_test.json")) if x["id"] == i)
+    d = json.load(open(os.getenv("ACT_FILE") or "season/act_test.json"))
+    if isinstance(d, dict):                          # an episode: the delivery note is its "style", sounds like (gasps) sit in "dia"
+        d = [{**l, "how": l["style"], "dia": l.get("dia", l["text"])} for sh in d["shots"] for l in sh.get("lines", [])]
+    return next(x for x in d if x["id"] == i)
 
 
 def make(engine, i, refs, out):
@@ -35,7 +40,7 @@ def make(engine, i, refs, out):
     elif engine == "qwen":
         from qwen_tts import Qwen3TTSModel
         m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
-        for t in range(6):
+        for t in range(8):
             torch.manual_seed(500 + t)
             y, sr = m.generate_voice_design(text=j["text"], language="English", instruct=f"Voice: {VOICE[j['who']]}. Acting: {j['how']}. Over the top cartoon performance.",
                                             max_new_tokens=int(12.5 * (len(j["text"].split()) / 1.4 + 5)))

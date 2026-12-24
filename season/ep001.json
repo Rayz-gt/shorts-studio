@@ -1,58 +1,115 @@
 {
  "id": "ep001",
  "day": 1,
- "title": "Eight strangers just woke up in the same bin",
+ "title": "He found his own name on the wall. He's never been here before.",
+ "hook": "HE'S NEVER BEEN HERE BEFORE",
  "shots": [
   {
+   "room": "wall",
+   "wall": "one",
+   "torch": [
+    [
+     0,
+     0.02,
+     0.42
+    ],
+    [
+     0.45,
+     0.4,
+     0.5
+    ],
+    [
+     1.2,
+     0.52,
+     0.51
+    ],
+    [
+     9,
+     0.6,
+     0.5
+    ]
+   ],
+   "lead": 0.55,
+   "cast": [],
+   "lines": [
+    {
+     "id": "a1",
+     "who": "krispin",
+     "text": "Why is my name on the wall?",
+     "style": "terrified whisper, breathing fast, voice shaking, pitch jumping up on the word name",
+     "dia": "(gasps) Why is my name on the wall?"
+    }
+   ]
+  },
+  {
    "room": "lounge",
-   "cam": "wide",
+   "cam": "push",
    "light": "dark",
-   "lead": 0.15,
    "cast": [
     [
      "krispin",
-     0.35,
-     0.63,
-     0.54,
+     0.5,
+     0.6,
+     0.78,
      {
-      "wake": "b1",
       "mood": "scared"
      }
-    ],
-    [
-     "nana_peel",
-     0.77,
-     0.67,
-     0.44
     ]
    ],
    "lines": [
     {
-     "id": "b1",
+     "id": "a2",
      "who": "krispin",
-     "text": "Hello? Why is it so dark? And why does it smell like that?",
-     "style": "just woken up, confused and scared, half whispering",
+     "text": "I've never been here before!",
+     "style": "panicking out loud, voice cracking, higher and faster to the end",
      "mood": "scared"
     },
     {
+     "id": "b1",
+     "who": "lid",
+     "text": "Hello, Krispin.",
+     "style": "calm, soft, far too friendly, amused, slow, like a kind doctor with a secret",
+     "pause": 0.45,
+     "moods": {
+      "krispin": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "light": "dark",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.64,
+     0.6,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
      "id": "b2",
-     "who": "nana_peel",
-     "text": "That would be me, darling.",
-     "style": "warm, calm, amused",
-     "mood": "smug",
-     "pause": 0.25
+     "who": "lid",
+     "text": "Welcome, to Bin Night.",
+     "style": "calm game show host, warm and unsettling, drops low on the last two words",
+     "fx": "lights",
+     "pause": 0.75,
+     "moods": {
+      "krispin": "scared"
+     }
     },
     {
      "id": "b3",
      "who": "krispin",
-     "text": "Argh! Who are you?!",
-     "style": "screaming in fright",
+     "text": "Who said that? Who said that?!",
+     "style": "shouting in panic, spinning round, second time much louder and higher",
      "mood": "scared",
-     "fx": "lights",
-     "pause": 0.8,
-     "moods": {
-      "nana_peel": "happy"
-     }
+     "pause": 0.1
     }
    ]
   },
@@ -65,13 +122,13 @@
    "cast": [
     [
      "nana_peel",
-     0.3,
+     0.29,
      0.66,
      0.48
     ],
     [
      "krispin",
-     0.75,
+     0.74,
      0.64,
      0.48,
      {
@@ -83,26 +140,49 @@
     {
      "id": "c1",
      "who": "nana_peel",
-     "text": "I'm Nana Peel. Retired banana. Who are you?",
-     "style": "warm, cheeky, friendly",
+     "text": "Ooh, lovely! Company!",
+     "style": "delighted and nosy, voice swooping up high, almost singing",
+     "dia": "Ooh, lovely! Company! (chuckles)",
      "mood": "happy",
      "card": [
       "NANA PEEL",
       "Banana skin. Nine days old."
-     ]
+     ],
+     "moods": {
+      "krispin": "scared"
+     }
     },
     {
      "id": "c2",
      "who": "krispin",
-     "text": "Krispin! Salt and vinegar! Man was on the sofa two minutes ago!",
-     "style": "panicking, talking fast",
+     "text": "Argh! You're a banana!",
+     "style": "screaming in shock, very loud and high, then disbelief",
+     "dia": "(screams) Argh! You're a banana!",
      "mood": "scared",
-     "card": [
-      "KRISPIN",
-      "Crisp packet. Spelt wrong on the front."
-     ],
      "moods": {
       "nana_peel": "happy"
+     }
+    },
+    {
+     "id": "c3",
+     "who": "nana_peel",
+     "text": "And you're a crisp packet, my darling. We're in the bin.",
+     "style": "laughing at him, teasing, big musical ups and downs, slows down on the last words",
+     "dia": "(laughs) And you're a crisp packet, my darling. We're in the bin.",
+     "mood": "smug",
+     "moods": {
+      "krispin": "scared"
+     }
+    },
+    {
+     "id": "c4",
+     "who": "krispin",
+     "text": "No. No, no, no! I was on a sofa! Two minutes ago, I was on a sofa!",
+     "style": "in denial, speeding up, getting louder and higher until he is nearly crying",
+     "dia": "No. No, no, no! I was on a sofa! Two minutes ago, I was on a sofa! (sighs)",
+     "mood": "scared",
+     "moods": {
+      "nana_peel": "sad"
      }
     }
    ]
@@ -113,96 +193,57 @@
    "cast": [],
    "lines": [
     {
-     "id": "a1",
-     "who": "lid",
-     "text": "He was not. He was thrown away. Last night, one family put eight things in this bin.",
-     "style": "slow, ominous, amused storyteller"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.2,
-     0.63,
-     0.36
-    ],
-    [
-     "dent",
-     0.52,
-     0.68,
-     0.36
-    ],
-    [
-     "nana_peel",
-     0.83,
-     0.65,
-     0.32
-    ]
-   ],
-   "lines": [
-    {
      "id": "d1",
-     "who": "dent",
-     "text": "Who kicked me?! I'm Dent, and I'm hard as nails! Where am I?",
-     "style": "angry, loud, squaring up, then suddenly unsure",
-     "lands": [
-      "dent"
-     ],
-     "pause": 0.75,
-     "mood": "angry",
+     "who": "lid",
+     "text": "Somebody threw you away, Krispin. Eight of you. One house. One night.",
+     "style": "gentle and chilling, like telling a bedtime story, a pause after each short sentence, getting quieter",
      "card": [
-      "DENT",
-      "Drinks can. Kicked down a whole road."
+      "LAST NIGHT",
+      "Eight things. One house. Nobody knows why."
      ]
     }
    ]
   },
   {
    "room": "lounge",
-   "cam": "push",
+   "cam": "still",
    "cast": [
     [
-     "dent",
-     0.24,
-     0.66,
-     0.38
-    ],
-    [
-     "margo",
-     0.72,
-     0.66,
-     0.4
+     "krispin",
+     0.5,
+     0.64,
+     0.6,
+     {
+      "mood": "sad"
+     }
     ]
    ],
    "lines": [
     {
      "id": "e1",
-     "who": "margo",
-     "text": "There has been a mistake. I'm Margo. I held homemade jam.",
-     "style": "very posh, appalled, precise",
-     "lands": [
-      "margo"
-     ],
-     "pause": 0.75,
-     "mood": "posh",
-     "card": [
-      "MARGO",
-      "Jam jar. Thinks she is above all this."
-     ]
-    },
+     "who": "krispin",
+     "text": "Somebody threw me away?",
+     "style": "heartbroken, very small and quiet, voice wobbling, rising at the end",
+     "dia": "Somebody threw me away? (sniffs)",
+     "mood": "sad"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lorry": true,
+   "lines": [
     {
-     "id": "e2",
-     "who": "dent",
-     "text": "You're an empty jar, love.",
-     "style": "deadpan, blunt",
-     "mood": "smug",
-     "moods": {
-      "margo": "angry"
-     }
+     "id": "f1",
+     "who": "lid",
+     "text": "Every three nights, the lorry comes. And it takes one of you.",
+     "style": "low and slow menace, enjoying every word, long pause before the last sentence",
+     "card": [
+      "THE BIN LORRY",
+      "Takes one of them. Every three nights."
+     ]
     }
    ]
   },
@@ -211,329 +252,201 @@
    "cam": "push",
    "cast": [
     [
-     "skye",
-     0.29,
-     0.66,
-     0.38
+     "krispin",
+     0.27,
+     0.64,
+     0.46,
+     {
+      "mood": "scared"
+     }
     ],
     [
-     "krispin",
+     "nana_peel",
      0.74,
-     0.64,
-     0.46
+     0.66,
+     0.46,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "id": "f1",
-     "who": "skye",
-     "text": "Hi guys! I'm Skye! Is this, like, a spa?",
-     "style": "bubbly, excited, sweet",
-     "lands": [
-      "skye"
-     ],
-     "pause": 0.75,
-     "mood": "happy",
-     "card": [
-      "SKYE",
-      "Coffee cup. Used for eleven minutes."
-     ]
-    },
-    {
      "id": "f2",
      "who": "krispin",
-     "text": "It's a bin, babes.",
-     "style": "flat, awkward, gentle",
-     "mood": "sad",
+     "text": "Takes us where?",
+     "style": "tiny frightened whisper, rising at the end",
+     "dia": "(gulps) Takes us where?",
+     "mood": "scared",
      "moods": {
-      "skye": "happy"
+      "nana_peel": "scared"
      }
     },
     {
      "id": "f3",
-     "who": "skye",
-     "text": "A what?",
-     "style": "quiet, smile dropping, horrified",
-     "mood": "scared",
-     "pause": 0.35,
+     "who": "lid",
+     "text": "Nobody has ever come back to say.",
+     "style": "almost whispering, delighted, trailing off",
      "moods": {
-      "krispin": "sad"
+      "krispin": "scared",
+      "nana_peel": "scared"
+     }
+    },
+    {
+     "id": "f4",
+     "who": "lid",
+     "text": "And the people watching choose who.",
+     "style": "suddenly bright and cheerful, like a game show host, stressing choose",
+     "look": "you",
+     "card": [
+      "YOU VOTE",
+      "The lorry takes them."
+     ],
+     "moods": {
+      "krispin": "scared",
+      "nana_peel": "scared"
      }
     }
    ]
   },
   {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
+   "room": "wall",
+   "wall": "two",
+   "torch": [
     [
-     "tally",
-     0.28,
-     0.62,
-     0.38
+     0,
+     0.45,
+     0.24
     ],
     [
-     "dent",
-     0.74,
-     0.66,
-     0.4
+     0.7,
+     0.48,
+     0.26
+    ],
+    [
+     1.5,
+     0.5,
+     0.6
+    ],
+    [
+     9,
+     0.54,
+     0.61
     ]
    ],
+   "lead": 0.35,
+   "cast": [],
    "lines": [
     {
      "id": "g1",
-     "who": "tally",
-     "text": "I'm Tally, the receipt. I know what every one of you cost.",
-     "style": "smug, gossipy, knowing",
-     "lands": [
-      "tally"
-     ],
-     "pause": 0.75,
-     "mood": "smug",
-     "card": [
-      "TALLY",
-      "Shop receipt. Knows everything."
-     ]
-    },
-    {
-     "id": "g2",
-     "who": "tally",
-     "text": "Seventy nine pence, Dent. Reduced.",
-     "style": "dry, savage, enjoying it",
-     "mood": "smug",
-     "moods": {
-      "dent": "sad"
-     }
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.17,
-     0.62,
-     0.3
-    ],
-    [
-     "watts",
-     0.51,
-     0.67,
-     0.42
-    ],
-    [
-     "skye",
-     0.84,
-     0.65,
-     0.28
-    ]
-   ],
-   "lines": [
-    {
-     "id": "h1",
-     "who": "watts",
-     "text": "Stay back! I'm Watts. I'm a battery. Squeeze me, and I go bang.",
-     "style": "nervous, jittery, out of breath",
-     "lands": [
-      "watts"
-     ],
-     "pause": 0.75,
-     "mood": "scared",
-     "fx": "sparks",
-     "moods": {
-      "krispin": "scared",
-      "skye": "scared"
-     },
-     "card": [
-      "WATTS",
-      "Battery. Should not be in here."
-     ]
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "button",
-     0.3,
-     0.67,
-     0.42
-    ],
-    [
-     "nana_peel",
-     0.75,
-     0.65,
-     0.44
-    ]
-   ],
-   "lines": [
-    {
-     "id": "i1",
-     "who": "button",
-     "text": "I'm Button. I fell in by accident. My boy is coming back for me.",
-     "style": "small, brave, hopeful, innocent",
-     "lands": [
-      "button"
-     ],
-     "pause": 0.75,
-     "mood": "sad",
-     "card": [
-      "BUTTON",
-      "Teddy bear. Lost."
-     ],
-     "moods": {
-      "nana_peel": "sad"
-     }
-    },
-    {
-     "id": "i2",
-     "who": "nana_peel",
-     "text": "Course he is, sweetheart.",
-     "style": "soft, sad, kind",
-     "mood": "sad",
-     "pause": 0.2
+     "who": "krispin",
+     "text": "There's another name. Nana, who's Button?",
+     "style": "hushed and curious, then worried, pitch rising on the question"
     }
    ]
   },
   {
    "room": "lounge",
    "cam": "wide",
+   "tail": 0.55,
    "cast": [
     [
-     "skye",
-     0.13,
-     0.555,
-     0.2
-    ],
-    [
-     "tally",
-     0.37,
-     0.545,
-     0.21
-    ],
-    [
-     "watts",
-     0.62,
-     0.555,
-     0.21
-    ],
-    [
-     "margo",
-     0.87,
-     0.56,
-     0.21
-    ],
-    [
-     "dent",
-     0.14,
-     0.715,
-     0.25
-    ],
-    [
-     "krispin",
-     0.4,
-     0.7,
-     0.29
+     "nana_peel",
+     0.2,
+     0.64,
+     0.34
     ],
     [
      "button",
-     0.67,
-     0.72,
-     0.25
+     0.5,
+     0.7,
+     0.36
     ],
     [
-     "nana_peel",
-     0.88,
-     0.71,
-     0.24
+     "krispin",
+     0.8,
+     0.62,
+     0.36,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "id": "j1",
-     "who": "lid",
-     "text": "Good evening, housemates. Every few nights, the lorry comes. One of you gets on it, and does not come back.",
-     "style": "deep, grand, menacing, theatrical",
+     "id": "g2",
+     "who": "nana_peel",
+     "text": "There's nobody here called Button, love.",
+     "style": "puzzled, gentle, slowing down as she realises something is wrong",
+     "mood": "calm",
      "moods": {
-      "skye": "scared",
-      "watts": "scared",
-      "margo": "scared",
-      "dent": "scared",
-      "krispin": "scared",
-      "button": "scared",
-      "nana_peel": "scared",
-      "tally": "scared"
+      "krispin": "scared"
      }
     },
     {
-     "id": "j2",
-     "who": "lid",
-     "text": "The people watching choose who.",
-     "style": "deep, quiet, delighted",
+     "id": "h1",
+     "who": "button",
+     "text": "Hello! I'm Button.",
+     "style": "tiny, bright, sweet and polite, completely unaware anything is wrong",
+     "lands": [
+      "button"
+     ],
+     "creak": true,
+     "pause": 2.5,
+     "mood": "happy",
      "moods": {
-      "skye": "scared",
-      "watts": "scared",
-      "margo": "scared",
-      "dent": "scared",
       "krispin": "scared",
-      "button": "scared",
-      "nana_peel": "scared",
-      "tally": "scared"
+      "nana_peel": "scared"
      }
     }
    ]
   },
   {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
+   "room": "wall",
+   "wall": "all",
+   "torch": [
     [
-     "krispin",
-     0.5,
-     0.64,
-     0.6
-    ]
-   ],
-   "lines": [
-    {
-     "id": "k1",
-     "who": "krispin",
-     "text": "What people watching?!",
-     "style": "shocked, horrified shout",
-     "mood": "scared"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "tail": 0.35,
-   "cast": [
+     0,
+     0.25,
+     0.2
+    ],
     [
-     "tally",
-     0.5,
+     1.1,
+     0.7,
+     0.38
+    ],
+    [
+     2.2,
+     0.3,
+     0.58
+    ],
+    [
+     3.2,
      0.62,
-     0.46
+     0.8
+    ],
+    [
+     9,
+     0.64,
+     0.81
     ]
    ],
+   "lead": 0.5,
+   "tail": 1.2,
+   "cast": [],
    "lines": [
     {
-     "id": "l1",
-     "who": "tally",
-     "text": "I saw how that little bear got in here. And somebody has to tell him.",
-     "style": "hushed, serious, guilty secret",
-     "mood": "sad"
+     "id": "i1",
+     "who": "lid",
+     "text": "Good night, housemates.",
+     "style": "soft, warm, deeply creepy, almost a lullaby"
     }
    ]
   }
  ],
- "hook": "8 STRANGERS JUST WOKE UP IN A BIN",
  "end_card": [
-  "WHO'S YOUR FAVOURITE?",
+  "WHO WROTE",
+  "THE NAMES?",
   "COMMENT BELOW"
  ]
 }

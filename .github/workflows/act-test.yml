@@ -1,6 +1,6 @@
 name: Acting test
 # Push runs/act-test.json {"engines":["vox","qwen","dia"],"lines":["t1"]}: the exchange in season/act_test.json on each voice model.
-# Results are encrypted on the renders branch under act-test/.
+# "file": "season/ep001.json" acts an episode's lines instead, and "as": "ep001" names its folder. Results are encrypted on the renders branch under act-test/.
 on:
   push:
     branches-ignore: [claude/project-thread-n7vkvw]
@@ -10,16 +10,23 @@ env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
 jobs:
   prep:
     runs-on: ubuntu-latest
-    outputs: {m: "${{ steps.m.outputs.m }}"}
+    outputs: {m: "${{ steps.m.outputs.m }}", file: "${{ steps.m.outputs.file }}", as: "${{ steps.m.outputs.as }}"}
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: echo "m=$(python3 -c "import json;d=json.load(open('runs/act-test.json'));print(json.dumps({'engine':d['engines'],'line':d['lines']}))")" >> $GITHUB_OUTPUT
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'E'
+          import json
+          d = json.load(open('runs/act-test.json')); f = d.get('file', '')
+          ids = d.get('lines') or [l['id'] for s in json.load(open(f))['shots'] for l in s.get('lines', [])]
+          print('m=' + json.dumps({'line': ids, 'engine': d['engines']})); print('file=' + f); print('as=' + d.get('as', ''))
+          E
   act:
     needs: prep
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 60
+    timeout-minutes: 75
+    env: {ACT_FILE: "${{ needs.prep.outputs.file }}", TO: "act-test/${{ needs.prep.outputs.as }}"}
     strategy: {fail-fast: false, matrix: "${{ fromJSON(needs.prep.outputs.m) }}"}
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +58,7 @@ jobs:
           for w in out/*.wav; do ffmpeg -loglevel error -y -i "$w" -c:a flac "${w%.wav}.flac" && rm "$w"; done
           tar czf o.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in o.tgz -out $n.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          for t in 1 2 3 4 5 6 7 8 9; do
+          for t in 1 2 3 4 5 6 7 8 9 10 11 12; do
             rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
-            mkdir -p /tmp/rw/act-test && cp $n.enc /tmp/rw/act-test/
+            mkdir -p /tmp/rw/$TO && cp $n.enc /tmp/rw/$TO/
             (cd /tmp/rw && git add . && git commit -qm "acting test $n" && git push -q origin HEAD:renders) && break; sleep $((RANDOM % 20 + 3)); done
