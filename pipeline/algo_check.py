@@ -3,8 +3,18 @@
 usage: python pipeline/algo_check.py EPISODE.json LINES_DIR
 Hard rules stop the episode (exit 1); soft ones are only printed. Numbers and sources are in season/PLAYBOOK.md.
 """
+import numpy as np
 import json, sys
 import episode as E
+
+
+def longest_silence(lines):
+    """Seconds without a voice, measured on the sound itself: a laugh or a gasp has no words, but it is not dead air."""
+    heard = []
+    for l in lines:
+        y = np.abs(E.load_wav(l["wav"])); n = E.SR // 20
+        heard += [l["start"] + k * .05 for k in np.flatnonzero(y[: len(y) // n * n].reshape(-1, n).max(1) > .03)]
+    return max([b - a - .05 for a, b in zip(heard, heard[1:])] + [0])
 
 
 def check(ep, vdir):
@@ -13,7 +23,7 @@ def check(ep, vdir):
     words = [(l["start"] + g["start"], l["start"] + g["end"]) for l in lines for g in l["caps"]]
     sting = next((s["start"] for s in shots if s["kind"] == "sting"), 0)
     news = sorted({s["start"] for s in shots} | {x for s in shots for x in s.get("lands", {}).values()} | {l["start"] for l in lines} | {total})
-    quiet = max([b[0] - a[1] for a, b in zip(words, words[1:])] + [0])
+    quiet = longest_silence(lines)
     still = max(b - a for a, b in zip(news, news[1:]))
     low, high, good = (24, 62, (30, 55)) if ep.get("short") else (62, 95, (65, 86))          # the in-between shorts are for being found, not for earning
     hard = [(low <= total <= high, f"runs {total:.0f} s, allowed {low} to {high}" + ("" if ep.get("short") else " (TikTok pays over 60, people leave past about 90)")),
