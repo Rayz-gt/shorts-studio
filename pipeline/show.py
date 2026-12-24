@@ -85,14 +85,16 @@ class Board:
     """Every housemate, a bar that nobody can read yet, and a red frame hunting for somebody."""
     TOP, ROW = 705, 138
 
-    def __init__(self, people):
+    def __init__(self, people, title="WHO GETS BINNED?", sticker="YOU DECIDE"):
+        if len(people) > 7:                                       # a full house still has to end above the sticker
+            self.TOP, self.ROW = 720, 968 // len(people)
         im = Image.new("RGB", (W, H), "#0D1210")
         d = ImageDraw.Draw(im)
         for y in range(0, H, 8):
             d.line([(0, y), (W, y)], fill="#121A16", width=3)
         d.rectangle([0, 0, W, 16], fill="#FF2A2A")
-        d.text((W / 2, 330), "WHO GETS BINNED?", font=fit("WHO GETS BINNED?", 130, W - 90), fill="white", anchor="mm")
-        B.sticker(im := im.convert("RGBA"), "YOU DECIDE", W / 2, 1760, 92, -3)
+        d.text((W / 2, 330), title, font=fit(title, 130, W - 90), fill="white", anchor="mm")
+        B.sticker(im := im.convert("RGBA"), sticker, W / 2, 1760, 92, -3)
         d = ImageDraw.Draw(im)
         for k, (name, colour, _) in enumerate(people):
             y = self.TOP + k * self.ROW

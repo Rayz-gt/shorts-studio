@@ -1,524 +1,549 @@
-# Little scenes that bring any day up to length (about 70 seconds). Each is used once a season, and only while everyone in it is still in the house.
-# [room camera] who is on screen, then their lines. Two-handers are used first, solo ones are saved for when the house gets emptier.
-
-[lounge push] krispin nana_peel
-nana_peel: Come here and give your Nana a cuddle.
-krispin: Allow it, you're moist!
-nana_peel: I'm ripe, darling. There's a difference. Moist is Tuesday.
-
-[bedroom push] krispin dent
-dent: Every time you roll over, you crackle. I've not slept in three days.
-krispin: That's my personality, bruv!
-dent: Then your personality's got till morning.
-
-[lounge push] krispin margo
-margo: Must you rustle while I am speaking?
-krispin: Must you speak while I'm rustling?
-margo: I beg your pardon?
-krispin: Granted, your majesty.
-
-[garden push] krispin skye
-skye: Rate my outfit. Be honest.
-krispin: You're wearing a cardboard sleeve, babes. You've been wearing it since we met.
-skye: So that's a ten.
-
-[lounge creep] krispin tally
-krispin: How much was I, then? Go on. Real price.
-tally: Do you want the number, or do you want to be happy?
-krispin: I want to be happy.
-
-[bedroom creep] krispin watts
-krispin: What happens if I poke that triangle?
-watts: The whole house goes up.
-krispin: What if I poke it a little bit?
-watts: A little bit of the whole house goes up!
-
-[garden push] krispin button
-button: Are you scared, mister?
-krispin: Me? Never! Man's not scared of nothing!
-button: You can hold my paw if you want.
-krispin: Yeah, go on then.
-
-[lounge push] krispin pepper
-pepper: I hear you're salt and vinegar. I do love something with a bit of bite.
-krispin: Is he flirting with me? Someone tell me if he's flirting!
-
-[lounge push] nana_peel dent
-nana_peel: Who hurt you, sweetheart?
-dent: Nobody hurts me! I'm aluminium!
-nana_peel: That's a dent, darling. Somebody did that.
-dent: It was a size nine. I don't want to talk about it.
-
-[garden push] nana_peel margo
-margo: You have left a stain on the good carpet.
-nana_peel: It's not a stain, dear. It's a part of me.
-margo: That is considerably worse.
-
-[bedroom push] nana_peel skye
-skye: Nana, what was it like, being young?
-nana_peel: Green, darling. Everybody left me alone. Then I went yellow, and they couldn't keep their hands off.
-
-[lounge push] nana_peel tally
-tally: You were in a bunch of five. What happened to the other four?
-nana_peel: Smoothie.
-tally: All of them?
-nana_peel: We don't say that word in this house.
-
-[bedroom creep] nana_peel watts
-watts: What if I explode in my sleep?
-nana_peel: Then we'll all wake up together, won't we? Now shut your eyes.
-watts: I haven't got eyelids!
-
-[garden creep] nana_peel button
-button: Nana, why have you got more spots today?
-nana_peel: That's just the sugar coming out, sweetheart. I'm getting sweeter.
-button: I think you were already sweet.
-
-[lounge push] nana_peel pepper
-pepper: And who is this vision in brown?
-nana_peel: Oh, give over. I'm old enough to be your compost.
-
-[lounge crash] dent margo
-dent: Arm wrestle. You and me. Right now.
-margo: Neither of us has arms.
-dent: Sounds like something a loser would say!
-margo: How very dare you. Table. Now.
-
-[garden push] dent skye
-skye: Dent, do you ever cry?
-dent: Cans don't cry. We sweat. From the outside. When we're cold.
-skye: That's called condensation, babes.
-dent: It's called being brave.
-
-[lounge crash] dent tally
-dent: Who's been telling everyone I was reduced?!
-tally: It's printed on me, love. Look. Yellow sticker. Short date.
-dent: I was a limited edition!
-tally: You were a dented tin.
-
-[lounge shake] dent watts
-dent: Come on then! Hit me! Hardest you can!
-watts: If I hit you, we both go to hospital!
-dent: Which hospital?
-watts: The big skip!
-
-[bedroom push] dent button
-button: Mister Dent, can you check under my bed?
-dent: For what?
-button: Monsters.
-dent: Clear. If one turns up, you tell him Dent's in the next bed.
-
-[lounge crash] dent pepper
-dent: I don't trust him. Nobody's that smooth. He's literally corrugated.
-pepper: You've gone very red, my friend.
-dent: I'm always red! It's my brand!
-
-[lounge push] margo skye
-margo: In my day, one was washed up and used again.
-skye: That's so sad. I'm a one time experience.
-margo: Yes, dear. That is what I am sad about.
-
-[lounge creep] margo tally
-tally: Four pounds eighty. For jam. I nearly dropped myself.
-margo: It was artisan.
-tally: It was from the garage, Margo. It was from the garage.
-
-[bedroom push] margo watts
-margo: Would you kindly stop humming?
-watts: I'm not humming. That's voltage.
-margo: Then would you kindly voltage somewhere else?
-
-[garden push] margo button
-button: You're really shiny, miss.
-margo: Well. One does try.
-button: I can see me in you.
-margo: Oh. Oh, that is a lovely thing to say. Go away before I crack.
-
-[lounge push] margo pepper
-pepper: I couldn't help noticing you've got no lid. Neither have I, once I'm open.
-margo: Good heavens. Somebody fan me.
-
-[bedroom push] skye tally
-skye: How much was I? Be honest. I was a treat, wasn't I?
-tally: You were free, hun. He paid for the coffee.
-skye: So I'm priceless.
-tally: That's one way of reading it.
-
-[lounge push] skye watts
-skye: Watts, come and do a video with me!
-watts: The last time somebody pointed a camera at me, I was inside it!
-skye: That's so meta.
-
-[garden push] skye button
-skye: Button, you've got such amazing texture. What do you use?
-button: Dribble, mostly.
-skye: Is that a brand?
-
-[lounge push] skye pepper
-skye: Oh my days, he's so square. In a hot way.
-pepper: You smell of vanilla, and bad decisions.
-skye: That's literally my order!
-
-[lounge creep] tally watts
-tally: It says here you were charged every single night.
-watts: That's normal! That's how I work!
-tally: Not for me, hun. I was charged once, and nobody got over it.
-
-[bedroom creep] tally button
-button: Do you have his name on you?
-tally: It might be on here somewhere, love.
-button: Can you read it to me? I just want to hear it.
-tally: Maybe tomorrow, sweetheart.
-
-[lounge push] tally pepper
-tally: Twenty two pounds, for a pizza. With no drink.
-pepper: Some things are worth it, darling.
-tally: You had pineapple on you. Nobody's paying for that.
-
-[bedroom creep] watts button
-button: If you're always scared, does that mean you're always brave?
-watts: I don't think that's how it works.
-button: Nana says it is.
-watts: Can I sit with you for a bit?
-
-[lounge shake] watts pepper
-pepper: I feel a spark between us.
-watts: That is an actual spark! Move! You're made of cardboard! Move!
-
-[garden push] button pepper
-button: Are you where the pizza lives?
-pepper: I was, little one. It moved out. They always move out.
-button: You can come and live with my boy too.
-
-# ---- on their own
-[diary still] krispin
-krispin: Nana told me a bedtime story last night. It was about a crisp packet who kept his mouth shut. I'm starting to think it was about man.
-
-[garden push] krispin
-krispin: I've worked it out. If we all hold hands and scream, someone has to come. Nobody's got hands. It's a work in progress.
-
-[bedroom creep] krispin
-krispin: You know the worst bit? The other five in my multipack are still in the cupboard. In the dark. Wondering where man went.
-
-[diary still] krispin
-krispin: If I go, don't let Dent have my corner. He'll say I gave it to him. I did not give it to him.
-
-[lounge push] krispin
-krispin: I used to go off, yeah? Pop! Everyone turned round. Now I walk in a room and I just sort of rustle.
-
-[diary still] nana_peel
-nana_peel: They all think I'm the oldest one here. I'm nine days old, darling. It's just been a very busy nine days.
-
-[garden push] nana_peel
-nana_peel: I made somebody slip once. Full legs in the air. I'm not proud of it. I am, though. It was marvellous.
-
-[bedroom creep] nana_peel
-nana_peel: I count them all before I go to sleep. Every night there's a little gap. I still say goodnight to the gap.
-
-[diary still] nana_peel
-nana_peel: Everyone here is frightened of ending up in the ground. That's my retirement plan, darling. A nice bit of soil, and some worms who listen.
-
-[lounge push] nana_peel
-nana_peel: Come on, chins up, the lot of you. I know you haven't got chins. It's an attitude.
-
-[diary still] dent
-dent: If the lorry comes for me, I'm not going quiet. I'm gonna clang. All the way down the road. They'll hear me in Croydon.
-
-[garden push] dent
-dent: I've been practising my hard face. That was it. You just missed it. I'm not doing it again, it took everything I had.
-
-[bedroom creep] dent
-dent: It's too quiet now. I used to shout at them all to shut up. I'd give anything for somebody to tell me to shut up.
-
-[diary still] dent
-dent: Nana said she's proud of me. Nobody's ever said that to me. Mostly they just say, is that one out of date?
-
-[lounge push] dent
-dent: Who moved my cushion?! I had it exactly there! I sleep on it, I fight on it, I cry on it! I mean, I fight on it twice!
-
-[diary still] margo
-margo: I caught myself laughing with them today. Out loud. With crisps. I do hope nobody at the farm shop hears of this.
-
-[garden push] margo
-margo: One was on a high shelf, you know. With a view of the cheese. And now one is standing in something damp, discussing feelings.
-
-[bedroom creep] margo
-margo: The bed next to mine is empty. I complained about the snoring for days. I would rather like it back.
-
-[diary still] margo
-margo: She peeled half my label off with her thumb nail while she was on the phone. She was not even angry. She was just bored.
-
-[lounge push] margo
-margo: I have drawn up a list of house rules. Rule one. No leaking. Rule two. Whoever is leaking knows who they are.
-
-[diary still] skye
-skye: Okay, so no phone, no signal, no lid. This is the longest I've ever spent with myself. She's a lot, actually.
-
-[garden push] skye
-skye: Morning routine! I wake up. I'm in a bin. I scream. I journal about the scream. Then it's basically lunch.
-
-[bedroom creep] skye
-skye: Everyone keeps saying be yourself. I'm a cup. I'm meant to have something in me. What if there's nothing in me?
-
-[diary still] skye
-skye: She spelled my name wrong, and drew a little smile next to it. I think about that smile more than I've ever told anyone.
-
-[lounge push] skye
-skye: Group photo! Everyone say compost! No? Okay, everyone say nothing, and look like we're friends.
-
-[diary still] tally
-tally: People say I'm nosy. I'm not nosy. I'm itemised. Everything they ever did is just written down the front of me.
-
-[garden push] tally
-tally: One pound ninety nine. One pound ninety nine. Four pounds. That's not a password, hun. That's a man who shops hungry.
-
-[bedroom creep] tally
-tally: I've started a new list on my back. Who's still here. It's a lot shorter than the front.
-
-[diary still] tally
-tally: Total. That's the last word on me. Total. You'd think that would feel like something.
-
-[lounge push] tally
-tally: Somebody in this room owes me five pence for a carrier bag. I'm not going to say who. I'm going to stare until they feel it.
-
-[diary still] watts
-watts: They asked me to be the night light. I've never been asked to be anything. I'm so nervous. I've been glowing since four.
-
-[garden push] watts
-watts: It's raining on the lid. It's fine. Water and me have an understanding. The understanding is that I'm terrified.
-
-[bedroom creep] watts
-watts: I'm on three percent. I haven't told the others. When it gets to one, I'm just going to say I'm tired.
-
-[diary still] watts
-watts: I shouldn't be in here. I mean that. There's a box for me, at the supermarket, by the door. He walked past it. With me in his hand.
-
-[lounge push] watts
-watts: Can we do a head count? Can we do it every hour? Can somebody else hold the clipboard? It's got a metal clip!
-
-[diary still] button
-button: Today I practised my face for when he opens the lid. I'm going to do this one. That one's my happy one. It's also my only one.
-
-[garden push] button
-button: If you listen really hard, you can hear the house. That's the stairs. That's the fridge. That's him.
-
-[bedroom creep] button
-button: There's more room in the bed now. I don't like more room. I like it when it's squashed.
-
-[diary still] button
-button: Dent showed me how to do a mean face. I did it to the wall. Then I said sorry to the wall.
-
-[lounge push] button
-button: I've saved everybody a seat. That one's for who went first. That one's for who went next. You can't sit there. It's taken.
-
-[diary still] pepper
-pepper: I've been called greasy, cheesy, and a mistake at two in the morning. And I've loved every single one of them.
-
-[garden push] pepper
-pepper: Look at that moon. Round, golden, a little bit burnt at the edges. Reminds me of someone I used to hold.
-
-[bedroom creep] pepper
-pepper: They folded me in half to make me fit. Right down the middle. I still smile the same. I just crease a bit when I do it.
-
-[diary still] pepper
-pepper: The trick to being charming is simple. You act like you're still warm. I haven't been warm since Friday.
-
-[lounge push] pepper
-pepper: Do sit down, you're making the furniture jealous. No? Nobody? All right. I'll sit here. By myself. Beautifully.
-
-# ---- + in front: kept back for the last three days, when only a few are left
-+[lounge still] krispin
-krispin: There were eight of us round this table. Now I'm rustling, and it echoes. I never knew I had an echo.
-
-+[diary still] krispin
-krispin: I came in here shouting that I got binned by mistake. I'd do it again, you know. Same bin. Same people. Don't tell Dent.
-
-+[garden push] krispin
-krispin: If I get out, I'm finding every one of them. The can, the jar, the lot. I'm getting the group back together, bruv.
-
-+[bedroom creep] krispin
-krispin: I made all the beds. Even the empty ones. Man doesn't know why. It just felt rude not to.
-
-+[lounge still] nana_peel
-nana_peel: I'm going soft now, darling. Properly soft. But I told myself I'd last until that bear was sorted. So I'm lasting.
-
-+[diary still] nana_peel
-nana_peel: Everybody who left gave me a cuddle on the way out. I've still got a bit of all of them on me. That's the good thing about being sticky.
-
-+[garden push] nana_peel
-nana_peel: You start off in a bunch. You think that's your lot. Then you end up in a bin, and you get another one.
-
-+[bedroom creep] nana_peel
-nana_peel: I'm not frightened, sweetheart. I've had sun, I've had rain, and I've had you lot. That's a full life for fruit.
-
-+[lounge still] dent
-dent: I told them all I run this bin. There's hardly anyone left to run. So I've been hoovering. Don't put that in the edit.
-
-+[diary still] dent
-dent: I can be a can again in sixty days. You know what I'd come back as? A can. Same. But I'd say please more.
-
-+[garden push] dent
-dent: I kept a bit of everyone. A crumb, a bit of label, half a sticker. It's not soft. It's evidence.
-
-+[bedroom creep] dent
-dent: If somebody opens that lid tomorrow, I'm gonna hold it. With my head. I'm hard as nails. I can hold a lid.
-
-+[lounge still] margo
-margo: I should like it noted that I was wrong about them. All of them. Kindly do not make me say it twice.
-
-+[diary still] margo
-margo: I spent my whole life being afraid of the word empty. And then I met people who had nothing in them at all, and they were marvellous.
-
-+[garden push] margo
-margo: When the light comes through me in the morning, it makes a little red patch on the wall. The others used to sit in it. I never mentioned that I knew.
-
-+[bedroom creep] margo
-margo: I have decided to forgive the woman who said vase. She meant it, at the time. People mostly do.
-
-+[lounge still] skye
-skye: This is the first video I've made where I don't care if I look good. I look good, though. I'm just saying I don't care.
-
-+[diary still] skye
-skye: I was so scared of being used once. Turns out I've been used every day in here. For hugs, mostly. It's a better job.
-
-+[garden push] skye
-skye: If you're watching this, you've been here for nearly three weeks. That's longer than anyone's ever held on to me. So, thanks.
-
-+[bedroom creep] skye
-skye: I wrote all their names on my sleeve. Properly. I checked the spelling. I asked every single one of them.
-
-+[lounge still] tally
-tally: I've done the sums. Everyone who came through that lid. All together. It comes to more than he paid.
-
-+[diary still] tally
-tally: Half of me has faded now. Do you know which bit's left? The names. The prices went first.
-
-+[garden push] tally
-tally: Nobody has ever kept me for the right reason. They keep me in case something breaks. Well, hun. Something broke.
-
-+[bedroom creep] tally
-tally: I've stopped writing things down. First time in my life. I thought, no. I'll just remember this one.
-
-+[lounge still] watts
-watts: I've made it this far, and I have not blown up once. I'd like everyone to take a moment with that. I'm taking a moment with that.
-
-+[diary still] watts
-watts: One percent. That's what I've got. I've been saving it. I know exactly who I want to shine it for.
-
-+[garden push] watts
-watts: I used to be scared of everything. Now I'm only scared of most things. Nana said that's called growing up.
-
-+[bedroom creep] watts
-watts: I stay awake so the others can sleep. I'm the smoke alarm, and I'm also the smoke. It's a lot of responsibility.
-
-+[lounge still] button
-button: I've put my ear on the floor. There's footsteps. Small ones. I know those small ones.
-
-+[diary still] button
-button: If he doesn't remember me, that's all right. I'll remember him, and we can start from there.
-
-+[garden push] button
-button: I've told the others they can come to my house. There's a shelf. Everybody fits on the shelf.
-
-+[bedroom creep] button
-button: I'm not going to sleep tonight. If I go to sleep I might miss it. I've got one eye. It can stay open.
-
-+[lounge still] pepper
-pepper: I came in through that lid thinking I'd be the star. I'd like it on record that the bear was the star. I was the lighting.
-
-+[diary still] pepper
-pepper: Everyone says things to a pizza at midnight. I love you. Don't ever leave. In here was the first time someone said it to the box.
-
-+[garden push] pepper
-pepper: I've had offers, you know. Recycling. A cat wanted to sit in me. But I said no. I've got people.
-
-+[bedroom creep] pepper
-pepper: When I go, I shall go flat. It's the most dignified thing a box can do. Fold me gently, and don't you dare look away.
-
-+[street creep]
-lid: Eleven years I have been a lid. I open. I close. Nobody has ever asked me which one I prefer.
-
-+[street creep]
-lid: They think I am the one who keeps them in. I was only ever the one who keeps the rain off.
-
-# ---- * in front: a postcard from somebody who has already been voted out. Fans get their favourite back for ten seconds.
-*[garden still] krispin
-krispin: Wagwan from outside! They've put me in a bag full of other bags! It's all crisp packets, bruv! It's the loudest room I've ever been in!
-
-*[garden still] krispin
-krispin: Tell Dent I'm all right. Tell him it's warm. Tell him it's not warm, but tell him it is.
-
-*[garden still] krispin
-krispin: I think about that sofa every day. It wasn't even a good sofa. It was just ours.
-
-*[garden still] nana_peel
-nana_peel: Hello, my darlings. I'm under a rose bush. It's ever so quiet. There's a worm called Keith. He's lovely.
-
-*[garden still] nana_peel
-nana_peel: Are you all eating? Don't answer that. You're rubbish. I just like to ask.
-
-*[garden still] nana_peel
-nana_peel: Tell the little one I've saved him a spot in the sun. There's no rush, sweetheart. No rush at all.
-
-*[garden still] dent
-dent: Oi oi! It's Dent! I'm in a cube! I'm in a cube with four hundred lads! It's the best night of my life!
-
-*[garden still] dent
-dent: They're melting us on Thursday. It's fine. It's like a spa. I always wanted to go to a spa.
-
-*[garden still] dent
-dent: I told the cube about you lot. Nobody believed me about the bear. So win it, little man. Win it for the cube.
-
-*[garden still] margo
-margo: Dearest housemates. They have washed me. In hot water. I wept. I may write a novel.
-
-*[garden still] margo
-margo: I have met a wine bottle. He has travelled. Do not tell Krispin, he will only make the noise.
-
-*[garden still] margo
-margo: I complained about every one of you for days, and now I find I have nobody to complain to. It is dreadful. Do write.
-
-*[garden still] skye
-skye: Hey guys! So I'm in a pile! Everyone here is a cup! Nobody here is special, and it's honestly so freeing!
-
-*[garden still] skye
-skye: They took my sleeve off. It's just me now. No sleeve. No filter. I look like a cup. I kind of love her.
-
-*[garden still] skye
-skye: Someone tell Nana I've been drinking water. I haven't. I'm a cup with a hole in. But she'd like to hear it.
-
-*[garden still] tally
-tally: They put me next to a parking ticket. He thinks he's better than me. He was sixty pounds. I was groceries, love. I was a family.
-
-*[garden still] tally
-tally: I left something in the house. It's under the lamp. I'm not saying what it is. I'm just saying, somebody should look under the lamp.
-
-*[garden still] tally
-tally: I can still read one line on me. Everything else has gone. It says, thank you, please come again. So. Consider it.
-
-*[garden still] watts
-watts: I'm in the little box by the tills! There's loads of us! We're all terrified! It's the safest I've ever felt!
-
-*[garden still] watts
-watts: Nobody squeezes anyone in here. There's a rule. It's written down and everything. I read it every night.
-
-*[garden still] watts
-watts: They told me what's in me can be used again. I thought they'd say the scared bit was permanent. They said it isn't.
-
-*[garden still] button
-button: It's dark, and it's big, and I'm being ever so brave. If he comes, tell him I went this way.
-
-*[garden still] button
-button: I found somebody smaller than me. She's a sock. I said I'd look after her until her other one comes.
-
-*[garden still] button
-button: Is Nana still there? Can you say goodnight to her from me? I didn't get to say it.
-
-*[garden still] pepper
-pepper: Good evening from the paper mill. They tore off my lid. I've never felt so light. The rest of me is, regrettably, elsewhere.
-
-*[garden still] pepper
-pepper: They tell me I might come back as an egg box. Twelve little guests, every morning. I could get used to that.
-
-*[garden still] pepper
-pepper: Is anybody sitting in my seat? No? Good. Leave it empty. Let them wonder.
+# Every scene that two people, or the Lid, can play. Nights pick from here by name (season1.txt).
+#   ## TAKE            one recording; everything until the next ## is recorded together, two voices at most
+#   = name | room camera options | who is on screen (name@mood)
+#       options: dark crowd lorry jaws creak freeze board=in wall=all torch=name|ninth|all tail=.3 lands=name
+#       a name starting with "any." is a spare: it fits any night and fills an episode up to length, once a season
+#   who: words, with <gasp> <scream> <laugh> <giggle> <cackle> <sigh> <whispers> | how it is said
+
+## KD
+= n2.fall | garden crash | krispin@scared dent
+krispin: If you drop me, I swear down! | nervous, bouncing on the spot, talking fast
+dent: <laugh> Shut your eyes, crisps! | far too pleased with himself, up to something
+= n2.drop | garden shake | krispin@scared dent@smug
+krispin: <scream> You said you'd CATCH me! | screams as he hits the floor, then outraged
+dent: <laugh> I said I'd WATCH you! | crying with laughter at his own joke
+= n3.beep | lounge shake | krispin@scared dent
+krispin: <gasp> What's that beeping? Why's it getting LOUDER?! | frozen, then panic rising
+dent: It's reversing. <whispers> He's here. | tough voice cracking into a whisper
+= n7.hands | lounge crash | dent@angry krispin@scared
+dent: Oi, crisps! Show me your hands! | storming over, pointing the finger
+krispin: I haven't GOT hands! YOU haven't got hands! Who's got HANDS?! | losing his mind, voice jumping higher each time
+= any.snore | bedroom push | dent@angry krispin
+dent: Every time you roll over, you CRACKLE! | no sleep for days, at the end of his rope
+krispin: That's just my personality, bruv! | defensive, wounded pride
+
+## KN
+= n4.scratch1 | bedroom creep dark | krispin@scared nana_peel
+krispin: <whispers> Nana. Nana! What's that scratching? | urgent whisper in the dark, scared
+nana_peel: <whispers> It's coming from the wall, darling. | hushed, enjoying the drama
+= n4.kid1 | wall push wall=all torch=ninth |
+nana_peel: Look how low down it is, darling. You'd have to kneel. | squinting, working it out aloud
+krispin: Or be little. <gasp> Nana! A KID wrote this! | slow, then it hits him and he shouts
+= n5.party2 | lounge push | krispin@scared nana_peel
+krispin: <gasp> That's the noise from the sofa! Before the bin! | sudden memory, excited and spooked
+nana_peel: There were balloons, darling. And so many FEET. | far away, remembering, a bit sinister
+= n6.fox2 | lounge shake | krispin@scared nana_peel
+krispin: I'm seasoned, Nana! I'm literally SEASONED! | pure panic, high voice
+nana_peel: Get behind me, darling! Nobody eats a banana skin! | brave and bossy, rolling up her sleeves
+= any.cuddle | lounge push | krispin nana_peel
+nana_peel: Come here and give your Nana a squeeze! | thrilled, arms wide open
+krispin: Allow it! You're all WET! | squirming away, disgusted, trying not to laugh
+nana_peel: <cackle> I'm RIPE, darling! | proud, filthy cackle
+
+## DM
+= n4.scratch2 | bedroom creep dark | margo@scared dent
+margo: <whispers> Dent! Is that YOU scratching? | furious whisper in the dark
+dent: <whispers> With WHAT, Margo? I'm a can! | offended whisper
+= n4.kid2 | wall push wall=all torch=ninth |
+margo: The writing is DREADFUL. And it's right down by my knees. | inspecting it like a cheap painting
+dent: You ain't got knees. <gasp> Hang on. It's a kid! A KID did this! | laughing at her, then the penny drops
+= n5.whale | garden push | dent margo
+dent: Whale. | instant, completely certain
+margo: <sigh> I was going to say whale. | sickened to be agreeing with him
+= n9.label | lounge creep dark | margo@scared dent@scared
+margo: <whispers> Somebody is touching my LABEL. | rigid with disgust in the dark
+dent: <whispers> That's me. I don't like the dark, all right? | tiny ashamed whisper from a hard man
+= any.manners | lounge push | margo dent
+dent: <laugh> Pull my ring! Go on! Pull it! | giggling like a schoolboy
+margo: I would rather be SMASHED. | every word like ice
+
+## MS
+= n2.glass | lounge push | margo skye
+margo: I am made of GLASS. So concentrate. | bossy, secretly terrified
+skye: Hang on, babe, I'm just filming it. | drawling, not listening at all
+margo: <scream> You useless CUP! | falls, one short scream, then livid
+= n3.things | garden push | margo skye
+margo: If I go tonight, nobody touches my things. | grand, like reading out a will
+skye: You're an empty jar, babe. You haven't GOT things. | bored, examining her nails
+= any.famous | bedroom push | skye margo@angry
+skye: Do you want a selfie with me? Everyone does. | generous, flicking her hair
+margo: I'd rather have a picture of the DRAIN. | withering, no hesitation
+skye: <gasp> Jealous. | delighted to have a hater
+
+## WB
+= n2.catch | bedroom shake | watts@scared button@happy
+watts: Everybody MOVE! If I land on my end, we ALL go! | wild-eyed, shouting everyone back
+button: <giggle> Got you! | proud, tiny
+watts: <gasp> Nobody's ever caught me before. | stunned, suddenly soft
+= n3.boy | bedroom creep dark | watts@scared button
+watts: <whispers> Who are you talking to? | spooked whisper from the next bed
+button: <whispers> My boy. He's coming back. | sweet, calm, very creepy
+watts: What BOY?! | loses the whisper completely
+= n5.cow | garden shake | watts@scared button@happy
+watts: BOMB! It's a BOMB! | screaming, already running
+button: <giggle> It's a cow, Mister Watts. | patient, giggling
+= n6.roof1 | lounge shake | watts@scared button
+watts: There's something on the lid! It's WALKING on the lid! | shrieking whisper turning into a shout
+button: <gasp> Is it him? | hopeful, breathless
+= n7.promise | bedroom push | button watts@scared
+button: I know who did it. But I promised. | matter of fact, very innocent
+watts: Promised?! Promised WHO?! | brain melting
+
+## NT
+= n2.ninth | wall push wall=all torch=ninth |
+tally: <gasp> Nana, you've knocked the muck off! There's another NAME! | thrilled, gossip of the century
+nana_peel: That's not a name, darling. Somebody's scratched it OUT. | lower, suddenly serious
+= n3.time | bedroom push | tally nana_peel
+tally: I've read myself, Nana. We got binned at eleven forty eight. | conspiratorial, fast
+nana_peel: So what, darling? | not bothered, still munching
+tally: So did EVERYONE! All of us! In ten MINUTES! | bursting, building to a shout
+= any.gossip | garden push | tally nana_peel
+tally: Do you want to know who fancies who? | bursting to tell
+nana_peel: <cackle> Go on, darling! Is one of them me? | thrilled, shameless
+tally: <sigh> It's never you, Nana. | flat, a bit sorry for her
+
+## ST
+= n4.lid | bedroom crash | skye tally@smug
+skye: Okay, WHO has been wearing my lid? | outraged, hand on hip
+tally: I'm not saying who, love. <snicker> It was ALL of us. | lasts half a second before spilling
+skye: <gasp> I put my MOUTH on that! | horrified, rising to a squeal
+= n5.party1 | lounge creep | skye@scared tally
+skye: <gasp> I know that song. Why do I KNOW that song? | the drawl gone, frightened
+tally: It was playing when we got binned, love. <whispers> It was a PARTY. | slow, putting it together, then a whisper
+= any.price | lounge push | skye tally@smug
+skye: How much was I, then? Go on. | sure it was a fortune
+tally: You were FREE, love. He had a loyalty card. | savouring every word
+skye: <scream> TAKE THAT BACK! | total meltdown
+
+## DS
+= n3.you | lounge shake | dent@angry skye@scared
+dent: It was YOU! You told them all to vote for me! | exploding, pointing
+skye: Babe, nobody had to TELL them. | not even looking up
+= n6.fox1 | garden shake | skye@scared dent@angry
+skye: He's staring at me. He's, like, obsessed. | flattered, then not flattered
+dent: OI! FOX! Come down 'ere and say that! | bellowing up at the roof
+skye: <scream> Don't INVITE him! | shrieking
+= any.gym | garden push | dent skye
+dent: Two hundred press ups. This morning. | puffed up, waiting for applause
+skye: You haven't got ARMS, babe. | confused, squinting at him
+dent: Don't matter. I felt it. | dead serious, a little hurt
+
+## MN
+= n6.roof2 | lounge creep | margo@scared nana_peel
+margo: <whispers> There is somebody on the roof. | stiff with fear, trying to stay posh
+nana_peel: Ooh! Is it Father Christmas? | delighted, full volume
+= any.old | lounge push | nana_peel margo
+nana_peel: We're the same, you and me, darling. Past our best. | cosy, patting her
+margo: <gasp> I am VINTAGE. | mortally offended
+= any.smell | bedroom push | margo@angry nana_peel
+margo: Something in this room has DIED. | sniffing, appalled
+nana_peel: <giggle> Not yet, darling! | cheerful, waving
+
+## MT
+= n7.asleep | lounge push | margo tally@smug
+margo: Tally sees everything! ASK her! | throwing her under the bus with glee
+tally: I was asleep, love. <snicker> Which is EXACTLY what I'd say. | enjoying being a suspect
+= any.list | bedroom push | tally margo
+tally: I've made a list of what everyone's said about you. | sing-song, waving it
+margo: Read it. No! DON'T read it. How long is it? | pride and panic fighting
+tally: It's got CHAPTERS. | relishing it
+
+## SN
+= n7.mirror | garden push | nana_peel skye
+nana_peel: I saw them, darling! Tall, shiny, thick as a brick! | star witness, very sure of herself
+skye: Nana. That was a MIRROR. | long suffering
+nana_peel: <cackle> No wonder I fancied them! | dirty cackle
+= any.advice | bedroom push | skye nana_peel
+skye: Nana, how do I get more followers? | whining, quite serious
+nana_peel: Go off a bit, darling! I've got HUNDREDS of flies! | proud, sincere advice
+
+## KT
+= n9.many | bedroom creep dark | tally@scared krispin@scared
+tally: <whispers> I've counted us. In the dark. There's one too many. | slow and terrified for once
+krispin: <scream> What d'you mean, ONE TOO MANY?! | one sharp scream, then panicking
+= any.cost | lounge push | krispin tally@smug
+krispin: Be honest. How much was I worth? | puffed up, nervous underneath
+tally: You were two for one, love. | gently, like bad news from a doctor
+krispin: <gasp> There's ANOTHER one?! | jealous, betrayed
+
+## NB
+= n9.paw | bedroom creep dark | button nana_peel@scared
+button: <whispers> Nana, thank you for holding my paw. | sleepy, trusting whisper
+nana_peel: <whispers> That's not me, darling. | slow, blood running cold
+button: <gasp> Oh. | one tiny gasp
+= any.old2 | garden push | button nana_peel
+button: Nana, are you a hundred? | innocent, wide-eyed
+nana_peel: I'm not even a MONTH, you cheeky monkey! | mock outrage, cackling
+
+## SW
+= n9.match | lounge shake dark | watts@scared skye
+watts: Nobody light a match! NOBODY light a match! | shouting in the dark, frantic
+skye: Relax, babe. It's only my ring light. | bored, drawling
+watts: Is it PLUGGED IN?! | even worse now
+= any.calm | bedroom push | skye watts@scared
+skye: Breathe in, babe. And let it all go. | fake yoga teacher
+watts: I must NOT let it all go! That's the LAST thing we want! | horrified, begging her
+
+## KB
+= any.hide | garden push | button krispin
+button: You're very good at hide and seek. | sincere, admiring
+krispin: Really? | touched, hopeful
+button: No. You're REALLY loud. | kindly, honest
+= any.brave | bedroom push dark | button krispin@scared
+button: Are you scared of the dark? | whispery, curious
+krispin: Me? Nah! <gasp> What was THAT?! | big talk, collapsing instantly
+
+## KW
+= any.poke | bedroom crash | krispin watts@scared
+krispin: What happens if I press that end? | cheeky, already reaching
+watts: The whole house goes UP! | high-pitched panic
+krispin: What if I press it a LITTLE bit? | can't help himself, giggling
+= any.warm | lounge push | watts@scared krispin@scared
+watts: Do I feel warm to you? | very quiet, staring ahead
+krispin: <gasp> EVERYBODY OUT! | one gasp, then yelling
+
+## DB
+= any.soft | lounge push | button@happy dent
+button: Will you tuck me in? | sweet, holding out a blanket
+dent: I'm a HARD MAN. <sigh> Which side d'you sleep on? | gruff, melting halfway through
+= any.growl | garden push | dent@angry button
+dent: Oi! Show me your scariest face! | training him up like a boxing coach
+button: Raaar. | tiny, trying hard
+dent: <scream> All right! That'll do! | actually frightened
+
+## DW
+= any.fight | garden shake | dent@angry watts@scared
+dent: Come on, then! Hit me! | bouncing, squaring up
+watts: If I hit you, there's no more STREET! | begging him to stop
+dent: <gasp> Fair enough. | backing down very fast
+= any.guard | bedroom push dark | watts@scared dent
+watts: <whispers> Dent. Will you stay awake with me? | embarrassed whisper
+dent: <whispers> I weren't asleep. I heard a SPIDER. | equally embarrassed
+
+## MB
+= any.tea | lounge push | button margo
+button: Would you like to come to my tea party? | very polite
+margo: I do not attend PARTIES. <sigh> What time? | sniffy, then giving in
+= any.posh | bedroom push | margo button@happy
+margo: Say it properly. The RAIN in SPAIN. | elocution teacher, crisp
+button: <giggle> The bin in bin! | delighted with himself
+
+## TW
+= any.odds | lounge push | tally@smug watts@scared
+tally: I've worked out the odds of you exploding. | licking a pencil, far too cheerful
+watts: Are they GOOD?! | desperate
+tally: They're really exciting, love. | dodging it, sing-song
+= any.percent | bedroom push | watts@scared tally@smug
+watts: I'm at one per cent. Is that BAD? | wobbly, wide-eyed
+tally: It was TWO this morning, love. | casually dropping a bomb
+watts: <scream> WHO'S BEEN USING ME?! | one scream, then raving
+
+## LP
+= n10.in | lounge wide lands=pepper creak | pepper@happy
+lid: Everybody look UP! Here comes a BOMBSHELL! | screaming it over the crowd like a boxing announcer
+pepper: <laugh> All right, losers? Who's DIED? | crash lands and owns the room, cackling
+= n10.sofa | lounge push | pepper@happy
+lid: Pizza box! Housemate NINE! Where have you BEEN? | loving her already
+pepper: Behind the sofa! Since the PARTY! Nobody even looked! | outraged and laughing at once
+= n10.ink | lounge creep | pepper
+lid: Hang on. Pepper. Your face. The ink's still WET. | the showman drops, quick and suspicious
+pepper: Well, yeah. He only drew it on this MORNING. | as if everybody knows this
+lid: <gasp> WHO did? | sharp gasp, off script
+pepper: The little lad! <laugh> Why? Who did YOURS? | cheerful, no idea what she has just said
+
+## PK
+= n10.krispin | garden push | pepper@happy krispin
+pepper: Ooh, salt and vinegar! Are you SINGLE? | flirting like a bulldozer
+krispin: I'm from a multipack. It's complicated. | flustered, trying to be smooth
+= n10.krispin2 | bedroom push | krispin@scared pepper
+krispin: <gasp> So he's still making FACES?! | spooked, putting it together
+pepper: He's done the toaster, lad! It's got EYEBROWS! | thrilled, cracking herself up
+= any.wind | lounge push | pepper@happy krispin
+pepper: Is that you rustling, or are you nervous? | teasing, circling him
+krispin: It's BOTH! It's always BOTH! | caught out, squeaky
+
+## PM
+= n10.margo | garden push | margo@angry pepper@happy
+margo: There is a STAIN on her! | pointing, scandalised
+pepper: <laugh> That's not a stain, love! That's a FRIDAY! | proudest moment of her life
+= n10.margo2 | bedroom push | margo@scared pepper
+margo: <gasp> You mean he has REPLACED us? | wounded, forgetting to be posh
+pepper: With a slipper, love! Named KEVIN! | trying to help, making it worse
+= any.class | lounge push | pepper margo@angry
+pepper: You and me should be best mates! | arm round her, sincere
+margo: I should sooner befriend GARY. | through her teeth
+
+## PD
+= n10.dent | garden push | dent@angry pepper@happy
+dent: This is MY house! | squaring up to the new girl
+pepper: <laugh> I can tell! Look at the STATE of it! | not scared one bit
+= n10.dent2 | bedroom push | dent pepper
+dent: So he's in there? Right NOW? | hushed, nearly hopeful
+pepper: Thirty foot that way, big man! | casual, pointing
+= any.arm | garden shake | pepper@happy dent@angry
+pepper: Arm wrestle! Loser does the bins! | daring him, giggling
+dent: We ARE the bins! | shouting, then thinking about it
+
+## PN
+= n10.nana | garden push | nana_peel pepper@happy
+nana_peel: Ooh, I like HER! She smells of cheese! | instantly in love
+pepper: <laugh> You smell of the BEACH, love! | big warm laugh
+= n10.nana2 | bedroom push | nana_peel@sad pepper
+nana_peel: <gasp> The little boy? Is he eating properly? | sudden real worry
+pepper: He's eating PIZZA, love! How d'you think I got here? | laughing, patting her
+= any.dance | lounge shake | pepper@happy nana_peel
+pepper: Come on, Nana! Dance with us! | clapping a beat
+nana_peel: I'll SLIP, darling! <cackle> It's what I DO! | already dancing
+
+## PX
+= any.sky | bedroom push | pepper@happy skye
+pepper: Are you famous, love? What for? | genuinely asking
+skye: For being, like, ME? | baffled by the question
+pepper: <laugh> So that's a no! | wheezing with laughter
+= any.selfie | garden push | skye pepper@happy
+skye: Can you NOT stand in my shot? | snippy, holding the phone up
+pepper: Love, I'm wider than your SHOT! | howling, not moving an inch
+
+## PW
+= any.oven | lounge shake | pepper@happy watts@scared
+pepper: I've been in an oven at two hundred and fifty degrees, me! | showing off a war story
+watts: Don't say numbers like that near ME! | covering his ears, jittery
+= any.toast | bedroom push | pepper@happy watts@scared
+pepper: Do us a favour, lad. Warm me up a BIT. | hopeful, cuddling closer
+watts: There is no BIT! There's off, and there's CRATER! | begging her to move away
+
+## PB
+= any.lid | bedroom push | button pepper@happy
+button: Can I sleep in your box? | hopeful, holding his blanket
+pepper: Get IN, soft lad! Mind the cheese! | melting instantly, big sister
+= any.joke | garden push | pepper@happy button@happy
+pepper: What do you call a bear with no teeth? | setting up her favourite joke
+button: Button. My name's Button. | polite, slightly worried about her
+pepper: <laugh> Oh, I LOVE him! | destroyed with laughter
+
+## PT
+= any.receipt | lounge push | tally@smug pepper@happy
+tally: Your lot cost twelve ninety nine. With a side. | showing off her records
+pepper: <laugh> I was the side, love! | no shame at all
+= any.snoop | bedroom push | pepper tally
+pepper: Were you reading my BOX? | mock shock, hands on hips
+tally: It says do not eat. So I'm not judging anybody, love. <snicker> | caught, styling it out
+
+## ROAST
+= n11.intro | lounge crash | pepper@happy
+pepper: Right! I've been here ONE day, and I've got NOTES! | cracking her knuckles, loving it
+= n11.krispin | lounge push | krispin@angry
+pepper: Krispin! You're ninety per cent AIR, lad! And the rest is SCREAMING! | fast stand-up comic, laughing at her own joke
+= n11.nana_peel | bedroom push | nana_peel@happy
+pepper: Nana! You're so old, your sticker's in LATIN! | affectionate, fast
+= n11.dent | garden push | dent@angry
+pepper: Dent! Hard man? You got beat up by a PAVEMENT! | going in for the kill
+= n11.margo | bedroom push | margo@angry
+pepper: Margo! Looking down your nose? You're a JAR, love! You haven't GOT one! | posh impression at the start, then cackling
+= n11.skye | garden push | skye@angry
+pepper: Skye! Famous? I've seen more followers behind a CHIP VAN! | sing-song and savage
+= n11.tally | lounge push | tally@angry
+pepper: Tally! That's a big mouth, for something that lives in a PURSE! | quick jab
+= n11.watts | garden push | watts@scared
+pepper: Watts! One per cent! Is that your battery, or your CHAT? | deadpan, then a snort
+
+## LN
+= n14.name | lounge creep dark | nana_peel
+lid: Is this on? Testing! Welcome to... what do we call it? | nervous amateur, nothing like the big host yet
+nana_peel: It's a bin, darling. And it's night. | patient, sipping something
+lid: <gasp> BIN NIGHT! You're a GENIUS! | tiny gasp, blown away
+= n14.who | lounge push | nana_peel
+nana_peel: And who's going to watch it? | fond, curious
+lid: Well, if I'm loud enough, maybe HE'LL hear it. | giddy, forgets himself
+nana_peel: <gasp> Maybe WHO will, darling? | sharp, not so daft now
+= n14.off | lounge shake | nana_peel@scared
+lid: Nobody! Forget it! Turn it OFF! Turn it OFF! | panicking, scrambling for the switch
+
+## L1
+= n2.host | garden push crowd | krispin dent
+lid: It's the TRUST FALL! One falls, one catches! What could POSSIBLY go wrong? | bouncing off the walls, loving it
+= n2.vote | lounge still board=in |
+lid: Nine names. EIGHT housemates! So who's missing? Vote closes TOMORROW, seven o'clock! | whips from spooky to game show
+= n3.host | lounge push crowd | nana_peel margo skye
+lid: It's EVICTION NIGHT! Gary's outside, and he has NOT had his tea! | roaring over a huge crowd
+= n3.end | wall push wall=all torch=all |
+lid: Seven left! And nobody's asked the BIG question. Who bins eight housemates in ten MINUTES? | victorious, then sly and close to the microphone
+= n4.host | bedroom crash crowd | in
+lid: <laugh> LIGHTS ON! Morning, you filthy animals! | bursts in like an alarm clock
+= n4.vote | lounge still board=in |
+lid: A child wrote on my WALL! While you work that out, VOTE! One name! Two nights! | scandalised, then rapid game show patter
+
+## L2
+= n5.host | garden push crowd | in
+lid: It's time to NAME THAT NOISE! Here we go! Moooooo! | terrible, committed cow impression at the end
+= n5.boom | lounge creep | in
+lid: Next one! Boom. Boom. Boom. Boom. | being a loud bass speaker, enjoying himself, slowing down
+= n5.vote | lounge still board=in |
+lid: A PARTY? The family said nobody was HOME! Somebody's lying! And YOU'VE got till tomorrow to vote! | gleeful detective, speeding up
+= n6.host | lounge shake crowd | in
+lid: <laugh> It's a FOX! It's eviction night, and there's a FOX! I LOVE this job! | beside himself with joy
+= n6.end | street push |
+lid: Hang on. The fox has dropped something. It's a party hat. There WAS a party! | curious, hushed, then a triumphant shout
+= n7.cold | wall push wall=all torch=ninth |
+lid: <gasp> Nobody MOVE! Somebody's been at my WALL! | one shocked gasp, then sirens blaring
+= n7.host | lounge shake crowd | in
+lid: That name was crossed out LAST NIGHT! It wasn't the kid! It was one of YOU! | prosecuting, thrilled, pointing at each of them
+
+## L3
+= n7.vote | lounge still board=in |
+lid: Who's the SCRATCHER? Is it the shifty one? They're ALL shifty! VOTE! | quick-fire patter, laughing
+= n7.end | bedroom creep dark | in
+lid: <whispers> I know which one it was. So vote... carefully. | delicious whisper, right on the microphone
+= n8.host | diary crash crowd |
+lid: It's the LIE DETECTOR! Easy one first! Do you LIKE your housemates? | slick quizmaster with an evil grin
+= n8.lie1 | lounge shake |
+lid: <laugh> LIAR! Look at that needle GO! | howling with laughter
+= n8.lie2 | garden shake |
+lid: It's on FIRE! The machine's on FIRE! | over the moon, gasping for breath
+= n8.last | diary creep dark | in
+lid: Last question. Did YOU scratch out that name? | all the fun gone, slow and quiet
+= n8.end | wall push wall=all torch=ninth |
+lid: <gasp> It's gone RED! And I'm not telling you who! Vote closes TOMORROW! | one gasp, then teasing, sing-song
+
+## L4
+= n9.host | lounge shake crowd | in
+lid: Eviction night, and we've had a POWER CUT! Nobody panic! Actually, DO! | fighting to stay professional, then giving up
+= n9.on | lounge crash dark | in
+lid: LIGHTS! Count yourselves! Oh. So who was the EXTRA one? | booming, then a genuinely unsettled mutter
+= n9.end | street creep |
+lid: And somebody new is on their way in! They know about the PARTY! | huge tease, like the end of a live show
+= n10.host | garden shake crowd | pepper@happy
+lid: She's loud! She's greasy! She is ALREADY my favourite! | boxing announcer in love
+= n10.vote | lounge still board=in |
+lid: So he's making NEW friends! Does he even MISS this lot? Would YOU? Vote! | poking the wound, then upbeat
+= n10.end | wall push wall=all torch=all |
+lid: Eight faces. Eight names. ONE little boy. So why did he throw them AWAY? | building it up line by line, suddenly serious
+= n11.vote | lounge still board=in |
+lid: She's ONLY just got here! Too much? Vote closes tomorrow, seven o'clock! | breathless from laughing
+
+## L5
+= n12.host | garden push crowd | in
+lid: Eviction night! Gary's had a wash! He thinks it's a DATE! | giggling, warm-up comedian
+= n12.end | wall push wall=all torch=ninth |
+lid: He thinks they're LOST. So he didn't bin them! Then WHO did? | thinking out loud, faster and faster
+= n13.cold | wall push wall=all torch=ninth |
+lid: One of them crossed out that name. And tonight, I'm telling you WHO! | hushed, then a trumpet blast of a voice
+= n13.host | lounge push crowd | in
+lid: House meeting! Sofa! NOW! I've watched the TAPE! | furious headteacher having the time of his life
+= n13.drum | lounge creep | in
+lid: It was dark. It was sneaky. It was... | drawing it out, quieter and quieter
+= n13.why | lounge crash |
+lid: Why didn't you TELL them?! | really shocked, the act slipping
+= n13.vote | lounge still board=in |
+lid: So! Do we FORGIVE them? Or do we feed them to GARY? | snapping back to showbiz
+
+## L6
+= n13.end | lounge creep dark |
+lid: <whispers> And don't ask how I got that tape. Do NOT ask about the tapes. | suddenly shifty, covering the microphone
+= n14.cold | lounge crash dark |
+lid: <gasp> Who put THIS tape in? You're not meant to SEE this! | caught red-handed, flapping
+= n14.vote | lounge still board=in |
+lid: That was NOTHING! There is no boy! Vote! Quickly! Look over THERE! | sweating, talking far too fast
+= n15.host | lounge push crowd | in
+lid: Eviction night! And there is NO boy! Who said boy? Did I say BOY? | huge smile, cracking up under pressure
+= n15.sorry | diary still |
+lid: I'm a professional. I have NOTHING to hide. <sigh> Stop looking at me. | trying to be calm, very guilty
+
+## L7
+= n15.end | street creep |
+lid: Four left. And... <gasp> oh no. There's somebody in the road. With a TORCH. | routine wrap-up that turns to real fear
+= n16.cold | street creep |
+lid: <whispers> Shh! He's out there again. Don't tell THEM. | frightened whisper, very close
+= n16.tell | lounge shake | in
+lid: FINE! There IS a boy! He's six! He made you, and he LOST you! | cracks under pressure, all in a rush
+= n16.every | lounge creep | in
+lid: He looks for you every single night. He checks every bin on the street. Except OURS. | ashamed, slower
+= n16.why | diary push |
+lid: Because if he finds you, I've got no SHOW! I'm a LID! Nobody CLAPS for a lid! | defensive, voice breaking, funny and sad
+
+## L8
+= n16.poster | lounge still |
+lid: He's even made POSTERS. Look at the little drawings. | guilty, trying to laugh it off
+= n16.end | street creep |
+lid: And it gets worse. His sister binned you. And she's just booked the BIG lorry. | dread, each sentence lower
+= n16.vote | lounge still board=in |
+lid: You can hate me LATER! Right now, somebody's going to Gary! VOTE! | cornered, hiding behind the show
+= n17.host | garden push crowd | in
+lid: New game! Say something NICE about each other! No insults! This'll be a DISASTER! | rubbing his hands
+= n17.sob | lounge shake |
+lid: Stop it! STOP it! I've got something in my HINGE! | fighting tears, furious about it
+= n17.vote | lounge still board=in |
+lid: And now you've got to vote one of them OUT! Tomorrow! Seven o'clock! <sigh> I hate this bit. | starts big, deflates completely
+
+## L9
+= n18.host | lounge push crowd | in
+lid: Last eviction before the BIG lorry! And they've got a plan! They're going to SHOUT! | half host, half fan now
+= n18.loud | street push |
+lid: It won't work! Do you know how loud GARY is?! | shouting over an engine
+= n18.end | lounge creep dark |
+lid: Three left. <whispers> And I've changed my mind. I'm going to HELP them. | tired, then a determined whisper
+= n19.cold | street crash lorry |
+lid: Tomorrow, the WHOLE bin gets emptied! And I can only save ONE! | alarm bells, straight in
+= n19.story | wall push wall=all torch=all |
+lid: Here's the truth. He made them all. His sister had a party, panicked, and binned the lot. | clear and quick, no jokes
+= n19.told | lounge creep | in
+lid: She told him they were lost. So he's been looking for them, EVERY night, for three weeks. | gentle, then a lump in his throat
+= n18.drill | garden shake | in
+lid: Practice SHOUT! Three, two, one! <gasp> That was PATHETIC! I've heard louder YOGHURT! | drill sergeant who secretly cares
+
+## L10
+= n19.beg | lounge crash crowd | in
+lid: There's room for ONE under my handle! So BEG! | back on the horse, big and urgent
+= n19.vote | lounge still board=keep |
+lid: This time, you vote to KEEP somebody! One name! You've got ONE night! | crystal clear, urgent, every word counts
+= n19.end | street creep |
+lid: <whispers> His light's still on. Come on, little man. One more look. | tender whisper, hoping
+= n20.cold | street crash lorry |
+lid: He's HERE! Gary's EARLY! It's happening NOW! | full emergency, no showbiz left
+= n20.host | lounge shake crowd | in
+lid: The nation has VOTED! The one I'm saving is... | racing the clock, still milking the pause
+
+## L11
+= n20.you | lounge crash |
+lid: YOU! Under my handle! GO GO GO! | screaming over engine noise
+= n20.gone | street crash lorry jaws |
+lid: NO! Gary! WAIT! | desperate, for once not funny
+= n20.light | street push |
+lid: Hang on. There's a light in the road. <gasp> It's HIM! He's got his little TORCH! | stops dead, hardly daring to believe it
+= n20.stop | street shake lorry |
+lid: Gary, STOP! STOP THE LORRY! He's only LITTLE! Let him LOOK! | throwing himself in front of the lorry
+= n20.sam | wall push wall=all torch=ninth |
+lid: He's right THERE! I know his name! It was on the wall! SAM! SAM! DOWN HERE! | realising mid-sentence, then yelling with everything he has
+= n20.open | lounge creep creak |
+lid: <whispers> The lid's opening. Hang on. I'M the lid. I'm OPENING! | awe, confusion, then joy
+= n20.found | lounge push |
+lid: He's FOUND them! I'm not crying! It's CONDENSATION! | sobbing and cheering at once
+= n20.end | street push |
+lid: The rest are on their way to THE TIP! So who do we save FIRST? | wiping his eyes, the grin coming back, huge finish
+
+## pepper-b
+= n11.button | bedroom push | button@sad
+pepper: Button! You are... <sigh> Nah. I can't. LOOK at him. | winds up for a big one, then melts
+= n11.end | lounge crash | pepper@smug
+pepper: And me? I'm GORGEOUS! <laugh> You're WELCOME! | taking a bow
+
+## pepper-x
+= n12.gary | lounge shake | pepper@scared
+pepper: <gasp> What's THAT? What's that NOISE?! | first time she isn't laughing
+lid: <laugh> That's GARY, Pepper! | roaring with joy
+pepper: Nobody SAID there'd be a Gary! | furious, wants her money back
+= n12.lost | bedroom push | pepper@sad
+pepper: He talks about yous, you know. He thinks you're all LOST. | softer, no jokes for once
+lid: Lost? They're not lost! They're in a BIN! | blurts it out, then realises
+
+## L12
+= res.votes | lounge still board=out |
+lid: The vote is CLOSED! And the housemate meeting GARY is... | big live-show drama, holding the pause
+= res.votes2 | lounge still board=out |
+lid: You have been BRUTAL! And the one going to Gary is... | shocked and delighted, holding the pause
+= res.votes3 | lounge still board=out |
+lid: Hands off your phones! It's over! Tonight's dinner is... | fast, then a long wicked pause
+= res.tie | lounge still board=out |
+lid: It's a TIE! So I'm flipping a bottle cap! And it lands on... | thrilled by the chaos
+= res.few | lounge still board=out |
+lid: Hardly any of you voted! So I'm spinning the bottle cap! And it picks... | telling off the viewers, then giddy

@@ -66,7 +66,8 @@ def upload(org, path):
 
 def words_for(ep):
     d, t = ep["day"], ep["title"]
-    vote = ep.get("kind") == "vote"
+    vote = ep.get("kind") in ("vote", "short")                                # the vote opens with a main episode and stays open under the short after it
+    closes = "tomorrow" if d == 19 or ep.get("kind") == "short" else "in two days"
     names = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally", "watts": "Watts",
              "button": "Button", "pepper": "Pepper"}
     who = ", ".join(names[w] for w in ep.get("in", []))
@@ -74,8 +75,8 @@ def words_for(ep):
     if vote:
         keep = d == 19
         yt += (f"VOTE: comment ONE name to {'KEEP them in' if keep else 'send them to the lorry'}. {who}.\nOne vote per person, first name counts. "
-               "Voting closes 7pm UK time tomorrow. Real votes, really counted.\n\n")
-    yt += "Bin Night: a reality show where the housemates are rubbish. New episode every day.\nMade with AI.\n\n#shorts #binnight #comedy"
+               f"Voting closes 7pm UK time {closes}. Real votes, really counted.\n\n")
+    yt += "Bin Night: a reality show where the housemates are rubbish. Something new every night, and the lorry comes every third.\nMade with AI.\n\n#shorts #binnight #comedy"
     tk = f"Day {d}: {t.lower() if t[:1] != 'I' else t} 🗑️ " + ("Vote in the comments on our YouTube. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
     return f"{t} | Bin Night Day {d}"[:100], yt, tk
 

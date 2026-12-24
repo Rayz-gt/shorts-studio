@@ -1,102 +1,269 @@
-# Lines tied to one person, used when the votes call for them.
-#   diary: a quiet minute alone, used to fill days when votes have thinned the house.
-#   nerves: two each, for lorry nights.  react: what they say after someone else goes.  exit: how they leave, with the checked fact.
+# Lines that wait for the vote. Every housemate has the same set, and pipeline/build_episode.py picks who needs which.
+#   nerves: before the result, twice.   after: when somebody else has gone.   diary: gossip.   hurt: when Pepper roasts them.
+#   lie: strapped to the lie detector, asked "Do you like your housemates?"   nice: told to say something nice.
+#   confess: night 13, the one who crossed the name out.   shock: hearing that.   react: night 16, hearing the boy is looking for them.
+#   last: night 19, begging.   gossip: more diary, for thin nights.   memory: night 19, what they remember about him.
+#   win / lose / found / hug / promise: night 20. hug is when he picks up the one who was saved.
+#   exit: voted out. The Lid announces it, they answer, he jokes, they shout the thing they kept quiet, Gary eats, the Lid signs off.
+#   Recorded as four takes each: a (nerves, after, lie, gossip, hug), b (diary, hurt, nice, confess, shock), c (the last nights), x (exit, with the Lid).
+#   Pepper has no confess: she arrives after the name is crossed out.
+
 == krispin
-nerves: I'm too young! I'm still in date! Look, it says March!
-nerves: If it's me, tell the multipack I loved them. Most of them. Three of them.
-react: Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.
-react: One less, yeah? So why does it feel bigger in here?
-exit: Hundreds of years I was gonna last, bruv. And I spent it arguing with a can.
-fact: Crisp packets cannot go in the recycling at home. But the supermarket would have taken him. He was two streets away.
-last: Everyone laughed at the crisp packet. Man's still here though, innit.
-diary: Day whatever. I've started talking to my own reflection. I'm foil. He's everywhere, bruv.
-diary: People hear a crisp packet and they go, shut up, I'm watching a film. My whole life. Shut up, I'm watching a film.
-diary: I act loud because I'm mostly air. That's not a metaphor. Read the packet. Contents may have settled.
+nerves: If Gary touches me, I'm telling my MULTIPACK! | big threats, tiny voice
+nerves: Not me. Please not me. I've still got half a crisp in here! | bargaining fast
+after: They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING! | can't believe nobody else is bothered
+after: <exhales> I'm still here. Don't smile. Don't smile. <laugh> I'm STILL HERE! | trying to be respectful and failing
+diary: I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin! | ranting to a mate
+diary: <whispers> I've got a plan. It's not a good plan. It's mostly hiding. | leaning into the camera
+hurt: ALLOW it! | squeaky, wounded
+lie: Yeah! Love them! All of them! <exhales> Is it red? Why's it RED?! | confident, then sweating
+nice: <sigh> Everyone in here makes me feel safe, yeah? Don't clip that! DON'T clip that! | sincere, then horrified with himself
+confess: All right, it was me! He's just a kid, bruv! He drew my FACE on! If I told you that, you'd ask why he binned us! | bursting out, guilty and upset
+shock: <gasp> You KNEW? I told you about my MULTIPACK! | betrayed
+react: He's LOOKING for us?! This whole TIME?! And you said NOTHING?! | outraged, voice breaking upwards
+last: Keep me in! I'm loud, I'm annoying, and I am NOT getting in that lorry! | begging at top speed
+win: <scream> ME? The CRISP packet? <laugh> GET IN! | disbelief, then screaming joy
+lose: Nah! Nah nah nah! Gary! We can TALK about this! | backing away, shouting
+found: That's HIM! That's the kid! OI! DOWN HERE! | yelling with everything he has
+promise: Listen, yeah? We are getting ALL of them back. | serious for the first time all season
+gossip: Somebody left a crisp on my pillow. <laugh> That's so SWEET! <gasp> Wait. Is that MINE?! | touched, then the penny drops
+hug: Careful! I'm fragile! <exhales> Oh. Oh, that's NICE, that is. | jumpy, then melting
+memory: He kept me on his SHELF, bruv. Not in the bin. On the SHELF. | quiet, amazed by it
+[exit]
+lid: <laugh> It's KRISPIN! Crisp packet, you are OUT! | jackpot voice
+krispin: <gasp> ME?! I'm the main CHARACTER! | truly stunned
+lid: Not any more, mate! Gary! DINNER! | ringing the dinner bell
+krispin: Wait! That night, I heard somebody CRYING! They kept saying SORRY! | yelling it out before it's too late
+krispin: <scream> He's got TEETH! | one big scream
+lid: Salt and vinegar, Gary! Your FAVOURITE! | waving him off
+
 == nana_peel
-nerves: I've been picked last my whole life, darling. Bananas are always picked last.
-nerves: If I go, somebody hold the little one's paw.
-react: Oh, sweetheart. Come here, all of you. Mind the floor.
-react: That's another one gone. And I never got to tell them they were lovely.
-exit: Don't cry, darlings. I was only ever here for a good time.
-fact: She was in the wrong bin. In a food caddy, she would have helped grow something.
-last: I've gone completely brown. And I have never felt so loved.
-diary: I had a sticker once. Little blue one. I was somebody, darling. I was from Costa Rica.
-diary: They think I don't hear them whispering about the smell. I hear everything. I just choose peace.
-diary: You know what nobody tells you about going soft? You finally get comfortable.
+nerves: Ooh, I hope it's quick, darlings. I've got a cake in. | sing-song, not worried at all
+nerves: If I go, somebody keep my seat warm. And don't ask why it's WET. | cheeky wink in the voice
+after: Another one gone! Ooh, I do love a funeral. Is there a buffet? | dabbing her eyes, then perking up
+after: <sigh> I hadn't finished cuddling that one. | small and sad
+diary: They all think I'm asleep, darling. I've heard EVERYTHING. <cackle> And it's FILTHY! | leaning in, wicked
+diary: I slipped a man up once. Outside the bank. <giggle> Best day of my life! | naughty confession
+hurt: <cackle> She's not WRONG! | delighted
+lie: I ADORE them, darling! <giggle> Except that one. | sweet as sugar, then a nod to the side
+nice: You've all got LOVELY faces, darlings. I wouldn't bin a single one of you. | warm, meaning every word
+confess: It was me, darlings. He's only little. He drew us all our faces. I couldn't bear you thinking he threw you AWAY. | soft, ashamed, voice shaking
+shock: <gasp> You told me you were at BINGO! | scandalised
+react: Three weeks in the dark, on his OWN? You rotten old LID! | the sweet nan turns fierce
+last: Pick me, darlings! I'm going off, but I'm going off HAPPY! | cheerful, arms out
+win: <scream> ME? Ooh! <cackle> I'd have worn my good sticker! | shriek, then giggling
+lose: Budge up, Gary! Nana's coming aboard! | rolling up her sleeves, unafraid
+found: There he is! There's my boy! COO-EE! DOWN HERE, DARLING! | overjoyed, hollering
+promise: We're not leaving ANYBODY behind. Get your coat, sweetheart. | gentle and made of steel
+gossip: I've been proposed to TWICE in here, darling. <giggle> Both times by the lamp. | girlish, thrilled
+hug: <gasp> Oh, hello, sweetheart! Haven't you GROWN! | brimming over with love
+memory: He used to say goodnight to me, darling. To a BANANA SKIN. | tender, chuckling through it
+[exit]
+lid: It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN! | horrified and thrilled
+nana_peel: <cackle> About time! My bottom's gone NUMB! | delighted
+lid: Any last secrets, Nana? | hungry for gossip
+nana_peel: The one who binned us, darling? PINK TRAINERS! And she was RUNNING! | gossiping at full volume
+nana_peel: Ooh, Gary! What big TEETH you've got! <cackle> | flirting
+lid: She's FLIRTING with him! Somebody STOP her! | appalled, crying with laughter
+
 == dent
-nerves: I've been kicked harder than this. On my life. I've been kicked so much harder than this.
-nerves: I'm not scared. That's condensation.
-react: On my life, that was a proper one. That was a proper housemate.
-react: I called them a wasteman yesterday. I didn't mean it. I say that to everyone.
-exit: Wait. Before I go. Does the dent look good? Tell me the dent looks good.
-fact: Sixty days from now, he could be back on a shelf. No dent.
-last: Whole road kicked me. And look where I'm standing.
-diary: I've done two hundred press ups. I haven't got arms. I just thought about them really hard.
-diary: Somebody drank all of me in four seconds once. Four seconds. And then he burped. I think about that a lot.
-diary: I tell everyone I was kicked by mandem. It was a toddler. He had light up shoes.
+nerves: I ain't scared. This is CONDENSATION. | jaw clenched, sniffing
+nerves: Pick me! Go on! I DARE you! <exhales> Please don't. | roaring, then a tiny voice
+after: On my life, that was a proper housemate. I hated them. | choked up, fighting it
+after: Who's NEXT? Eh? <exhales> No, seriously, who IS it? Is it me? | squaring up, then worried
+diary: I had a cry in the garden. If you show this, I'll find where you LIVE. | sniffing, threatening
+diary: Everyone asks who dented me. It was a TODDLER. All right? He had light-up SHOES. | ashamed, daring you to laugh
+hurt: You WHAT?! Say that AGAIN! | exploding
+lie: I hate them ALL! <exhales> What d'you mean, red? It's BROKEN! | roaring, then caught out
+nice: You lot are the only people who ever picked me UP. Shut up. SHUT UP! | mumbling it, then shouting to cover
+confess: Yeah, it was ME! He's a little KID! He gave me a face when all I had was a DENT! I weren't having you hate him! | shouting so he doesn't cry
+shock: You LIAR! I shared my CORNER with you! | gutted, furious
+react: He's out there on his OWN? Move! I'm coming THROUGH that lid! | ready to break the door down
+last: I've been kicked by EVERYONE. Don't you kick me an' all. | dropping the tough act
+win: YES! <scream> GET IN! Who's crying? YOU'RE crying! | football goal scream, then sobbing
+lose: Come on then, Gary! Let's 'AVE it! | charging in
+found: OI! LITTLE MAN! OVER HERE! IT'S DENT! | bellowing like a foghorn
+promise: Right. Nobody eats MY housemates. We're going after them. | low, dangerous, a man with a mission
+gossip: I've started doing yoga. Tell ANYONE and I'll fold you in HALF. | shifty, threatening
+hug: Oi, watch the DENT! <sigh> Nah. Go on. Hug me. | gruff, then giving in completely
+memory: He put a plaster on my dent. It didn't do NOTHING. I never took it off. | holding back tears
+[exit]
+lid: It's DENT! The hard man is OUT! | boxing announcer
+dent: You WHAT?! Come here and say that! | roaring
+lid: I'm a LID, Dent! I can't come ANYWHERE! | giggling helplessly
+dent: <sigh> It was a PARTY, all right? Loads of kids! I was on the table! Best night of my LIFE! | finally admitting it, shouting so he doesn't cry
+dent: Come on then, Gary! <scream> | brave, then one big scream
+lid: He went in hard! He came out FLAT! | delighted with that one
+
 == margo
-nerves: I shall be going with dignity. (screams) That was dignity.
-nerves: Somebody hold my label. It's peeling. I will not be seen peeling.
-react: I never liked them. (sighs) That is a lie. Do not write that down.
-react: The house is getting very quiet. I used to want that.
-exit: It was damson. If anybody asks. Homemade, damson, two thousand and nineteen.
-fact: Glass can be melted and made into new glass, again and again. She will probably get a lid.
-last: I came here appalled by all of you. I find I am rather less appalled.
-diary: Somebody in this house has been touching my label. I won't say who. It was Krispin.
-diary: I was going to be a vase, you know. She said it out loud. Oh, that would make a lovely vase.
-diary: I have been empty for a long time. One gets rather good at looking full.
+nerves: I shall leave with DIGNITY. <scream> That was dignity. | regal, one shriek, regal again
+nerves: They wouldn't DARE. Would they? They WOULDN'T. | grand, less sure each time
+after: I never liked them. <sigh> Don't you DARE write that down. | cold, then wobbling
+after: One fewer. More room for ME. <sigh> It's horrid. | trying to gloat, failing
+diary: Somebody has been in my JAR. There are CRUMBS. I'm a crime scene! | whispering, scandalised
+diary: I LAUGHED today. Out loud. With a CAN. I'm unwell. | confessing something shameful
+hurt: How DARE you! | strangled with rage
+lie: They're perfectly CHARMING. <gasp> Turn that light OFF! | smooth as silk, then flustered
+nice: You are the worst people I've ever met. <sigh> And I'd miss you DREADFULLY. | haughty, then cracking
+confess: Yes! It was I! He's six! He washed me out and drew me a SMILE! I couldn't let you think he'd thrown us out like RUBBISH! | the poshness falling apart
+shock: <gasp> And I let you hold my LABEL! | utterly betrayed
+react: That child has been out in the COLD? Open yourself this INSTANT! | headmistress fury
+last: Do keep me. I'd say please. <sigh> Fine. PLEASE! | dragged out of her, then desperate
+win: <gasp> Naturally! <scream> I've WON! I've never won ANYTHING! | composed for one second only
+lose: Unhand me! Do you know who I AM? | outraged, being carried off
+found: YOU there! Small boy! DOWN HERE! It's MARGO! | calling for a waiter, then breaking
+promise: We shall fetch every last one of them. Even the CAN. | drawing herself up, magnificent
+gossip: I have decided to be NICE today. <exhales> It's been a minute. I'm exhausted. | grand, then shattered
+hug: Mind the glass, you'll... <gasp> Oh, you DARLING boy. | scolding, then undone
+memory: He kept a DAISY in me once. I pretended to be annoyed. | proud, wistful
+[exit]
+lid: It's MARGO! Down off that shelf, your LADYSHIP! | bowing and sniggering
+margo: <gasp> There's been a mistake. Count them AGAIN! | icy disbelief
+lid: We did! It got WORSE! | howling
+margo: Then hear THIS! The girl who binned us said, he must NEVER find out! | playing her ace, theatrical
+margo: Take your filthy teeth off my LABEL! <scream> | commanding, then one scream
+lid: Best before... just NOW! | wicked punchline
+
 == skye
-nerves: If I'm going out, I'm going out with good lighting. Is this my angle?
-nerves: I'm manifesting. I'm manifesting so hard I think I'm leaking.
-react: Not me crying real coffee. It's giving grief.
-react: I'd do a post about it, but I actually feel sad. Is this what that is?
-exit: Okay, truth. I'm plastic on the inside. But the lipstick was real.
-fact: Most paper cups have a plastic lining, so they cannot go in with ordinary paper. The coffee shop could have taken her back.
-last: No filter, no lid. This is just me. Is that enough?
-diary: Hey guys, so, a lot of you have been asking about my skincare. It's a cardboard sleeve.
-diary: She wrote Sky on me. No E. I added the E. I needed something that was mine.
-diary: I was held for eleven minutes. And then I was in a bin. And people wonder why I need attention.
+nerves: I can't go. I haven't even picked an OUTFIT. | whining, close to tears
+nerves: If I cry, does it look pretty? Be honest. No, DON'T! | sniffing, checking her reflection
+after: That was SO sad. <exhales> Did you get it on camera? | fake sob that stops dead
+after: Okay, I'm actually crying. Like, REAL ones. What IS this? | confused by having a feeling
+diary: Everyone's obsessed with me. Nobody's SAID it. I can just tell. | smug, to camera
+diary: I don't NEED a lid. <exhales> Has anyone seen my lid? | breezy, then small
+hurt: <gasp> BLOCKED! | furious
+lie: They're, like, my best friends? <gasp> Shut UP! It's NOT red! | sugary, then squealing
+nice: You're all, like, really ugly. And I'd still save you a seat. | meaning it kindly, wobbling at the end
+confess: Okay, it was ME! He's a little kid! He wrote my name with an E, when nobody EVER does! I didn't want you to hate him! | mascara running, blurting it out
+shock: <gasp> You're literally FAKE! And I'm made of PLASTIC! | shrieking
+react: He's made POSTERS? Of ME? <gasp> We have to get OUT! | flattered for a second, then urgent
+last: I know I'm a lot. But, like, please don't let me be NOBODY. | the drawl gone, honest
+win: <scream> SHUT UP! <laugh> SHUT UP! I actually WON! | squealing over and over
+lose: Not the hair! NOT THE HAIR! | shrieking, dragged away
+found: Oh my days, it's HIM! HEY! HEY! LOOK DOWN! | jumping up and down
+promise: We're getting them ALL back. And, like, I'm not even filming it. | quiet, grown up all of a sudden
+gossip: I did a poll. Who's the prettiest? I got ONE vote. <giggle> It was me. | pleased with the result
+hug: Wait, my hair! <gasp> Oh. He doesn't even CARE about my hair. | fussing, then moved
+memory: He wrote BEST CUP on me. In felt tip. I never told anyone that. | shy, no drawl at all
+[exit]
+lid: It's SKYE! Unfollowed by the entire NATION! | gleeful
+skye: <gasp> Shut UP! I've got, like, SO many fans! | offended to her core
+lid: Not tonight, babe! | doing her voice back at her
+skye: Okay! There were PHOTOS of that night! And she deleted ALL of them! | dropping a bombshell in a panic
+skye: Wait! Get my good SIDE! <scream> | posing, then one scream
+lid: She's FLAT now! They're BOTH good sides! | cackling
+
 == tally
-nerves: I've kept a list of who's been nice to me. It's a short receipt, hun.
-nerves: Everything I know dies with me. So listen quick.
-react: I'll cross them off. (sighs) No. I'll leave them on.
-react: One item removed. And it doesn't feel like a saving.
-exit: Total. That's all that's left at the bottom, love. Just the total. And it was worth it.
-fact: Most till receipts are printed on thermal paper, and cannot be recycled. She knew. She had read herself.
-last: I came in here knowing the price of everything. Took me nineteen days to get the other bit.
-diary: Fourteen items, one carrier bag, and he paid with his mum's card. I'm saying nothing. I'm just saying it.
-diary: I'm fading, you know. That's what we do. In a year, nobody will be able to read a word of me.
-diary: I notice things because nobody ever looks at me. They go, do you want the receipt? And they go, nah.
+nerves: I've added it up. It could be me. <exhales> I'll add it up again. | muttering fast, worried
+nerves: If I go, all your SECRETS go public! Just so you know! | sweet blackmail
+after: One item REMOVED. <sigh> It doesn't feel like a saving. | professional, then sad
+after: I'm not being funny, love, but I had a LOT of dirt on that one. | gossipy, slightly disappointed
+diary: I know who snores, who cries, and who KISSES the lamp. | counting on her fingers, thrilled
+diary: Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY? | knowing, a bit hurt
+hurt: That's going on the LIST! | hissing
+lie: Love them, love. <snicker> Oh, is that me? Is that ME going off? | sly, then not sly
+nice: I've totted you all up. You're worth more than you COST. | brisk, then her voice catches
+confess: It was ME, love. He's a little lad. He kept me in his POCKET. I knew if I told you, you'd stop liking him. | the gossip gone, quiet and guilty
+shock: <gasp> And you never told ME?! | not angry about the lie, angry about missing it
+react: So he never threw us AWAY? <gasp> You had that, and you SAT on it?! | furious at the wasted gossip, tearful
+last: Keep me! I've got the best bit of gossip saved for the LAST day! | bargaining, winking
+win: <scream> I DIDN'T see that coming! I see EVERYTHING coming! | shocked and thrilled
+lose: No refunds! NO REFUNDS! | yelling as she goes
+found: That's him! That's his WALK! OVER HERE, LOVE! | shrieking, overjoyed
+promise: I've got every name written down. We're not missing ONE. | tapping the list, determined
+gossip: Somebody's been stealing biscuits. I know who. <snicker> It's ME. | building it up like a detective
+hug: Ooh, your hands are FREEZING! <gasp> You've been out here every NIGHT, haven't you? | nagging, then realising
+memory: He used to read me out loud, like a STORY. Milk. Bread. The end. | laughing and nearly crying
+[exit]
+lid: It's TALLY! Your total is ZERO! | ker-ching
+tally: <snicker> I KNEW it! I've got it written DOWN! | more pleased than upset
+lid: Then read us something good! QUICK! | rubbing his hands
+tally: Top of me! Forty SAUSAGE ROLLS! Twelve fizzy drinks! That's not a shop, love! That's a PARTY! | reading at top speed
+tally: No refunds! <scream> | pointing a finger, then one scream
+lid: Thank you for shopping with GARY! | supermarket announcement
+
 == watts
-nerves: Don't let them squash me! I'm begging you! Do not let them squash me!
-nerves: I'm at four percent. I've been at four percent since two thousand and twenty one.
-react: I didn't do it! I didn't touch them! I'm all the way over here!
-react: Everyone's leaving, and I'm still the dangerous one.
-exit: Tell them to take me to the shop. The little box by the tills. Please. Before the lorry.
-fact: Batteries in bins cause more than a thousand fires a year in Britain. Somebody listened. He is going in the little box by the tills.
-last: Nineteen days. And I never went off. Nobody thought I could do it.
-diary: I used to be a phone. I had two thousand photos in me. I didn't look. I looked at some.
-diary: I don't sleep. If I sleep I might roll. If I roll, I might press on something.
-diary: He dropped me in the bath once. He put me in a bag of rice. Nobody's ever put me in a bag of rice since.
+nerves: Do NOT squash me! I'll take the whole STREET with me! | frantic warning
+nerves: I'm calm. I'm calm. I'm a calm wee RECTANGLE. | through his teeth, vibrating
+after: I didn't touch them! I was ALL the way over HERE! | shouting before anyone has asked
+after: Did you HEAR that crunch?! I can still HEAR the crunch! | haunted, wide awake
+diary: I've not slept in NINE days! I've never felt BETTER! | manic, much too loud
+diary: Group hugs. They all pile IN. And I'm stood there going, careful. Careful. CAREFUL! | reliving it, rising
+hurt: Is she allowed to SAY that?! | spinning round, panicking
+lie: Aye! Love them! <gasp> Who plugged me INTO this?! | shouting, then realising
+nice: Nobody here ever treated me like I was DANGEROUS. <exhales> You should have. | touched, then honest
+confess: It was ME! He's a wee BOY! I was in his TORCH! I didn't want you to be ANGRY with him! | confessing like pulling off a plaster, shaking
+shock: <gasp> I TRUSTED you! I don't trust ANYONE! | shattered
+react: He's out there with a TORCH?! That's MY torch! I should be IN that torch! | pacing, desperate
+last: Twenty nights, and I NEVER went off! That's got to count for something! | pleading, proud
+win: <scream> Nobody clap! NOBODY CLAP! <laugh> Oh, go ON then! | terrified joy
+lose: Tell Gary to stand BACK! I'm SERIOUS! | shouting safety advice as he's dragged off
+found: It's HIM! It's the wee man! FLASH the light! FLASH IT! | ecstatic
+promise: We'll get them out. All of them. CAREFULLY. | taking a deep breath, brave
+gossip: I had a dream I was a WATCH. Tick. Tick. Tick. I woke up SCREAMING! | wide-eyed, very fast
+hug: Don't squeeze me! Don't... <exhales> Aye. Squeeze me. It's FINE. | panic draining away into peace
+memory: He built dens. I was the TORCH. I kept the dark away for him. | proud, steady for once
+[exit]
+lid: It's WATTS! Everybody stand BACK! | sounding the alarm
+watts: <scream> I'll go OFF! I will go OFF! | one scream, then frantic
+lid: He's RIGHT! Not the lorry! Put him in the little battery box! | really worried for a second
+watts: I was in the TORCH! I saw who wrote the names! The hand was TINY! | yelling it over his shoulder
+watts: Is this box SAFE?! Who TESTED this box?! | muffled, still going
+lid: NOBODY! Good NIGHT! | slamming the lid on it
+
 == button
-nerves: If it's me, will it be dark?
-nerves: I'll go if nobody else wants to. I don't mind.
-react: I put their name back on my list. In case.
-react: Goodbye. Thank you for having me in your bin.
-exit: Tell him I weren't scared. Even if I was.
-fact: He could have gone to a charity shop. He could have gone to another child. He was only one bag away.
-last: He's going to come. I know I keep saying it. But he is.
-diary: I counted the drips. There were four hundred. Then I lost count, so I started being brave instead.
-diary: He used to put me on the windowsill, so I could see him come home from school.
-diary: My other eye is under his bed. I hope somebody's looking after it.
+nerves: If it's me, will it be DARK? | very small voice
+nerves: I'll go, if nobody else wants to. I don't mind. | kind, trying to be brave
+after: They didn't say goodbye. <sigh> I'll say it for them. Goodbye! | sad, then a cheerful wave
+after: Is Gary their FRIEND now? | hopeful, wide-eyed
+diary: Everyone says I'm creepy. <giggle> I only watched them sleep ONCE. All night. | cheerful, not understanding the problem
+diary: I've got a secret. <whispers> But I pinky promised. And I haven't got a pinky. | loving the attention
+hurt: <giggle> Do me AGAIN! | thrilled
+lie: I love them ALL! <gasp> It went GREEN! | sincere, amazed
+nice: I had one friend. Now I've got to use my OTHER paw to count! | bursting with pride
+confess: It was me. I crossed it out. He's my BOY. I didn't want you to be cross with him. | tiny and guilty, near tears
+shock: <gasp> You told a FIB! | the worst thing he can imagine
+react: He's LOOKING for me? <gasp> I KNEW it! I told you! I TOLD you! | joy bursting out of him
+last: Please can I stay? He'll come. I know he'll come. | certain, pleading
+win: Me? <gasp> I'm going to see my BOY! | overwhelmed, breathless
+lose: It's all right, Mister Gary. I'm not very heavy. | polite, brave
+found: SAM! SAM! It's ME! I'm down HERE! | calling with all his might
+promise: Can we get my friends now? ALL of them? | hopeful, holding out a paw
+gossip: I won at arm wrestling! <whispers> Nobody's got arms. We just looked at each other. | sharing a big secret
+hug: <gasp> You found me! It's YOUR turn to hide now! | pure joy
+memory: He told me ALL his secrets. I'm still keeping them. | serious little promise
+[exit]
+lid: It's... oh no. It's BUTTON. You voted out the TEDDY?! | delight collapsing into horror
+button: That's all right. I've had a LOVELY time. | sweet, sincere
+lid: Don't be NICE about it! You'll set me OFF! | choking up, cross about it
+button: A girl put me in here. She was crying. She said, sorry, Button. Then she shut the lid. | telling it simply, like a bedtime story
+button: Mister Gary? Can I sit in the FRONT? | excited about the lorry
+lid: <sigh> He said YES. Somebody cut to something else! | openly sobbing
+
 == pepper
-nerves: I'm not sweating. That's just how I look under this light.
-nerves: They can't take me. I haven't kissed anyone yet. Properly, I mean.
-react: I flirt when I'm sad. So. Hello, everyone.
-react: Nobody look at my stain. I'm having a moment.
-exit: Fine. Look at it. Look at the stain! That was the best pizza of that boy's life.
-fact: The greasy half cannot be recycled. The clean lid can be torn off and saved. So half of him made it.
-last: I came in with a stain and a lie. I've only got the stain now.
-diary: I walked in here thinking I was the main course. These people have been through things.
-diary: They only ever open me on the good nights. Birthdays. Break ups. I've never seen a Tuesday.
-diary: I flirted with the lamp today. The lamp. I'm not proud. She didn't even turn on.
+nerves: They wouldn't bin ME! I've only just got the place smelling NICE! | laughing it off, nervous
+nerves: If I'm going, I'm taking the REMOTE! | defiant
+after: One minute they're here, next minute, CRUNCH! <laugh> Sorry! Nervous laugh! | giggling, mortified
+after: I LIKED that one! They were the only one who laughed at me jokes! | cross and upset
+diary: This house is MENTAL. I've been here five minutes, and I'd DIE for them. | laughing, surprised at herself
+diary: I've started a rumour about ME. Nobody else was BOTHERING! | cackling
+hurt: Oh, that's GOOD, that! | clapping
+lie: Ah, they're SOUND! <laugh> Is it meant to SMOKE like that? | breezy, then concerned
+nice: I came in here a stain and a bad attitude. You lot gave me a SOFA. | laughing through a wobble
+shock: You sneaky little GET! | impressed and appalled
+react: He's been round every bin on the STREET?! Open UP, you big plastic COWARD! | furious scouse mum
+last: Keep us in! Who else is going to make you LAUGH? | big grin, begging underneath
+win: <scream> ME?! <laugh> I only came in for a LAUGH! | shrieking with laughter
+lose: Gary! Shift over, lad! And turn that RADIO up! | going out like a queen
+found: SAM, LAD! IT'S PEPPER! LOOK DOWN! | screaming across a car park
+promise: Right! Nobody gets left on MY watch! Which way's the TIP? | sleeves up
+gossip: I asked the Lid out for a drink. He said he's CLOSED. <laugh> | wheezing at her own joke
+hug: Come HERE, you! <laugh> Mind the cheese! | scooping him up, laughing and crying
+memory: He drew me a face, and he said, now you're not on your own. <sigh> Soft lad. | trying to joke, failing
+[exit]
+lid: It's PEPPER! Last one IN, and straight back OUT! | revolving door voice
+pepper: <laugh> You cheeky GETS! I've only just UNPACKED! | laughing, outraged
+lid: You're a BOX, Pepper! You ARE the packing! | very pleased with himself
+pepper: Listen! There's POSTERS up! All down the street! With YOUR faces on! | urgent, shouting back to the house
+pepper: Oh, Gary, lad! You're in for a TREAT! <laugh> | unbothered, cackling
+lid: She's THIN crust now! | can't resist

@@ -90,17 +90,71 @@
    "n": 1,
    "cutout": false,
    "prompt": "Real photograph of one green plastic wheelie bin standing alone on a wet British terraced street pavement at night, orange streetlight above, a big bin lorry with bright headlights and flashing amber lights approaching at the end of the road, drizzle, harsh security camera flash, wide-angle, gritty, high detail. No people."
+  },
+  {
+   "name": "room_game",
+   "n": 2,
+   "cutout": false,
+   "prompt": "A tiny TV game show stage made entirely from rubbish: glowing arch of coloured ring pulls and bottle caps, a shiny stage floor made from a silver foil tray, two small podiums made from upturned yoghurt pots, rows of birthday candles as stage lights, bright pink and yellow spotlights, a curtain made from sweet wrappers. Everything is tiny, built inside a dark green plastic wheelie bin at night, the curved green bin walls visible around the edges. Real macro photograph, harsh direct flash, gritty, high detail. No people, no characters, empty set, the middle and bottom of the frame left clear."
+  },
+  {
+   "name": "room_set",
+   "n": 2,
+   "cutout": false,
+   "prompt": "A tiny behind the scenes TV studio made entirely from rubbish: a film camera made from a matchbox and a bottle cap on a tripod of cocktail sticks, studio lamps made from yoghurt pots, a director's chair made from lolly sticks, cables made from string, tape marks on the floor, warm work light. Everything is tiny, built inside a dark green plastic wheelie bin at night, the curved green bin walls visible around the edges. Real macro photograph, harsh direct flash, gritty, high detail. No people, no characters, empty set, the middle and bottom of the frame left clear."
+  },
+  {
+   "name": "room_lorry",
+   "n": 2,
+   "cutout": false,
+   "prompt": "Real photograph inside the dark back of a bin lorry at night, big worn steel walls and a heavy metal crusher plate, black bin bags piled at the sides, an orange flashing hazard light glowing from above, rainy street visible through the open back, wide-angle security camera, harsh direct flash, gritty, high detail. No people, no characters, the middle and bottom of the frame left clear."
+  },
+  {
+   "name": "prop_wrap",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one crumpled ball of plain red and white striped paper Christmas wrapping paper, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
+  },
+  {
+   "name": "prop_glass",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one broken clear wine glass, snapped stem, lying in two pieces, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
+  },
+  {
+   "name": "prop_deodorant",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one plain blue and silver aerosol spray can standing upright, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
+  },
+  {
+   "name": "prop_teabag",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one used round brown tea bag, damp, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
+  },
+  {
+   "name": "prop_lights",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one tangled bundle of green-wired Christmas fairy lights, some glowing, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
+  },
+  {
+   "name": "prop_envelope",
+   "n": 1,
+   "cutout": true,
+   "prompt": "Real photograph, product shot of one opened white letter envelope with a clear plastic window, plain flat light grey studio background, harsh on-camera flash, high detail, whole object in frame with space around it, no text, no logo."
   }
  ],
  "only": [
-  "dent",
-  "margo",
-  "skye",
-  "tally",
-  "watts",
-  "button",
-  "pepper",
-  "room_garden",
-  "ext_street"
+  "room_game",
+  "room_set",
+  "room_lorry",
+  "prop_wrap",
+  "prop_glass",
+  "prop_deodorant",
+  "prop_teabag",
+  "prop_lights",
+  "prop_envelope"
  ]
 }
