@@ -1,58 +1,74 @@
 [
  {
-  "id": "h1",
+  "id": "s1",
   "who": "krispin",
-  "text": "Yo. Why's my name on this wall?",
-  "dia": "Yo. Why's my name on this wall?",
-  "how": "",
-  "higgs": "<|emotion:confusion|>Yo. <|prosody:pause|> <|style:whispering|>Why's my name on this wall?"
+  "text": "Hang on. Hang on, hang on... that's... that's my name.",
+  "dia": "Hang on. Hang on, hang on... that's... that's my name.",
+  "how": "He is alone in the dark, whispering to himself, slowly realising, voice shaking a little",
+  "higgs": "<|emotion:confusion|><|style:whispering|>Hang on. Hang on, hang on... <|prosody:pause|> that's... that's my name."
  },
  {
-  "id": "h2",
+  "id": "s2",
+  "who": "krispin",
+  "text": "Why's that my... WHY is my name on the wall?!",
+  "dia": "Why's that my... WHY is my name on the wall?!",
+  "how": "Starts as a nervous mutter, then panics halfway and his voice cracks and goes high",
+  "higgs": "<|emotion:fear|>Why's that my... <|prosody:pause|> why is my name on the wall?!"
+ },
+ {
+  "id": "s3",
   "who": "lid",
-  "text": "Because you're a housemate, Krispin! Welcome to Bin Night!",
-  "dia": "Because you're a housemate, Krispin! Welcome to Bin Night!",
-  "how": "",
-  "higgs": "<|emotion:amusement|>Because you're a housemate, Krispin! <|emotion:enthusiasm|><|prosody:expressive_high|>Welcome to Bin Night!"
+  "text": "Because you're a housemate, Krispin! Welcome... to BIN NIGHT!",
+  "dia": "Because you're a housemate, Krispin! Welcome... to BIN NIGHT!",
+  "how": "Bursts in like a live Saturday night show, laughing at him, then booms the show's name to a roaring crowd",
+  "higgs": "<|emotion:amusement|><|prosody:expressive_high|>Because you're a housemate, Krispin! <|emotion:elation|><|style:shouting|>Welcome... to Bin Night!"
  },
  {
-  "id": "h3",
+  "id": "s4",
   "who": "krispin",
-  "text": "Nah. Nah, nah, nah! Who said that, bruv?",
-  "dia": "Nah. Nah, nah, nah! Who said that, bruv?",
-  "how": "",
-  "higgs": "<|emotion:fear|><|sfx:screaming|>Aah! Nah. <|prosody:speed_fast|>Nah, nah, nah! <|emotion:fear|>Who said that, bruv?"
+  "text": "Who's... nah. Nah, nah, nah, nah. Who SAID that?!",
+  "dia": "Who's... nah. Nah, nah, nah, nah. Who SAID that?!",
+  "how": "Out of breath, backing away, words tumbling out faster and faster, then shouts the question",
+  "higgs": "<|emotion:fear|><|prosody:speed_fast|>Who's... nah. Nah, nah, nah, nah. <|style:shouting|>Who said that?!"
  },
  {
-  "id": "h4",
+  "id": "s5",
   "who": "nana_peel",
-  "text": "Ooh, lovely! Company!",
-  "dia": "Ooh, lovely! Company!",
-  "how": "",
-  "higgs": "<|emotion:elation|><|prosody:expressive_high|>Ooh, lovely! Company!"
+  "text": "Ooh! Is it a party?",
+  "dia": "Ooh! Is it a party?",
+  "how": "Pops up out of nowhere, thrilled to bits, giggling",
+  "higgs": "<|emotion:elation|>Ooh! Is it a party?"
  },
  {
-  "id": "h5",
+  "id": "s6",
   "who": "krispin",
-  "text": "Bruv. You're a banana!",
-  "dia": "Bruv. You're a banana!",
-  "how": "",
-  "higgs": "<|emotion:surprise|><|prosody:expressive_high|>Bruv! <|prosody:pause|>You're a banana!"
+  "text": "What the... why have you got a FACE?!",
+  "dia": "What the... why have you got a FACE?!",
+  "how": "Just screamed, gasping for air, completely freaked out, voice breaking",
+  "higgs": "<|emotion:fear|><|prosody:expressive_high|>What the... why have you got a face?!"
  },
  {
-  "id": "h6",
+  "id": "s7",
   "who": "nana_peel",
-  "text": "And you're a crisp packet, my darling.",
-  "dia": "And you're a crisp packet, my darling.",
-  "how": "",
-  "higgs": "<|emotion:amusement|><|sfx:laughter|>Hehe, and you're a crisp packet, my darling."
+  "text": "Why've I got a face? Have you SEEN yours?",
+  "dia": "Why've I got a face? Have you SEEN yours?",
+  "how": "Offended, then cannot help cackling at her own joke",
+  "higgs": "<|emotion:amusement|>Why've I got a face? <|sfx:laughter|>Haha, have you seen yours?"
  },
  {
-  "id": "h7",
+  "id": "s8",
   "who": "krispin",
-  "text": "I swear down, two minutes ago, man was on a sofa!",
-  "dia": "I swear down, two minutes ago, man was on a sofa!",
-  "how": "",
-  "higgs": "<|emotion:helplessness|><|prosody:expressive_high|>I swear down, two minutes ago, man was on a sofa!"
+  "text": "No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? I was on a SOFA!",
+  "dia": "No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? I was on a SOFA!",
+  "how": "Talking over her, begging, half laughing because he is losing his mind",
+  "higgs": "<|emotion:helplessness|><|prosody:speed_fast|>No, no, no, listen, listen. Two minutes ago I was on a sofa, yeah? <|prosody:expressive_high|>I was on a sofa!"
+ },
+ {
+  "id": "s9",
+  "who": "nana_peel",
+  "text": "We were all on a sofa, darling.",
+  "dia": "We were all on a sofa, darling.",
+  "how": "The laughter drains away. Very quiet, slow and sad, as if she remembers something",
+  "higgs": "<|emotion:sadness|><|prosody:speed_slow|>We were all on a sofa, darling."
  }
 ]

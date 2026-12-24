@@ -39,10 +39,10 @@ jobs:
           case ${{ matrix.engine }} in
             vox) export PATH=/tmp/act/bin:$PATH; bash pipeline/get_vox.sh ;;
             qwen) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu qwen-tts==0.1.1 $CPU ;;
-            higgs) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu "transformers>=5.5,<6" librosa soundfile accelerate $CPU ;;
+            higgs*) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu "transformers>=5.5,<6" librosa soundfile accelerate $CPU ;;
             dia) timeout 600 /tmp/act/bin/pip -q install torch==2.9.0+cpu torchaudio==2.9.0+cpu transformers==4.57.3 librosa soundfile accelerate $CPU ;;
           esac
-          case ${{ matrix.engine }} in vox|higgs) false ;; esac && timeout 600 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU || true
+          case ${{ matrix.engine }} in given) ;; *) false ;; esac && timeout 600 /tmp/vc/bin/pip -q install "setuptools<81" torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 $CPU || true
           timeout 300 /tmp/ear/bin/pip -q install faster-whisper==1.2.1 onnxruntime sherpa-onnx==2.0.4 librosa soundfile
       - name: Unlock the reference voices
         env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}      # only here and in the last step: the model code never sees the key
@@ -55,7 +55,7 @@ jobs:
         run: |
           a="${{ matrix.line }} refs out"
           PYTHONPATH=pipeline timeout 2400 /tmp/act/bin/python pipeline/act_test.py make ${{ matrix.engine }} $a || ls out/*.wav
-          case ${{ matrix.engine }} in vox|higgs) false ;; esac && /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "not converted"
+          case ${{ matrix.engine }} in given) ;; *) false ;; esac && /tmp/vc/bin/python pipeline/act_test.py convert $a || echo "not converted"
           /tmp/ear/bin/python pipeline/act_test.py judge $a
       - name: Publish (encrypted)
         env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}

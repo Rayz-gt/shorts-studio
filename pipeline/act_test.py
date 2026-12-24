@@ -6,9 +6,9 @@ usage: python pipeline/act_test.py make ENGINE LINE_ID REFS OUT     ENGINE: vox,
 """
 import glob, json, os, sys, time
 
-VOICE = {"krispin": "a young man from south London, about nineteen, cheeky, light and quick voice, strong London accent",
+VOICE = {"krispin": "a nineteen year old lad from Peckham in south London, a roadman, light and slightly hoarse voice, strong modern London street accent",
          "nana_peel": "a very old English grandmother from the East End of London, wobbly, warm, mischievous voice, strong London accent",
-         "lid": "a middle-aged Englishman, deep velvet voice, refined British accent, close to the microphone, unnervingly calm and friendly",
+         "lid": "a cheeky English television host in his forties, warm rich voice with a grin in it, British accent, loves causing trouble",
          "button": "a small English boy, about six years old, sweet high voice, British accent"}
 T0 = time.time()
 
@@ -48,19 +48,20 @@ def make(engine, i, refs, out):
         m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
         for t in range(8):
             torch.manual_seed(500 + t)
-            y, sr = m.generate_voice_design(text=j["text"], language="English", instruct=f"Voice: {VOICE[j['who']]}. Acting: {j['how']}. Over the top cartoon performance.",
+            y, sr = m.generate_voice_design(text=j["text"], language="English", instruct=f"{VOICE[j['who']]}. {j['how']}. A real person caught on a hidden camera: natural, messy and unscripted, never like reading aloud or presenting.",
                                             max_new_tokens=int(12.5 * (len(j["text"].split()) / 1.4 + 5)))
             sf.write(f"{out}/{i}.qwen{t}.wav", y[0], sr); log(engine, t)
-    elif engine == "higgs":
+    elif engine in ("higgs", "higgsown"):             # higgsown: no recording to copy, the voice it would pick by itself
         import librosa
         from higgs import load
         m, tok = load(); log("loaded")
         y = torch.from_numpy(librosa.load(ref, sr=24000)[0][:240000])
         for t in range(6):
             torch.manual_seed(500 + t)
-            w = m.generate_speech(j["higgs"], tok, reference_audio=y, reference_sample_rate=24000, reference_text=said,
+            copy = dict(reference_audio=y, reference_sample_rate=24000, reference_text=said) if engine == "higgs" else {}
+            w = m.generate_speech(j["higgs"], tok, **copy,
                                   max_new_tokens=int(25 * (len(j["text"].split()) / 1.4 + 5)), temperature=.8, top_k=50)
-            sf.write(f"{out}/{i}.higgs{t}.wav", w.numpy(), 24000); log(engine, t, f"{len(w) / 24000:.1f} s")
+            sf.write(f"{out}/{i}.{engine}{t}.wav", w.numpy(), 24000); log(engine, t, f"{len(w) / 24000:.1f} s")
     else:
         import librosa
         from transformers import AutoProcessor, DiaForConditionalGeneration
