@@ -1,0 +1,193 @@
+{
+ "id": "ep001b",
+ "shots": [
+  {
+   "lines": [
+    {
+     "id": "p1",
+     "who": "lid",
+     "text": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
+     "say": "<laugh> Because this is your new HOME, Krispin! You've been thrown in the BIN! Welcome... to BIN NIGHT!",
+     "style": "bursts in laughing at him, delighted, then booms the show's name to a roaring crowd",
+     "take": "N1"
+    },
+    {
+     "id": "p2",
+     "who": "krispin",
+     "text": "The bin?! Two minutes ago I was on a sofa!",
+     "say": "The BIN?! Two minutes ago I was on a SOFA!",
+     "style": "voice jumping up, talking fast, begging to be believed",
+     "take": "N1"
+    },
+    {
+     "id": "p4",
+     "who": "lid",
+     "text": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "say": "And now you're on TELLY! It's a REALITY SHOW... for RUBBISH! Look UP! Here come your HOUSEMATES!",
+     "style": "quick and gleeful, like letting him in on the best news ever",
+     "take": "N1"
+    },
+    {
+     "id": "p5",
+     "who": "krispin",
+     "text": "No! It's a bin! Somebody threw us away!",
+     "say": "No! It's a BIN! Somebody threw us AWAY!",
+     "style": "shouting at her, then his voice cracks as he understands it",
+     "take": "N1"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "r1",
+     "who": "krispin",
+     "text": "Let us out!",
+     "say": "Let us OUT!",
+     "style": "screaming up at a lid that has just slammed shut",
+     "take": "N2"
+    },
+    {
+     "id": "r2",
+     "who": "lid",
+     "text": "Nobody gets out! You live here now!",
+     "say": "<laugh> Nobody gets OUT! You LIVE here now!",
+     "style": "cackling, loving their panic",
+     "take": "N2"
+    },
+    {
+     "id": "r3",
+     "who": "lid",
+     "text": "Every three nights, the people watching vote. And the loser gets fed to Gary!",
+     "say": "Every three nights, the people WATCHING... vote. And the LOSER... gets fed to GARY!",
+     "style": "fast game show patter straight to the viewers at home, then relishes the last word",
+     "take": "N2"
+    },
+    {
+     "id": "r4",
+     "who": "krispin",
+     "text": "Who's Gary?!",
+     "say": "Who's GARY?!",
+     "style": "shouting over a lorry engine, terrified",
+     "take": "N2"
+    },
+    {
+     "id": "r5",
+     "who": "lid",
+     "text": "That's Gary!",
+     "say": "<laugh> THAT'S Gary!",
+     "style": "roaring with delight",
+     "take": "N2"
+    },
+    {
+     "id": "r6",
+     "who": "krispin",
+     "text": "That was my sofa!",
+     "say": "<gasp> That was my SOFA!",
+     "style": "watching a monster eat his furniture, outraged and terrified",
+     "take": "N2"
+    },
+    {
+     "id": "r7",
+     "who": "lid",
+     "text": "And in three nights, he eats one of you!",
+     "say": "And in three nights... he eats one of YOU!",
+     "style": "suddenly quiet and sinister, then booms the last word",
+     "take": "N2"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "q1",
+     "who": "lid",
+     "text": "Please welcome... Dent!",
+     "say": "Please welcome... DENT!",
+     "style": "boxing announcer, stretching the name",
+     "take": "N3"
+    },
+    {
+     "id": "q2",
+     "who": "dent",
+     "text": "Oi! Who threw me?!",
+     "say": "OI! Who THREW me?!",
+     "style": "lands hard, furious, looking for a fight",
+     "take": "N3"
+    },
+    {
+     "id": "q3",
+     "who": "lid",
+     "text": "Margo!",
+     "say": "MARGO!",
+     "style": "shouting her name to a cheering crowd",
+     "take": "N3"
+    },
+    {
+     "id": "q5",
+     "who": "lid",
+     "text": "Skye!",
+     "say": "SKYE!",
+     "style": "shouting her name, enjoying himself",
+     "take": "N3"
+    },
+    {
+     "id": "q7",
+     "who": "lid",
+     "text": "Tally!",
+     "say": "TALLY!",
+     "style": "shouting her name, even faster",
+     "take": "N3"
+    },
+    {
+     "id": "q9",
+     "who": "lid",
+     "text": "And Watts!",
+     "say": "And... WATTS!",
+     "style": "big finish to a cheering crowd",
+     "take": "N3"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "q4",
+     "who": "margo",
+     "text": "I am homemade jam! I do not belong in here!",
+     "say": "<gasp> I am HOMEMADE JAM! I do NOT belong in here!",
+     "style": "horrified posh lady who has landed in filth",
+     "take": "N4"
+    },
+    {
+     "id": "q6",
+     "who": "skye",
+     "text": "Is anyone filming this?",
+     "say": "<scream> ...Is anyone FILMING this?",
+     "style": "screams as she falls, lands, then instantly posing and flirty",
+     "take": "N4"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "q8",
+     "who": "tally",
+     "text": "Ooh, I'm going to remember all of this.",
+     "say": "<snicker> Ooh, I'm going to remember ALL of this.",
+     "style": "thrilled gossip, looking round at everybody",
+     "take": "N5"
+    },
+    {
+     "id": "q10",
+     "who": "watts",
+     "text": "Nobody touch me! I'll go off!",
+     "say": "Nobody TOUCH me! <heavy breath> I'll go OFF!",
+     "style": "twitchy, panicking, shouts the last bit",
+     "take": "N5"
+    }
+   ]
+  }
+ ]
+}

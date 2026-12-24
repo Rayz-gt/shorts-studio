@@ -62,24 +62,24 @@
      }
     ]
    ],
+   "cam": "crash",
+   "light": "dark",
+   "crowd": true,
    "lines": [
     {
-     "id": "b1",
+     "id": "p1",
      "who": "lid",
-     "text": "Because you're a housemate, Krispin! Welcome to Bin Night!",
-     "style": "bursts in laughing at him, then booms the show's name to a roaring crowd",
-     "take": "T1",
-     "say": "<laugh> Because you're a housemate, Krispin! Welcome... to BIN NIGHT!",
+     "text": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
+     "say": "<laugh> Because this is your new HOME, Krispin! You've been thrown in the BIN! Welcome... to BIN NIGHT!",
+     "style": "bursts in laughing at him, delighted, then booms the show's name to a roaring crowd",
+     "take": "N1",
      "fx": "lights",
      "pause": 0.6,
      "moods": {
       "krispin": "scared"
      }
     }
-   ],
-   "cam": "crash",
-   "light": "dark",
-   "crowd": true
+   ]
   },
   {
    "sting": true
@@ -88,22 +88,64 @@
    "room": "lounge",
    "cast": [
     [
-     "nana_peel",
-     0.29,
-     0.66,
-     0.48
-    ],
-    [
      "krispin",
-     0.74,
+     0.5,
      0.64,
-     0.48,
+     0.6,
      {
       "mood": "scared"
      }
     ]
    ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.05,
    "lines": [
+    {
+     "id": "p2",
+     "who": "krispin",
+     "text": "The bin?! Two minutes ago I was on a sofa!",
+     "say": "The BIN?! Two minutes ago I was on a SOFA!",
+     "style": "voice jumping up, talking fast, begging to be believed",
+     "take": "N1",
+     "mood": "scared"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.27,
+     0.66,
+     0.46
+    ],
+    [
+     "krispin",
+     0.73,
+     0.64,
+     0.46,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.05,
+   "lines": [
+    {
+     "id": "p4",
+     "who": "lid",
+     "text": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "say": "And now you're on TELLY! It's a REALITY SHOW... for RUBBISH! Look UP! Here come your HOUSEMATES!",
+     "style": "quick and gleeful, like letting him in on the best news ever",
+     "take": "N1",
+     "moods": {
+      "krispin": "scared"
+     }
+    },
     {
      "id": "c1",
      "who": "nana_peel",
@@ -117,251 +159,551 @@
      ],
      "moods": {
       "krispin": "scared"
-     }
-    },
-    {
-     "id": "c2",
-     "who": "krispin",
-     "text": "Why have you got a face?!",
-     "style": "one short scream, then freaking out, voice breaking",
-     "take": "T2",
-     "say": "<scream> Why have you got a FACE?!",
-     "moods": {
-      "nana_peel": "happy"
-     }
-    },
-    {
-     "id": "c3",
-     "who": "nana_peel",
-     "text": "Why've I got a face? Have you seen yours?",
-     "style": "offended, then cackling at her own joke",
-     "take": "T2",
-     "say": "Why've I got a face? <cackle> Have you SEEN yours?",
-     "card": [
-      "KRISPIN",
-      "Crisp packet. Salt and vinegar."
+     },
+     "lands": [
+      "nana_peel"
      ],
-     "moods": {
-      "krispin": "scared"
-     }
-    }
-   ],
-   "cam": "push",
-   "lead": 0.08,
-   "tail": 0.08
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.64,
-     0.6,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
+     "creak": true,
+     "pause": 0.5
+    },
     {
-     "id": "c4",
+     "id": "p5",
      "who": "krispin",
-     "text": "No, listen. Two minutes ago, I was on a sofa!",
-     "style": "talking fast, begging to be believed, half laughing because he is losing his mind. No stuttering",
-     "take": "T2",
-     "mood": "scared"
+     "text": "No! It's a bin! Somebody threw us away!",
+     "say": "No! It's a BIN! Somebody threw us AWAY!",
+     "style": "shouting at her, then his voice cracks as he understands it",
+     "take": "N1",
+     "mood": "scared",
+     "moods": {
+      "nana_peel": "sad"
+     }
     }
-   ],
-   "cam": "push",
-   "lead": 0.08,
-   "tail": 0.08
+   ]
   },
   {
    "room": "lounge",
    "cast": [
     [
      "nana_peel",
-     0.5,
-     0.66,
+     0.36,
      0.6,
+     0.21,
      {
-      "mood": "sad"
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
      }
     ]
    ],
+   "cam": "push",
+   "lead": 0.04,
+   "tail": 0.02,
    "lines": [
     {
-     "id": "c5",
-     "who": "nana_peel",
-     "text": "We were all on a sofa, darling.",
-     "style": "the laughter drains away, quiet, slow, sad and a bit sinister",
-     "take": "T2",
-     "say": "<sigh> We were all on a sofa, darling.",
-     "mood": "sad"
-    }
-   ],
-   "cam": "still",
-   "tail": 0.3
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "dent",
-     0.5,
-     0.62,
-     0.62
-    ]
-   ],
-   "lines": [
+     "id": "q1",
+     "who": "lid",
+     "text": "Please welcome... Dent!",
+     "say": "Please welcome... DENT!",
+     "style": "boxing announcer, stretching the name",
+     "take": "N3"
+    },
     {
-     "id": "d1",
+     "id": "q2",
      "who": "dent",
-     "text": "I didn't come here to make friends.",
-     "style": "squaring up to the camera, low and threatening",
-     "take": "T3",
+     "text": "Oi! Who threw me?!",
+     "say": "OI! Who THREW me?!",
+     "style": "lands hard, furious, looking for a fight",
+     "take": "N3",
+     "mood": "angry",
+     "lands": [
+      "dent"
+     ],
+     "pause": 0.42,
      "card": [
       "DENT",
       "Drinks can. Kicked down a road."
-     ],
-     "no": 2
+     ]
     }
    ],
-   "cam": "crash",
-   "freeze": true,
-   "lead": 0.05,
-   "tail": 0.05
-  },
-  {
-   "room": "bedroom",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.62,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "id": "d2",
-     "who": "margo",
-     "text": "I held homemade jam. I'm better than these people.",
-     "style": "looking down her nose, disgusted",
-     "take": "T3",
-     "card": [
-      "MARGO",
-      "Jam jar. Homemade, actually."
-     ],
-     "no": 3
-    }
-   ],
-   "cam": "crash",
-   "freeze": true,
-   "lead": 0.05,
-   "tail": 0.05
-  },
-  {
-   "room": "garden",
-   "cast": [
-    [
-     "skye",
-     0.5,
-     0.62,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "id": "d3",
-     "who": "skye",
-     "text": "I'm, like, basically famous.",
-     "style": "bored, posing for a selfie, dragging out the word like",
-     "take": "T4",
-     "card": [
-      "SKYE",
-      "Coffee cup. Large. Oat milk."
-     ],
-     "no": 4
-    }
-   ],
-   "cam": "crash",
-   "freeze": true,
-   "lead": 0.05,
-   "tail": 0.05
-  },
-  {
-   "room": "bedroom",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.62,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "id": "d4",
-     "who": "tally",
-     "text": "I've got receipts. I am receipts.",
-     "style": "leaning in, thrilled with herself",
-     "take": "T4",
-     "say": "I've got receipts. <snicker> I AM receipts.",
-     "card": [
-      "TALLY",
-      "Receipt. Remembers everything."
-     ],
-     "no": 5
-    }
-   ],
-   "cam": "crash",
-   "freeze": true,
-   "lead": 0.05,
-   "tail": 0.05
+   "crowd": true
   },
   {
    "room": "lounge",
    "cast": [
     [
-     "watts",
+     "nana_peel",
+     0.36,
+     0.6,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "krispin",
      0.5,
-     0.62,
-     0.62
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.815,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
     ]
    ],
+   "cam": "push",
+   "lead": 0.04,
+   "tail": 0.02,
    "lines": [
     {
-     "id": "d5",
+     "id": "q3",
+     "who": "lid",
+     "text": "Margo!",
+     "say": "MARGO!",
+     "style": "shouting her name to a cheering crowd",
+     "take": "N3"
+    },
+    {
+     "id": "q4",
+     "who": "margo",
+     "text": "I am homemade jam! I do not belong in here!",
+     "say": "<gasp> I am HOMEMADE JAM! I do NOT belong in here!",
+     "style": "horrified posh lady who has landed in filth",
+     "take": "N4",
+     "mood": "scared",
+     "lands": [
+      "margo"
+     ],
+     "pause": 0.42,
+     "card": [
+      "MARGO",
+      "Jam jar. Homemade, actually."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.36,
+     0.6,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "skye",
+     0.17,
+     0.505,
+     0.17,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.815,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.04,
+   "tail": 0.02,
+   "lines": [
+    {
+     "id": "q5",
+     "who": "lid",
+     "text": "Skye!",
+     "say": "SKYE!",
+     "style": "shouting her name, enjoying himself",
+     "take": "N3"
+    },
+    {
+     "id": "q6",
+     "who": "skye",
+     "text": "Is anyone filming this?",
+     "say": "<scream> ...Is anyone FILMING this?",
+     "style": "screams as she falls, lands, then instantly posing and flirty",
+     "take": "N4",
+     "mood": "happy",
+     "moods": {
+      "dent": "angry"
+     },
+     "lands": [
+      "skye"
+     ],
+     "pause": 0.42,
+     "card": [
+      "SKYE",
+      "Coffee cup. Large. Oat milk."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.36,
+     0.6,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "tally",
+     0.655,
+     0.585,
+     0.165,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "skye",
+     0.17,
+     0.505,
+     0.17,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.815,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.04,
+   "tail": 0.02,
+   "lines": [
+    {
+     "id": "q7",
+     "who": "lid",
+     "text": "Tally!",
+     "say": "TALLY!",
+     "style": "shouting her name, even faster",
+     "take": "N3"
+    },
+    {
+     "id": "q8",
+     "who": "tally",
+     "text": "Ooh, I'm going to remember all of this.",
+     "say": "<snicker> Ooh, I'm going to remember ALL of this.",
+     "style": "thrilled gossip, looking round at everybody",
+     "take": "N5",
+     "mood": "smug",
+     "lands": [
+      "tally"
+     ],
+     "pause": 0.42,
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.36,
+     0.6,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "tally",
+     0.655,
+     0.585,
+     0.165,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "watts",
+     0.88,
+     0.6,
+     0.18,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "skye",
+     0.17,
+     0.505,
+     0.17,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.815,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.04,
+   "tail": 0.02,
+   "lines": [
+    {
+     "id": "q9",
+     "who": "lid",
+     "text": "And Watts!",
+     "say": "And... WATTS!",
+     "style": "big finish to a cheering crowd",
+     "take": "N3"
+    },
+    {
+     "id": "q10",
      "who": "watts",
-     "text": "Nobody hug me. I'll go off!",
-     "style": "twitchy, eyes darting, shouts the last bit",
-     "take": "T5",
-     "say": "Nobody hug me. <heavy breath> I'll go OFF!",
+     "text": "Nobody touch me! I'll go off!",
+     "say": "Nobody TOUCH me! <heavy breath> I'll go OFF!",
+     "style": "twitchy, panicking, shouts the last bit",
+     "take": "N5",
+     "mood": "scared",
+     "lands": [
+      "watts"
+     ],
+     "pause": 0.42,
      "card": [
       "WATTS",
       "Battery. One per cent."
-     ],
-     "no": 6
+     ]
     }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.36,
+     0.6,
+     0.21,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "tally",
+     0.655,
+     0.585,
+     0.165,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "watts",
+     0.88,
+     0.6,
+     0.18,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "skye",
+     0.17,
+     0.505,
+     0.17,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.7,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.815,
+     0.715,
+     0.21,
+     {
+      "mood": "scared"
+     }
+    ]
    ],
-   "cam": "crash",
-   "freeze": true,
-   "lead": 0.05,
-   "tail": 0.05
+   "cam": "shake",
+   "slam": true,
+   "lead": 0.45,
+   "tail": 0.08,
+   "lines": [
+    {
+     "id": "r1",
+     "who": "krispin",
+     "text": "Let us out!",
+     "say": "Let us OUT!",
+     "style": "screaming up at a lid that has just slammed shut",
+     "take": "N2",
+     "moods": {
+      "nana_peel": "scared",
+      "tally": "scared",
+      "watts": "scared",
+      "skye": "scared",
+      "dent": "angry",
+      "krispin": "scared",
+      "margo": "scared"
+     },
+     "mood": "scared"
+    },
+    {
+     "id": "r2",
+     "who": "lid",
+     "text": "Nobody gets out! You live here now!",
+     "say": "<laugh> Nobody gets OUT! You LIVE here now!",
+     "style": "cackling, loving their panic",
+     "take": "N2",
+     "moods": {
+      "nana_peel": "scared",
+      "tally": "scared",
+      "watts": "scared",
+      "skye": "scared",
+      "dent": "angry",
+      "krispin": "scared",
+      "margo": "scared"
+     }
+    }
+   ]
   },
   {
    "room": "lounge",
    "cast": [],
    "lines": [
     {
-     "id": "e1",
+     "id": "r3",
      "who": "lid",
-     "text": "Every three nights, you lot at home vote. And whoever loses, meets Gary!",
-     "style": "fast game show patter, then relishes the last three words",
-     "take": "T1",
-     "say": "Every three nights, you lot at home vote. And whoever loses... meets GARY!"
+     "text": "Every three nights, the people watching vote. And the loser gets fed to Gary!",
+     "say": "Every three nights, the people WATCHING... vote. And the LOSER... gets fed to GARY!",
+     "style": "fast game show patter straight to the viewers at home, then relishes the last word",
+     "take": "N2"
     }
    ],
    "cam": "still",
@@ -382,19 +724,37 @@
    "cast": [],
    "lines": [
     {
-     "id": "e2",
+     "id": "r4",
      "who": "krispin",
      "text": "Who's Gary?!",
+     "say": "Who's GARY?!",
      "style": "shouting over a lorry engine, terrified",
-     "take": "T1"
+     "take": "N2"
     },
     {
-     "id": "e3",
+     "id": "r5",
      "who": "lid",
      "text": "That's Gary!",
+     "say": "<laugh> THAT'S Gary!",
      "style": "roaring with delight",
-     "take": "T1",
-     "say": "<laugh> THAT'S Gary!"
+     "take": "N2"
+    },
+    {
+     "id": "r6",
+     "who": "krispin",
+     "text": "That was my sofa!",
+     "say": "<gasp> That was my SOFA!",
+     "style": "watching a monster eat his furniture, outraged and terrified",
+     "take": "N2",
+     "fed": true
+    },
+    {
+     "id": "r7",
+     "who": "lid",
+     "text": "And in three nights, he eats one of you!",
+     "say": "And in three nights... he eats one of YOU!",
+     "style": "suddenly quiet and sinister, then booms the last word",
+     "take": "N2"
     }
    ],
    "cam": "still",
@@ -403,73 +763,6 @@
    "tail": 0.08,
    "gary": "sofa",
    "meet": true
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "dent",
-     0.3,
-     0.62,
-     0.5,
-     {
-      "mood": "angry"
-     }
-    ],
-    [
-     "krispin",
-     0.74,
-     0.64,
-     0.44,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "f1",
-     "who": "dent",
-     "text": "New boy's first out.",
-     "style": "right in his face, quiet and nasty",
-     "take": "T3",
-     "mood": "angry",
-     "moods": {
-      "krispin": "scared"
-     }
-    }
-   ],
-   "cam": "push",
-   "lead": 0.08,
-   "tail": 0.08
-  },
-  {
-   "room": "diary",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.64,
-     0.6
-    ]
-   ],
-   "lines": [
-    {
-     "id": "f4",
-     "who": "tally",
-     "text": "Somebody in there is lying about how they got here.",
-     "style": "whispering, checking over her shoulder, deadly serious",
-     "take": "T4",
-     "say": "<whispers> Somebody in there is lying about how they got here.",
-     "card": [
-      "BIN DIARY",
-      "Nobody else can hear this."
-     ]
-    }
-   ],
-   "cam": "push",
-   "tail": 0.12,
-   "lead": 0.08
   },
   {
    "room": "wall",
@@ -601,8 +894,8 @@
   }
  ],
  "end_card": [
-  "WHO DON'T",
-  "YOU TRUST?",
+  "WHO WOULD",
+  "YOU BIN FIRST?",
   "COMMENT NOW"
  ]
 }

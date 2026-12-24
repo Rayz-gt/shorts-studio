@@ -232,6 +232,9 @@ FALL_S = .30                                                              # how 
 
 def light_level(s, t):
     """1 = lights on. A dark shot sits near black until its lights stutter on."""
+    if s["slam"] is not None and 0 <= t - s["slam"] < .55:
+        a = t - s["slam"]
+        return .32 if a < .10 or .18 < a < .30 or .38 < a < .43 else .9
     if s["light"] != "dark":
         return 1.0
     if s["lit"] is None or t < s["lit"]:
@@ -290,13 +293,16 @@ def plan(ep, vdir):
             cues.append(("slam", t + 0.18)); t += STING_S
             continue
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
-             "seed": si, "light": sh.get("light", "on"), "lit": None, "lands": {},
+             "seed": si, "light": sh.get("light", "on"), "lit": None, "slam": None, "lands": {},
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
              "board": sh.get("board"), "board_says": sh.get("board_says"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
         if sh.get("wall"):
             cues += [("scratch", t)] if si == 0 else [("torch", t)]
         if sh.get("lorry"):
             cues += [("lorry", t)]
+        if sh.get("slam"):                                                # the lid shuts on them: a bang, and the lights nearly go
+            s["slam"] = t + .12
+            cues += [("slam", t + .12), ("clang", t + .12)]
         t += sh.get("lead", 0.10 if si == 0 else 0.22)
         for li, l in enumerate(sh.get("lines", [])):
             t += l.get("pause", 0)
@@ -487,6 +493,9 @@ def camera(s, t, focus):
         a = t - coming
         k = .018 * math.exp(-a * 9) * math.sin(a * 60) if a > 0 else 0
         return .5, .5 + k, 1.03, .5 if 0 <= a < .06 else 0
+    if s["slam"] is not None and t < s["slam"] + .3:
+        a = max(0.0, t - s["slam"])
+        return .5, .5 + .024 * math.exp(-a * 8) * math.sin(a * 55), 1.05, .5 * (0 < a < .06)
     if s["cam"] == "wide":
         return .5, .5, 1.0 + .07 * p, 0
     u = (t - l["start"]) / max(l["end"] - l["start"], .1)
