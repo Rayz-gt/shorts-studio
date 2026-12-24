@@ -6,15 +6,22 @@ Hard rules stop the episode (exit 1); soft ones are only printed. Numbers and so
 import numpy as np
 import json, sys
 import episode as E
+import gary
 
 
-def longest_silence(lines):
+def dinner(shots):
+    """When something happens while Gary eats: the scream, the bite, the chewing, the burp. Loud, and the best bit, so never dead air."""
+    return [s["gary"]["eat"] + x for s in shots if s.get("gary") and s["gary"]["eat"] is not None
+            for x in (gary.INHALE - .1, gary.BITE, gary.BITE + .33, gary.BITE + .66, gary.BURP, gary.BURP + .5)]
+
+
+def longest_silence(lines, noises):
     """Seconds without a voice, measured on the sound itself: a laugh or a gasp has no words, but it is not dead air."""
-    heard = []
+    heard = list(noises)
     for l in lines:
         y = np.abs(E.load_wav(l["wav"])); n = E.SR // 20
         heard += [l["start"] + k * .05 for k in np.flatnonzero(y[: len(y) // n * n].reshape(-1, n).max(1) > .03)]
-    return max([b - a - .05 for a, b in zip(heard, heard[1:])] + [0])
+    return max([b - a - .05 for a, b in zip(sorted(heard), sorted(heard)[1:])] + [0])
 
 
 def check(ep, vdir):
@@ -23,7 +30,7 @@ def check(ep, vdir):
     words = [(l["start"] + g["start"], l["start"] + g["end"]) for l in lines for g in l["caps"]]
     sting = next((s["start"] for s in shots if s["kind"] == "sting"), 0)
     news = sorted({s["start"] for s in shots} | {x for s in shots for x in s.get("lands", {}).values()} | {l["start"] for l in lines} | {total})
-    quiet = longest_silence(lines)
+    quiet = longest_silence(lines, dinner(shots))
     still = max(b - a for a, b in zip(news, news[1:]))
     low, high, good = (24, 62, (30, 55)) if ep.get("short") else (62, 95, (65, 86))          # the in-between shorts are for being found, not for earning
     hard = [(low <= total <= high, f"runs {total:.0f} s, allowed {low} to {high}" + ("" if ep.get("short") else " (TikTok pays over 60, people leave past about 90)")),
