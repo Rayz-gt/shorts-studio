@@ -152,14 +152,13 @@
    "prompt": "Real photograph, dead-on symmetrical front view of a huge grubby green British bin lorry, big flat rectangular windscreen, wide dark grille and heavy steel bumper below it, headlights on both sides, two orange beacons on the roof, muddy, dented, menacing, whole front of the vehicle in frame with space around it, plain flat light grey studio background, harsh on-camera flash, high detail, no text, no people."
   },
   {
-   "name": "toaster",
-   "n": 2,
-   "cutout": true,
-   "prompt": "Real photograph, product shot of a single small old scratched chrome kitchen toaster standing upright facing the camera, nothing drawn on it, no text, plain flat light grey studio background, harsh on-camera flash, high detail, whole toaster in frame with space around it."
+   "name": "sofa",
+   "prompt": "Studio product photograph of one small old worn two-seat sofa, straight front view, faded mustard yellow fabric, sagging cushions, a small tear, plain light grey background, soft even light, whole sofa in frame, no text",
+   "n": 3,
+   "cutout": true
   }
  ],
  "only": [
-  "gary",
-  "toaster"
+  "sofa"
  ]
 }

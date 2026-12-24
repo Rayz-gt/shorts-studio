@@ -27,7 +27,8 @@ jobs:
           python pipeline/cast_sheets.py runs/cast.json out --ledger $LEDGER || st=$?
           python pipeline/usage_guard.py report --ledger $LEDGER | tee out/usage.txt
           ledger_push "cast sheets (run $GITHUB_RUN_ID)"
-          exit ${st:-0}
+          # a drawing that fails is written to out/errors.txt for Claude to read, it is not a reason to email anyone
+          if [ "${st:-0}" != 0 ]; then echo "::warning::some drawings failed, see cast/errors.txt on renders"; fi
       - name: Publish to renders branch
         if: always()
         run: |
@@ -35,4 +36,4 @@ jobs:
           rm -rf /tmp/rw; git worktree prune
           git fetch -q origin renders && git worktree add -q /tmp/rw FETCH_HEAD
           mkdir -p /tmp/rw/cast && cp out/* /tmp/rw/cast/
-          cd /tmp/rw && git add cast && git commit -qm "cast sheets (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders
+          cd /tmp/rw && git add cast && { git diff --cached --quiet && exit 0; true; } && git commit -qm "cast sheets (run $GITHUB_RUN_ID)" && git push -q origin HEAD:renders

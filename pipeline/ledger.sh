@@ -11,5 +11,5 @@ ledger_pull() {
   else git worktree add -q --detach "$LEDGER_DIR"; (cd "$LEDGER_DIR" && git checkout -q --orphan usage && git rm -rfq . ); fi
 }
 ledger_push() {
-  (cd "$LEDGER_DIR" && git add usage && git commit -qm "$1" && git push -q origin HEAD:usage)
+  (cd "$LEDGER_DIR" && git add usage && { git diff --cached --quiet && return 0; true; } && git commit -qm "$1" && git push -q origin HEAD:usage)
 }
