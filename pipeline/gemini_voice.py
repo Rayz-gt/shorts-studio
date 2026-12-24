@@ -142,8 +142,20 @@ def record(ep, out, most):
     return 4 if left else 0
 
 
+def takes(ep):
+    """The same recordings, laid out for Google's own page: one block per line, each with its voice, words and style."""
+    out = []
+    for g in plan(ep):
+        parts = request(g)["contents"][0]["parts"]
+        out.append({"id": "+".join(l["id"] for l in g), "blocks": [{"voice": CAST[l["who"]]["voice"], "text": p["text"], "style": p["speech_metadata"]["style"]} for l, p in zip(g, parts)]})
+    return out
+
+
 if __name__ == "__main__":
     episode = json.load(open(sys.argv[2]))
+    if sys.argv[1] == "takes":
+        json.dump(takes(episode), open(sys.argv[3], "w"), indent=1, ensure_ascii=False)
+        sys.exit()
     if sys.argv[1] == "plan":
         for g in plan(episode):
             print(" + ".join(f"{l['id']}:{l['who']}" for l in g))
