@@ -84,7 +84,9 @@ def main():
     v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "gemini_voices.json")))
     os.makedirs(out, exist_ok=True)
     lines = [l for s in ep["shots"] for l in s.get("lines", [])]
-    jobs = [(f"{src}/{l['id']}.flac", f"{out}/{l['id']}.wav", v[l["who"]].get("fx", "")) for l in lines if os.path.exists(f"{src}/{l['id']}.flac")]
+    pace = lambda who: ep.get("pace", {}).get(who, ep.get("pace", {}).get("*", 1))      # a little faster than recorded, same pitch
+    fx = lambda who: ",".join(x for x in (f"atempo={pace(who)}" if pace(who) != 1 else "", v[who].get("fx", "")) if x)
+    jobs = [(f"{src}/{l['id']}.flac", f"{out}/{l['id']}.wav", fx(l["who"])) for l in lines if os.path.exists(f"{src}/{l['id']}.flac")]
     missing = [l["id"] for l in lines if not os.path.exists(f"{src}/{l['id']}.flac")]
     if missing and "--skip-missing" in sys.argv and len(missing) <= 2:
         print("going out without:", ", ".join(missing))

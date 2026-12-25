@@ -3,6 +3,15 @@
  "day": 1,
  "title": "Why is my name on the wall?",
  "hook": "HE'S NEVER BEEN HERE BEFORE",
+ "end_card": [
+  "WHO WOULD",
+  "YOU BIN FIRST?",
+  "COMMENT NOW"
+ ],
+ "pace": {
+  "lid": 1.15,
+  "*": 1.06
+ },
  "shots": [
   {
    "room": "wall",
@@ -234,7 +243,7 @@
      "lands": [
       "dent"
      ],
-     "pause": 0.42,
+     "pause": 0.34,
      "card": [
       "DENT",
       "Drinks can. Kicked down a road."
@@ -306,7 +315,7 @@
      "lands": [
       "margo"
      ],
-     "pause": 0.42,
+     "pause": 0.34,
      "card": [
       "MARGO",
       "Jam jar. Homemade, actually."
@@ -389,7 +398,7 @@
      "lands": [
       "skye"
      ],
-     "pause": 0.42,
+     "pause": 0.34,
      "card": [
       "SKYE",
       "Coffee cup. Large. Oat milk."
@@ -478,7 +487,7 @@
      "lands": [
       "tally"
      ],
-     "pause": 0.42,
+     "pause": 0.34,
      "card": [
       "TALLY",
       "Receipt. Remembers everything."
@@ -576,7 +585,7 @@
      "lands": [
       "watts"
      ],
-     "pause": 0.42,
+     "pause": 0.34,
      "card": [
       "WATTS",
       "Battery. One per cent."
@@ -866,36 +875,6 @@
    ],
    "cam": "wide",
    "tail": 0.12
-  },
-  {
-   "room": "bedroom",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.68,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "id": "n2",
-     "who": "button",
-     "text": "My boy's coming back.",
-     "style": "whispering, still sweet, very creepy",
-     "take": "T5",
-     "say": "<whispers> My boy's coming back."
-    }
-   ],
-   "cam": "crash",
-   "light": "dark",
-   "lead": 0.1,
-   "tail": 0.35
   }
- ],
- "end_card": [
-  "WHO WOULD",
-  "YOU BIN FIRST?",
-  "COMMENT NOW"
  ]
 }
