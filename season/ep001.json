@@ -830,23 +830,74 @@
    "cast": [
     [
      "nana_peel",
+     0.37,
+     0.585,
      0.2,
-     0.64,
-     0.34
+     {
+      "mood": "scared"
+     }
     ],
     [
-     "button",
-     0.5,
+     "tally",
+     0.655,
+     0.575,
+     0.165,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "watts",
+     0.88,
+     0.6,
+     0.18,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "skye",
+     0.17,
+     0.505,
+     0.17,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.15,
      0.7,
-     0.36
+     0.19,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.835,
+     0.715,
+     0.2,
+     {
+      "mood": "scared"
+     }
     ],
     [
      "krispin",
-     0.8,
-     0.62,
-     0.36,
+     0.335,
+     0.7,
+     0.2,
      {
       "mood": "scared"
+     }
+    ],
+    [
+     "button",
+     0.585,
+     0.725,
+     0.27,
+     {
+      "mood": "calm"
      }
     ]
    ],
@@ -864,8 +915,13 @@
      "creak": true,
      "pause": 1.75,
      "moods": {
-      "krispin": "scared",
-      "nana_peel": "scared"
+      "nana_peel": "scared",
+      "tally": "scared",
+      "watts": "scared",
+      "skye": "scared",
+      "dent": "scared",
+      "margo": "scared",
+      "krispin": "scared"
      },
      "card": [
       "BUTTON",
@@ -873,7 +929,7 @@
      ]
     }
    ],
-   "cam": "wide",
+   "cam": "crash",
    "tail": 0.12
   }
  ]
