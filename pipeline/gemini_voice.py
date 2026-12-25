@@ -88,7 +88,13 @@ def split(ep, whole, out):
                 left.append(f"{name} (not recorded)")
             continue
         y, sr = sf.read(path, dtype="float32")
-        bits, why = cut(y, sr, ears.words(path, NAMES), g)
+        by_hand = ep.get("cuts", {}).get(key(g))                  # seconds between the lines, for a shout Whisper cannot make out
+        if by_hand:
+            edge = [0.0, *by_hand, len(y) / sr]
+            assert len(edge) == len(g) + 1, name
+            bits, why = [y[int(a * sr):int(b * sr)] for a, b in zip(edge, edge[1:])], "cut by hand"
+        else:
+            bits, why = cut(y, sr, ears.words(path, NAMES), g)
         print(name, f"{len(y) / sr:.1f} s", why or "good")
         if not bits:
             left.append(f"{name} ({why})")
