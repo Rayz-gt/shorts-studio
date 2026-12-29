@@ -2,6 +2,7 @@
 
 usage: python pipeline/publish.py post EPISODE.json VIDEO.mp4 OUT.json [--draft]
        python pipeline/publish.py status OUT.json
+       python pipeline/publish.py remove OUT.json      (deletes drafts only)
 Needs BUFFER_API_KEY. Finds the YouTube and TikTok channels connected to that Buffer account by itself.
 Both posts carry the platforms' own "made with AI" label.
 """
@@ -71,7 +72,7 @@ def words_for(ep):
     names = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally", "watts": "Watts",
              "button": "Button", "pepper": "Pepper"}
     who = ", ".join(names[w] for w in ep.get("in", []))
-    yt = f"Day {d} in the bin. {t}.\n\n"
+    yt = f"Day {d} in the bin. {t}{'' if t[-1:] in '?!.' else '.'}\n\n"
     if vote:
         keep = d == 19
         yt += (f"VOTE: comment ONE name to {'KEEP them in' if keep else 'send them to the lorry'}. {who}.\nOne vote per person, first name counts. "
@@ -100,7 +101,8 @@ def post(ep, video, out, draft):
         inp = {"channelId": cid, "text": yt if svc == "youtube" else tk, "schedulingType": "automatic", "mode": "shareNow",
                "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": 1500}}}], "metadata": meta, "aiAssisted": True}
         if draft:
-            inp["saveToDraft"] = True
+            inp.update(saveToDraft=True, mode="customScheduled",                   # dated a year away, so nothing could go out even if the draft flag were ignored
+                       dueAt=time.strftime("%Y-%m-%dT12:00:00.000Z", time.gmtime(time.time() + 360 * 86400)))
         r = gql(POST, {"input": inp})["createPost"]
         if "post" not in r:
             print(f"::warning::{svc}: {r.get('message')}")
@@ -127,8 +129,20 @@ def status(out, wait=False):
     json.dump(done, open(out, "w"), indent=1)
 
 
+def remove(out):
+    """Delete the drafts a check left behind. Refuses anything that is not a draft."""
+    for svc, p in json.load(open(out)).items():
+        r = gql("query($i: PostId!) { post(input: {id: $i}) { status } }", {"i": p["id"]})["post"]["status"]
+        if r != "draft":
+            sys.exit(f"{svc}: this post is '{r}', not a draft; left alone")
+        r = gql("mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename } }", {"i": {"id": p["id"]}})["deletePost"]
+        print(svc, "was a draft;", r["__typename"])
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "status":
         status(sys.argv[2])
+    elif sys.argv[1] == "remove":
+        remove(sys.argv[2])
     else:
         post(json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4], "--draft" in sys.argv)
