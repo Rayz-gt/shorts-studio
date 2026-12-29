@@ -313,6 +313,10 @@ def plan(ep, vdir):
             shots.append({"kind": "sting", "start": t, "end": max(t + STING_S, b if said else 0), "lines": said, "big": bool(said)})
             cues += [("slam", t + 0.18)] + [("crowd", t + .1)] * bool(said); t = shots[-1]["end"]
             continue
+        if sh.get("eight"):                                               # the show's own title turns out to be wrong
+            shots.append({"kind": "eight", "start": t, "end": t + EIGHT_S, "text": sh["eight"], "lines": []})
+            cues += [("tape", t), ("scratch", t + WRONG - .30), ("hit", t + WRONG + .02), ("zap", t + WRONG)]; t += EIGHT_S
+            continue
         if sh.get("back"):                                                # the tape runs backwards to where it all began
             shots.append({"kind": "back", "start": t, "end": t + BACK_S, "text": sh["back"], "lines": []}); cues += [("rewind", t), ("tape", t)]; t += BACK_S
             continue
@@ -379,6 +383,8 @@ def plan(ep, vdir):
         for l in s["lines"]:                                              # who is that? Only said when the picture doesn't show it, and once for the host
             if l["who"] == "lid":
                 l["tag"] = "" if any(x["who"] == "lid" for q in shots for x in q.get("lines", [])) or l is not next(x for x in s["lines"] if x["who"] == "lid") else "THE LID, YOUR HOST"
+                if not l["tag"] and s["cast"] and not s["board"]:                 # never let it look as if somebody in the room said it
+                    l["tag"] = "THE LID"
             else:
                 l["tag"] = "" if l["who"] in [c[0] for c in sh["cast"]] or sh.get("gary") == l["who"] else CAST[l["who"]]["label"]
             if l.get("as"):
@@ -462,17 +468,18 @@ class Finish:
         ch = self.layer(cam)
         over(a, ch[:270], 0, 0)                                  # the chrome only lives in the top and bottom strips
         over(a, ch[H - 140:], 0, H - 140)
-        if (i // 15) % 2 == 0:
-            cv2.circle(a, (86, 112), 16, (42, 42, 255), -1, cv2.LINE_AA)
+        if cam and (i // 15) % 2 == 0:
+            cv2.circle(a, (86, 154), 16, (42, 42, 255), -1, cv2.LINE_AA)
         return a
 
     def layer(self, cam):
         if cam not in self.chrome:
             base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d, mono = ImageDraw.Draw(base), B.font(B.MONO, 40)     # nothing in the middle: the faces, the name card and the captions own that
-            B.outlined(d, (118, 90), cam, mono, "white", "black", 3)
-            B.outlined(d, (66, H - 116), f"BIN NIGHT  DAY {self.day}", mono, "white", "black", 3)
-            for (x0, y0, dx, dy) in [(40, 60, 1, 1), (W - 40, 60, -1, 1), (40, H - 40, 1, -1), (W - 40, H - 40, -1, -1)]:
+            if cam:
+                B.outlined(d, (118, 132), cam, mono, "white", "black", 3)
+                B.outlined(d, (W - 296, 132), f"DAY {self.day}", mono, "white", "black", 3, anchor="ra")
+            for (x0, y0, dx, dy) in [(40, 102, 1, 1), (W - 40, 102, -1, 1), (40, H - 40, 1, -1), (W - 40, H - 40, -1, -1)]:
                 d.line([(x0, y0), (x0 + 64 * dx, y0)], fill=(255, 255, 255, 190), width=4)
                 d.line([(x0, y0), (x0, y0 + 64 * dy)], fill=(255, 255, 255, 190), width=4)
             self.chrome[cam] = to_bgra(base)
@@ -558,13 +565,13 @@ def camera(s, t, focus):
     u = (t - l["start"]) / max(l["end"] - l["start"], .1)
     who = next((c for c in s["cast"] if c[0] == l["who"]), None)
     if who is None:                                                       # The Lid speaks: everyone looks up, camera tilts up
-        return .5, .5 - .045 * ease(u * 3), 1.04 + .03 * u, 0
+        return .5, .5 - .045 * ease(u * 3) + .06 * bool(l.get("card")), 1.04 + .03 * u, 0
     who = (who[0], moves.where(s["moves"], who[0], who[1], t)[0], *who[2:4])
     close = closeup(who)
     close = (close[0], close[1], close[2] * (1 + .05 * u))
     if l.get("card"):                                                     # leave room for the name card under the face
         k = max(1.0, close[2] * .80)
-        close = (.5 + (close[0] - .5) * (k - 1) / max(.01, close[2] - 1), close[1] + .035, k)
+        close = (.5 + (close[0] - .5) * (k - 1) / max(.01, close[2] - 1), close[1] + .055, k)
     if n == 1:
         z0 = 1.02
         if s["cam"] == "crash":
@@ -572,7 +579,7 @@ def camera(s, t, focus):
             return .5 + (close[0] - .5) * k, .5 + (close[1] - .5) * k, z0 + (close[2] * 1.08 - z0) * k, .8 * (0 < k < 1)
         if s["cam"] == "still":
             return .5, .5 + .03 * u, z0 + .16 * u, 0
-        return .5, .5, z0 + .10 * u, 0
+        return .5, .5 + .05 * bool(l.get("card")), z0 + .10 * u, 0
     if l.get("look") == "you":
         return .5, .5 + .01 * u, 1.0 + .10 * ease(u * 1.2), 0
     if li == 0 and s["cam"] != "crash":
@@ -607,7 +614,7 @@ def render_shot(args):
             cv2.imwrite(f"{out}_{i / FPS:05.1f}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])
 
     if s["kind"] != "scene":
-        draw = {"sting": sting, "back": back}.get(s["kind"], card)
+        draw = {"sting": sting, "back": back, "eight": eight}.get(s["kind"], card)
         for i in range(f0, f1):
             if stills is None or i in stills:
                 emit(draw(ep, s, i / FPS - s["start"], fin, i), i)
@@ -849,8 +856,10 @@ def scene(ep, s, fin, f0, f1, emit, stills):
             captions(img, line, lt, talking, s["cap_y"])
             emit(img, i)
             continue
-        img = fin(frame, i, ROOM[s["room"]])
-        clock(img, i)
+        names = s["wall"] in ("all", "two")                               # the wall is written on right up to the top
+        img = fin(frame, i, "" if names else ROOM[s["room"]])
+        if not names:
+            clock(img, i)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
             if not carded and not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and all(t > b for w, _, b, *_ in s["moves"] if w == c[0]) and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
@@ -912,7 +921,7 @@ def banner(ep, s, img, t, y=None):
         c, k = _caps["hook", say], 1 + .07 * math.exp(-(t - on) * 16)
         out_ = min(1, max(0, (off - t) / .12))
         c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
-        over(img, c, (W - c.shape[1]) // 2, int(H * (y or (.80 if s["cast"] else .765)) - c.shape[0] / 2))
+        over(img, c, (W - c.shape[1]) // 2, int(H * (y or (.75 if s["cast"] else .74)) - c.shape[0] / 2))
 
 
 def hook_beats(ep, s):
@@ -960,7 +969,7 @@ def meet_gary(ep, s, plate, fin, frames, emit, stills):
         if shown:
             name_card(img, {"id": "gary", "who": "lid", "card": ["GARY", "Bin lorry. Eats whoever loses."]}, a, 2.0)
         banner(ep, s, img, t, .12)
-        captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .585 if s["gary"]["stands"] else .262 if a < 0 else .775)
+        captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .585 if s["gary"]["stands"] else .262 if a < 0 else .712)
         emit(img, i)
     def says(t):
         """The mouth of whoever stands in front of him."""
@@ -997,7 +1006,7 @@ def board(s, fin, f0, f1, emit, stills):
         t = i / FPS
         line = next((l for l in s["lines"] if l["start"] <= t < l["end"]), None)
         img = b(t, s["start"], s["end"])
-        captions(img, line, t - line["start"] if line else 0, line is not None, .222)
+        captions(img, line, t - line["start"] if line else 0, line is not None, .180)
         emit(img, i)
 
 
@@ -1092,21 +1101,21 @@ def name_card(img, line, lt, dur):
     who = next((c for c in CAST.values() if isinstance(c, dict) and c.get("label") == line["card"][0]), CAST[line["who"]])      # sometimes it introduces someone else
     key = ("card", line["id"])
     if key not in _caps:
-        w, h = W - 120, 250
+        w, h = W - 120, 214
         im = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         d.polygon([(34, 30), (w + 26, 14), (w + 10, h + 14), (20, h + 26)], fill=(0, 0, 0, 150))
         d.polygon([(20, 14), (w + 14, 0), (w, h), (6, h + 12)], fill=(16, 18, 16, 238))
         d.polygon([(20, 14), (48, 13), (34, h + 11), (6, h + 12)], fill=who["colour"])
         name, fact = line["card"]
-        sz = 112
+        sz = 96
         while B.font(B.BLACK, sz).getlength(name) > w - 130:
             sz -= 4
-        d.text((76, 20), name, font=B.font(B.BLACK, sz), fill=who["colour"])
-        fz = 50
+        d.text((76, 16), name, font=B.font(B.BLACK, sz), fill=who["colour"])
+        fz = 48
         while B.font(B.BLACK, fz).getlength(fact) > w - 120:
             fz -= 2
-        d.text((74, 160), fact, font=B.font(B.BLACK, fz), fill="white")
+        d.text((74, 132), fact, font=B.font(B.BLACK, fz), fill="white")
         _caps[key] = to_bgra(im)
     c = _caps[key]
     a, b = min(1, max(0, (lt + .05) / .22)), min(1, max(0, (dur + GAP - lt) / .16))
@@ -1114,7 +1123,7 @@ def name_card(img, line, lt, dur):
     x = int(40 - (1 - k) * (W + 60))
     x0 = max(0, -x)
     if x0 < c.shape[1] - 4:
-        over(img, c[:, x0:], x + x0, int(H * .705))
+        over(img, c[:, x0:], x + x0, int(H * .672))
 
 
 def sparks(frame, x, y, r, rng):
@@ -1157,7 +1166,7 @@ def clock(img, i):
         im = Image.new("RGBA", (330, 80), (0, 0, 0, 0))
         B.outlined(ImageDraw.Draw(im), (320, 10), txt, B.font(B.MONO, 40), "white", "black", 3, anchor="ra")
         _caps[txt] = to_bgra(im)
-    over(img, _caps[txt], W - 386, H - 126)
+    over(img, _caps[txt], W - 386, 122)
 
 
 def big_text(lines, sizes, colours, y0):
@@ -1199,6 +1208,33 @@ def sting(ep, s, t, fin, i):
     return cv2.multiply(img, fin.v, scale=1 / 255)
 
 
+EIGHT_S, WRONG = 1.50, .70
+
+
+def eight(ep, s, t, fin, i):
+    """The card from the opening again, "7 HOUSEMATES", until somebody scratches the number out."""
+    if ("eight", 0) not in _caps:
+        for k, (n, col) in enumerate((("7", "white"), ("8", "#FF3B30"))):
+            _caps["eight", k] = big_text([n, s["text"]], [700, 124], [col, "#FFE44D"], 420)
+    r, a = np.random.default_rng(i), t - WRONG
+    sting(ep, s, 1, fin, i)
+    img = _caps["sting"].copy()
+    wrong = a >= 0 and not (.10 < a < .16)                                # it flickers back once
+    z = 1 + (.35 * math.exp(-a * 15) if wrong else .10 * math.exp(-t * 12)) + .03 * t
+    over(img, cv2.warpAffine(_caps["eight", int(wrong)], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H * .42 * (1 - z)]]), (W, H)), 0, 0)
+    if not wrong and a > -.30:                                            # somebody crosses the number out first
+        for q, (x0, y0, x1, y1) in enumerate(((.24, .46, .78, .24), (.22, .27, .80, .45), (.20, .37, .82, .33))):
+            k = min(1.0, max(0.0, (a + .30 - q * .09) / .09))
+            if k:
+                cv2.line(img, (int(W * x0), int(H * y0)), (int(W * (x0 + (x1 - x0) * k)), int(H * (y0 + (y1 - y0) * k))), (40, 48, 255), 34, cv2.LINE_AA)
+    e = math.exp(-abs(a) * (22 if a < 0 else 7))                          # the picture tears around that moment, colours apart
+    if e > .04:
+        for _ in range(int(4 + 22 * e)):
+            y, h = int(r.integers(0, H - 10)), int(r.integers(8, 120)); img[y:y + h] = np.roll(img[y:y + h], int(r.normal(0, 190 * e)), 1)
+        d = int(34 * e); img[..., 2] = np.roll(img[..., 2], d, 1); img[..., 0] = np.roll(img[..., 0], -d, 1)
+    return cv2.multiply(cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90), fin.v, scale=1 / 255)
+
+
 def back(ep, s, t, fin, i):
     """Rewind: the bin's green plastic tearing past, and where we are going."""
     img = np.zeros((H, W, 3), np.uint8); r = np.random.default_rng(i)
@@ -1228,18 +1264,18 @@ def card(ep, s, t, fin, i):
         up = ep.get("end_faces")
         if up:                                                            # the sticker under the faces already asks for a name
             s = {**s, "text": [x for x in s["text"] if x not in ("COMMENT", "ONE NAME", "VOTE NOW", "COMMENT NOW")]}
-        _caps["card"] = big_text(s["text"], [150] * len(s["text"]), (["white", "#FFE44D"] * 4)[:len(s["text"])], int(H * .5 - 90 * len(s["text"])) if not up else 330)
+        _caps["card"] = big_text(s["text"], [150] * len(s["text"]), (["white", "#FFE44D"] * 4)[:len(s["text"])], int(H * .5 - 90 * len(s["text"])) if not up else 270)
         if up:                                                            # faces and names, so it takes one word to answer
-            over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])]), 0, 790)
+            over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])]), 0, 716)
             tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
-            over(_caps["card"], to_bgra(tag), 0, 790 + 316 * -(-len(up) // 4) + 10)
+            over(_caps["card"], to_bgra(tag), 0, 716 + 316 * -(-len(up) // 4) + 10)
     z, face = 1 + .4 * math.exp(-t * 14) + .012 * t, _caps["card"]
     k, up = sum(a <= t for a in card_hops(s["end"] - s["start"])), ep.get("end_faces")
     if k and up:
         left = [j for j, n in enumerate(up) if n not in ep.get("gone", [])]
         order = random.Random(ep.get("day", 1)).sample(left, len(left))
         x0, y0, x1, y1 = show.face_box(order[(k - 1) % len(order)], len(up))
-        face = face.copy(); cv2.rectangle(face, (x0 - 5, y0 + 785), (x1 + 5, y1 + 795), (40, 40, 235, 255), 14, cv2.LINE_AA)
+        face = face.copy(); cv2.rectangle(face, (x0 - 5, y0 + 711), (x1 + 5, y1 + 721), (40, 40, 235, 255), 14, cv2.LINE_AA)
     over(img, cv2.warpAffine(face, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)), 0, 0)
     img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
     return cv2.multiply(img, fin.v, scale=1 / 255)

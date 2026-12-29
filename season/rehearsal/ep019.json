@@ -28,7 +28,7 @@
   "tally-last-1",
   "n19.vote",
   "n19.end",
-  "krispin-diary-1"
+  "margo-diary-2"
  ],
  "shots": [
   {
@@ -225,20 +225,20 @@
    "cam": "push",
    "cast": [
     [
-     "krispin",
+     "margo",
      0.5,
-     0.645,
-     0.62
+     0.66,
+     0.46
     ]
    ],
    "lines": [
     {
-     "id": "krispin-diary-1",
-     "who": "krispin",
-     "text": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
-     "say": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
-     "style": "ranting to a mate",
-     "take": "krispin-b"
+     "id": "margo-diary-2",
+     "who": "margo",
+     "text": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "say": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "style": "confessing something shameful",
+     "take": "margo-b"
     }
    ]
   },

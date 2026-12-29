@@ -72,13 +72,16 @@ def words_for(ep):
     names = {"krispin": "Krispin", "nana_peel": "Nana Peel", "dent": "Dent", "margo": "Margo", "skye": "Skye", "tally": "Tally", "watts": "Watts",
              "button": "Button", "pepper": "Pepper"}
     who = ", ".join(names[w] for w in ep.get("in", []))
-    yt = f"Day {d} in the bin. {t}{'' if t[-1:] in '?!.' else '.'}\n\n"
+    ask = " ".join(x for x in ep.get("end_card", []) if not x.startswith(("COMMENT", "VOTE", "ONE NAME"))).split("?")[0].capitalize() + "?"      # the question on the last screen
+    for n in names.values():
+        ask = ask.replace(n.lower(), n)
+    yt = f"{t}{'' if t[-1:] in '?!.' else '.'} {ask}\n\n"
     if vote:
         keep = d == 19
         yt += (f"VOTE: comment ONE name to {'KEEP them in' if keep else 'send them to the lorry'}. {who}.\nOne vote per person, first name counts. "
                f"Voting closes 7pm UK time {closes}. Real votes, really counted.\n\n")
-    yt += "Bin Night: a reality show where the housemates are rubbish. Something new every night, and the lorry comes every third.\nMade with AI.\n\n#shorts #binnight #comedy"
-    tk = f"Day {d}: {t.lower() if t[:1] != 'I' else t} 🗑️ " + ("Vote in the comments on our YouTube. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
+    yt += f"Bin Night, day {d}: a reality show where the housemates are rubbish. Something new every night, and the lorry comes every third.\nMade with AI.\n\n#shorts #binnight #comedy"
+    tk = f"{t}{'' if t[-1:] in '?!.' else '.'} {ask} 🗑️ " + ("Vote in the comments on our YouTube. " if vote else "") + "#binnight #comedy #realitytv #ukcomedy"
     return f"{t} | Bin Night Day {d}"[:100], yt, tk
 
 

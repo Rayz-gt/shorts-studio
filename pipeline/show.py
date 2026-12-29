@@ -83,31 +83,31 @@ def hops(start, end):
 
 class Board:
     """Every housemate, a bar that nobody can read yet, and a red frame hunting for somebody."""
-    TOP, ROW = 705, 138
+    TOP, ROW = 556, 138                                        # ends above the strip where the apps write the title and the name
 
     def __init__(self, people, title="WHO GETS BINNED?", sticker="YOU DECIDE"):
-        if len(people) > 7:                                       # a full house still has to end above the sticker
-            self.TOP, self.ROW = 676, 976 // len(people)
+        self.ROW = min(self.ROW, 868 // len(people))              # a full house still has to end above the sticker
+        u = (self.ROW - 16) / 122
         im = Image.new("RGB", (W, H), "#0D1210")
         d = ImageDraw.Draw(im)
         for y in range(0, H, 8):
             d.line([(0, y), (W, y)], fill="#121A16", width=3)
         d.rectangle([0, 0, W, 16], fill="#FF2A2A")
-        d.text((W / 2, 330), title, font=fit(title, 130, W - 90), fill="white", anchor="mm")
-        B.sticker(im := im.convert("RGBA"), sticker, W / 2, 1760, 92, -3)
+        d.text((W / 2, 292), title, font=fit(title, 130, W - 90), fill="white", anchor="mm")
+        B.sticker(im := im.convert("RGBA"), sticker, W / 2, 1484, 84, -3)
         d = ImageDraw.Draw(im)
         for k, (name, colour, _) in enumerate(people):
             y = self.TOP + k * self.ROW
             d.rounded_rectangle([50, y, W - 50, y + self.ROW - 16], 22, fill="#1C2722")
             d.rounded_rectangle([50, y, 190, y + self.ROW - 16], 22, fill=tuple(int(int(colour[q:q + 2], 16) * .42) for q in (1, 3, 5)))
             if name is None:                                      # hidden: a black strip where the name should be
-                d.rounded_rectangle([206, y + 12, 560, y + 68], 8, fill="black")
-                d.text((222, y + 14), "? ? ?", font=B.font(B.BLACK, 48), fill="white")
+                d.rounded_rectangle([206, y + 9 * u, 560, y + 60 * u], 8, fill="black")
+                d.text((222, y + 10 * u), "? ? ?", font=B.font(B.BLACK, int(48 * u)), fill="white")
                 d.text((120, y + (self.ROW - 16) / 2), "?", font=B.font(B.BLACK, 86), fill="white", anchor="mm")
             else:
-                d.text((210, y + 14), name, font=B.font(B.BLACK, 50), fill=colour)
-            d.rounded_rectangle([210, y + 78, W - 210, y + 108], 15, fill="#0D1210")
-            d.text((W - 80, y + 64), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
+                d.text((210, y + 12 * u), name, font=B.font(B.BLACK, int(50 * u)), fill=colour)
+            d.rounded_rectangle([210, y + 78 * u, W - 250, y + 108 * u], 15, fill="#0D1210")
+            d.text((W - 110, y + 61 * u), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
         self.bg = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
         self.people = people
         for k, (_, _, face) in enumerate(people):
@@ -125,8 +125,9 @@ class Board:
         at = (n - 1 - (len(jumps) - done)) % n                    # always stops on the last face in the list
         for k, (_, colour, _) in enumerate(self.people):
             y = self.TOP + k * self.ROW
+            u = (self.ROW - 16) / 122
             v = .5 + .22 * math.sin(t * (5 + k) + k * 2) + .20 * math.sin(t * (11 - k) + k)
-            cv2.rectangle(img, (218, y + 84), (218 + int(v * (W - 440)), y + 102), tuple(map(float, bgr(colour))), -1, cv2.LINE_AA)
+            cv2.rectangle(img, (218, int(y + 84 * u)), (218 + int(v * (W - 480)), int(y + 102 * u)), tuple(map(float, bgr(colour))), -1, cv2.LINE_AA)
         y, landed = self.TOP + at * self.ROW, done == len(jumps)
         if not landed or int(t * 9) % 2 == 0:
             cv2.rectangle(img, (46, y - 4), (W - 46, y + self.ROW - 12), (40, 40, 255), 12, cv2.LINE_AA)
@@ -152,7 +153,7 @@ def next_time(img, age, again):
     s = _strap["n"]
     k = 1 if again else 1 + .8 * math.exp(-age * 18)
     s = cv2.resize(s, None, fx=k, fy=k) if k > 1.01 else s
-    over(img, s, (W - s.shape[1]) // 2, int(H * .80 - s.shape[0] / 2))
+    over(img, s, (W - s.shape[1]) // 2, int(H * .775 - s.shape[0] / 2))
     flash = max(0.0, 1 - age / .10)
     if flash:
         img[:] = cv2.addWeighted(img, 1 - flash, np.full_like(img, 255), flash, 0)

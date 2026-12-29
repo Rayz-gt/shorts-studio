@@ -67,7 +67,9 @@ class Wall:
         x = np.linspace(0, 1, W, dtype=np.float32)[None]
         z = 9 * np.tanh(6 * np.cos(2 * np.pi * (x * 1.5 + .25))) + noise(260, 9) + noise(60, 1.2) + noise(5, .42) + noise(2, .30)
         groove, burr = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+        self.up = (lambda y: .205 + (y - .212) * .865) if layout == "all" else (lambda y: y)       # the whole list ends above the strip the apps write on
         for name, cx, cy, h, tilt in LAYOUT[layout]:
+            cy, h = self.up(cy), h * (.93 if layout == "all" else 1)
             th = max(3, int(h * H * .062))
             for p in strokes(name, cx, cy, h, tilt, W, H, rng):
                 m = np.zeros((H, W), np.uint8)
@@ -91,7 +93,7 @@ class Wall:
 
     def __call__(self, x, y, power=1.0):
         """The wall with the torch beam centred on x, y (frame units), held low and to the left."""
-        px, py = x * self.W, y * self.H
+        px, py = x * self.W, self.up(y) * self.H
         lx, ly = px - 260 - self.gx_, py + 300 - self.gy_
         lz = 420.0
         n = 1 / np.sqrt(lx * lx + ly * ly + lz * lz)

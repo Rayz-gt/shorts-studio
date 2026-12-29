@@ -11,7 +11,7 @@
 #   ! in front            played whoever has been voted out (old tapes)
 # One clue a night. Night 1 is season/ep001.json. The secret: /mnt/project-files/shorts/bin-night/ep001-new-story.md
 
-== 2 | short | The trust fall | DO NOT TRUST HIM | WHO GOES FIRST? / COMMENT / ONE NAME
+== 2 | short | Do NOT trust him | DO NOT TRUST HIM | WHO GOES FIRST? / COMMENT / ONE NAME
 n2.fall
 sting
 n2.host
@@ -21,7 +21,7 @@ n2.catch
 n2.ninth
 n2.vote
 
-== 3 | bin | The first eviction | ONE OF THEM GETS CRUSHED TONIGHT | WAS THAT / THE RIGHT ONE?
+== 3 | bin | One of them gets eaten tonight | ONE OF THEM GETS CRUSHED TONIGHT | WAS THAT / THE RIGHT ONE?
 n3.beep
 sting
 n3.host
@@ -35,7 +35,7 @@ n3.boy
 n3.end
 @next
 
-== 4 | vote | Something is scratching | SOMETHING IS IN THE WALL | WHO GETS BINNED? / COMMENT / ONE NAME
+== 4 | vote | Something is scratching in the wall | SOMETHING IS IN THE WALL | WHO GETS BINNED? / COMMENT / ONE NAME
 n4.scratch1 / n4.scratch2
 sting
 n4.host
@@ -47,7 +47,7 @@ n4.kid1 / n4.kid2
 n4.vote
 @next
 
-== 5 | short | Name that noise | THEY ALL KNOW THIS SOUND | WHO GETS BINNED? / COMMENT / ONE NAME
+== 5 | short | They all know this noise | THEY ALL KNOW THIS SOUND | WHO GETS BINNED? / COMMENT / ONE NAME
 n5.whale / n5.cow
 sting
 n5.host
@@ -81,7 +81,7 @@ n7.vote
 n7.end
 @next
 
-== 8 | short | The lie detector | ONE OF THEM IS LYING | WHO'S THE LIAR? / COMMENT / ONE NAME
+== 8 | short | One of them is lying | ONE OF THEM IS LYING | WHO'S THE LIAR? / COMMENT / ONE NAME
 @say lie 1 diary crash
 sting
 n8.host
@@ -92,7 +92,7 @@ n8.lie2
 n8.last
 n8.end
 
-== 9 | bin | Lights out | THERE'S ONE TOO MANY IN HERE | WHO WAS / THE EXTRA ONE?
+== 9 | bin | There's one too many in here | THERE'S ONE TOO MANY IN HERE | WHO WAS / THE EXTRA ONE?
 n9.many / n9.paw / n9.label / n9.match
 sting
 n9.host
@@ -105,7 +105,7 @@ n9.on
 n9.end
 @next
 
-== 10 | vote | The bombshell | SHE KNOWS WHO DREW THEM | WHO GETS BINNED? / COMMENT / ONE NAME
+== 10 | vote | She knows who drew them | SHE KNOWS WHO DREW THEM | WHO GETS BINNED? / COMMENT / ONE NAME
 n10.in
 sting
 n10.host
@@ -138,7 +138,7 @@ n12.lost
 n12.end
 @next
 
-== 13 | vote | The one who knew | ONE OF THEM KNEW ALL ALONG | FORGIVE THEM? / OR BIN THEM? / ONE NAME
+== 13 | vote | One of them knew all along | ONE OF THEM KNEW ALL ALONG | FORGIVE THEM? / OR BIN THEM? / ONE NAME
 n13.cold
 sting
 n13.host
@@ -151,7 +151,7 @@ n13.vote
 n13.end
 @next
 
-== 14 | short | The deleted tape | YOU'RE NOT MEANT TO SEE THIS | WHO IS HE? / VOTE NOW / ONE NAME
+== 14 | short | You're not meant to see this | YOU'RE NOT MEANT TO SEE THIS | WHO IS HE? / VOTE NOW / ONE NAME
 n14.cold
 sting
 ! n14.name

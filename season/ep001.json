@@ -1,7 +1,7 @@
 {
  "id": "ep001",
  "day": 1,
- "title": "He just got BINNED. Now he lives here.",
+ "title": "There are 7 of us. And 8 names.",
  "end_card": [
   "WHO WOULD",
   "YOU BIN FIRST?"
@@ -133,7 +133,7 @@
     [
      "krispin",
      0.5,
-     0.64,
+     0.59,
      0.6,
      {
       "mood": "scared"
@@ -341,21 +341,11 @@
      }
     ]
    ],
-   "cam": "push",
+   "cam": "crash",
    "lead": 0.0,
    "tail": 0.0,
    "crowd": false,
    "lines": [
-    {
-     "id": "q3",
-     "who": "lid",
-     "text": "Margo!",
-     "say": "MARGO!",
-     "style": "shouting her name to a cheering crowd",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
-    },
     {
      "id": "q4b",
      "who": "margo",
@@ -367,7 +357,7 @@
      "lands": [
       "margo"
      ],
-     "pause": 0.22,
+     "pause": 0.3,
      "gap": 0.05,
      "card": [
       "MARGO",
@@ -428,21 +418,11 @@
      }
     ]
    ],
-   "cam": "push",
+   "cam": "crash",
    "lead": 0.0,
    "tail": 0.0,
    "crowd": false,
    "lines": [
-    {
-     "id": "q5",
-     "who": "lid",
-     "text": "Skye!",
-     "say": "SKYE!",
-     "style": "shouting her name, enjoying himself",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
-    },
     {
      "id": "q6",
      "who": "skye",
@@ -455,7 +435,7 @@
      "lands": [
       "skye"
      ],
-     "pause": 0.22,
+     "pause": 0.3,
      "gap": 0.05,
      "card": [
       "SKYE",
@@ -526,21 +506,11 @@
      }
     ]
    ],
-   "cam": "push",
+   "cam": "crash",
    "lead": 0.0,
    "tail": 0.0,
    "crowd": false,
    "lines": [
-    {
-     "id": "q7",
-     "who": "lid",
-     "text": "Tally!",
-     "say": "TALLY!",
-     "style": "shouting her name, even faster",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
-    },
     {
      "id": "d4",
      "who": "tally",
@@ -550,7 +520,7 @@
      "lands": [
       "tally"
      ],
-     "pause": 0.22,
+     "pause": 0.3,
      "gap": 0.05,
      "card": [
       "TALLY",
@@ -996,6 +966,9 @@
    ]
   },
   {
+   "eight": "HOUSEMATES"
+  },
+  {
    "room": "lounge",
    "whip": false,
    "cast": [
@@ -1086,7 +1059,7 @@
      "lands": [
       "button"
      ],
-     "pause": 0.75,
+     "pause": 0.5,
      "moods": {
       "krispin": "scared",
       "nana_peel": "scared",
@@ -1109,5 +1082,16 @@
  "title_says": [
   "7 HOUSEMATES.",
   "1 BIN."
+ ],
+ "kind": "vote",
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
  ]
 }
