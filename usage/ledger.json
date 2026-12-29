@@ -458,6 +458,60 @@
    "ts": "2026-12-24T15:41:10.162311+00:00",
    "note": "schnell sofa_3.jpg",
    "run": "51616846099"
+  },
+  {
+   "id": "45356bfe12",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:19.601506+00:00",
+   "note": "schnell room_home_1.jpg",
+   "run": "52417167337"
+  },
+  {
+   "id": "49aca70e8d",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:21.482504+00:00",
+   "note": "schnell room_home_2.jpg",
+   "run": "52417167337"
+  },
+  {
+   "id": "0f0cc021b7",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:23.569137+00:00",
+   "note": "schnell room_home_3.jpg",
+   "run": "52417167337"
+  },
+  {
+   "id": "3b45e384b1",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:25.909322+00:00",
+   "note": "schnell room_binstreet_1.jpg",
+   "run": "52417167337"
+  },
+  {
+   "id": "50585dce0d",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:27.941399+00:00",
+   "note": "schnell room_binstreet_2.jpg",
+   "run": "52417167337"
+  },
+  {
+   "id": "ec9025e948",
+   "service": "cloudflare_neurons",
+   "amount": 64.0,
+   "estimate": true,
+   "ts": "2026-12-29T00:29:29.774075+00:00",
+   "note": "schnell room_binstreet_3.jpg",
+   "run": "52417167337"
   }
  ]
 }
