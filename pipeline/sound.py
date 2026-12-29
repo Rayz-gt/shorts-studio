@@ -340,7 +340,7 @@ def mix(shots, cues, total, load):
         make[k] = lambda k=k: step(k)
     for k, t in cues:
         if k in make:
-            y = make[k](); a = int(t * SR); y = y[:n - a]; fx[a:a + len(y)] += y
+            y = make[k](); a = max(0, int(t * SR)); y = y[:n - a]; fx[a:a + len(y)] += y
     hop = SR // 50                                             # duck the bed whenever someone talks
     e = np.array([np.abs(voice[i:i + hop]).max() for i in range(0, n, hop)])
     g, cur = np.zeros(len(e)), 0.0

@@ -52,7 +52,8 @@ def main():
     os.makedirs(a.outdir, exist_ok=True)
     plog = open(os.path.join(a.outdir, "poll.txt"), "a")
     t0 = time.time()
-    r = subprocess.run(["kaggle", "kernels", "push", "-p", d], capture_output=True, text=True)
+    # attach: the job is already in Kaggle's queue, so only wait for it. The time is still reserved and counted above and below.
+    r = subprocess.run(["kaggle", "kernels", "status", kid] if spec.get("attach") else ["kaggle", "kernels", "push", "-p", d], capture_output=True, text=True)
     pushed = (r.stdout + r.stderr).strip() + f" (exit {r.returncode}, script {os.path.getsize(os.path.join(d, 'run.py'))} bytes)"
     plog.write("push: " + pushed + "\n"); plog.flush()
     if r.returncode or "error" in pushed.lower():
