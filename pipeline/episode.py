@@ -316,7 +316,7 @@ def plan(ep, vdir):
         if sh.get("back"):                                                # the tape runs backwards to where it all began
             shots.append({"kind": "back", "start": t, "end": t + BACK_S, "text": sh["back"], "lines": []}); cues += [("rewind", t), ("tape", t)]; t += BACK_S
             continue
-        s = {"kind": "scene", "start": t, "say": sh.get("say"), "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
+        s = {"kind": "scene", "start": t, "say": sh.get("say"), "day": sh.get("day"), "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "slam": None, "lands": {}, "whip": sh.get("whip", bool(shots) and shots[-1]["kind"] == "scene" and (shots[-1]["room"], bool(shots[-1]["board"])) != (sh["room"], bool(sh.get("board"))) and not sh.get("next")),
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
              "board": sh.get("board"), "board_says": sh.get("board_says"), "cap_y": sh.get("cap_y", .04 if sh.get("wall") in ("all", "two") else .215), "thrown": sh.get("thrown"), "memory": sh.get("memory"), "stay": sh.get("stay") or sh.get("memory"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
@@ -589,7 +589,7 @@ def camera(s, t, focus):
 def render_shot(args):
     ep, s, si, out, stills = args
     random.seed(si)
-    fin = Finish(ep["day"])
+    fin = Finish(s.get("day") or ep["day"])
     f0, f1 = round(s["start"] * FPS), round(s["end"] * FPS)
     enc = None
     if stills is None:

@@ -22,12 +22,14 @@
  },
  "shots": [
   {
+   "day": 3,
    "room": "street",
    "flash": "skye",
    "cast": [],
    "say": "3 NIGHTS FROM NOW"
   },
   {
+   "day": 3,
    "room": "street",
    "cast": [
     [
