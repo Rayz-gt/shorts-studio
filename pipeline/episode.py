@@ -287,17 +287,26 @@ def lipsync(ep, vdir):
         list(ex.map(one, [l for sh in ep["shots"] for l in sh.get("lines", [])]))
 
 
+def last_card(ep, t, dur, said, shots, cues):
+    shots.append({"kind": "card", "start": t, "end": t + dur, "text": ep["end_card"], "lines": said}); cues.append(("slam", t + .05))
+    if ep.get("end_faces"):                                               # the box jumps from face to face and never settles: that part is up to them
+        cues += [("tick", t + a) for a in card_hops(dur)]
+    return t + dur
+
+
 def plan(ep, vdir):
     """Put every line on the clock. Returns shots with absolute times, plus the sound cues."""
     lipsync(ep, vdir)
     t, shots, cues = 0.0, [], []
     for si, sh in enumerate(ep["shots"]):
-        if sh.get("sting"):
-            said, b = [], t + .04
+        if sh.get("sting") or sh.get("ask"):                              # "ask": the last screen, with the host asking its question out loud
+            said, b = [], t + (.04 if sh.get("sting") else .12)
             for l in sh.get("lines", []):                                 # the host can shout the show's name over the title
                 wav = os.path.join(vdir, l["id"] + ".wav"); y = load_wav(wav)
                 said.append({**l, "start": b, "end": b + len(y) / SR, "wav": wav, "lv": loudness(y), "caps": caption_groups(l["text"], len(y) / SR, y)})
                 b = said[-1]["end"] + .12
+            if sh.get("ask"):
+                t = last_card(ep, t, max(CARD_S, b + .55 - t), said, shots, cues); continue
             shots.append({"kind": "sting", "start": t, "end": max(t + STING_S, b if said else 0), "lines": said, "big": bool(said)})
             cues += [("slam", t + 0.18)] + [("crowd", t + .1)] * bool(said); t = shots[-1]["end"]
             continue
@@ -399,11 +408,8 @@ def plan(ep, vdir):
         if s["cam"] == "crash" and s["lines"]:
             cues.append(("boom", s["lines"][0]["start"]))
         shots.append(s)
-    if ep.get("end_card"):
-        shots.append({"kind": "card", "start": t, "end": t + CARD_S, "text": ep["end_card"]}); cues.append(("slam", t + .05))
-        if ep.get("end_faces"):                                           # the box jumps from face to face and never settles: that part is up to them
-            cues += [("tick", a) for a in card_hops(t)]
-        t += CARD_S
+    if ep.get("end_card") and (not shots or shots[-1]["kind"] != "card"):
+        t = last_card(ep, t, CARD_S, [], shots, cues)
     return shots, cues, t
 
 
@@ -1128,8 +1134,8 @@ def sting(ep, s, t, fin, i):
     return cv2.multiply(img, fin.v, scale=1 / 255)
 
 
-def card_hops(start):
-    return [start + .30 + .17 * k for k in range(int((CARD_S - .30) / .17))]
+def card_hops(dur):
+    return [.30 + .17 * k for k in range(int((dur - .30) / .17))]
 
 
 def card(ep, s, t, fin, i):
@@ -1145,7 +1151,7 @@ def card(ep, s, t, fin, i):
             tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
             over(_caps["card"], to_bgra(tag), 0, 790 + 316 * -(-len(up) // 4) + 10)
     z, face = 1 + .4 * math.exp(-t * 14) + .012 * t, _caps["card"]
-    k, up = sum(a <= t for a in card_hops(0)), ep.get("end_faces")
+    k, up = sum(a <= t for a in card_hops(s["end"] - s["start"])), ep.get("end_faces")
     if k and up:
         left = [j for j, n in enumerate(up) if n not in ep.get("gone", [])]
         order = random.Random(ep.get("day", 1)).sample(left, len(left))
