@@ -17,16 +17,21 @@
   "button"
  ],
  "pace": {
-  "lid": 1.19,
-  "*": 1.09
+  "lid": 1.12,
+  "*": 1.04
  },
+ "uses": [
+  "any.famous",
+  "any.fight",
+  "any.cost"
+ ],
  "shots": [
   {
    "day": 3,
    "room": "street",
    "flash": "skye",
    "cast": [],
-   "say": "3 NIGHTS FROM NOW"
+   "say": "THE LOSER GETS EATEN"
   },
   {
    "day": 3,
@@ -44,15 +49,14 @@
    ],
    "cam": "face",
    "whip": false,
-   "lead": 0,
-   "tail": 0,
-   "say": "ONE GETS EATEN",
+   "lead": 0.1,
+   "tail": 0.25,
    "lines": [
     {
      "id": "krispin-after-1",
      "who": "krispin",
      "text": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
-     "tight": 0.12,
+     "tight": 0.25,
      "mood": "scared",
      "look": "you",
      "gap": 0
@@ -63,121 +67,21 @@
    "back": "3 NIGHTS EARLIER"
   },
   {
-   "room": "wall",
-   "wall": "hook",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.55,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "cam": "face",
-   "torch": [
-    [
-     0,
-     0.5,
-     0.55
-    ],
-    [
-     9,
-     0.5,
-     0.55
-    ]
-   ],
-   "whip": false,
-   "cap_y": 0.09,
-   "lead": 0,
-   "tail": 0,
-   "lines": [
-    {
-     "id": "n1a",
-     "who": "krispin",
-     "text": "That's my NAME!",
-     "src": "v7a_1",
-     "full": "That's my NAME! Why is my name on the WALL?!",
-     "tight": 0.1,
-     "look": "you",
-     "mood": "scared",
-     "gap": 0
-    }
-   ]
-  },
-  {
-   "room": "wall",
-   "wall": "hook",
-   "whip": false,
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.55,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "cam": "still",
-   "torch": [
-    [
-     0,
-     0.36,
-     0.29
-    ],
-    [
-     0.3,
-     0.5,
-     0.3
-    ],
-    [
-     1.2,
-     0.52,
-     0.32
-    ],
-    [
-     9,
-     0.5,
-     0.4
-    ]
-   ],
-   "cap_y": 0.06,
-   "lead": 0,
-   "tail": 0,
-   "lines": [
-    {
-     "id": "n1b",
-     "who": "krispin",
-     "text": "Why is my name on the WALL?!",
-     "src": "v7a_1",
-     "full": "That's my NAME! Why is my name on the WALL?!",
-     "tight": 0.1,
-     "look": "up",
-     "mood": "scared",
-     "gap": 0
-    }
-   ]
-  },
-  {
    "room": "binstreet",
    "cast": [],
    "thrown": "krispin",
    "lead": 0.1,
-   "tail": 0.0,
+   "tail": 0.35,
    "cap_y": 0.6,
    "lines": [
     {
      "gap": 0.02,
      "id": "n2a",
      "who": "lid",
-     "text": "Because you've been BINNED, Krispin!",
+     "text": "you've been BINNED, Krispin!",
      "src": "v7a_2",
      "full": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
-     "tight": 0.1
+     "tight": 0.2
     }
    ],
    "say": null
@@ -191,7 +95,7 @@
      "text": "Welcome to BIN NIGHT!",
      "src": "v7a_2",
      "full": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
-     "tight": 0.1
+     "tight": 0.2
     }
    ]
   },
@@ -210,8 +114,8 @@
    ],
    "cam": "still",
    "stay": true,
-   "lead": 0.02,
-   "tail": 0,
+   "lead": 0.12,
+   "tail": 0.25,
    "lines": [
     {
      "mood": "scared",
@@ -221,7 +125,7 @@
      "text": "BINNED?!",
      "src": "v7a_3",
      "full": "BINNED?! Two minutes ago I was on my SOFA!",
-     "tight": 0.1
+     "tight": 0.2
     }
    ]
   },
@@ -251,8 +155,8 @@
    ],
    "cam": "still",
    "cap_y": 0.12,
-   "lead": 0.02,
-   "tail": 0.0,
+   "lead": 0.05,
+   "tail": 0.15,
    "lines": [
     {
      "mood": "happy",
@@ -263,7 +167,7 @@
      "text": "Two minutes ago I was on my SOFA!",
      "src": "v7a_3",
      "full": "BINNED?! Two minutes ago I was on my SOFA!",
-     "tight": 0.1
+     "tight": 0.2
     }
    ]
   },
@@ -282,8 +186,8 @@
     ]
    ],
    "cam": "push",
-   "lead": 0.02,
-   "tail": 0,
+   "lead": 0.1,
+   "tail": 0.15,
    "lines": [
     {
      "moods": {
@@ -299,7 +203,7 @@
      "text": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH!",
      "src": "v7a_4",
      "full": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
-     "tight": 0.1
+     "tight": 0.2
     }
    ]
   },
@@ -336,7 +240,7 @@
      "text": "Here come your HOUSEMATES!",
      "src": "v7a_4",
      "full": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
-     "tight": 0.1
+     "tight": 0.2
     },
     {
      "id": "c1",
@@ -381,325 +285,77 @@
    "cast": [
     [
      "krispin",
-     0.49,
-     0.715,
-     0.25,
+     0.5,
+     0.6,
+     0.22,
      {
       "mood": "scared"
-     }
-    ],
-    [
-     "nana_peel",
-     0.37,
-     0.595,
-     0.29,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "dent",
-     0.17,
-     0.7,
-     0.2,
-     {
-      "mood": "calm"
-     }
-    ]
-   ],
-   "cam": "push",
-   "lead": 0.0,
-   "tail": 0.0,
-   "crowd": true,
-   "lines": [
-    {
-     "id": "q1b",
-     "who": "lid",
-     "text": "Dent!",
-     "src": "q1",
-     "full": "Please welcome... Dent!",
-     "tight": true,
-     "gap": 0
-    },
-    {
-     "id": "q2",
-     "who": "dent",
-     "text": "Oi! Who threw me?!",
-     "say": "OI! Who THREW me?!",
-     "style": "lands hard, furious, looking for a fight",
-     "take": "N3",
-     "tight": true,
-     "mood": "angry",
-     "lands": [
-      "dent"
-     ],
-     "pause": 0.22,
-     "gap": 0.05,
-     "card": [
-      "DENT",
-      "Drinks can. Wants a fight."
-     ]
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "krispin",
-     0.49,
-     0.715,
-     0.25,
-     {
-      "mood": "scared"
-     }
-    ],
-    [
-     "nana_peel",
-     0.37,
-     0.595,
-     0.29,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "dent",
-     0.17,
-     0.7,
-     0.2,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "margo",
-     0.825,
-     0.715,
-     0.21,
-     {
-      "mood": "calm"
-     }
-    ]
-   ],
-   "cam": "push",
-   "lead": 0.0,
-   "tail": 0.0,
-   "crowd": false,
-   "lines": [
-    {
-     "id": "q3",
-     "who": "lid",
-     "text": "Margo!",
-     "say": "MARGO!",
-     "style": "shouting her name to a cheering crowd",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
-    },
-    {
-     "mood": "posh",
-     "lands": [
-      "margo"
-     ],
-     "pause": 0.22,
-     "gap": 0.05,
-     "card": [
-      "MARGO",
-      "Jam jar. Better than you."
-     ],
-     "moods": {
-      "dent": "angry"
-     },
-     "id": "n5",
-     "who": "margo",
-     "text": "I do NOT mix with RUBBISH!",
-     "src": "v7b_1",
-     "full": "I am HOMEMADE JAM! I do NOT mix with RUBBISH!",
-     "tight": 0.1
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "krispin",
-     0.49,
-     0.715,
-     0.25,
-     {
-      "mood": "scared"
-     }
-    ],
-    [
-     "nana_peel",
-     0.37,
-     0.595,
-     0.29,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "dent",
-     0.17,
-     0.7,
-     0.2,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "margo",
-     0.825,
-     0.715,
-     0.21,
-     {
-      "mood": "calm"
      }
     ],
     [
      "skye",
-     0.165,
-     0.505,
-     0.19,
+     0.27,
+     0.66,
+     0.34,
      {
-      "mood": "calm"
+      "mood": "happy"
+     }
+    ],
+    [
+     "margo",
+     0.75,
+     0.665,
+     0.36,
+     {
+      "mood": "posh"
      }
     ]
    ],
    "cam": "push",
-   "lead": 0.0,
-   "tail": 0.0,
-   "crowd": false,
+   "lead": 0.05,
+   "tail": 0.12,
    "lines": [
     {
-     "id": "q5",
-     "who": "lid",
-     "text": "Skye!",
-     "say": "SKYE!",
-     "style": "shouting her name, enjoying himself",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
-    },
-    {
-     "id": "q6",
+     "id": "any-famous-1",
      "who": "skye",
-     "text": "Is anyone filming this?",
-     "say": "<scream> ...Is anyone FILMING this?",
-     "style": "screams as she falls, lands, then instantly posing and flirty",
-     "take": "N4",
-     "tight": true,
+     "text": "Do you want a selfie with me? Everyone does.",
+     "tight": 0.12,
      "mood": "happy",
      "lands": [
       "skye"
      ],
-     "pause": 0.22,
-     "gap": 0.05,
+     "pause": 0.45,
      "card": [
       "SKYE",
       "Coffee cup. Thinks she's famous."
      ],
      "moods": {
-      "dent": "angry",
       "margo": "posh"
-     }
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cast": [
-    [
-     "krispin",
-     0.49,
-     0.715,
-     0.25,
-     {
-      "mood": "scared"
-     }
-    ],
-    [
-     "nana_peel",
-     0.37,
-     0.595,
-     0.29,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "dent",
-     0.17,
-     0.7,
-     0.2,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "margo",
-     0.825,
-     0.715,
-     0.21,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "skye",
-     0.165,
-     0.505,
-     0.19,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "tally",
-     0.64,
-     0.575,
-     0.165,
-     {
-      "mood": "calm"
-     }
-    ]
-   ],
-   "cam": "push",
-   "lead": 0.0,
-   "tail": 0.0,
-   "crowd": false,
-   "lines": [
-    {
-     "id": "q7",
-     "who": "lid",
-     "text": "Tally!",
-     "say": "TALLY!",
-     "style": "shouting her name, even faster",
-     "take": "N3",
-     "gap": 0,
-     "tight": true
+     },
+     "gap": 0.12
     },
     {
-     "mood": "smug",
-     "lands": [
-      "tally"
-     ],
-     "pause": 0.22,
-     "gap": 0.05,
+     "id": "any-famous-2",
+     "who": "margo",
+     "text": "I'd rather have a picture of the DRAIN.",
+     "tight": 0.12,
+     "mood": "posh",
      "card": [
-      "TALLY",
-      "Receipt. Remembers everything."
+      "MARGO",
+      "Jam jar. Better than you."
      ],
+     "gap": 0.12
+    },
+    {
+     "id": "any-famous-3",
+     "who": "skye",
+     "text": "Jealous.",
+     "tight": 0.12,
+     "mood": "smug",
      "moods": {
       "margo": "posh"
      },
-     "id": "v7b_2",
-     "who": "tally",
-     "text": "Noted. I remember EVERYTHING, love.",
-     "tight": 0.12
+     "gap": 0.1
     }
    ]
   },
@@ -708,97 +364,142 @@
    "cast": [
     [
      "krispin",
-     0.49,
-     0.715,
-     0.25,
+     0.5,
+     0.6,
+     0.22,
      {
       "mood": "scared"
      }
     ],
     [
-     "nana_peel",
-     0.37,
-     0.595,
-     0.29,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
      "dent",
-     0.17,
-     0.7,
-     0.2,
+     0.28,
+     0.66,
+     0.36,
      {
-      "mood": "calm"
-     }
-    ],
-    [
-     "margo",
-     0.825,
-     0.715,
-     0.21,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "skye",
-     0.165,
-     0.505,
-     0.19,
-     {
-      "mood": "calm"
-     }
-    ],
-    [
-     "tally",
-     0.64,
-     0.575,
-     0.165,
-     {
-      "mood": "calm"
+      "mood": "angry"
      }
     ],
     [
      "watts",
-     0.855,
-     0.585,
-     0.18,
+     0.74,
+     0.665,
+     0.36,
      {
-      "mood": "calm"
+      "mood": "scared"
      }
     ]
    ],
    "cam": "push",
-   "lead": 0.0,
-   "tail": 0.0,
-   "crowd": false,
+   "lead": 0.05,
+   "tail": 0.12,
    "lines": [
     {
-     "id": "q9b",
-     "who": "lid",
-     "text": "Watts!",
-     "src": "q9",
-     "full": "And Watts!",
-     "tight": true,
-     "gap": 0
+     "id": "any-fight-1",
+     "who": "dent",
+     "text": "Come on, then! Hit me!",
+     "tight": 0.12,
+     "mood": "angry",
+     "lands": [
+      "dent"
+     ],
+     "pause": 0.45,
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ],
+     "gap": 0.12
     },
     {
+     "id": "any-fight-2",
+     "who": "watts",
+     "text": "If I hit you, there's no more STREET!",
+     "tight": 0.12,
      "mood": "scared",
-     "lands": [
-      "watts"
-     ],
-     "pause": 0.22,
-     "gap": 0.05,
      "card": [
       "WATTS",
-      "Battery. One per cent left."
+      "Battery. Might explode."
      ],
-     "id": "v7c_1",
-     "who": "watts",
-     "text": "Nobody TOUCH me! I'm on ONE per cent! I'll go OFF!",
-     "tight": 0.12
+     "moods": {
+      "dent": "angry"
+     },
+     "gap": 0.15
+    },
+    {
+     "id": "any-fight-3",
+     "who": "dent",
+     "text": "Fair enough.",
+     "tight": 0.12,
+     "mood": "calm",
+     "moods": {
+      "watts": "scared"
+     },
+     "gap": 0.1
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.28,
+     0.665,
+     0.38,
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     "tally",
+     0.74,
+     0.63,
+     0.24,
+     {
+      "mood": "smug"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.12,
+   "lines": [
+    {
+     "id": "any-cost-1",
+     "who": "krispin",
+     "text": "Be honest. How much was I worth?",
+     "tight": 0.12,
+     "mood": "sad",
+     "moods": {
+      "tally": "smug"
+     },
+     "gap": 0.12
+    },
+    {
+     "id": "any-cost-2",
+     "who": "tally",
+     "text": "You were two for one, love.",
+     "tight": 0.12,
+     "mood": "smug",
+     "moods": {
+      "krispin": "scared"
+     },
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ],
+     "gap": 0.1
+    },
+    {
+     "id": "any-cost-3",
+     "who": "krispin",
+     "text": "There's ANOTHER one?!",
+     "tight": 0.12,
+     "mood": "scared",
+     "moods": {
+      "tally": "smug"
+     },
+     "gap": 0.1
     }
    ]
   },
@@ -936,7 +637,7 @@
      "id": "v7a_5",
      "who": "lid",
      "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
-     "tight": 0.12,
+     "tight": 0.2,
      "gap": 0
     }
    ]
@@ -1111,7 +812,7 @@
      "id": "v7b_3",
      "who": "margo",
      "text": "There's seven of us. And EIGHT names.",
-     "tight": 0.05
+     "tight": 0.1
     }
    ]
   },
@@ -1232,7 +933,7 @@
      "id": "v7a_7",
      "who": "lid",
      "text": "So! Who would YOU bin first?",
-     "tight": 0.12
+     "tight": 0.2
     }
    ]
   }

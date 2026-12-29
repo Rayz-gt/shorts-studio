@@ -1,0 +1,989 @@
+{
+ "id": "ep001-pool",
+ "day": 1,
+ "title": "Why is my name on the wall?",
+ "end_card": [
+  "WHO WOULD",
+  "YOU BIN FIRST?"
+ ],
+ "end_faces": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "pace": {
+  "lid": 1.12,
+  "*": 1.04
+ },
+ "uses": [
+  "any.famous",
+  "any.fight",
+  "any.cost"
+ ],
+ "shots": [
+  {
+   "day": 3,
+   "room": "street",
+   "flash": "skye",
+   "cast": [],
+   "say": "THE LOSER GETS EATEN"
+  },
+  {
+   "day": 3,
+   "room": "street",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.64,
+     0.6,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "face",
+   "whip": false,
+   "lead": 0.1,
+   "tail": 0.25,
+   "lines": [
+    {
+     "id": "krispin-after-1",
+     "who": "krispin",
+     "text": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
+     "tight": 0.25,
+     "mood": "scared",
+     "look": "you",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "back": "3 NIGHTS EARLIER"
+  },
+  {
+   "room": "wall",
+   "wall": "hook",
+   "whip": false,
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.55,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "still",
+   "torch": [
+    [
+     0,
+     0.45,
+     0.31
+    ],
+    [
+     0.4,
+     0.5,
+     0.33
+    ],
+    [
+     9,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 0.06,
+   "lead": 0,
+   "tail": 0.25,
+   "say": "7 HOUSEMATES. 1 BIN.",
+   "lines": [
+    {
+     "id": "v7a_1",
+     "who": "krispin",
+     "text": "That's my NAME! Why is my name on the WALL?!",
+     "tight": 0.25,
+     "look": "up",
+     "mood": "scared",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "room": "binstreet",
+   "cast": [],
+   "thrown": "krispin",
+   "lead": 0.1,
+   "tail": 0.35,
+   "cap_y": 0.6,
+   "lines": [
+    {
+     "gap": 0.02,
+     "id": "n2a",
+     "who": "lid",
+     "text": "you've been BINNED, Krispin!",
+     "src": "v7a_2",
+     "full": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
+     "tight": 0.2
+    }
+   ]
+  },
+  {
+   "sting": true,
+   "lines": [
+    {
+     "id": "n2b",
+     "who": "lid",
+     "text": "Welcome to BIN NIGHT!",
+     "src": "v7a_2",
+     "full": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
+     "tight": 0.2
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.64,
+     0.6,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "still",
+   "stay": true,
+   "lead": 0.12,
+   "tail": 0.25,
+   "lines": [
+    {
+     "mood": "scared",
+     "gap": 0,
+     "id": "n3a",
+     "who": "krispin",
+     "text": "BINNED?!",
+     "src": "v7a_3",
+     "full": "BINNED?! Two minutes ago I was on my SOFA!",
+     "tight": 0.2
+    }
+   ]
+  },
+  {
+   "room": "home",
+   "memory": true,
+   "whip": false,
+   "cast": [
+    [
+     "sofa",
+     0.5,
+     0.655,
+     0.86,
+     {
+      "mood": "happy"
+     }
+    ],
+    [
+     "krispin",
+     0.5,
+     0.435,
+     0.35,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "cam": "still",
+   "cap_y": 0.12,
+   "lead": 0.05,
+   "tail": 0.15,
+   "lines": [
+    {
+     "mood": "happy",
+     "act": "none",
+     "gap": 0,
+     "id": "n3b",
+     "who": "krispin",
+     "text": "Two minutes ago I was on my SOFA!",
+     "src": "v7a_3",
+     "full": "BINNED?! Two minutes ago I was on my SOFA!",
+     "tight": 0.2
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "whip": false,
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.64,
+     0.6,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.1,
+   "tail": 0.15,
+   "lines": [
+    {
+     "moods": {
+      "krispin": "scared"
+     },
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ],
+     "gap": 0.03,
+     "id": "n4a",
+     "who": "lid",
+     "text": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH!",
+     "src": "v7a_4",
+     "full": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
+     "tight": 0.2
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.29,
+     0.66,
+     0.46
+    ],
+    [
+     "krispin",
+     0.74,
+     0.655,
+     0.44,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.0,
+   "lines": [
+    {
+     "moods": {
+      "krispin": "scared"
+     },
+     "gap": 0.02,
+     "id": "n4b",
+     "who": "lid",
+     "text": "Here come your HOUSEMATES!",
+     "src": "v7a_4",
+     "full": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
+     "tight": 0.2
+    },
+    {
+     "id": "c1",
+     "who": "nana_peel",
+     "text": "Ooh! Is it a party?",
+     "style": "pops up out of nowhere, thrilled to bits, giggling",
+     "take": "T2",
+     "say": "<giggle> Ooh! Is it a party?",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Thinks it's a party."
+     ],
+     "moods": {
+      "krispin": "scared"
+     },
+     "mood": "happy",
+     "lands": [
+      "nana_peel"
+     ],
+     "pause": 0.36,
+     "gap": 0.02,
+     "tight": true
+    },
+    {
+     "id": "p5",
+     "who": "krispin",
+     "text": "No! It's a bin! Somebody threw us away!",
+     "say": "No! It's a BIN! Somebody threw us AWAY!",
+     "style": "shouting at her, then his voice cracks as he understands it",
+     "take": "N1",
+     "mood": "scared",
+     "moods": {
+      "nana_peel": "happy"
+     },
+     "gap": 0.03,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.6,
+     0.22,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "skye",
+     0.27,
+     0.66,
+     0.34,
+     {
+      "mood": "happy"
+     }
+    ],
+    [
+     "margo",
+     0.75,
+     0.665,
+     0.36,
+     {
+      "mood": "posh"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.12,
+   "lines": [
+    {
+     "id": "any-famous-1",
+     "who": "skye",
+     "text": "Do you want a selfie with me? Everyone does.",
+     "tight": 0.12,
+     "mood": "happy",
+     "lands": [
+      "skye"
+     ],
+     "pause": 0.45,
+     "card": [
+      "SKYE",
+      "Coffee cup. Thinks she's famous."
+     ],
+     "moods": {
+      "margo": "posh"
+     },
+     "gap": 0.12
+    },
+    {
+     "id": "any-famous-2",
+     "who": "margo",
+     "text": "I'd rather have a picture of the DRAIN.",
+     "tight": 0.12,
+     "mood": "posh",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ],
+     "gap": 0.12
+    },
+    {
+     "id": "any-famous-3",
+     "who": "skye",
+     "text": "Jealous.",
+     "tight": 0.12,
+     "mood": "smug",
+     "moods": {
+      "margo": "posh"
+     },
+     "gap": 0.1
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.6,
+     0.22,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.28,
+     0.66,
+     0.36,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "watts",
+     0.74,
+     0.665,
+     0.36,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.12,
+   "lines": [
+    {
+     "id": "any-fight-1",
+     "who": "dent",
+     "text": "Come on, then! Hit me!",
+     "tight": 0.12,
+     "mood": "angry",
+     "lands": [
+      "dent"
+     ],
+     "pause": 0.45,
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ],
+     "gap": 0.12
+    },
+    {
+     "id": "any-fight-2",
+     "who": "watts",
+     "text": "If I hit you, there's no more STREET!",
+     "tight": 0.12,
+     "mood": "scared",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ],
+     "moods": {
+      "dent": "angry"
+     },
+     "gap": 0.15
+    },
+    {
+     "id": "any-fight-3",
+     "who": "dent",
+     "text": "Fair enough.",
+     "tight": 0.12,
+     "mood": "calm",
+     "moods": {
+      "watts": "scared"
+     },
+     "gap": 0.1
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.28,
+     0.665,
+     0.38,
+     {
+      "mood": "sad"
+     }
+    ],
+    [
+     "tally",
+     0.74,
+     0.63,
+     0.24,
+     {
+      "mood": "smug"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.05,
+   "tail": 0.12,
+   "lines": [
+    {
+     "id": "any-cost-1",
+     "who": "krispin",
+     "text": "Be honest. How much was I worth?",
+     "tight": 0.12,
+     "mood": "sad",
+     "moods": {
+      "tally": "smug"
+     },
+     "gap": 0.12
+    },
+    {
+     "id": "any-cost-2",
+     "who": "tally",
+     "text": "You were two for one, love.",
+     "tight": 0.12,
+     "mood": "smug",
+     "moods": {
+      "krispin": "scared"
+     },
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ],
+     "gap": 0.1
+    },
+    {
+     "id": "any-cost-3",
+     "who": "krispin",
+     "text": "There's ANOTHER one?!",
+     "tight": 0.12,
+     "mood": "scared",
+     "moods": {
+      "tally": "smug"
+     },
+     "gap": 0.1
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.49,
+     0.715,
+     0.25,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.37,
+     0.595,
+     0.29,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "margo",
+     0.825,
+     0.715,
+     0.21,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "skye",
+     0.165,
+     0.505,
+     0.19,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "tally",
+     0.64,
+     0.575,
+     0.165,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "watts",
+     0.855,
+     0.585,
+     0.18,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "shake",
+   "slam": true,
+   "lead": 0.3,
+   "tail": 0.0,
+   "lines": [
+    {
+     "id": "r1",
+     "who": "krispin",
+     "text": "Let us out!",
+     "say": "Let us OUT!",
+     "style": "screaming up at a lid that has just slammed shut",
+     "take": "N2",
+     "moods": {
+      "krispin": "scared",
+      "nana_peel": "scared",
+      "dent": "angry",
+      "margo": "scared",
+      "skye": "scared",
+      "tally": "scared",
+      "watts": "scared"
+     },
+     "mood": "scared",
+     "act": "none",
+     "gap": 0.03,
+     "tight": true
+    },
+    {
+     "moods": {
+      "krispin": "scared",
+      "nana_peel": "scared",
+      "dent": "angry",
+      "margo": "scared",
+      "skye": "scared",
+      "tally": "scared",
+      "watts": "scared"
+     },
+     "gap": 0.03,
+     "id": "n6",
+     "who": "lid",
+     "text": "Nobody gets out!",
+     "src": "r2",
+     "full": "Nobody gets out! You live here now!",
+     "tight": true
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [],
+   "cam": "still",
+   "board": [
+    "nana_peel",
+    "dent",
+    "margo",
+    "skye",
+    "tally",
+    "watts",
+    "krispin",
+    "?"
+   ],
+   "lead": 0.05,
+   "tail": 0,
+   "lines": [
+    {
+     "id": "v7a_5",
+     "who": "lid",
+     "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
+     "tight": 0.2,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cast": [],
+   "cam": "still",
+   "lorry": true,
+   "gary": "sofa",
+   "meet": true,
+   "spits": true,
+   "lead": 0.0,
+   "tail": 0.0,
+   "lines": [
+    {
+     "id": "r4",
+     "who": "krispin",
+     "text": "Who's Gary?!",
+     "say": "Who's GARY?!",
+     "style": "shouting over a lorry engine, terrified",
+     "take": "N2",
+     "gap": 0.02,
+     "tight": true
+    },
+    {
+     "id": "r5",
+     "who": "lid",
+     "text": "That's Gary!",
+     "say": "<laugh> THAT'S Gary!",
+     "style": "roaring with delight",
+     "take": "N2",
+     "gap": 0.0,
+     "tight": true
+    },
+    {
+     "fed": true,
+     "gap": 0.04,
+     "id": "v7a_6",
+     "who": "krispin",
+     "text": "They binned my SOFA too?! He's EATING it!",
+     "tight": 0.12
+    },
+    {
+     "id": "r7",
+     "who": "lid",
+     "text": "And in three nights, he eats one of you!",
+     "say": "And in three nights... he eats one of YOU!",
+     "style": "suddenly quiet and sinister, then booms the last word",
+     "take": "N2",
+     "gap": 0.0,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "dent",
+     0.3,
+     0.67,
+     0.4,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "krispin",
+     0.73,
+     0.665,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.0,
+   "lines": [
+    {
+     "id": "f1",
+     "who": "dent",
+     "text": "New boy's first out.",
+     "tight": true,
+     "mood": "angry",
+     "moods": {
+      "krispin": "scared"
+     },
+     "gap": 0.04
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "whip": false,
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.62,
+     0.52,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.0,
+   "lines": [
+    {
+     "id": "f2",
+     "who": "krispin",
+     "text": "I've been here four minutes, and I've got an enemy.",
+     "tight": 0.1,
+     "mood": "scared",
+     "look": "you",
+     "gap": 0.03
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cast": [],
+   "wall": "all",
+   "cap_y": 0.04,
+   "torch": [
+    [
+     0,
+     0.5,
+     0.26
+    ],
+    [
+     0.9,
+     0.62,
+     0.37
+    ],
+    [
+     1.9,
+     0.36,
+     0.53
+    ],
+    [
+     3.1,
+     0.6,
+     0.68
+    ],
+    [
+     9,
+     0.62,
+     0.69
+    ]
+   ],
+   "lead": 0.05,
+   "tail": 0.05,
+   "lines": [
+    {
+     "id": "g1",
+     "who": "krispin",
+     "text": "So who wrote our names?",
+     "style": "demanding, a bit scared of the answer",
+     "take": "T2",
+     "gap": 0.05,
+     "tight": true
+    },
+    {
+     "hit": 5,
+     "mood": "scared",
+     "gap": 0,
+     "id": "v7b_3",
+     "who": "margo",
+     "text": "There's seven of us. And EIGHT names.",
+     "tight": 0.1
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "whip": false,
+   "cast": [
+    [
+     "krispin",
+     0.3,
+     0.715,
+     0.21,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.4,
+     0.575,
+     0.27,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.12,
+     0.7,
+     0.19,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "margo",
+     0.87,
+     0.715,
+     0.2,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "skye",
+     0.165,
+     0.505,
+     0.19,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "tally",
+     0.64,
+     0.575,
+     0.165,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "watts",
+     0.855,
+     0.585,
+     0.18,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "button",
+     0.585,
+     0.735,
+     0.27,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "crash",
+   "tail": 0.0,
+   "lead": 0.0,
+   "lines": [
+    {
+     "id": "h1",
+     "who": "button",
+     "text": "Hello! I'm Button!",
+     "style": "bright, sweet, far too cheerful",
+     "take": "T5",
+     "say": "<giggle> Hello! I'm Button!",
+     "lands": [
+      "button"
+     ],
+     "pause": 0.75,
+     "moods": {
+      "krispin": "scared",
+      "nana_peel": "scared",
+      "dent": "scared",
+      "margo": "scared",
+      "skye": "scared",
+      "tally": "scared",
+      "watts": "scared"
+     },
+     "card": [
+      "BUTTON",
+      "Teddy bear. Housemate eight."
+     ],
+     "gap": 0,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "ask": true,
+   "lines": [
+    {
+     "id": "v7a_7",
+     "who": "lid",
+     "text": "So! Who would YOU bin first?",
+     "tight": 0.2
+    }
+   ]
+  }
+ ]
+}

@@ -287,7 +287,7 @@ def lipsync(ep, vdir):
         list(ex.map(one, [l for sh in ep["shots"] for l in sh.get("lines", [])]))
 
 
-FLASH_IN, BACK_S = .66, .75
+FLASH_IN, BACK_S = .30, 1.10
 
 
 def last_card(ep, t, dur, said, shots, cues):
@@ -325,8 +325,8 @@ def plan(ep, vdir):
         if sh.get("flash"):                                               # no build-up: he is already opening his mouth, and somebody is already screaming
             e = t - FLASH_IN
             s["gary"] = {"named": t - 9, "eat": e, "food": sh["flash"], "meet": None, "stands": False, "spits": None, "secret": True, "crumbs": [(70, 200, 90), (225, 232, 236), (40, 60, 220), (90, 190, 235)]}
-            cues += [("scream", t), ("growl", t), ("slurp", e + gary.INHALE - .05), ("clang", e + gary.BITE), ("crunch", e + gary.BITE), ("crunch", e + gary.BITE + .33)]
-            s["end"] = t = e + gary.BITE + .62
+            cues += [("scream", t), ("growl", t), ("slurp", e + gary.INHALE - .05), ("clang", e + gary.BITE), ("crunch", e + gary.BITE), ("crunch", e + gary.BITE + .33), ("crunch", e + gary.BITE + .66)]
+            s["end"] = t = e + gary.BITE + 1.35                        # long enough to see him chew
             shots.append(s)
             continue
         if sh.get("lorry"):
@@ -630,7 +630,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     small = cv2.resize(plate, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
     soft = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (plate.shape[1], plate.shape[0]), interpolation=cv2.INTER_CUBIC)
     if s["thrown"]:
-        return thrown_in(s, plate, fin, range(f0, f1), emit, stills)
+        return thrown_in(ep, s, plate, fin, range(f0, f1), emit, stills)
     if s["gary"]:
         return meet_gary(ep, s, soft, fin, range(f0, f1), emit, stills)
     glow = np.zeros((H // 4, W // 4), np.float32)
@@ -888,7 +888,7 @@ def hook_beats(ep, s):
     return [(x, a, b) for x, a, b in zip(h, at, at[1:] + [s["end"]])]
 
 
-def thrown_in(s, plate, fin, frames, emit, stills):
+def thrown_in(ep, s, plate, fin, frames, emit, stills):
     """The bin from outside: somebody comes flying out of the sky and goes in."""
     body = Puppet(s["thrown"])
     for i in frames:
@@ -902,6 +902,7 @@ def thrown_in(s, plate, fin, frames, emit, stills):
         frame = acts.fall_in(plate, body.draw("D", "flat", [(.5 * math.sin(a * 30 + k), .5 * math.cos(a * 27)) for k in (0, 2)], 1, 0, "scared", .5), a, z, dy)
         img = fin(frame, i, "STREET CAM")
         clock(img, i)
+        banner(ep, s, img, t, .13)
         captions(img, line, t - line["start"] if line else 0, line is not None, s["cap_y"])
         emit(img, i)
 
