@@ -400,7 +400,10 @@ def plan(ep, vdir):
             cues.append(("boom", s["lines"][0]["start"]))
         shots.append(s)
     if ep.get("end_card"):
-        shots.append({"kind": "card", "start": t, "end": t + CARD_S, "text": ep["end_card"]}); cues.append(("slam", t + .05)); t += CARD_S
+        shots.append({"kind": "card", "start": t, "end": t + CARD_S, "text": ep["end_card"]}); cues.append(("slam", t + .05))
+        if ep.get("end_faces"):                                           # the box jumps from face to face and never settles: that part is up to them
+            cues += [("tick", a) for a in card_hops(t)]
+        t += CARD_S
     return shots, cues, t
 
 
@@ -1125,6 +1128,10 @@ def sting(ep, s, t, fin, i):
     return cv2.multiply(img, fin.v, scale=1 / 255)
 
 
+def card_hops(start):
+    return [start + .30 + .17 * k for k in range(int((CARD_S - .30) / .17))]
+
+
 def card(ep, s, t, fin, i):
     sting(ep, s, 1, fin, i)
     img = _caps["sting"].copy()
@@ -1137,8 +1144,14 @@ def card(ep, s, t, fin, i):
             over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])]), 0, 790)
             tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
             over(_caps["card"], to_bgra(tag), 0, 790 + 316 * -(-len(up) // 4) + 10)
-    z = 1 + .4 * math.exp(-t * 14) + .012 * t
-    over(img, cv2.warpAffine(_caps["card"], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)), 0, 0)
+    z, face = 1 + .4 * math.exp(-t * 14) + .012 * t, _caps["card"]
+    k, up = sum(a <= t for a in card_hops(0)), ep.get("end_faces")
+    if k and up:
+        left = [j for j, n in enumerate(up) if n not in ep.get("gone", [])]
+        order = random.Random(ep.get("day", 1)).sample(left, len(left))
+        x0, y0, x1, y1 = show.face_box(order[(k - 1) % len(order)], len(up))
+        face = face.copy(); cv2.rectangle(face, (x0 - 5, y0 + 785), (x1 + 5, y1 + 795), (40, 40, 235, 255), 14, cv2.LINE_AA)
+    over(img, cv2.warpAffine(face, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)), 0, 0)
     img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
     return cv2.multiply(img, fin.v, scale=1 / 255)
 

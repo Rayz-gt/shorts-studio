@@ -359,7 +359,10 @@ def mix(shots, cues, total, load):
     quiet = np.pad(quiet, (0, n - len(quiet)), constant_values=1)
     dark = np.convolve(dark[::480], np.ones(20) / 20, "same").repeat(480)[:n]
     fx *= 1 - .66 * np.interp(np.arange(n), np.arange(len(e)) * hop, g)          # nothing is allowed to sit on top of a word
-    out = voice + fx + music(total + 1)[:n] * duck * quiet * .55 + dread(total + 1)[:n] * dark * (.45 + .55 * duck) + ambience(total + 1)[:n]
+    lift = np.ones(n)
+    if shots and shots[-1]["kind"] == "card":                                    # nobody talks over the last question, so the music carries it
+        lift[int(shots[-1]["start"] * SR):] = 2.6
+    out = voice + fx + music(total + 1)[:n] * lift * duck * quiet * .55 + dread(total + 1)[:n] * dark * (.45 + .55 * duck) + ambience(total + 1)[:n]
     return np.tanh(out[: int(total * SR)] * .95)
 
 

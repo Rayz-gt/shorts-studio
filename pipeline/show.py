@@ -158,6 +158,13 @@ def next_time(img, age, again):
         img[:] = cv2.addWeighted(img, 1 - flash, np.full_like(img, 255), flash, 0)
 
 
+def face_box(k, count):
+    """Where face k of `count` sits in the grid below: x0, y0, x1, y1."""
+    inrow = min(4, count - k // 4 * 4)
+    x, y = (W - inrow * 232 - (inrow - 1) * 24) // 2 + k % 4 * 256, 6 + k // 4 * 316
+    return x, y, x + 232, y + 290
+
+
 def line_up(people, gone=()):
     """Everybody's face and name in a grid, for the last question. Returns a picture the width of the screen."""
     cols, tile, gap = 4, 232, 24
