@@ -275,6 +275,19 @@ def drop(land, t):
     return hop, .36 * math.exp(-a * 8) * math.cos(a * 24), a
 
 
+def open_up(cues, lv):
+    """Rhubarb sometimes hears a shout as one long "mmm" and keeps the mouth shut. Nobody shouts with a shut mouth: after a moment it opens."""
+    out = []
+    for c in cues:
+        loud = lv[int(c["start"] * FPS):max(int(c["start"] * FPS) + 1, int(c["end"] * FPS))]
+        if c["value"] in "AX" and c["end"] - c["start"] > .20 and len(loud) and float(np.mean(loud)) > .35:
+            a, b = c["start"] + .06, c["end"] - .05
+            out += [{**c, "end": a}, {"start": a, "end": (a + b) / 2, "value": "D"}, {"start": (a + b) / 2, "end": b, "value": "C"}, {"start": b, "end": c["end"], "value": "B"}]
+        else:
+            out.append(c)
+    return out
+
+
 def lipsync(ep, vdir):
     """Mouth cues for every line, four at a time, cached next to the voice files."""
     def one(l):
@@ -354,7 +367,7 @@ def plan(ep, vdir):
             words = json.load(open(wj)) if os.path.exists(wj) else None
             dur = len(y) / SR
             c = json.load(open(wav + ".cues.json"))
-            s["lines"].append({**l, "start": t, "end": t + dur, "cues": c["cues"], "lv": loudness(y),
+            s["lines"].append({**l, "start": t, "end": t + dur, "cues": open_up(c["cues"], loudness(y)), "lv": loudness(y),
                                "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
             if sh.get("gary") and s["gary"] is None and l["who"] in ("lid", sh["gary"]):     # he opens his eyes on his name
                 s["gary"] = {"named": t + .1 if l["who"] == "lid" else s["start"] + .12, "eat": None, "food": sh["gary"] if sh["gary"] in CAST else None,
@@ -1274,7 +1287,7 @@ def card(ep, s, t, fin, i):
             faces_ = show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])])
             g = grid(len(up)); faces_ = cv2.resize(faces_, None, fx=g, fy=g, interpolation=cv2.INTER_AREA)
             over(_caps["card"], faces_, (W - faces_.shape[1]) // 2, 716)
-            tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
+            tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84 if len(up) > 3 else 74, -2)
             over(_caps["card"], to_bgra(tag), 0, 716 + int(316 * -(-len(up) // 4) * grid(len(up))) + 10)
     z, face = 1 + .4 * math.exp(-t * 14) + .012 * t, _caps["card"]
     k, up = sum(a <= t for a in card_hops(s["end"] - s["start"])), ep.get("end_faces")
