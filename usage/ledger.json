@@ -521,6 +521,15 @@
    "ts": "2026-12-29T11:14:51.245268+00:00",
    "note": "bin-night-animate",
    "run": "52508639299"
+  },
+  {
+   "id": "e88fa1cdea",
+   "service": "kaggle_gpu_minutes",
+   "amount": 0.0,
+   "estimate": false,
+   "ts": "2026-12-29T11:34:47.566279+00:00",
+   "note": "bin-night-animate",
+   "run": "52511889722"
   }
  ]
 }
