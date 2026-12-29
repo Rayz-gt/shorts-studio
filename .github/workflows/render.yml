@@ -57,7 +57,7 @@ jobs:
           if [ -z "$pack" ]; then case "$(basename "$ep")" in ep001.json) pack="voices/gemini/ep001.enc voices/gemini/ep001b.enc";; *) pack=voices/gemini/season1.enc;; esac; fi
           mkdir -p takes/raw; for p in $pack; do git show "FETCH_HEAD:$p" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes/raw; done
           t=takes/raw
-          late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
+          late=""; case "$(TZ=Europe/London date +%H)" in 2[0-3]|0[0-3]) late="--skip-missing";; esac      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late
           if [ -z "${{ inputs.episode }}" ] && grep -q '"lines_only": *true' runs/render.json; then exit 0; fi      # just the finished voices and their word timings
           python pipeline/algo_check.py "$ep" lines

@@ -1,14 +1,15 @@
-"""What does the show need right now? Run every hour by the daily workflow; does nothing unless something is due.
+"""What does the show need right now? Run all afternoon and evening by the daily workflow; does nothing unless something is due.
 
 usage: python pipeline/tick.py next STATE.json OUT_DIR      -> writes the episode file and prints GitHub outputs (episode=..., day=...)
        python pipeline/tick.py sent STATE.json EPISODE.json POSTED.json
+       python pipeline/tick.py wait STATE.json                 -> in the afternoon, sleeps until today's episode may be made
        python pipeline/tick.py ahead STATE.json OUT_DIR DAY  -> writes that day's episode early (rehearsals; days that need a vote are refused)
 The season runs in threes: a main episode opens the vote, a short keeps it going, and the lorry comes on the third night.
 Main episodes and shorts are made from 6pm and go out at about 7pm UK. Lorry nights are made just after 7pm, once the vote has closed.
 Votes are read under every video since the vote opened, the short too, and each person counts once.
 STATE: {"live": false, "start": "2026-12-28", "out": [], "used": [], "posted": {}}
 """
-import datetime as dt, json, os, random, sys, zoneinfo
+import datetime as dt, json, os, random, sys, time, zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_episode as BE
@@ -19,7 +20,21 @@ STORY_FROM = 18       # main episodes and shorts start being made at 6pm, so the
 
 
 def now():
-    return dt.datetime.fromisoformat(os.environ["NOW"]).astimezone(UK) if os.getenv("NOW") else dt.datetime.now(UK)
+    """The time in the UK. The small hours still belong to the evening before: a run that GitHub starts late catches that night up instead of losing it."""
+    t = dt.datetime.fromisoformat(os.environ["NOW"]).astimezone(UK) if os.getenv("NOW") else dt.datetime.now(UK)
+    return (t - dt.timedelta(days=1)).replace(hour=23, minute=59) if t.hour < 4 else t
+
+
+def wait(state, t):
+    """Seconds until today's episode may be made, for a run that starts in the afternoon. GitHub skips most timed runs (2 a day arrived out of 7
+    in December 2026, hours late), so the first one that does turn up stays and waits instead of trusting that another will come."""
+    if t.hour < 12:
+        return 0
+    day, why = nxt(state, t.replace(hour=23), lambda *a: {"top": ["-"], "votes": {}, "total": 0, "how": "few"})
+    if day is None:
+        return 0
+    at = t.replace(hour=VOTE_CLOSES if BE.kind_of(day) in ("bin", "finale") else STORY_FROM, minute=1, second=0)
+    return max(0, min(5.6 * 3600, (at - t).total_seconds()))
 
 
 def nxt(state, t, count):
@@ -64,6 +79,10 @@ def main():
         state["used"] = state.get("used", []) + ep.get("uses", [])
         json.dump(state, open(sys.argv[2], "w"), indent=1)
         return
+    if sys.argv[1] == "wait":
+        s = wait(state, now())
+        print(f"waiting {s / 60:.0f} minutes" if s else "no need to wait", flush=True)
+        return time.sleep(s)
     if sys.argv[1] == "ahead":
         day = int(sys.argv[4])
         if BE.kind_of(day) in ("bin", "finale"):
