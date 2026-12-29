@@ -1,0 +1,387 @@
+{
+ "id": "ep001",
+ "day": 1,
+ "short": true,
+ "title": "You've been thrown in the bin. Who goes first?",
+ "end_card": [
+  "WHO WOULD",
+  "YOU BIN FIRST?"
+ ],
+ "end_faces": [
+  "nana_peel",
+  "krispin",
+  "dent"
+ ],
+ "pace": {
+  "lid": 1.15,
+  "*": 1.06
+ },
+ "title_says": [
+  "REALITY TV",
+  "FOR RUBBISH"
+ ],
+ "kind": "vote",
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent"
+ ],
+ "shots": [
+  {
+   "room": "binstreet",
+   "cast": [],
+   "thrown": "krispin",
+   "lead": 0.12,
+   "tail": 1.0,
+   "cap_y": 0.6,
+   "lines": [
+    {
+     "id": "p1a",
+     "who": "lid",
+     "text": "You've been thrown in the bin!",
+     "src": "p1",
+     "full": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
+     "tight": true,
+     "gap": 0.02
+    }
+   ]
+  },
+  {
+   "sting": true,
+   "lines": [
+    {
+     "id": "p1b",
+     "who": "lid",
+     "text": "Welcome to Bin Night!",
+     "src": "p1",
+     "full": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
+     "tight": true
+    }
+   ],
+   "tail": 0.35
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.555,
+     0.54,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.3,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "p2a",
+     "who": "krispin",
+     "text": "The bin?!",
+     "src": "p2",
+     "full": "The bin?! Two minutes ago I was on a sofa!",
+     "tight": true,
+     "mood": "scared",
+     "gap": 0.18
+    },
+    {
+     "id": "p4a",
+     "who": "lid",
+     "text": "And now you're on telly! It's a reality show, for rubbish!",
+     "src": "p4",
+     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "tight": true,
+     "moods": {
+      "krispin": "scared"
+     },
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ],
+     "gap": 0.03
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.29,
+     0.66,
+     0.46
+    ],
+    [
+     "krispin",
+     0.74,
+     0.655,
+     0.44,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.1,
+   "lines": [
+    {
+     "id": "p4b",
+     "who": "lid",
+     "text": "Here come your housemates!",
+     "src": "p4",
+     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "tight": true,
+     "moods": {
+      "krispin": "scared"
+     },
+     "gap": 0.02
+    },
+    {
+     "id": "c1",
+     "who": "nana_peel",
+     "text": "Ooh! Is it a party?",
+     "style": "pops up out of nowhere, thrilled to bits, giggling",
+     "take": "T2",
+     "say": "<giggle> Ooh! Is it a party?",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Thinks it's a party."
+     ],
+     "moods": {
+      "krispin": "scared"
+     },
+     "mood": "happy",
+     "lands": [
+      "nana_peel"
+     ],
+     "pause": 0.36,
+     "gap": 0.02,
+     "tight": true
+    },
+    {
+     "id": "p5",
+     "who": "krispin",
+     "text": "No! It's a bin! Somebody threw us away!",
+     "say": "No! It's a BIN! Somebody threw us AWAY!",
+     "style": "shouting at her, then his voice cracks as he understands it",
+     "take": "N1",
+     "mood": "scared",
+     "moods": {
+      "nana_peel": "happy"
+     },
+     "gap": 0.03,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "nana_peel",
+     0.215,
+     0.665,
+     0.38,
+     {
+      "mood": "happy"
+     }
+    ],
+    [
+     "krispin",
+     0.53,
+     0.7,
+     0.37,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.835,
+     0.69,
+     0.27,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.45,
+   "lines": [
+    {
+     "id": "q1b",
+     "who": "lid",
+     "text": "Dent!",
+     "src": "q1",
+     "full": "Please welcome... Dent!",
+     "tight": true,
+     "gap": 0
+    },
+    {
+     "id": "q2",
+     "who": "dent",
+     "text": "Oi! Who threw me?!",
+     "say": "OI! Who THREW me?!",
+     "style": "lands hard, furious, looking for a fight",
+     "take": "N3",
+     "tight": true,
+     "mood": "angry",
+     "lands": [
+      "dent"
+     ],
+     "pause": 0.22,
+     "gap": 0.05,
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ],
+     "moods": {
+      "krispin": "scared",
+      "nana_peel": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [],
+   "cam": "still",
+   "board": [
+    "nana_peel",
+    "dent",
+    "krispin"
+   ],
+   "lead": 0.1,
+   "tail": 0,
+   "lines": [
+    {
+     "id": "e1a",
+     "who": "lid",
+     "text": "Every three nights, you lot at home vote.",
+     "src": "e1",
+     "full": "Every three nights, you lot at home vote. And whoever loses, meets Gary!",
+     "tight": true,
+     "gap": 0.05
+    },
+    {
+     "id": "r3b",
+     "who": "lid",
+     "text": "And the loser gets fed to Gary!",
+     "src": "r3",
+     "full": "Every three nights, the people watching vote. And the loser gets fed to Gary!",
+     "tight": 0.12,
+     "gap": 0.0
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cast": [],
+   "cam": "still",
+   "lorry": true,
+   "gary": "sofa",
+   "meet": true,
+   "lead": 0.0,
+   "tail": 0.15,
+   "lines": [
+    {
+     "id": "r4",
+     "who": "krispin",
+     "text": "Who's Gary?!",
+     "say": "Who's GARY?!",
+     "style": "shouting over a lorry engine, terrified",
+     "take": "N2",
+     "gap": 0.02,
+     "tight": true
+    },
+    {
+     "id": "r5",
+     "who": "lid",
+     "text": "That's Gary!",
+     "say": "<laugh> THAT'S Gary!",
+     "style": "roaring with delight",
+     "take": "N2",
+     "gap": 0.0,
+     "tight": true
+    },
+    {
+     "id": "r6",
+     "who": "krispin",
+     "text": "That was my sofa!",
+     "say": "<gasp> That was my SOFA!",
+     "style": "watching a monster eat his furniture, outraged and terrified",
+     "take": "N2",
+     "fed": true,
+     "gap": 0.04,
+     "tight": true
+    },
+    {
+     "id": "r7",
+     "who": "lid",
+     "text": "And in three nights, he eats one of you!",
+     "say": "And in three nights... he eats one of YOU!",
+     "style": "suddenly quiet and sinister, then booms the last word",
+     "take": "N2",
+     "gap": 0.0,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [
+    [
+     "dent",
+     0.3,
+     0.67,
+     0.4,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "krispin",
+     0.73,
+     0.665,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.0,
+   "tail": 0.15,
+   "lines": [
+    {
+     "id": "f1",
+     "who": "dent",
+     "text": "New boy's first out.",
+     "tight": true,
+     "mood": "angry",
+     "moods": {
+      "krispin": "scared"
+     },
+     "gap": 0.04
+    }
+   ]
+  },
+  {
+   "ask": true,
+   "lines": [
+    {
+     "id": "v7a_7",
+     "who": "lid",
+     "pace": 1.12,
+     "text": "So! Who would you bin first?",
+     "say": "So! Who would YOU bin first?"
+    }
+   ]
+  }
+ ]
+}

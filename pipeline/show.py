@@ -86,8 +86,11 @@ class Board:
     TOP, ROW = 556, 138                                        # ends above the strip where the apps write the title and the name
 
     def __init__(self, people, title="WHO GETS BINNED?", sticker="YOU DECIDE"):
-        self.ROW = min(self.ROW, 868 // len(people))              # a full house still has to end above the sticker
-        u = (self.ROW - 16) / 122
+        few = len(people) <= 4                                    # a short clip asks about three or four of them, so each one gets a big row
+        self.ROW = 868 // len(people) if few else min(self.ROW, 868 // len(people))      # a full house still has to end above the sticker
+        u = 1.45 if few else (self.ROW - 16) / 122
+        self.u = u
+        self.FACE, self.PAD = (290, (self.ROW - 16 - 122 * u) / 2) if few else (190, 0)
         im = Image.new("RGB", (W, H), "#0D1210")
         d = ImageDraw.Draw(im)
         for y in range(0, H, 8):
@@ -97,24 +100,24 @@ class Board:
         B.sticker(im := im.convert("RGBA"), sticker, W / 2, 1484, 84, -3)
         d = ImageDraw.Draw(im)
         for k, (name, colour, _) in enumerate(people):
-            y = self.TOP + k * self.ROW
+            y, x = self.TOP + k * self.ROW, self.FACE + 20
             d.rounded_rectangle([50, y, W - 50, y + self.ROW - 16], 22, fill="#1C2722")
-            d.rounded_rectangle([50, y, 190, y + self.ROW - 16], 22, fill=tuple(int(int(colour[q:q + 2], 16) * .42) for q in (1, 3, 5)))
+            d.rounded_rectangle([50, y, self.FACE, y + self.ROW - 16], 22, fill=tuple(int(int(colour[q:q + 2], 16) * .42) for q in (1, 3, 5)))
             if name is None:                                      # hidden: a black strip where the name should be
                 d.rounded_rectangle([206, y + 9 * u, 560, y + 60 * u], 8, fill="black")
                 d.text((222, y + 10 * u), "? ? ?", font=B.font(B.BLACK, int(48 * u)), fill="white")
                 d.text((120, y + (self.ROW - 16) / 2), "?", font=B.font(B.BLACK, 86), fill="white", anchor="mm")
             else:
-                d.text((210, y + 12 * u), name, font=B.font(B.BLACK, int(50 * u)), fill=colour)
-            d.rounded_rectangle([210, y + 78 * u, W - 250, y + 108 * u], 15, fill="#0D1210")
-            d.text((W - 110, y + 61 * u), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
+                d.text((x, y + self.PAD + 12 * u), name, font=B.font(B.BLACK, int(50 * u)), fill=colour)
+            d.rounded_rectangle([x, y + self.PAD + 78 * u, W - 250, y + self.PAD + 108 * u], 15, fill="#0D1210")
+            d.text((W - 110, y + self.PAD + 61 * u), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
         self.bg = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
         self.people = people
         for k, (_, _, face) in enumerate(people):
             if face is None:
                 continue
-            f = cv2.resize(face, None, fx=(u := min((self.ROW - 22) / face.shape[0], 122 / face.shape[1])), fy=u, interpolation=cv2.INTER_AREA)
-            over(self.bg, f, 120 - f.shape[1] // 2, self.TOP + k * self.ROW + (self.ROW - 16) // 2 - f.shape[0] // 2)
+            f = cv2.resize(face, None, fx=(u := min((self.ROW - 22) / face.shape[0], (self.FACE - 68) / face.shape[1])), fy=u, interpolation=cv2.INTER_AREA)
+            over(self.bg, f, (50 + self.FACE) // 2 - f.shape[1] // 2, self.TOP + k * self.ROW + (self.ROW - 16) // 2 - f.shape[0] // 2)
         self.live = Image.new("RGBA", (420, 110), (0, 0, 0, 0))
         B.sticker(self.live, "LIVE VOTE", 210, 55, 52, 0, fg="white", bg="#E01E1E")
         self.live = to_bgra(self.live)
@@ -125,9 +128,9 @@ class Board:
         at = (n - 1 - (len(jumps) - done)) % n                    # always stops on the last face in the list
         for k, (_, colour, _) in enumerate(self.people):
             y = self.TOP + k * self.ROW
-            u = (self.ROW - 16) / 122
+            u, x = self.u, self.FACE + 28
             v = .5 + .22 * math.sin(t * (5 + k) + k * 2) + .20 * math.sin(t * (11 - k) + k)
-            cv2.rectangle(img, (218, int(y + 84 * u)), (218 + int(v * (W - 480)), int(y + 102 * u)), tuple(map(float, bgr(colour))), -1, cv2.LINE_AA)
+            cv2.rectangle(img, (x, int(y + self.PAD + 84 * u)), (x + int(v * (W - 262 - x)), int(y + self.PAD + 102 * u)), tuple(map(float, bgr(colour))), -1, cv2.LINE_AA)
         y, landed = self.TOP + at * self.ROW, done == len(jumps)
         if not landed or int(t * 9) % 2 == 0:
             cv2.rectangle(img, (46, y - 4), (W - 46, y + self.ROW - 12), (40, 40, 255), 12, cv2.LINE_AA)

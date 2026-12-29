@@ -1259,7 +1259,7 @@ def card_hops(dur):
 
 def grid(n):
     """Three rows of faces take the same height as two: under them the apps write their own words."""
-    return 1.0 if n <= 8 else .68
+    return 1.32 if n <= 3 else 1.0 if n <= 8 else .68
 
 
 def card(ep, s, t, fin, i):
