@@ -17,8 +17,8 @@
   "button"
  ],
  "pace": {
-  "lid": 1.15,
-  "*": 1.06
+  "lid": 1.19,
+  "*": 1.09
  },
  "shots": [
   {
@@ -509,10 +509,12 @@
      "moods": {
       "dent": "angry"
      },
-     "id": "v7b_1",
+     "id": "n5",
      "who": "margo",
-     "text": "I am HOMEMADE JAM! I do NOT mix with RUBBISH!",
-     "tight": 0.12
+     "text": "I do NOT mix with RUBBISH!",
+     "src": "v7b_1",
+     "full": "I am HOMEMADE JAM! I do NOT mix with RUBBISH!",
+     "tight": 0.1
     }
    ]
   },
@@ -892,12 +894,6 @@
      "tight": true
     },
     {
-     "id": "r2",
-     "who": "lid",
-     "text": "Nobody gets out! You live here now!",
-     "say": "<laugh> Nobody gets OUT! You LIVE here now!",
-     "style": "cackling, loving their panic",
-     "take": "N2",
      "moods": {
       "krispin": "scared",
       "nana_peel": "scared",
@@ -908,6 +904,11 @@
       "watts": "scared"
      },
      "gap": 0.03,
+     "id": "n6",
+     "who": "lid",
+     "text": "Nobody gets out!",
+     "src": "r2",
+     "full": "Nobody gets out! You live here now!",
      "tight": true
     }
    ]
@@ -1108,7 +1109,7 @@
      "id": "v7b_3",
      "who": "margo",
      "text": "There's seven of us. And EIGHT names.",
-     "tight": 0.12
+     "tight": 0.05
     }
    ]
   },
