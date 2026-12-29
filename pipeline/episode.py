@@ -921,7 +921,7 @@ def banner(ep, s, img, t, y=None):
         c, k = _caps["hook", say], 1 + .07 * math.exp(-(t - on) * 16)
         out_ = min(1, max(0, (off - t) / .12))
         c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
-        over(img, c, (W - c.shape[1]) // 2, int(H * (y or (.75 if s["cast"] else .74)) - c.shape[0] / 2))
+        over(img, c, (W - c.shape[1]) // 2, int(H * (y or (.735 if c.shape[0] > 190 else .75)) - c.shape[0] / 2))
 
 
 def hook_beats(ep, s):
@@ -1257,6 +1257,11 @@ def card_hops(dur):
     return [.30 + .17 * k for k in range(int((dur - .30) / .17))]
 
 
+def grid(n):
+    """Three rows of faces take the same height as two: under them the apps write their own words."""
+    return 1.0 if n <= 8 else .68
+
+
 def card(ep, s, t, fin, i):
     sting(ep, s, 1, fin, i)
     img = _caps["sting"].copy()
@@ -1266,16 +1271,19 @@ def card(ep, s, t, fin, i):
             s = {**s, "text": [x for x in s["text"] if x not in ("COMMENT", "ONE NAME", "VOTE NOW", "COMMENT NOW")]}
         _caps["card"] = big_text(s["text"], [150] * len(s["text"]), (["white", "#FFE44D"] * 4)[:len(s["text"])], int(H * .5 - 90 * len(s["text"])) if not up else 270)
         if up:                                                            # faces and names, so it takes one word to answer
-            over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])]), 0, 716)
+            faces_ = show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])])
+            g = grid(len(up)); faces_ = cv2.resize(faces_, None, fx=g, fy=g, interpolation=cv2.INTER_AREA)
+            over(_caps["card"], faces_, (W - faces_.shape[1]) // 2, 716)
             tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
-            over(_caps["card"], to_bgra(tag), 0, 716 + 316 * -(-len(up) // 4) + 10)
+            over(_caps["card"], to_bgra(tag), 0, 716 + int(316 * -(-len(up) // 4) * grid(len(up))) + 10)
     z, face = 1 + .4 * math.exp(-t * 14) + .012 * t, _caps["card"]
     k, up = sum(a <= t for a in card_hops(s["end"] - s["start"])), ep.get("end_faces")
     if k and up:
         left = [j for j, n in enumerate(up) if n not in ep.get("gone", [])]
         order = random.Random(ep.get("day", 1)).sample(left, len(left))
         x0, y0, x1, y1 = show.face_box(order[(k - 1) % len(order)], len(up))
-        face = face.copy(); cv2.rectangle(face, (x0 - 5, y0 + 711), (x1 + 5, y1 + 721), (40, 40, 235, 255), 14, cv2.LINE_AA)
+        g = grid(len(up))
+        face = face.copy(); cv2.rectangle(face, (int(W / 2 + (x0 - W / 2) * g) - 5, int(716 + y0 * g) - 5), (int(W / 2 + (x1 - W / 2) * g) + 5, int(716 + y1 * g) + 5), (40, 40, 235, 255), 14, cv2.LINE_AA)
     over(img, cv2.warpAffine(face, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H)), 0, 0)
     img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
     return cv2.multiply(img, fin.v, scale=1 / 255)

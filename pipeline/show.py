@@ -68,7 +68,7 @@ class Poster:
         pop = math.exp(-t * 20)
         img = zoomed(self.bg, 1.06 + .05 * t)
         over(img, zoomed(self.body, 1 + .30 * pop + .035 * t, 10 * math.sin(t * 70) * pop), 0, 0)
-        over(img, zoomed(self.text, 1.0, -W * .9 * math.exp(-t * 26)), 0, 0)
+        over(img, zoomed(self.text, 1.0, -W * .9 * math.exp(-t * 26), -56), 0, 0)
         flash = max(0.0, 1 - t / .13)
         return cv2.addWeighted(img, 1 - flash, np.full_like(img, 255), flash, 0) if flash else img
 
