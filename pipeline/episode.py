@@ -332,7 +332,7 @@ def plan(ep, vdir):
         if sh.get("lorry"):
             cues += [("lorry", t)]
         if sh.get("thrown"):
-            cues += [("fall", t + acts.IN - .30), ("thud", t + acts.IN), ("shuffle", t + acts.IN + .08), ("clang", t + acts.IN + .02)]
+            cues += [("fall", t + acts.IN - .30), ("thud", t + acts.IN), ("shuffle", t + acts.IN + .08), ("clang", t + acts.IN + .02), ("pop", t + acts.IN + acts.PEEK)]
         if sh.get("memory"):
             cues += [("dream", t)]
         if sh.get("slam"):                                                # the lid shuts on them: a bang, and the lights nearly go
@@ -899,7 +899,11 @@ def thrown_in(ep, s, plate, fin, frames, emit, stills):
         z, dy = 1 + .05 * a + (.10 * math.exp(-(a - acts.IN) * 9) if a > acts.IN else 0), 0
         if a > acts.IN:
             dy = 22 * math.exp(-(a - acts.IN) * 8) * math.sin((a - acts.IN) * 52)
-        frame = acts.fall_in(plate, body.draw("D", "flat", [(.5 * math.sin(a * 30 + k), .5 * math.cos(a * 27)) for k in (0, 2)], 1, 0, "scared", .5), a, z, dy)
+        b, up = a - acts.IN - acts.PEEK, None
+        if b > 0 and s["end"] - s["start"] > 1.9:
+            look = [(.55 * math.sin(min(b, .5) * 12), 0), (.55 * math.sin(min(b, .5) * 12), 0)] if b < .5 else [(0, 0), (0, 0)]
+            up = body.draw("A", "flat", look, 1, 1.0 if .62 < b < .72 else 0, "scared", .3)
+        frame = acts.fall_in(plate, body.draw("D", "flat", [(.5 * math.sin(a * 30 + k), .5 * math.cos(a * 27)) for k in (0, 2)], 1, 0, "scared", .5), a, z, dy, up)
         img = fin(frame, i, "STREET CAM")
         clock(img, i)
         banner(ep, s, img, t, .13)
@@ -1140,7 +1144,7 @@ def sting(ep, s, t, fin, i):
         rng = np.random.default_rng(1)
         lid = cv2.add(lid, cv2.resize(rng.integers(0, 22, (H // 3, W // 3, 3), np.uint8), (W, H)))
         _caps["sting"] = lid
-        _caps["title"] = big_text(["BIN", "NIGHT", f"DAY {ep['day']}"], [330, 330, 150], ["white", "#1DB954", "#FFE44D"], 520)
+        _caps["title"] = big_text(["BIN", "NIGHT", *ep.get("title_says", [f"DAY {ep['day']}"])], [330, 330] + ([150] if not ep.get("title_says") else [118, 118]), ["white", "#1DB954"] + ["#FFE44D"] * 2, 520)
     lid, k = _caps["sting"], min(1.0, (t / .18)) ** 2
     img = np.zeros((H, W, 3), np.uint8)
     hh = int(H / 2 * k)

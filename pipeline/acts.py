@@ -8,7 +8,7 @@ import bincam_overlay as B
 from paint import over, to_bgra
 
 W, H = 1080, 1920
-IN = .50                                                        # seconds until the thrown one disappears into the bin
+IN = .62                                                        # seconds until the thrown one disappears into the bin
 RIM = (.49, .392)                                                 # where the mouth of the bin is on the street picture (frame units)
 # who: (habit, the moods that set it off, how many times a night)
 HABIT = {"dent": ("steam", ("angry",), 2), "margo": ("gleam", ("posh", "smug", "scared", None), 1), "skye": ("selfie", ("happy", "smug", None), 2),
@@ -110,14 +110,17 @@ def draw(frame, act, a, dur, x, top, w, rng):
     return frame
 
 
-def fall_in(plate, body, a, z, dy):
+PEEK = .30                                                      # from landing to looking out
+
+
+def fall_in(plate, body, a, z, dy, up=None):
     """Somebody tumbling out of the night into an open bin. The front of the bin hides them once they are past its rim."""
     M = np.float32([[z, 0, W / 2 - plate.shape[1] / 2 * z], [0, z, H / 2 - plate.shape[0] / 2 * z + dy]])
     frame = cv2.warpAffine(plate, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     rx, ry = (RIM[0] - .5) * W * 1.16 * z + W / 2, (RIM[1] - .5) * H * 1.16 * z + H / 2 + dy
     if a < IN + .12:
         front = frame.copy()
-        u = min(1.12, a / IN)
+        u = min(1.12, .42 + .58 * a / IN)                       # already in the air on the first frame, so nobody looks at an empty bin
         y = -260 + (ry + 330 + 260) * u ** 1.5
         x = rx + 330 * (1 - u)
         k = 430 / body.shape[1] * (1.25 - .35 * min(1, u))
@@ -128,6 +131,18 @@ def fall_in(plate, body, a, z, dy):
         sp = cv2.blur(sp, (1, 1 + 2 * int(12 * min(1, u))))                     # speed
         frame = np.clip(sp[..., :3].astype(np.uint16) + frame.astype(np.uint16) * (255 - sp[..., 3:4].astype(np.uint16)) // 255, 0, 255).astype(np.uint8)
         frame[int(ry):] = front[int(ry):]
+    if up is not None:                                          # and then they look out over the edge
+        g = min(1.0, (a - IN - PEEK) / .30)
+        g = 1 - (1 - g) ** 3 + .10 * math.sin(g * math.pi)
+        k = 520 / up.shape[1] * z
+        x, y = rx + 5 * math.sin(a * 47), ry + 40 + up.shape[0] * k * (.5 - .72 * g)
+        front = frame.copy()
+        R = cv2.getRotationMatrix2D((up.shape[1] / 2, up.shape[0] / 2), 3 * math.sin(a * 5), k)
+        R[:, 2] += [x - up.shape[1] / 2, y - up.shape[0] / 2]
+        pm = up.copy(); pm[..., :3] = (pm[..., :3].astype(np.uint16) * pm[..., 3:4] // 255).astype(np.uint8)
+        sp = cv2.warpAffine(pm, R, (W, H), flags=cv2.INTER_AREA)
+        frame = np.clip(sp[..., :3].astype(np.uint16) + frame.astype(np.uint16) * (255 - sp[..., 3:4].astype(np.uint16)) // 255, 0, 255).astype(np.uint8)
+        frame[int(ry) + 4:] = front[int(ry) + 4:]
     b = a - IN
     if 0 <= b < .7:                                             # rubbish jumps out as they land
         r = random.Random(8)

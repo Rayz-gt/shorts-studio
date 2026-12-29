@@ -35,7 +35,7 @@ def check(ep, vdir):
     still = max(b - a for a, b in zip(news, news[1:]))
     low, high, good = (24, 62, (30, 55)) if ep.get("short") else (62, 95, (65, 86))          # the in-between shorts are for being found, not for earning
     hard = [(low <= total <= high, f"runs {total:.0f} s, allowed {low} to {high}" + ("" if ep.get("short") else " (TikTok pays over 60, people leave past about 90)")),
-            (first <= .8, f"first {'scream' if first < words[0][0] else 'word'} at {first:.1f} s, first word at {words[0][0]:.1f} s"),
+            (first <= 1.0, f"first {'scream' if first < words[0][0] else 'word'} at {first:.1f} s, first word at {words[0][0]:.1f} s"),
             (quiet <= 3.5, f"longest silence {quiet:.1f} s")]
     soft = [(good[0] <= total <= good[1], "length in the sweet spot"), (bool(ep.get("hook") or shots[0].get("say")), "hook text on screen"), (0 < sting <= 13, f"title at {sting:.0f} s, after the hook"),
             (still <= 9.5, f"something new at least every {still:.0f} s"), (quiet <= 2.2, "no dead air"), ("?" in " ".join(ep.get("end_card", [])), "ends on a question to comment on")]

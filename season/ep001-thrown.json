@@ -20,6 +20,10 @@
   "lid": 1.12,
   "*": 1.04
  },
+ "title_says": [
+  "7 HOUSEMATES.",
+  "1 BIN."
+ ],
  "uses": [
   "any.famous",
   "any.fight",
@@ -43,8 +47,7 @@
      "full": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
      "tight": 0.2
     }
-   ],
-   "say": "7 HOUSEMATES. 1 BIN."
+   ]
   },
   {
    "sting": true,
@@ -244,15 +247,6 @@
    "room": "lounge",
    "cast": [
     [
-     "krispin",
-     0.5,
-     0.6,
-     0.22,
-     {
-      "mood": "scared"
-     }
-    ],
-    [
      "skye",
      0.27,
      0.66,
@@ -322,15 +316,6 @@
   {
    "room": "lounge",
    "cast": [
-    [
-     "krispin",
-     0.5,
-     0.6,
-     0.22,
-     {
-      "mood": "scared"
-     }
-    ],
     [
      "dent",
      0.28,
