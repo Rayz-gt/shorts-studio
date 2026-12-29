@@ -106,7 +106,7 @@ class Board:
             if name is None:                                      # hidden: a black strip where the name should be
                 d.rounded_rectangle([206, y + 9 * u, 560, y + 60 * u], 8, fill="black")
                 d.text((222, y + 10 * u), "? ? ?", font=B.font(B.BLACK, int(48 * u)), fill="white")
-                d.text((120, y + (self.ROW - 16) / 2), "?", font=B.font(B.BLACK, 86), fill="white", anchor="mm")
+                d.text((120, y + (self.ROW - 16) / 2), "" if people[k][2] is not None else "?", font=B.font(B.BLACK, 86), fill="white", anchor="mm")
             else:
                 d.text((x, y + self.PAD + 12 * u), name, font=B.font(B.BLACK, int(50 * u)), fill=colour)
             d.rounded_rectangle([x, y + self.PAD + 78 * u, W - 250, y + self.PAD + 108 * u], 15, fill="#0D1210")

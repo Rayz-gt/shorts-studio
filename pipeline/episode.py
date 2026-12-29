@@ -330,6 +330,14 @@ def plan(ep, vdir):
             shots.append({"kind": "eight", "start": t, "end": t + EIGHT_S, "text": sh["eight"], "lines": []})
             cues += [("tape", t), ("scratch", t + WRONG - .30), ("hit", t + WRONG + .02), ("zap", t + WRONG)]; t += EIGHT_S
             continue
+        if sh.get("words"):                                               # one plain sentence on the show's own green, for turning the page
+            said, b = [], t + .12
+            for l in sh.get("lines", []):
+                wav = os.path.join(vdir, l["id"] + ".wav"); y = load_wav(wav)
+                said.append({**l, "start": b, "end": b + len(y) / SR, "wav": wav, "lv": loudness(y), "caps": caption_groups(l["text"], len(y) / SR, y)}); b = said[-1]["end"] + .12
+            shots.append({"kind": "words", "start": t, "end": max(t + sh.get("for", 1.5), b), "text": sh["words"], "lines": said})
+            cues += [("tape", t), ("slam", t + .05)]; t = shots[-1]["end"]
+            continue
         if sh.get("back"):                                                # the tape runs backwards to where it all began
             shots.append({"kind": "back", "start": t, "end": t + BACK_S, "text": sh["back"], "lines": []}); cues += [("rewind", t), ("tape", t)]; t += BACK_S
             continue
@@ -368,10 +376,10 @@ def plan(ep, vdir):
             dur = len(y) / SR
             c = json.load(open(wav + ".cues.json"))
             s["lines"].append({**l, "start": t, "end": t + dur, "cues": open_up(c["cues"], loudness(y)), "lv": loudness(y),
-                               "caps": caption_groups(l["text"], dur, y, words), "wav": wav})
+                               "caps": [] if l.get("no_caps") else caption_groups(l["text"], dur, y, words), "wav": wav})      # "no_caps": the picture already says it in big letters
             if sh.get("gary") and s["gary"] is None and l["who"] in ("lid", sh["gary"]):     # he opens his eyes on his name
                 s["gary"] = {"named": t + .1 if l["who"] == "lid" else s["start"] + .12, "eat": None, "food": sh["gary"] if sh["gary"] in CAST else None,
-                             "meet": sh.get("meet"), "stands": l["who"] == sh["gary"], "spits": sh.get("spits"),
+                             "meet": sh.get("meet"), "stands": l["who"] == sh["gary"], "spits": sh.get("spits"), "secret": sh.get("secret"), "label": sh.get("label"),
                              "crumbs": [(214, 150, 70), (176, 112, 44), (240, 242, 244), (236, 178, 110)] if sh["gary"] == "sofa" else None}
             for who in l.get("lands", []):                                # thrown in from above, just before this line
                 s["lands"][who] = t - .55
@@ -416,7 +424,7 @@ def plan(ep, vdir):
                 g["eat"] = t - gary.INHALE + .2
             elif g["food"] and g["eat"] is None:
                 g["eat"] = t
-            t = max(t, g["eat"] + gary.EAT_S) if g["eat"] is not None else t
+            t = max(t, g["eat"] + sh.get("eats_for", gary.EAT_S)) if g["eat"] is not None else t
             cues += [("horn", g["named"]), ("clang", g["named"] + .02), ("growl", g["named"] + .35)]
             if g["spits"] and g["eat"] is not None:
                 cues += [("flop", g["eat"] + gary.SPIT), ("thud", g["eat"] + gary.SPIT + .30)]
@@ -627,7 +635,7 @@ def render_shot(args):
             cv2.imwrite(f"{out}_{i / FPS:05.1f}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])
 
     if s["kind"] != "scene":
-        draw = {"sting": sting, "back": back, "eight": eight}.get(s["kind"], card)
+        draw = {"sting": sting, "back": back, "eight": eight, "words": words}.get(s["kind"], card)
         for i in range(f0, f1):
             if stills is None or i in stills:
                 emit(draw(ep, s, i / FPS - s["start"], fin, i), i)
@@ -982,6 +990,10 @@ def meet_gary(ep, s, plate, fin, frames, emit, stills):
         if shown:
             name_card(img, {"id": "gary", "who": "lid", "card": ["GARY", "Bin lorry. Eats whoever loses."]}, a, 2.0)
         banner(ep, s, img, t, .12)
+        if s["gary"].get("label") and s["gary"]["eat"] is not None and gary.LAND <= t - s["gary"]["eat"] < gary.INHALE:      # who that is, until he is gone
+            if "label" not in _caps:
+                tag = Image.new("RGBA", (W, 200), (0, 0, 0, 0)); B.sticker(tag, s["gary"]["label"], W / 2, 100, 96, -3); _caps["label"] = to_bgra(tag)
+            over(img, _caps["label"], 0, int(H * .655))
         captions(img, line, t - line["start"] if line else 0, line is not None and t < line["end"] and not shown, .585 if s["gary"]["stands"] else .262 if a < 0 else .712)
         emit(img, i)
     def says(t):
@@ -1009,10 +1021,17 @@ def captions(img, line, lt, talking, y=.262):
         over(img, ci, (W - ci.shape[1]) // 2, int(H * y - (pop - 1) * 80))
 
 
+def shadow(p):
+    """Only a dark shape and two eyes."""
+    im = p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0); im[..., :3] = np.uint8([30, 40, 32])
+    over(im, p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0, eyes_only=True), 0, 0)
+    return im
+
+
 def board(s, fin, f0, f1, emit, stills):
     """The vote board fills the screen while The Lid explains the rules."""
-    faces = [(CAST[n]["label"], CAST[n]["colour"], Puppet(n)) if n != "?" else (None, "#93A39A", None) for n in s["board"]]      # "?" is somebody they won't tell you about yet
-    b = show.Board([(n, c, p and p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0)) for n, c, p in faces], *(s["board_says"] or []))
+    faces = [(CAST[n]["label"], CAST[n]["colour"], Puppet(n)) if n[0] != "?" else (None, "#93A39A", Puppet(n[1:]) if n[1:] else None) for n in s["board"]]      # "?" is somebody they won't tell you about yet, "?dent" shows his shadow
+    b = show.Board([(n, c, p and (shadow(p) if n is None else p.draw("X", "smirk", [(0, .1)] * len(p.eyes), 0))) for n, c, p in faces], *(s["board_says"] or []))
     for i in range(f0, f1):
         if stills is not None and i not in stills:
             continue
@@ -1205,6 +1224,8 @@ def sting(ep, s, t, fin, i):
         lid = cv2.add(lid, cv2.resize(rng.integers(0, 22, (H // 3, W // 3, 3), np.uint8), (W, H)))
         _caps["sting"] = lid
         _caps["title"] = big_text(["BIN", "NIGHT", *ep.get("title_says", [f"DAY {ep['day']}"])], [330, 330] + ([150] if not ep.get("title_says") else [118, 118]), ["white", "#1DB954"] + ["#FFE44D"] * 2, 520)
+    first = s["start"] == 0 and s["kind"] == "sting"                      # as the very first picture it is already there, and readable
+    t += .18 * first
     lid, k = _caps["sting"], min(1.0, (t / .18)) ** 2
     img = np.zeros((H, W, 3), np.uint8)
     hh = int(H / 2 * k)
@@ -1214,7 +1235,7 @@ def sting(ep, s, t, fin, i):
         a = t - .18
         sh = 26 * math.exp(-a * 11)
         img = np.roll(img, (int(sh * math.sin(a * 90)), int(sh * math.cos(a * 70))), (0, 1))
-        z = 1 + .55 * math.exp(-a * 16) + .03 * a
+        z = 1 + (.10 if first else .55) * math.exp(-a * (7 if first else 16)) + .03 * a
         ti = cv2.warpAffine(_caps["title"], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H))
         over(img, ti, 0, 0)
     img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
@@ -1245,6 +1266,21 @@ def eight(ep, s, t, fin, i):
         for _ in range(int(4 + 22 * e)):
             y, h = int(r.integers(0, H - 10)), int(r.integers(8, 120)); img[y:y + h] = np.roll(img[y:y + h], int(r.normal(0, 190 * e)), 1)
         d = int(34 * e); img[..., 2] = np.roll(img[..., 2], d, 1); img[..., 0] = np.roll(img[..., 0], -d, 1)
+    return cv2.multiply(cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90), fin.v, scale=1 / 255)
+
+
+def words(ep, s, t, fin, i):
+    """One sentence, big, landing row by row."""
+    sting(ep, s, 1, fin, i)
+    img, n = _caps["sting"].copy(), len(s["text"])
+    for k, tx in enumerate(s["text"]):
+        a = t - .07 * k
+        if a < 0:
+            continue
+        if ("words", tx) not in _caps:
+            _caps["words", tx] = big_text([tx], [190], ["#FFE44D" if k == n - 1 else "white"], 700 + 225 * k - 112 * (n - 3))
+        z, cy = 1 + .45 * math.exp(-a * 18) + .02 * t, 795 + 225 * k - 112 * (n - 3)
+        over(img, cv2.warpAffine(_caps["words", tx], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, cy * (1 - z)]]), (W, H)), 0, 0)
     return cv2.multiply(cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90), fin.v, scale=1 / 255)
 
 

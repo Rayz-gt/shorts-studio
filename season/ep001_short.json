@@ -2,7 +2,7 @@
  "id": "ep001",
  "day": 1,
  "short": true,
- "title": "You've been thrown in the bin. Who goes first?",
+ "title": "Reality TV for rubbish. Who goes first?",
  "end_card": [
   "WHO WOULD",
   "YOU BIN FIRST?"
@@ -28,11 +28,268 @@
  ],
  "shots": [
   {
+   "sting": true,
+   "lines": [
+    {
+     "id": "p1b",
+     "who": "lid",
+     "text": "Welcome to Bin Night!",
+     "src": "p1",
+     "full": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
+     "tight": true
+    }
+   ],
+   "tail": 0.1
+  },
+  {
+   "room": "lounge",
+   "light": "dark",
+   "cast": [
+    [
+     "krispin",
+     0.49,
+     0.715,
+     0.25,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "nana_peel",
+     0.37,
+     0.595,
+     0.29,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "margo",
+     0.825,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "skye",
+     0.165,
+     0.505,
+     0.19,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "tally",
+     0.64,
+     0.575,
+     0.165,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "watts",
+     0.855,
+     0.585,
+     0.18,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "push",
+   "lead": 0.15,
+   "tail": 0.12,
+   "lines": [
+    {
+     "id": "p4r",
+     "who": "lid",
+     "text": "It's a reality show, for rubbish!",
+     "src": "p4",
+     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "tight": true,
+     "as": "THE LID, YOUR HOST",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "light": "dark",
+   "cast": [
+    [
+     "krispin",
+     0.49,
+     0.715,
+     0.25,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "nana_peel",
+     0.37,
+     0.595,
+     0.29,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "dent",
+     0.17,
+     0.7,
+     0.2,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "margo",
+     0.825,
+     0.715,
+     0.21,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "skye",
+     0.165,
+     0.505,
+     0.19,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "tally",
+     0.64,
+     0.575,
+     0.165,
+     {
+      "mood": "calm"
+     }
+    ],
+    [
+     "watts",
+     0.855,
+     0.585,
+     0.18,
+     {
+      "mood": "calm"
+     }
+    ]
+   ],
+   "cam": "push",
+   "whip": false,
+   "say": "7 CONTESTANTS",
+   "lead": 0.25,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "g2a",
+     "who": "margo",
+     "text": "There's seven of us.",
+     "src": "g2",
+     "full": "There's seven of us. And eight names.",
+     "take": "T3",
+     "tight": 0.16,
+     "no_caps": true,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cast": [],
+   "cam": "still",
+   "board": [
+    "?krispin",
+    "?nana_peel",
+    "?dent",
+    "?margo",
+    "?skye",
+    "?tally",
+    "?watts"
+   ],
+   "lead": 0.1,
+   "tail": 0.1,
+   "lines": [
+    {
+     "id": "v7a_5",
+     "who": "lid",
+     "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
+     "tight": 0.12,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cast": [],
+   "cam": "still",
+   "lorry": true,
+   "gary": "tally",
+   "secret": true,
+   "label": "THE LOSER",
+   "eats_for": 2.4,
+   "meet": true,
+   "lead": 0.35,
+   "tail": 0,
+   "lines": [
+    {
+     "id": "r5",
+     "who": "lid",
+     "text": "That's Gary!",
+     "say": "<laugh> THAT'S Gary!",
+     "style": "roaring with delight",
+     "take": "N2",
+     "gap": 0.0,
+     "tight": true
+    }
+   ]
+  },
+  {
+   "words": [
+    "LET'S SEE",
+    "WHO WE'VE",
+    "GOT SO FAR"
+   ],
+   "for": 1.6,
+   "lines": [
+    {
+     "id": "p4b",
+     "who": "lid",
+     "text": "Here come your housemates!",
+     "src": "p4",
+     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
+     "tight": true,
+     "moods": {
+      "krispin": "scared"
+     },
+     "gap": 0.02
+    }
+   ]
+  },
+  {
    "room": "binstreet",
    "cast": [],
    "thrown": "krispin",
    "lead": 0.12,
-   "tail": 1.0,
+   "tail": 0.55,
    "cap_y": 0.6,
    "lines": [
     {
@@ -45,20 +302,6 @@
      "gap": 0.02
     }
    ]
-  },
-  {
-   "sting": true,
-   "lines": [
-    {
-     "id": "p1b",
-     "who": "lid",
-     "text": "Welcome to Bin Night!",
-     "src": "p1",
-     "full": "Because this is your new home, Krispin! You've been thrown in the bin! Welcome to Bin Night!",
-     "tight": true
-    }
-   ],
-   "tail": 0.35
   },
   {
    "room": "lounge",
@@ -75,8 +318,8 @@
    ],
    "cam": "push",
    "stay": true,
-   "lead": 0.3,
-   "tail": 0.3,
+   "lead": 0.2,
+   "tail": 0.95,
    "lines": [
     {
      "id": "p2a",
@@ -86,23 +329,11 @@
      "full": "The bin?! Two minutes ago I was on a sofa!",
      "tight": true,
      "mood": "scared",
-     "gap": 0.18
-    },
-    {
-     "id": "p4a",
-     "who": "lid",
-     "text": "And now you're on telly! It's a reality show, for rubbish!",
-     "src": "p4",
-     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
-     "tight": true,
-     "moods": {
-      "krispin": "scared"
-     },
+     "gap": 0,
      "card": [
       "KRISPIN",
       "Crisp packet. Panics a lot."
-     ],
-     "gap": 0.03
+     ]
     }
    ]
   },
@@ -129,18 +360,6 @@
    "lead": 0.0,
    "tail": 0.1,
    "lines": [
-    {
-     "id": "p4b",
-     "who": "lid",
-     "text": "Here come your housemates!",
-     "src": "p4",
-     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
-     "tight": true,
-     "moods": {
-      "krispin": "scared"
-     },
-     "gap": 0.02
-    },
     {
      "id": "c1",
      "who": "nana_peel",
@@ -250,91 +469,6 @@
   },
   {
    "room": "lounge",
-   "cast": [],
-   "cam": "still",
-   "board": [
-    "nana_peel",
-    "dent",
-    "krispin"
-   ],
-   "lead": 0.1,
-   "tail": 0,
-   "lines": [
-    {
-     "id": "e1a",
-     "who": "lid",
-     "text": "Every three nights, you lot at home vote.",
-     "src": "e1",
-     "full": "Every three nights, you lot at home vote. And whoever loses, meets Gary!",
-     "tight": true,
-     "gap": 0.05
-    },
-    {
-     "id": "r3b",
-     "who": "lid",
-     "text": "And the loser gets fed to Gary!",
-     "src": "r3",
-     "full": "Every three nights, the people watching vote. And the loser gets fed to Gary!",
-     "tight": 0.12,
-     "gap": 0.0
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cast": [],
-   "cam": "still",
-   "lorry": true,
-   "gary": "sofa",
-   "meet": true,
-   "lead": 0.0,
-   "tail": 0.15,
-   "lines": [
-    {
-     "id": "r4",
-     "who": "krispin",
-     "text": "Who's Gary?!",
-     "say": "Who's GARY?!",
-     "style": "shouting over a lorry engine, terrified",
-     "take": "N2",
-     "gap": 0.02,
-     "tight": true
-    },
-    {
-     "id": "r5",
-     "who": "lid",
-     "text": "That's Gary!",
-     "say": "<laugh> THAT'S Gary!",
-     "style": "roaring with delight",
-     "take": "N2",
-     "gap": 0.0,
-     "tight": true
-    },
-    {
-     "id": "r6",
-     "who": "krispin",
-     "text": "That was my sofa!",
-     "say": "<gasp> That was my SOFA!",
-     "style": "watching a monster eat his furniture, outraged and terrified",
-     "take": "N2",
-     "fed": true,
-     "gap": 0.04,
-     "tight": true
-    },
-    {
-     "id": "r7",
-     "who": "lid",
-     "text": "And in three nights, he eats one of you!",
-     "say": "And in three nights... he eats one of YOU!",
-     "style": "suddenly quiet and sinister, then booms the last word",
-     "take": "N2",
-     "gap": 0.0,
-     "tight": true
-    }
-   ]
-  },
-  {
-   "room": "lounge",
    "cast": [
     [
      "dent",
@@ -379,8 +513,7 @@
      "id": "v7a_7",
      "who": "lid",
      "pace": 1.12,
-     "text": "So! Who would you bin first?",
-     "say": "So! Who would YOU bin first?"
+     "text": "So! Who would you bin first?"
     }
    ]
   }
