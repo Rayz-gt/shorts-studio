@@ -49,6 +49,20 @@ def tighten(ears, wav, longest=.32, keep=(.14, .10)):
     return gone
 
 
+def part(wav, spans, full, text, lead=.05, tail=.16):
+    """Keep only `text` out of a recording that says `full`. Cuts in the silence next to the words. Returns the new word timings."""
+    a, b = [norm(t) for t in full.split()], [norm(t) for t in text.split()]
+    k = next(i for i in range(len(a) - len(b) + 1) if a[i:i + len(b)] == b)
+    y, sr = sf.read(wav, dtype="float32")
+    lo = max(spans[k - 1][1] if k else 0, spans[k][0] - lead) if k else 0
+    e = k + len(b)
+    hi = min(spans[e][0] - .02, spans[e - 1][1] + tail) if e < len(spans) else len(y) / sr
+    q, f = y[int(lo * sr):int(hi * sr)].copy(), int(.012 * sr)
+    q[:f] *= np.linspace(0, 1, f); q[-f * 2:] *= np.linspace(1, 0, f * 2)
+    sf.write(wav, q, sr)
+    return [[round(x - lo, 3) for x in w] for w in spans[k:e]]
+
+
 def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
@@ -84,10 +98,11 @@ def main():
     v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "season", "gemini_voices.json")))
     os.makedirs(out, exist_ok=True)
     lines = [l for s in ep["shots"] for l in s.get("lines", [])]
-    pace = lambda who: ep.get("pace", {}).get(who, ep.get("pace", {}).get("*", 1))      # a little faster than recorded, same pitch
-    fx = lambda who: ",".join(x for x in (f"atempo={pace(who)}" if pace(who) != 1 else "", v[who].get("fx", "")) if x)
-    jobs = [(f"{src}/{l['id']}.flac", f"{out}/{l['id']}.wav", fx(l["who"])) for l in lines if os.path.exists(f"{src}/{l['id']}.flac")]
-    missing = [l["id"] for l in lines if not os.path.exists(f"{src}/{l['id']}.flac")]
+    pace = lambda l: l.get("pace") or ep.get("pace", {}).get(l["who"], ep.get("pace", {}).get("*", 1))      # a little faster than recorded, same pitch
+    fx = lambda l: ",".join(x for x in (f"atempo={pace(l)}" if pace(l) != 1 else "", v[l["who"]].get("fx", "")) if x)
+    take = lambda l: f"{src}/{l.get('src', l['id'])}.flac"      # "src": this line is a piece of another recording, whose whole text is in "full"
+    jobs = [(take(l), f"{out}/{l['id']}.wav", fx(l)) for l in lines if os.path.exists(take(l))]
+    missing = [l["id"] for l in lines if not os.path.exists(take(l))]
     if missing and "--skip-missing" in sys.argv and len(missing) <= 2:
         print("going out without:", ", ".join(missing))
         for s in ep["shots"]:
@@ -104,8 +119,12 @@ def main():
         from ears import Ears
         m = Ears()
         for l in lines:
-            cut = tighten(m, f"{out}/{l['id']}.wav")
-            t = times(m, f"{out}/{l['id']}.wav", l["text"])
+            cut = tighten(m, f"{out}/{l['id']}.wav", *((.17, (.07, .06)) if l.get("tight") else ()))
+            t = times(m, f"{out}/{l['id']}.wav", l.get("full", l["text"]))
+            if l.get("full"):
+                if not t:
+                    sys.exit(f"{l['id']}: cannot find its words in the recording, so it cannot be cut out")
+                t = part(f"{out}/{l['id']}.wav", t, l["full"], l["text"])
             if t:
                 json.dump(t, open(f"{out}/{l['id']}.words.json", "w"))
             print(l["id"], "timed" if t else "timing fell back to length", f"({cut:.2f} s of dead air cut)" if cut > .1 else "")
