@@ -861,8 +861,46 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         banner(ep, s, img, t, .875 if s["cam"] == "face" else None)
         if s["next"]:
             show.next_time(img, t - s["start"], ep["shots"][s["seed"] - 1].get("next"))
+        if s["wall"] and not s["cast"]:
+            face_cam(img, s, t)
         captions(img, line, lt, talking, s["cap_y"])
         emit(img, i)
+
+
+def face_cam(img, s, t):
+    """Whoever is talking about the wall, in a little window of their own: a voice with nobody on screen is hard to follow."""
+    l = next((l for l in reversed(s["lines"]) if l["start"] - .08 <= t and l["who"] in CAST and l["who"] != "lid"), None)
+    if l is None or any(x["start"] <= t for x in s["lines"] if x["who"] == "lid" and x["start"] > l["start"]):
+        return
+    y = torch(s["torch"], t - s["start"])[1]
+    if y < .7:                                                            # only once the torch is down at the bottom: never over the names it is lighting
+        return
+    p, a, lt = _caps.get(("face", l["who"])) or Puppet(l["who"]), min(t - l["start"] + .08, (y - .7) * 2), t - l["start"]
+    _caps["face", l["who"]] = p
+    talk = 0 <= lt < l["end"] - l["start"]
+    shape = next((c["value"] for c in l["cues"] if c["start"] <= lt < c["end"]), "X") if talk else "X"
+    m = float(l["lv"][min(len(l["lv"]) - 1, int(lt * FPS))]) if talk else 0
+    look = (.25 * math.sin(t * 1.7), .45)
+    b = p.draw(shape, "flat", [look, look], m, 1.0 if int(t * FPS) % 83 < 4 else 0, "scared", .3 * m)
+    w, h, r = 400, 400, 44
+    ex = [e[:2] for e in p.c["eyes"]]; fx = sum(e[0] for e in ex) / len(ex) * p.w; fy = (sum(e[1] for e in ex) / len(ex) * .5 + p.c["mouth"][1] * .5) * p.h
+    k = w * .60 / max(1.0, 2.6 * abs(ex[0][0] - ex[-1][0]) * p.w)
+    M = np.float32([[k, 0, w / 2 - fx * k], [0, k, h * .52 - fy * k + 7 * math.sin(t * 9) * m]])
+    pm = b.astype(np.float32); pm[..., :3] *= pm[..., 3:4] / 255
+    sp = cv2.warpAffine(pm, M, (w, h), flags=cv2.INTER_AREA)
+    yy = np.linspace(1, 0, h, dtype=np.float32)[:, None, None]
+    win = np.float32([22, 44, 20]) * (1.1 + 1.5 * yy) * (1 - sp[..., 3:4] / 255) + sp[..., :3] * .94
+    mask = np.zeros((h, w), np.uint8); cv2.rectangle(mask, (r, 0), (w - r, h), 255, -1); cv2.rectangle(mask, (0, r), (w, h - r), 255, -1)
+    for x, y in ((r, r), (w - r, r), (r, h - r), (w - r, h - r)):
+        cv2.circle(mask, (x, y), r, 255, -1, cv2.LINE_AA)
+    rim = cv2.dilate(cv2.copyMakeBorder(mask, 10, 10, 10, 10, cv2.BORDER_CONSTANT), np.ones((13, 13), np.uint8))
+    out = np.zeros((h + 20, w + 20, 4), np.uint8); out[..., :3] = 255; out[..., 3] = rim
+    inner = out[10:-10, 10:-10].astype(np.float32); al = mask[..., None] / 255.0
+    inner[..., :3] = inner[..., :3] * (1 - al) + win * al
+    out[10:-10, 10:-10] = np.clip(inner, 0, 255).astype(np.uint8)
+    g = min(1, a / .16); g = g * (1 + .10 * math.sin(g * math.pi))
+    out = cv2.resize(out, None, fx=max(.05, g), fy=max(.05, g), interpolation=cv2.INTER_AREA)
+    over(img, out, (W - out.shape[1]) // 2, int(H * .245 - out.shape[0] / 2))
 
 
 def banner(ep, s, img, t, y=None):
