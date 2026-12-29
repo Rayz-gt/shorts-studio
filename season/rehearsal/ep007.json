@@ -1,123 +1,472 @@
 {
  "id": "ep007",
  "day": 7,
- "kind": "story",
- "title": "The plastic truth",
+ "kind": "vote",
+ "title": "Who crossed out the name?",
+ "hook": "ONE OF THEM DID THIS",
+ "end_card": [
+  "WHO DID IT?",
+  "COMMENT",
+  "ONE NAME"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "button"
+ ],
+ "uses": [
+  "n7.cold",
+  "n7.host",
+  "krispin-morning-1",
+  "tally-morning-2",
+  "n7.hands",
+  "n7.asleep",
+  "nana_peel-diary-1",
+  "button-diary-1",
+  "n7.vote",
+  "n7.end",
+  "any.hide",
+  "any.smell",
+  "any.snore"
+ ],
  "shots": [
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n7-cold-1",
+     "who": "lid",
+     "text": "Nobody MOVE! Somebody's been at my WALL!",
+     "say": "<gasp> Nobody MOVE! Somebody's been at my WALL!",
+     "style": "one shocked gasp, then sirens blaring",
+     "take": "L2"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "dent",
+     0.2,
+     0.64,
+     0.224
+    ],
+    [
+     "button",
+     0.5,
+     0.735,
+     0.353
+    ],
+    [
+     "margo",
+     0.8,
+     0.64,
+     0.238
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n7-host-1",
+     "who": "lid",
+     "text": "That name was crossed out LAST NIGHT! It wasn't the kid! It was one of YOU!",
+     "say": "That name was crossed out LAST NIGHT! It wasn't the kid! It was one of YOU!",
+     "style": "prosecuting, thrilled, pointing at each of them",
+     "take": "L2"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-morning-1",
+     "who": "krispin",
+     "text": "Why's everyone looking at ME? Am I NEXT?!",
+     "say": "Why's everyone looking at ME? <gasp> Am I NEXT?!",
+     "style": "paranoid, eyes darting, getting faster",
+     "take": "morning-0"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-morning-2",
+     "who": "tally",
+     "text": "I'll swap you a secret for your vote, love. It's a GOOD one.",
+     "say": "I'll swap you a secret for your vote, love. <whispers> It's a GOOD one.",
+     "style": "leaning into the camera, dealing",
+     "take": "morning-2"
+    }
+   ]
+  },
   {
    "room": "lounge",
    "cam": "crash",
    "cast": [
     [
-     "margo",
-     0.233,
+     "dent",
+     0.23,
      0.66,
-     0.36
+     0.34,
+     {
+      "mood": "angry"
+     }
     ],
     [
      "krispin",
-     0.697,
+     0.69,
      0.645,
-     0.5
+     0.5,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "margo",
-     "text": "Somebody in this bin is lying about what they are made of.",
-     "id": "l01",
-     "style": "tense"
+     "id": "n7-hands-1",
+     "who": "dent",
+     "text": "Oi, crisps! Show me your hands!",
+     "say": "Oi, crisps! Show me your hands!",
+     "style": "storming over, pointing the finger",
+     "take": "KD"
     },
     {
+     "id": "n7-hands-2",
      "who": "krispin",
-     "text": "Don't look at me! I'm foil and I'm proud! (coughs) Mostly plastic, actually.",
-     "id": "l02",
-     "style": "clearing the throat, shouting, panicked"
+     "text": "I haven't GOT hands! YOU haven't got hands! Who's got HANDS?!",
+     "say": "I haven't GOT hands! YOU haven't got hands! Who's got HANDS?!",
+     "style": "losing his mind, voice jumping higher each time",
+     "take": "KD"
     }
    ]
   },
   {
-   "sting": true
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.283,
+     0.66,
+     0.36
+    ],
+    [
+     "tally",
+     0.722,
+     0.635,
+     0.35,
+     {
+      "mood": "smug"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n7-asleep-1",
+     "who": "margo",
+     "text": "Tally sees everything! ASK her!",
+     "say": "Tally sees everything! ASK her!",
+     "style": "throwing her under the bus with glee",
+     "take": "MT"
+    },
+    {
+     "id": "n7-asleep-2",
+     "who": "tally",
+     "text": "I was asleep, love. Which is EXACTLY what I'd say.",
+     "say": "I was asleep, love. <snicker> Which is EXACTLY what I'd say.",
+     "style": "enjoying being a suspect",
+     "take": "MT"
+    }
+   ]
   },
   {
    "room": "garden",
    "cam": "push",
    "cast": [
     [
-     "nana_peel",
-     0.26,
-     0.7,
-     0.48
+     "button",
+     0.243,
+     0.69,
+     0.42
     ],
     [
      "krispin",
-     0.73,
+     0.717,
      0.645,
      0.5
     ]
    ],
    "lines": [
     {
-     "who": "nana_peel",
-     "text": "We've all got something we're hiding, darling. I'm in completely the wrong bin.",
-     "id": "l03",
-     "style": "relaxed, conversational"
+     "id": "any-hide-1",
+     "who": "button",
+     "text": "You're very good at hide and seek.",
+     "say": "You're very good at hide and seek.",
+     "style": "sincere, admiring",
+     "take": "KB"
     },
     {
+     "id": "any-hide-2",
      "who": "krispin",
-     "text": "Hold on. What do you mean, the wrong bin?",
-     "id": "l04",
-     "style": "relaxed, conversational"
+     "text": "Really?",
+     "say": "Really?",
+     "style": "touched, hopeful",
+     "take": "KB"
+    },
+    {
+     "id": "any-hide-3",
+     "who": "button",
+     "text": "No. You're REALLY loud.",
+     "say": "No. You're REALLY loud.",
+     "style": "kindly, honest",
+     "take": "KB"
     }
    ]
   },
   {
-   "room": "lounge",
+   "room": "bedroom",
    "cam": "push",
    "cast": [
     [
-     "nana_peel",
-     0.303,
-     0.7,
-     0.48
+     "margo",
+     0.24,
+     0.66,
+     0.36,
+     {
+      "mood": "angry"
+     }
     ],
     [
-     "tally",
-     0.762,
-     0.635,
-     0.35
+     "nana_peel",
+     0.7,
+     0.7,
+     0.48
     ]
    ],
    "lines": [
     {
-     "who": "tally",
-     "text": "You were in a bunch of five. What happened to the other four?",
-     "id": "l05",
-     "style": "relaxed, conversational"
+     "id": "any-smell-1",
+     "who": "margo",
+     "text": "Something in this room has DIED.",
+     "say": "Something in this room has DIED.",
+     "style": "sniffing, appalled",
+     "take": "MN"
     },
     {
+     "id": "any-smell-2",
      "who": "nana_peel",
-     "text": "Smoothie.",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "text": "Not yet, darling!",
+     "say": "<giggle> Not yet, darling!",
+     "style": "cheerful, waving",
+     "take": "MN"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.23,
+     0.66,
+     0.34,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "krispin",
+     0.69,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-snore-1",
+     "who": "dent",
+     "text": "Every time you roll over, you CRACKLE!",
+     "say": "Every time you roll over, you CRACKLE!",
+     "style": "no sleep for days, at the end of his rope",
+     "take": "KD"
     },
     {
-     "who": "tally",
-     "text": "All of them?",
-     "id": "l07",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "We don't say that word in this house.",
-     "id": "l08",
-     "style": "relaxed, conversational"
+     "id": "any-snore-2",
+     "who": "krispin",
+     "text": "That's just my personality, bruv!",
+     "say": "That's just my personality, bruv!",
+     "style": "defensive, wounded pride",
+     "take": "KD"
     }
    ]
   },
   {
    "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
+    ]
+   ],
+   "lines": [
+    {
+     "id": "nana_peel-diary-1",
+     "who": "nana_peel",
+     "text": "They all think I'm asleep, darling. I've heard EVERYTHING. And it's FILTHY!",
+     "say": "They all think I'm asleep, darling. I've heard EVERYTHING. <cackle> And it's FILTHY!",
+     "style": "leaning in, wicked",
+     "take": "nana_peel-b"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.5,
+     0.69,
+     0.54
+    ]
+   ],
+   "lines": [
+    {
+     "id": "button-diary-1",
+     "who": "button",
+     "text": "Everyone says I'm creepy. I only watched them sleep ONCE. All night.",
+     "say": "Everyone says I'm creepy. <giggle> I only watched them sleep ONCE. All night.",
+     "style": "cheerful, not understanding the problem",
+     "take": "button-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
    "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n7-vote-1",
+     "who": "lid",
+     "text": "Who's the SCRATCHER? Is it the shifty one? They're ALL shifty! VOTE!",
+     "say": "Who's the SCRATCHER? Is it the shifty one? They're ALL shifty! VOTE!",
+     "style": "quick-fire patter, laughing",
+     "take": "L3"
+    }
+   ],
+   "board": [
+    "nana_peel",
+    "dent",
+    "margo",
+    "krispin",
+    "tally",
+    "button"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "nana_peel",
+     0.2,
+     0.68,
+     0.317
+    ],
+    [
+     "tally",
+     0.5,
+     0.68,
+     0.294
+    ],
+    [
+     "dent",
+     0.8,
+     0.64,
+     0.224
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n7-end-1",
+     "who": "lid",
+     "text": "I know which one it was. So vote... carefully.",
+     "say": "<whispers> I know which one it was. So vote... carefully.",
+     "style": "delicious whisper, right on the microphone",
+     "take": "L3"
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "room": "diary",
+   "cam": "shake",
    "cast": [
     [
      "margo",
@@ -128,147 +477,56 @@
    ],
    "lines": [
     {
+     "id": "margo-lie-1",
      "who": "margo",
-     "text": "I laughed when it happened. Then I went to bed, and I thought. I miss my lid. That's plastic inside, too.",
-     "id": "l09",
-     "style": "quiet, honest, confiding"
+     "text": "They're perfectly CHARMING. Turn that light OFF!",
+     "say": "They're perfectly CHARMING. <gasp> Turn that light OFF!",
+     "style": "smooth as silk, then flustered",
+     "take": "margo-a"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   },
   {
-   "room": "garden",
-   "cam": "still",
+   "room": "diary",
+   "cam": "shake",
    "cast": [
     [
-     "watts",
+     "tally",
      0.5,
-     0.67,
-     0.56
+     0.635,
+     0.44
     ]
    ],
    "lines": [
     {
-     "who": "watts",
-     "text": "I'm in the little box by the tills! There's loads of us! We're all terrified! It's the safest I've ever felt!",
-     "as": "POSTCARD FROM WATTS",
-     "id": "l10",
-     "style": "loud, outraged"
+     "id": "tally-lie-1",
+     "who": "tally",
+     "text": "Love them, love. Oh, is that me? Is that ME going off?",
+     "say": "Love them, love. <snicker> Oh, is that me? Is that ME going off?",
+     "style": "sly, then not sly",
+     "take": "tally-a"
     }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.31,
-     0.645,
-     0.5
-    ],
-    [
-     "dent",
-     0.77,
-     0.66,
-     0.34
-    ]
    ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "Every time you roll over, you crackle. I've not slept in three days.",
-     "id": "l11",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "krispin",
-     "text": "That's my personality, bruv!",
-     "id": "l12",
-     "style": "lively, animated"
-    },
-    {
-     "who": "dent",
-     "text": "Then your personality's got till morning.",
-     "id": "l13",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.307,
-     0.7,
-     0.48
-    ],
-    [
-     "dent",
-     0.763,
-     0.66,
-     0.34
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "Who hurt you, sweetheart?",
-     "id": "l14",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "Nobody hurts me! I'm aluminium!",
-     "id": "l15",
-     "style": "loud, outraged"
-    },
-    {
-     "who": "nana_peel",
-     "text": "That's a dent, darling. Somebody did that.",
-     "id": "l16",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "It was a size nine. I don't want to talk about it.",
-     "id": "l17",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "This is a recycling bin. Most of them were never supposed to be in it. Tomorrow, you vote again.",
-     "id": "l18",
-     "style": "slow, ominous"
-    }
-   ]
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts"
+ ],
+ "end_faces": [
   "krispin",
   "nana_peel",
   "dent",
   "margo",
   "tally",
-  "button"
- ],
- "uses": [
-  "8519c316",
-  "aceab896",
-  "33459ed4",
-  "eae0bc92"
- ],
- "hook": "SHE'S BEEN LYING THIS WHOLE TIME",
- "end_card": [
-  "DO YOU FORGIVE HER?",
-  "COMMENT BELOW"
+  "button",
+  "skye",
+  "watts"
  ]
 }

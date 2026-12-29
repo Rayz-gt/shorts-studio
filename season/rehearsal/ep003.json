@@ -2,7 +2,34 @@
  "id": "ep003",
  "day": 3,
  "kind": "bin",
- "title": "The first Bin Night",
+ "title": "The first eviction",
+ "hook": "ONE OF THEM GETS CRUSHED TONIGHT",
+ "end_card": [
+  "WAS THAT",
+  "THE RIGHT ONE?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button"
+ ],
+ "uses": [
+  "n3.beep",
+  "n3.host",
+  "n3.you",
+  "n3.things",
+  "n3.time",
+  "n3.boy",
+  "skye-nerves-1",
+  "krispin-nerves-1",
+  "res.tie",
+  "n3.end"
+ ],
  "shots": [
   {
    "room": "lounge",
@@ -10,30 +37,36 @@
    "cast": [
     [
      "krispin",
-     0.283,
+     0.31,
      0.645,
-     0.5
+     0.5,
+     {
+      "mood": "scared"
+     }
     ],
     [
-     "watts",
-     0.757,
-     0.67,
-     0.42
+     "dent",
+     0.77,
+     0.66,
+     0.34
     ]
    ],
    "lines": [
     {
+     "id": "n3-beep-1",
      "who": "krispin",
-     "text": "Do you hear that? What is that beeping?! Why is it getting closer?!",
-     "id": "l01",
-     "style": "shouting, panicked"
+     "text": "What's that beeping? Why's it getting LOUDER?!",
+     "say": "<gasp> What's that beeping? Why's it getting LOUDER?!",
+     "style": "frozen, then panic rising",
+     "take": "KD"
     },
     {
-     "who": "watts",
-     "text": "It's reversing! It's reversing! (screams)",
-     "id": "l02",
-     "style": "screaming, shouting, panicked",
-     "fx": "sparks"
+     "id": "n3-beep-2",
+     "who": "dent",
+     "text": "It's reversing. He's here.",
+     "say": "It's reversing. <whispers> He's here.",
+     "style": "tough voice cracking into a whisper",
+     "take": "KD"
     }
    ]
   },
@@ -41,80 +74,123 @@
    "sting": true
   },
   {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.2,
+     0.68,
+     0.317
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "skye",
+     0.8,
+     0.65,
+     0.244
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n3-host-1",
+     "who": "lid",
+     "text": "It's EVICTION NIGHT! Gary's outside, and he has NOT had his tea!",
+     "say": "It's EVICTION NIGHT! Gary's outside, and he has NOT had his tea!",
+     "style": "roaring over a huge crowd",
+     "take": "L1"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "dent",
+     0.273,
+     0.66,
+     0.34,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "skye",
+     0.712,
+     0.67,
+     0.37,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n3-you-1",
+     "who": "dent",
+     "text": "It was YOU! You told them all to vote for me!",
+     "say": "It was YOU! You told them all to vote for me!",
+     "style": "exploding, pointing",
+     "take": "DS"
+    },
+    {
+     "id": "n3-you-2",
+     "who": "skye",
+     "text": "Babe, nobody had to TELL them.",
+     "say": "Babe, nobody had to TELL them.",
+     "style": "not even looking up",
+     "take": "DS"
+    }
+   ]
+  },
+  {
    "room": "bedroom",
    "cam": "push",
    "cast": [
     [
-     "skye",
-     0.5,
-     0.67,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "If I'm going out, I'm going out with good lighting. Is this my angle?",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "creep",
-   "cast": [
-    [
-     "margo",
-     0.283,
-     0.66,
-     0.36
-    ],
-    [
      "tally",
-     0.722,
+     0.238,
      0.635,
      0.35
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Four pounds eighty. For jam. I nearly dropped myself.",
-     "id": "l04",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "It was artisan.",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "tally",
-     "text": "It was from the garage, Margo. It was from the garage.",
-     "id": "l06",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
+    ],
     [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
+     "nana_peel",
+     0.697,
+     0.7,
+     0.48
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "I'm too young! I'm still in date! Look, it says March!",
-     "id": "l07",
-     "style": "animated, confiding"
+     "id": "n3-time-1",
+     "who": "tally",
+     "text": "I've read myself, Nana. We got binned at eleven forty eight.",
+     "say": "I've read myself, Nana. We got binned at eleven forty eight.",
+     "style": "conspiratorial, fast",
+     "take": "NT"
+    },
+    {
+     "id": "n3-time-2",
+     "who": "nana_peel",
+     "text": "So what, darling?",
+     "say": "So what, darling?",
+     "style": "not bothered, still munching",
+     "take": "NT"
+    },
+    {
+     "id": "n3-time-3",
+     "who": "tally",
+     "text": "So did EVERYONE! All of us! In ten MINUTES!",
+     "say": "So did EVERYONE! All of us! In ten MINUTES!",
+     "style": "bursting, building to a shout",
+     "take": "NT"
     }
    ]
   },
@@ -126,7 +202,10 @@
      "watts",
      0.27,
      0.67,
-     0.42
+     0.42,
+     {
+      "mood": "scared"
+     }
     ],
     [
      "button",
@@ -137,30 +216,143 @@
    ],
    "lines": [
     {
-     "who": "button",
-     "text": "If you're always scared, does that mean you're always brave?",
-     "id": "l08",
-     "style": "hushed, late at night"
-    },
-    {
+     "id": "n3-boy-1",
      "who": "watts",
-     "text": "I don't think that's how it works.",
-     "id": "l09",
-     "style": "hushed, late at night"
+     "text": "Who are you talking to?",
+     "say": "<whispers> Who are you talking to?",
+     "style": "spooked whisper from the next bed",
+     "take": "WB"
     },
     {
+     "id": "n3-boy-2",
      "who": "button",
-     "text": "Nana says it is.",
-     "id": "l10",
-     "style": "hushed, late at night"
+     "text": "My boy. He's coming back.",
+     "say": "<whispers> My boy. He's coming back.",
+     "style": "sweet, calm, very creepy",
+     "take": "WB"
     },
     {
+     "id": "n3-boy-3",
      "who": "watts",
-     "text": "Can I sit with you for a bit?",
-     "id": "l11",
-     "style": "hushed, late at night"
+     "text": "What BOY?!",
+     "say": "What BOY?!",
+     "style": "loses the whisper completely",
+     "take": "WB"
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "skye-nerves-1",
+     "who": "skye",
+     "text": "I can't go. I haven't even picked an OUTFIT.",
+     "say": "I can't go. I haven't even picked an OUTFIT.",
+     "style": "whining, close to tears",
+     "take": "skye-a"
     }
    ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-nerves-1",
+     "who": "krispin",
+     "text": "If Gary touches me, I'm telling my MULTIPACK!",
+     "say": "If Gary touches me, I'm telling my MULTIPACK!",
+     "style": "big threats, tiny voice",
+     "take": "krispin-a"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "res-tie-1",
+     "who": "lid",
+     "text": "It's a TIE! So I'm flipping a bottle cap! And it lands on...",
+     "say": "It's a TIE! So I'm flipping a bottle cap! And it lands on...",
+     "style": "thrilled by the chaos",
+     "take": "L12"
+    }
+   ],
+   "board": [
+    "button",
+    "tally",
+    "watts",
+    "margo",
+    "nana_peel",
+    "dent",
+    "krispin",
+    "skye"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "skye-exit-1",
+     "who": "lid",
+     "text": "It's SKYE! Unfollowed by the entire NATION!",
+     "say": "It's SKYE! Unfollowed by the entire NATION!",
+     "style": "gleeful",
+     "take": "skye-x",
+     "card": [
+      "SKYE",
+      "Unlucky."
+     ],
+     "no": 4
+    }
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
   },
   {
    "room": "lounge",
@@ -168,117 +360,197 @@
    "cast": [
     [
      "skye",
-     0.2,
-     0.67,
-     0.274
-    ],
-    [
-     "krispin",
      0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "nana_peel",
-     0.8,
-     0.7,
-     0.355
+     0.67,
+     0.5,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "skye-exit-2",
+     "who": "skye",
+     "text": "Shut UP! I've got, like, SO many fans!",
+     "say": "<gasp> Shut UP! I've got, like, SO many fans!",
+     "style": "offended to her core",
+     "take": "skye-x"
+    },
+    {
+     "id": "skye-exit-3",
      "who": "lid",
-     "text": "You could not agree. So I flipped a bottle cap. The lorry takes Skye.",
-     "id": "l12",
-     "style": "tense"
+     "text": "Not tonight, babe!",
+     "say": "Not tonight, babe!",
+     "style": "doing her voice back at her",
+     "take": "skye-x"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "garden",
+   "cam": "crash",
    "cast": [
     [
      "skye",
      0.5,
      0.67,
-     0.5
+     0.5,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "skye-exit-4",
      "who": "skye",
-     "text": "Okay, truth. I'm plastic on the inside. But the lipstick was real.",
-     "id": "l13",
-     "style": "quiet, honest, confiding"
+     "text": "Okay! There were PHOTOS of that night! And she deleted ALL of them!",
+     "say": "Okay! There were PHOTOS of that night! And she deleted ALL of them!",
+     "style": "dropping a bombshell in a panic",
+     "take": "skye-x"
     }
-   ],
-   "tail": 0.5
+   ]
   },
   {
    "room": "street",
-   "cam": "creep",
+   "cam": "crash",
    "cast": [],
    "lines": [
     {
-     "who": "lid",
-     "text": "Most paper cups have a plastic lining, so they cannot go in with ordinary paper. The coffee shop could have taken her back.",
-     "id": "l14",
-     "style": "slow, ominous"
+     "id": "skye-exit-5",
+     "who": "skye",
+     "text": "Wait! Get my good SIDE!",
+     "say": "Wait! Get my good SIDE! <scream>",
+     "style": "posing, then one scream",
+     "take": "skye-x"
     }
    ],
-   "where_now": "Skye"
+   "lorry": true,
+   "gary": "skye"
   },
   {
-   "room": "garden",
+   "room": "street",
    "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "skye-exit-6",
+     "who": "lid",
+     "text": "She's FLAT now! They're BOTH good sides!",
+     "say": "She's FLAT now! They're BOTH good sides!",
+     "style": "cackling",
+     "take": "skye-x"
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n3-end-1",
+     "who": "lid",
+     "text": "Seven left! And nobody's asked the BIG question. Who bins eight housemates in ten MINUTES?",
+     "say": "Seven left! And nobody's asked the BIG question. Who bins eight housemates in ten MINUTES?",
+     "style": "victorious, then sly and close to the microphone",
+     "take": "L1"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.4,
+     0.16
+    ],
+    [
+     1.0,
+     0.6,
+     0.3
+    ],
+    [
+     2.0,
+     0.32,
+     0.46
+    ],
+    [
+     3.0,
+     0.66,
+     0.6
+    ],
+    [
+     4.4,
+     0.52,
+     0.82
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "bedroom",
+   "cam": "shake",
    "cast": [
     [
-     "dent",
+     "krispin",
      0.5,
-     0.66,
-     0.44
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "dent",
-     "text": "On my life, that was a proper one. That was a proper housemate.",
-     "id": "l15",
-     "style": "relaxed, conversational"
+     "id": "any-brave-2",
+     "who": "krispin",
+     "text": "Me? Nah! What was THAT?!",
+     "say": "Me? Nah! <gasp> What was THAT?!",
+     "style": "big talk, collapsing instantly",
+     "take": "KB"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05,
+   "light": "dark"
   },
   {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
+   "room": "bedroom",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
    "lines": [
     {
-     "who": "lid",
-     "text": "The bin is lighter now. But there is something none of them have asked yet. Why were they all thrown out on the same night?",
-     "id": "l16",
-     "style": "slow, ominous"
+     "id": "any-poke-2",
+     "who": "watts",
+     "text": "The whole house goes UP!",
+     "say": "The whole house goes UP!",
+     "style": "high-pitched panic",
+     "take": "KW",
+     "fx": "sparks"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
-  "krispin",
-  "nana_peel",
-  "dent",
-  "margo",
-  "tally",
-  "watts",
-  "button"
- ],
- "uses": [
-  "35c58954",
-  "03630132"
- ],
- "hook": "THE BIN LORRY IS HERE. YOU VOTED.",
- "end_card": [
-  "WAS THAT FAIR?",
-  "COMMENT BELOW"
- ]
+ "gone": []
 }

@@ -1,245 +1,15 @@
 {
  "id": "ep005",
  "day": 5,
- "kind": "vote",
- "title": "The secret alliance",
- "shots": [
-  {
-   "room": "diary",
-   "cam": "crash",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "Right, listen. Me and the battery. Secret alliance. You did not hear it from man.",
-     "id": "l01",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "watts",
-     0.243,
-     0.67,
-     0.42
-    ],
-    [
-     "krispin",
-     0.717,
-     0.645,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "watts",
-     "text": "Why us?",
-     "id": "l02",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "krispin",
-     "text": "Because nobody wants a crisp packet, bruv. And nobody wants a bomb.",
-     "id": "l03",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "watts",
-     "text": "That's the nicest thing anyone's ever said to me.",
-     "id": "l04",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
-    [
-     "dent",
-     0.28,
-     0.66,
-     0.34
-    ],
-    [
-     "tally",
-     0.715,
-     0.635,
-     0.35
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "Who's been telling everyone I was reduced?!",
-     "id": "l05",
-     "style": "shouting, panicked"
-    },
-    {
-     "who": "tally",
-     "text": "It's printed on me, love. Look. Yellow sticker. Short date.",
-     "id": "l06",
-     "style": "tense"
-    },
-    {
-     "who": "dent",
-     "text": "I was a limited edition!",
-     "id": "l07",
-     "style": "urgent"
-    },
-    {
-     "who": "tally",
-     "text": "You were a dented tin.",
-     "id": "l08",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.303,
-     0.7,
-     0.48
-    ],
-    [
-     "tally",
-     0.762,
-     0.635,
-     0.35
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "I've got more spots than yesterday. Don't you write that down.",
-     "id": "l09",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "tally",
-     "text": "Already written, love. Two hundred and twelve.",
-     "id": "l10",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "skye",
-     0.5,
-     0.67,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "They took my sleeve off. It's just me now. No sleeve. No filter. I look like a cup. I kind of love her.",
-     "as": "POSTCARD FROM SKYE",
-     "id": "l11",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.69,
-     0.54
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "I made a list of everyone's names. So when he comes back, he can take all of us.",
-     "id": "l12",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "margo",
-     0.26,
-     0.66,
-     0.36
-    ],
-    [
-     "button",
-     0.71,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "You're really shiny, miss.",
-     "id": "l13",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "Well. One does try.",
-     "id": "l14",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "button",
-     "text": "I can see me in you.",
-     "id": "l15",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "Oh. Oh, that is a lovely thing to say. Go away before I crack.",
-     "id": "l16",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "The bear has made a list. Tomorrow, you will cross one off. Comment one name.",
-     "id": "l17",
-     "style": "slow, ominous"
-    }
-   ]
-  }
+ "kind": "short",
+ "title": "Name that noise",
+ "hook": "THEY ALL KNOW THIS SOUND",
+ "end_card": [
+  "WHO GETS BINNED?",
+  "COMMENT",
+  "ONE NAME"
  ],
+ "short": true,
  "in": [
   "krispin",
   "nana_peel",
@@ -250,14 +20,244 @@
   "button"
  ],
  "uses": [
-  "c078797f",
-  "84eca6cb",
-  "e7152d48"
+  "n5.whale",
+  "n5.host",
+  "n5.cow",
+  "n5.boom",
+  "n5.party2",
+  "n5.vote"
  ],
- "hook": "THEY'RE PLOTTING BEHIND HIS BACK",
- "end_card": [
-  "WHO GOES NEXT?",
-  "COMMENT",
-  "ONE NAME"
+ "shots": [
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.277,
+     0.66,
+     0.34
+    ],
+    [
+     "margo",
+     0.713,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-whale-1",
+     "who": "dent",
+     "text": "Whale.",
+     "say": "Whale.",
+     "style": "instant, completely certain",
+     "take": "DM"
+    },
+    {
+     "id": "n5-whale-2",
+     "who": "margo",
+     "text": "I was going to say whale.",
+     "say": "<sigh> I was going to say whale.",
+     "style": "sickened to be agreeing with him",
+     "take": "DM"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.2,
+     0.625,
+     0.33
+    ],
+    [
+     "nana_peel",
+     0.5,
+     0.745,
+     0.403
+    ],
+    [
+     "watts",
+     0.8,
+     0.65,
+     0.277
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-host-1",
+     "who": "lid",
+     "text": "It's time to NAME THAT NOISE! Here we go! Moooooo!",
+     "say": "It's time to NAME THAT NOISE! Here we go! Moooooo!",
+     "style": "terrible, committed cow impression at the end",
+     "take": "L2"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.27,
+     0.67,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "button",
+     0.73,
+     0.69,
+     0.42,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-cow-1",
+     "who": "watts",
+     "text": "BOMB! It's a BOMB!",
+     "say": "BOMB! It's a BOMB!",
+     "style": "screaming, already running",
+     "take": "WB",
+     "fx": "sparks"
+    },
+    {
+     "id": "n5-cow-2",
+     "who": "button",
+     "text": "It's a cow, Mister Watts.",
+     "say": "<giggle> It's a cow, Mister Watts.",
+     "style": "patient, giggling",
+     "take": "WB"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "button",
+     0.5,
+     0.735,
+     0.353
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-boom-1",
+     "who": "lid",
+     "text": "Next one! Boom. Boom. Boom. Boom.",
+     "say": "Next one! Boom. Boom. Boom. Boom.",
+     "style": "being a loud bass speaker, enjoying himself, slowing down",
+     "take": "L2"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-party2-1",
+     "who": "krispin",
+     "text": "That's the noise from the sofa! Before the bin!",
+     "say": "<gasp> That's the noise from the sofa! Before the bin!",
+     "style": "sudden memory, excited and spooked",
+     "take": "KN"
+    },
+    {
+     "id": "n5-party2-2",
+     "who": "nana_peel",
+     "text": "There were balloons, darling. And so many FEET.",
+     "say": "There were balloons, darling. And so many FEET.",
+     "style": "far away, remembering, a bit sinister",
+     "take": "KN"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n5-vote-1",
+     "who": "lid",
+     "text": "A PARTY? The family said nobody was HOME! Somebody's lying! And YOU'VE got till tomorrow to vote!",
+     "say": "A PARTY? The family said nobody was HOME! Somebody's lying! And YOU'VE got till tomorrow to vote!",
+     "style": "gleeful detective, speeding up",
+     "take": "L2"
+    }
+   ],
+   "board": [
+    "margo",
+    "tally",
+    "dent",
+    "button",
+    "watts",
+    "nana_peel",
+    "krispin"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  }
+ ],
+ "gone": [
+  "skye"
+ ],
+ "end_faces": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button",
+  "skye"
  ]
 }

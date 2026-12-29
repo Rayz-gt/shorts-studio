@@ -2,102 +2,319 @@
  "id": "ep020",
  "day": 20,
  "kind": "finale",
- "title": "He came back",
+ "title": "He's here",
+ "hook": "IT'S HAPPENING NOW",
+ "end_card": [
+  "WHO DO WE",
+  "SAVE FIRST?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "n20.cold",
+  "n20.host",
+  "n20.you",
+  "n20.gone",
+  "n20.light",
+  "n20.sam",
+  "n20.stop",
+  "n20.open",
+  "n20.found",
+  "n20.end"
+ ],
  "shots": [
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n20-cold-1",
+     "who": "lid",
+     "text": "He's HERE! Gary's EARLY! It's happening NOW!",
+     "say": "He's HERE! Gary's EARLY! It's happening NOW!",
+     "style": "full emergency, no showbiz left",
+     "take": "L10"
+    }
+   ],
+   "lorry": true
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.2,
+     0.64,
+     0.238
+    ],
+    [
+     "tally",
+     0.5,
+     0.68,
+     0.294
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n20-host-1",
+     "who": "lid",
+     "text": "The nation has VOTED! The one I'm saving is...",
+     "say": "The nation has VOTED! The one I'm saving is...",
+     "style": "racing the clock, still milking the pause",
+     "take": "L10"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n20-you-1",
+     "who": "lid",
+     "text": "YOU! Under my handle! GO GO GO!",
+     "say": "YOU! Under my handle! GO GO GO!",
+     "style": "screaming over engine noise",
+     "take": "L11",
+     "card": [
+      "MARGO",
+      "SAVED BY YOU"
+     ],
+     "no": 3
+    }
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-win-1",
+     "who": "margo",
+     "text": "Naturally! I've WON! I've never won ANYTHING!",
+     "say": "<gasp> Naturally! <scream> I've WON! I've never won ANYTHING!",
+     "style": "composed for one second only",
+     "take": "margo-c"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-lose-1",
+     "who": "krispin",
+     "text": "Nah! Nah nah nah! Gary! We can TALK about this!",
+     "say": "Nah! Nah nah nah! Gary! We can TALK about this!",
+     "style": "backing away, shouting",
+     "take": "krispin-c"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-lose-1",
+     "who": "tally",
+     "text": "No refunds! NO REFUNDS!",
+     "say": "No refunds! NO REFUNDS!",
+     "style": "yelling as she goes",
+     "take": "tally-c"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n20-gone-1",
+     "who": "lid",
+     "text": "NO! Gary! WAIT!",
+     "say": "NO! Gary! WAIT!",
+     "style": "desperate, for once not funny",
+     "take": "L11"
+    }
+   ],
+   "lorry": true,
+   "gary": true
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n20-light-1",
+     "who": "lid",
+     "text": "Hang on. There's a light in the road. It's HIM! He's got his little TORCH!",
+     "say": "Hang on. There's a light in the road. <gasp> It's HIM! He's got his little TORCH!",
+     "style": "stops dead, hardly daring to believe it",
+     "take": "L11"
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n20-sam-1",
+     "who": "lid",
+     "text": "He's right THERE! I know his name! It was on the wall! SAM! SAM! DOWN HERE!",
+     "say": "He's right THERE! I know his name! It was on the wall! SAM! SAM! DOWN HERE!",
+     "style": "realising mid-sentence, then yelling with everything he has",
+     "take": "L11"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-found-1",
+     "who": "margo",
+     "text": "YOU there! Small boy! DOWN HERE! It's MARGO!",
+     "say": "YOU there! Small boy! DOWN HERE! It's MARGO!",
+     "style": "calling for a waiter, then breaking",
+     "take": "margo-c"
+    }
+   ]
+  },
   {
    "room": "street",
    "cam": "shake",
    "cast": [],
    "lines": [
     {
+     "id": "n20-stop-1",
      "who": "lid",
-     "text": "The lorry is at the kerb. The boy is at the door.",
-     "id": "l01",
-     "style": "slow, ominous"
+     "text": "Gary, STOP! STOP THE LORRY! He's only LITTLE! Let him LOOK!",
+     "say": "Gary, STOP! STOP THE LORRY! He's only LITTLE! Let him LOOK!",
+     "style": "throwing himself in front of the lorry",
+     "take": "L11"
     }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "nana_peel",
-     0.5,
-     0.7,
-     0.72
-    ]
    ],
+   "lorry": true
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [],
    "lines": [
     {
-     "who": "nana_peel",
-     "text": "Tell the little one I've saved him a spot in the sun. There's no rush, sweetheart. No rush at all.",
-     "as": "POSTCARD FROM NANA PEEL",
-     "id": "l02",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "I act loud because I'm mostly air. That's not a metaphor. Read the packet. Contents may have settled.",
-     "id": "l03",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "Somebody in this house has been touching my label. I won't say who. It was Krispin.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "If I go, don't let Dent have my corner. He'll say I gave it to him. I did not give it to him.",
-     "id": "l05",
-     "style": "quiet, honest, confiding"
+     "id": "n20-open-1",
+     "who": "lid",
+     "text": "The lid's opening. Hang on. I'M the lid. I'm OPENING!",
+     "say": "<whispers> The lid's opening. Hang on. I'M the lid. I'm OPENING!",
+     "style": "awe, confusion, then joy",
+     "take": "L11",
+     "creak": true,
+     "pause": 1.2
     }
    ]
   },
@@ -106,141 +323,90 @@
    "cam": "push",
    "cast": [
     [
-     "tally",
+     "margo",
      0.5,
-     0.635,
-     0.44
+     0.66,
+     0.46,
+     {
+      "mood": "happy"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "tally",
-     "text": "One pound ninety nine. One pound ninety nine. Four pounds. That's not a password, hun. That's a man who shops hungry.",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "id": "margo-hug-1",
+     "who": "margo",
+     "text": "Mind the glass, you'll... Oh, you DARLING boy.",
+     "say": "Mind the glass, you'll... <gasp> Oh, you DARLING boy.",
+     "style": "scolding, then undone",
+     "take": "margo-a"
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n20-found-1",
+     "who": "lid",
+     "text": "He's FOUND them! I'm not crying! It's CONDENSATION!",
+     "say": "He's FOUND them! I'm not crying! It's CONDENSATION!",
+     "style": "sobbing and cheering at once",
+     "take": "L11"
     }
    ]
   },
   {
-   "room": "bedroom",
-   "cam": "creep",
+   "room": "lounge",
+   "cam": "push",
    "cast": [
     [
      "margo",
      0.5,
      0.66,
-     0.46
+     0.46,
+     {
+      "mood": "calm"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "margo-promise-1",
      "who": "margo",
-     "text": "The bed next to mine is empty. I complained about the snoring for days. I would rather like it back.",
-     "id": "l07",
-     "style": "hushed, late at night"
+     "text": "We shall fetch every last one of them. Even the CAN.",
+     "say": "We shall fetch every last one of them. Even the CAN.",
+     "style": "drawing herself up, magnificent",
+     "take": "margo-c"
     }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "shake",
-   "cast": [
-    [
-     "krispin",
-     0.2,
-     0.645,
-     0.37
-    ],
-    [
-     "margo",
-     0.5,
-     0.6900000000000001,
-     0.266
-    ],
-    [
-     "tally",
-     0.8,
-     0.635,
-     0.259
-    ]
    ],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "You chose who stays. Margo. The other two, step into the light.",
-     "id": "l08",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "sting": true
+   "tail": 0.3
   },
   {
    "room": "street",
-   "cam": "creep",
+   "cam": "push",
    "cast": [],
    "lines": [
     {
+     "id": "n20-end-1",
      "who": "lid",
-     "text": "The lid opens. A hand reaches in. It searches. It searches again.",
-     "id": "l09",
-     "style": "slow, ominous"
+     "text": "The rest are on their way to THE TIP! So who do we save FIRST?",
+     "say": "The rest are on their way to THE TIP! So who do we save FIRST?",
+     "style": "wiping his eyes, the grin coming back, huge finish",
+     "take": "L11"
     }
    ]
-  },
-  {
-   "room": "lounge",
-   "cam": "still",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "He came back for him.",
-     "id": "l10",
-     "style": "relaxed, conversational"
-    }
-   ],
-   "tail": 1.4
-  },
-  {
-   "room": "street",
-   "cam": "still",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "You voted for that. Good night.",
-     "id": "l11",
-     "style": "slow, ominous"
-    }
-   ],
-   "tail": 1.2
   }
  ],
- "in": [
-  "krispin",
-  "margo",
-  "tally"
- ],
- "uses": [
-  "36ec3a83",
-  "krispin2",
-  "margo0",
-  "6c999326",
-  "ae954859",
-  "b9fba004"
- ],
- "hook": "THE BOY IS AT THE DOOR",
- "end_card": [
-  "SEASON TWO?",
-  "COMMENT BELOW"
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper",
+  "nana_peel"
  ]
 }

@@ -1,12 +1,270 @@
 {
  "id": "ep010",
  "day": 10,
- "kind": "story",
+ "kind": "vote",
  "title": "The bombshell",
+ "hook": "SHE KNOWS WHO DREW THEM",
+ "end_card": [
+  "WHO GETS BINNED?",
+  "COMMENT",
+  "ONE NAME"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "n10.in",
+  "n10.host",
+  "n10.sofa",
+  "margo-morning-2",
+  "krispin-morning-2",
+  "n10.krispin",
+  "n10.margo",
+  "n10.ink",
+  "n10.krispin2",
+  "n10.margo2",
+  "n10.vote",
+  "n10.end"
+ ],
  "shots": [
   {
    "room": "lounge",
-   "cam": "crash",
+   "cam": "wide",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n10-in-1",
+     "who": "lid",
+     "text": "Everybody look UP! Here comes a BOMBSHELL!",
+     "say": "Everybody look UP! Here comes a BOMBSHELL!",
+     "style": "screaming it over the crowd like a boxing announcer",
+     "take": "LP"
+    },
+    {
+     "id": "n10-in-2",
+     "who": "pepper",
+     "text": "All right, losers? Who's DIED?",
+     "say": "<laugh> All right, losers? Who's DIED?",
+     "style": "crash lands and owns the room, cackling",
+     "take": "LP",
+     "lands": [
+      "pepper"
+     ],
+     "pause": 2.2,
+     "card": [
+      "PEPPER",
+      "Pizza box. Behind the sofa."
+     ],
+     "creak": true
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n10-host-1",
+     "who": "lid",
+     "text": "She's loud! She's greasy! She is ALREADY my favourite!",
+     "say": "She's loud! She's greasy! She is ALREADY my favourite!",
+     "style": "boxing announcer in love",
+     "take": "L4"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n10-sofa-1",
+     "who": "lid",
+     "text": "Pizza box! Housemate NINE! Where have you BEEN?",
+     "say": "Pizza box! Housemate NINE! Where have you BEEN?",
+     "style": "loving her already",
+     "take": "LP"
+    },
+    {
+     "id": "n10-sofa-2",
+     "who": "pepper",
+     "text": "Behind the sofa! Since the PARTY! Nobody even looked!",
+     "say": "Behind the sofa! Since the PARTY! Nobody even looked!",
+     "style": "outraged and laughing at once",
+     "take": "LP"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-morning-2",
+     "who": "margo",
+     "text": "We need an ALLIANCE. I shall be in charge. Obviously.",
+     "say": "We need an ALLIANCE. I shall be in charge. Obviously.",
+     "style": "brisk, plotting",
+     "take": "morning-1"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-morning-2",
+     "who": "krispin",
+     "text": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "say": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "style": "sweet, then instantly defensive",
+     "take": "morning-0"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.27,
+     0.675,
+     0.5,
+     {
+      "mood": "happy"
+     }
+    ],
+    [
+     "krispin",
+     0.73,
+     0.645,
+     0.5
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n10-krispin-1",
+     "who": "pepper",
+     "text": "Ooh, salt and vinegar! Are you SINGLE?",
+     "say": "Ooh, salt and vinegar! Are you SINGLE?",
+     "style": "flirting like a bulldozer",
+     "take": "PK"
+    },
+    {
+     "id": "n10-krispin-2",
+     "who": "krispin",
+     "text": "I'm from a multipack. It's complicated.",
+     "say": "I'm from a multipack. It's complicated.",
+     "style": "flustered, trying to be smooth",
+     "take": "PK"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.233,
+     0.66,
+     0.36,
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "pepper",
+     0.697,
+     0.675,
+     0.5,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n10-margo-1",
+     "who": "margo",
+     "text": "There is a STAIN on her!",
+     "say": "There is a STAIN on her!",
+     "style": "pointing, scandalised",
+     "take": "PM"
+    },
+    {
+     "id": "n10-margo-2",
+     "who": "pepper",
+     "text": "That's not a stain, love! That's a FRIDAY!",
+     "say": "<laugh> That's not a stain, love! That's a FRIDAY!",
+     "style": "proudest moment of her life",
+     "take": "PM"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
    "cast": [
     [
      "pepper",
@@ -17,25 +275,51 @@
    ],
    "lines": [
     {
+     "id": "n10-ink-1",
+     "who": "lid",
+     "text": "Hang on. Pepper. Your face. The ink's still WET.",
+     "say": "Hang on. Pepper. Your face. The ink's still WET.",
+     "style": "the showman drops, quick and suspicious",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-2",
      "who": "pepper",
-     "text": "Evening, ladies. Don't get up. Actually, do get up. I'm a large. (laughs)",
-     "id": "l01",
-     "style": "chuckling, tense"
+     "text": "Well, yeah. He only drew it on this MORNING.",
+     "say": "Well, yeah. He only drew it on this MORNING.",
+     "style": "as if everybody knows this",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-3",
+     "who": "lid",
+     "text": "WHO did?",
+     "say": "<gasp> WHO did?",
+     "style": "sharp gasp, off script",
+     "take": "LP"
+    },
+    {
+     "id": "n10-ink-4",
+     "who": "pepper",
+     "text": "The little lad! Why? Who did YOURS?",
+     "say": "The little lad! <laugh> Why? Who did YOURS?",
+     "style": "cheerful, no idea what she has just said",
+     "take": "LP"
     }
    ]
   },
   {
-   "sting": true
-  },
-  {
-   "room": "lounge",
+   "room": "bedroom",
    "cam": "push",
    "cast": [
     [
      "krispin",
      0.27,
      0.645,
-     0.5
+     0.5,
+     {
+      "mood": "scared"
+     }
     ],
     [
      "pepper",
@@ -46,221 +330,35 @@
    ],
    "lines": [
     {
+     "id": "n10-krispin2-1",
      "who": "krispin",
-     "text": "Who is this? Who is this big square man?",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "text": "So he's still making FACES?!",
+     "say": "<gasp> So he's still making FACES?!",
+     "style": "spooked, putting it together",
+     "take": "PK"
     },
     {
+     "id": "n10-krispin2-2",
      "who": "pepper",
-     "text": "Pepper. Twelve inch. Stone baked. And who's this little snack?",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
-    [
-     "dent",
-     0.23,
-     0.66,
-     0.34
-    ],
-    [
-     "pepper",
-     0.69,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "I don't trust him. Nobody's that smooth. He's literally corrugated.",
-     "id": "l04",
-     "style": "tense"
-    },
-    {
-     "who": "pepper",
-     "text": "You've gone very red, my friend.",
-     "id": "l05",
-     "style": "tense"
-    },
-    {
-     "who": "dent",
-     "text": "I'm always red! It's my brand!",
-     "id": "l06",
-     "style": "shouting, panicked"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "margo",
-     0.233,
-     0.66,
-     0.36
-    ],
-    [
-     "pepper",
-     0.697,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "They told me there was glass in here. They didn't say it was crystal.",
-     "id": "l07",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "Oh. Well. It's only a jam jar. But go on.",
-     "id": "l08",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.69,
-     0.54
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "Is Nana still there? Can you say goodnight to her from me? I didn't get to say it.",
-     "as": "POSTCARD FROM BUTTON",
-     "id": "l09",
-     "style": "relaxed, conversational"
+     "text": "He's done the toaster, lad! It's got EYEBROWS!",
+     "say": "He's done the toaster, lad! It's got EYEBROWS!",
+     "style": "thrilled, cracking herself up",
+     "take": "PK"
     }
    ]
   },
   {
    "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "nana_peel",
-     0.26,
-     0.7,
-     0.48
-    ],
-    [
-     "pepper",
-     0.73,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "What's that stain, love?",
-     "id": "l10",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "pepper",
-     "text": "What stain? There's no stain. Don't look at that side.",
-     "id": "l11",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "tally",
-     0.232,
-     0.635,
-     0.35
-    ],
-    [
-     "pepper",
-     0.693,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Twenty two pounds, for a pizza. With no drink.",
-     "id": "l12",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "pepper",
-     "text": "Some things are worth it, darling.",
-     "id": "l13",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "tally",
-     "text": "You had pineapple on you. Nobody's paying for that.",
-     "id": "l14",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.26,
-     0.7,
-     0.48
-    ],
-    [
-     "pepper",
-     0.73,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "And who is this vision in brown?",
-     "id": "l15",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "Oh, give over. I'm old enough to be your compost.",
-     "id": "l16",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
    "cam": "push",
    "cast": [
     [
      "margo",
      0.233,
      0.66,
-     0.36
+     0.36,
+     {
+      "mood": "scared"
+     }
     ],
     [
      "pepper",
@@ -271,51 +369,170 @@
    ],
    "lines": [
     {
-     "who": "pepper",
-     "text": "I couldn't help noticing you've got no lid. Neither have I, once I'm open.",
-     "id": "l17",
-     "style": "relaxed, conversational"
+     "id": "n10-margo2-1",
+     "who": "margo",
+     "text": "You mean he has REPLACED us?",
+     "say": "<gasp> You mean he has REPLACED us?",
+     "style": "wounded, forgetting to be posh",
+     "take": "PM"
     },
     {
-     "who": "margo",
-     "text": "Good heavens. Somebody fan me.",
-     "id": "l18",
-     "style": "relaxed, conversational"
+     "id": "n10-margo2-2",
+     "who": "pepper",
+     "text": "With a slipper, love! Named KEVIN!",
+     "say": "With a slipper, love! Named KEVIN!",
+     "style": "trying to help, making it worse",
+     "take": "PM"
     }
    ]
   },
   {
-   "room": "street",
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n10-vote-1",
+     "who": "lid",
+     "text": "So he's making NEW friends! Does he even MISS this lot? Would YOU? Vote!",
+     "say": "So he's making NEW friends! Does he even MISS this lot? Would YOU? Vote!",
+     "style": "poking the wound, then upbeat",
+     "take": "L4"
+    }
+   ],
+   "board": [
+    "nana_peel",
+    "dent",
+    "tally",
+    "krispin",
+    "margo",
+    "pepper"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  },
+  {
+   "room": "wall",
    "cam": "push",
    "cast": [],
    "lines": [
     {
+     "id": "n10-end-1",
      "who": "lid",
-     "text": "Nobody ordered him. Which means somebody in that house is still awake.",
-     "id": "l19",
-     "style": "slow, ominous"
+     "text": "Eight faces. Eight names. ONE little boy. So why did he throw them AWAY?",
+     "say": "Eight faces. Eight names. ONE little boy. So why did he throw them AWAY?",
+     "style": "building it up line by line, suddenly serious",
+     "take": "L4"
     }
-   ]
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.4,
+     0.16
+    ],
+    [
+     1.0,
+     0.6,
+     0.3
+    ],
+    [
+     2.0,
+     0.32,
+     0.46
+    ],
+    [
+     3.0,
+     0.66,
+     0.6
+    ],
+    [
+     4.4,
+     0.52,
+     0.82
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "dent-hurt-1",
+     "who": "dent",
+     "text": "You WHAT?! Say that AGAIN!",
+     "say": "You WHAT?! Say that AGAIN!",
+     "style": "exploding",
+     "take": "dent-b"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  },
+  {
+   "room": "bedroom",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-hurt-1",
+     "who": "margo",
+     "text": "How DARE you!",
+     "say": "How DARE you!",
+     "style": "strangled with rage",
+     "take": "margo-b"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts",
+  "button"
+ ],
+ "end_faces": [
   "krispin",
   "nana_peel",
   "dent",
   "margo",
   "tally",
-  "pepper"
- ],
- "uses": [
-  "0ef92832",
-  "1f34b934",
-  "79630591",
-  "f72d07a4",
-  "4cee535e"
- ],
- "hook": "A STRANGER JUST WALKED IN",
- "end_card": [
-  "TRUST HIM?",
-  "COMMENT BELOW"
+  "pepper",
+  "skye",
+  "watts",
+  "button"
  ]
 }

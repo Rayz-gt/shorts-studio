@@ -1,8 +1,29 @@
 {
  "id": "ep017",
  "day": 17,
- "kind": "vote",
- "title": "Get the bear out",
+ "kind": "short",
+ "title": "Say something nice",
+ "hook": "THEY'VE NEVER BEEN NICE BEFORE",
+ "end_card": [
+  "WHO DO YOU LOVE?",
+  "BIN SOMEBODY ELSE"
+ ],
+ "short": true,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "krispin-nice-1",
+  "n17.host",
+  "tally-nice-1",
+  "nana_peel-nice-1",
+  "n17.sob",
+  "margo-nice-1",
+  "n17.vote"
+ ],
  "shots": [
   {
    "room": "lounge",
@@ -17,10 +38,12 @@
    ],
    "lines": [
     {
+     "id": "krispin-nice-1",
      "who": "krispin",
-     "text": "Everybody shut up! The boy's coming back. We need to make some noise!",
-     "id": "l01",
-     "style": "shouting, panicked"
+     "text": "Everyone in here makes me feel safe, yeah? Don't clip that! DON'T clip that!",
+     "say": "<sigh> Everyone in here makes me feel safe, yeah? Don't clip that! DON'T clip that!",
+     "style": "sincere, then horrified with himself",
+     "take": "krispin-b"
     }
    ]
   },
@@ -32,110 +55,39 @@
    "cam": "push",
    "cast": [
     [
-     "tally",
-     0.232,
-     0.635,
-     0.35
+     "margo",
+     0.2,
+     0.64,
+     0.238
     ],
     [
-     "krispin",
-     0.693,
-     0.645,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "You're being very nice, for a multipack.",
-     "id": "l02",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "krispin",
-     "text": "Yeah, well. Nobody came back for man. Someone should come back for somebody.",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "Eleven years I have been a lid. I open. I close. Nobody has ever asked me which one I prefer.",
-     "id": "l04",
-     "style": "slow, ominous"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "pepper",
+     "tally",
      0.5,
-     0.675,
-     0.66
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "They tell me I might come back as an egg box. Twelve little guests, every morning. I could get used to that.",
-     "as": "POSTCARD FROM PEPPER",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "I have decided to forgive the woman who said vase. She meant it, at the time. People mostly do.",
-     "id": "l06",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
+     0.68,
+     0.294
+    ],
     [
      "nana_peel",
-     0.5,
-     0.7,
-     0.72
+     0.8,
+     0.68,
+     0.317
     ]
    ],
    "lines": [
     {
-     "who": "nana_peel",
-     "text": "You start off in a bunch. You think that's your lot. Then you end up in a bin, and you get another one.",
-     "id": "l07",
-     "style": "relaxed, conversational"
+     "id": "n17-host-1",
+     "who": "lid",
+     "text": "New game! Say something NICE about each other! No insults! This'll be a DISASTER!",
+     "say": "New game! Say something NICE about each other! No insults! This'll be a DISASTER!",
+     "style": "rubbing his hands",
+     "take": "L8"
     }
-   ]
+   ],
+   "crowd": true
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "lounge",
+   "cam": "push",
    "cast": [
     [
      "tally",
@@ -146,16 +98,18 @@
    ],
    "lines": [
     {
+     "id": "tally-nice-1",
      "who": "tally",
-     "text": "Half of me has faded now. Do you know which bit's left? The names. The prices went first.",
-     "id": "l08",
-     "style": "quiet, honest, confiding"
+     "text": "I've totted you all up. You're worth more than you COST.",
+     "say": "I've totted you all up. You're worth more than you COST.",
+     "style": "brisk, then her voice catches",
+     "take": "tally-b"
     }
    ]
   },
   {
    "room": "lounge",
-   "cam": "still",
+   "cam": "push",
    "cast": [
     [
      "nana_peel",
@@ -166,45 +120,94 @@
    ],
    "lines": [
     {
+     "id": "nana_peel-nice-1",
      "who": "nana_peel",
-     "text": "I'm going soft now, darling. Properly soft. But I told myself I'd last until that bear was sorted. So I'm lasting.",
-     "id": "l09",
-     "style": "relaxed, conversational"
+     "text": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
+     "say": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
+     "style": "warm, meaning every word",
+     "take": "nana_peel-b"
     }
    ]
   },
   {
-   "room": "street",
-   "cam": "push",
+   "room": "lounge",
+   "cam": "shake",
    "cast": [],
    "lines": [
     {
+     "id": "n17-sob-1",
      "who": "lid",
-     "text": "One more leaves tomorrow. If it is the bear, there is nobody left to find. Comment one name.",
-     "id": "l10",
-     "style": "slow, ominous"
+     "text": "Stop it! STOP it! I've got something in my HINGE!",
+     "say": "Stop it! STOP it! I've got something in my HINGE!",
+     "style": "fighting tears, furious about it",
+     "take": "L8"
     }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-nice-1",
+     "who": "margo",
+     "text": "You are the worst people I've ever met. And I'd miss you DREADFULLY.",
+     "say": "You are the worst people I've ever met. <sigh> And I'd miss you DREADFULLY.",
+     "style": "haughty, then cracking",
+     "take": "margo-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n17-vote-1",
+     "who": "lid",
+     "text": "And now you've got to vote one of them OUT! Tomorrow! Seven o'clock! I hate this bit.",
+     "say": "And now you've got to vote one of them OUT! Tomorrow! Seven o'clock! <sigh> I hate this bit.",
+     "style": "starts big, deflates completely",
+     "take": "L8"
+    }
+   ],
+   "board": [
+    "krispin",
+    "nana_peel",
+    "margo",
+    "tally"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
    ]
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper"
+ ],
+ "end_faces": [
   "krispin",
   "nana_peel",
   "margo",
-  "tally"
- ],
- "uses": [
-  "c4e7400b",
-  "54d9092f",
-  "5291273d",
-  "bf39b747",
-  "48d82e70",
-  "a3bcbbe6"
- ],
- "hook": "THEY HAVE ONE DAY TO SAVE HIM",
- "end_card": [
-  "WHO GOES NEXT?",
-  "COMMENT",
-  "ONE NAME"
+  "tally",
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper"
  ]
 }

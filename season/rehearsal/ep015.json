@@ -2,23 +2,151 @@
  "id": "ep015",
  "day": 15,
  "kind": "bin",
- "title": "The kind vote",
+ "title": "There is no boy",
+ "hook": "THE LID IS HIDING SOMETHING",
+ "end_card": [
+  "WHO'S OUTSIDE?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "pepper-nerves-1",
+  "n15.host",
+  "n15.sorry",
+  "pepper-nerves-2",
+  "res.votes3",
+  "tally-after-2",
+  "krispin-after-2",
+  "n15.end",
+  "any.list"
+ ],
  "shots": [
   {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
    "lines": [
     {
-     "who": "lid",
-     "text": "Tonight, for the first time, some of them are hoping it is them.",
-     "id": "l01",
-     "style": "slow, ominous"
+     "id": "pepper-nerves-1",
+     "who": "pepper",
+     "text": "They wouldn't bin ME! I've only just got the place smelling NICE!",
+     "say": "They wouldn't bin ME! I've only just got the place smelling NICE!",
+     "style": "laughing it off, nervous",
+     "take": "pepper-a"
     }
    ]
   },
   {
    "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.2,
+     0.625,
+     0.33
+    ],
+    [
+     "nana_peel",
+     0.5,
+     0.745,
+     0.403
+    ],
+    [
+     "tally",
+     0.8,
+     0.615,
+     0.231
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n15-host-1",
+     "who": "lid",
+     "text": "Eviction night! And there is NO boy! Who said boy? Did I say BOY?",
+     "say": "Eviction night! And there is NO boy! Who said boy? Did I say BOY?",
+     "style": "huge smile, cracking up under pressure",
+     "take": "L6"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.278,
+     0.635,
+     0.35
+    ],
+    [
+     "margo",
+     0.717,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-list-1",
+     "who": "tally",
+     "text": "I've made a list of what everyone's said about you.",
+     "say": "I've made a list of what everyone's said about you.",
+     "style": "sing-song, waving it",
+     "take": "MT"
+    },
+    {
+     "id": "any-list-2",
+     "who": "margo",
+     "text": "Read it. No! DON'T read it. How long is it?",
+     "say": "Read it. No! DON'T read it. How long is it?",
+     "style": "pride and panic fighting",
+     "take": "MT"
+    },
+    {
+     "id": "any-list-3",
+     "who": "tally",
+     "text": "It's got CHAPTERS.",
+     "say": "It's got CHAPTERS.",
+     "style": "relishing it",
+     "take": "MT"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n15-sorry-1",
+     "who": "lid",
+     "text": "I'm a professional. I have NOTHING to hide. Stop looking at me.",
+     "say": "I'm a professional. I have NOTHING to hide. <sigh> Stop looking at me.",
+     "style": "trying to be calm, very guilty",
+     "take": "L6"
+    }
+   ]
   },
   {
    "room": "bedroom",
@@ -28,96 +156,234 @@
      "pepper",
      0.5,
      0.675,
-     0.66
+     0.66,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "pepper-nerves-2",
      "who": "pepper",
-     "text": "I'm not sweating. That's just how I look under this light.",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "text": "If I'm going, I'm taking the REMOTE!",
+     "say": "If I'm going, I'm taking the REMOTE!",
+     "style": "defiant",
+     "take": "pepper-a"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "res-votes3-1",
+     "who": "lid",
+     "text": "Hands off your phones! It's over! Tonight's dinner is...",
+     "say": "Hands off your phones! It's over! Tonight's dinner is...",
+     "style": "fast, then a long wicked pause",
+     "take": "L12"
+    }
+   ],
+   "board": [
+    "margo",
+    "krispin",
+    "nana_peel",
+    "tally",
+    "pepper"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "pepper-exit-1",
+     "who": "lid",
+     "text": "It's PEPPER! Last one IN, and straight back OUT!",
+     "say": "It's PEPPER! Last one IN, and straight back OUT!",
+     "style": "revolving door voice",
+     "take": "pepper-x",
+     "card": [
+      "PEPPER",
+      "47% of your votes"
+     ],
+     "no": 9
+    }
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "pepper-exit-2",
+     "who": "pepper",
+     "text": "You cheeky GETS! I've only just UNPACKED!",
+     "say": "<laugh> You cheeky GETS! I've only just UNPACKED!",
+     "style": "laughing, outraged",
+     "take": "pepper-x"
+    },
+    {
+     "id": "pepper-exit-3",
+     "who": "lid",
+     "text": "You're a BOX, Pepper! You ARE the packing!",
+     "say": "You're a BOX, Pepper! You ARE the packing!",
+     "style": "very pleased with himself",
+     "take": "pepper-x"
     }
    ]
   },
   {
    "room": "garden",
-   "cam": "still",
+   "cam": "crash",
    "cast": [
     [
-     "dent",
+     "pepper",
      0.5,
+     0.675,
      0.66,
-     0.44
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "dent",
-     "text": "They're melting us on Thursday. It's fine. It's like a spa. I always wanted to go to a spa.",
-     "as": "POSTCARD FROM DENT",
-     "id": "l03",
-     "style": "relaxed, conversational"
+     "id": "pepper-exit-4",
+     "who": "pepper",
+     "text": "Listen! There's POSTERS up! All down the street! With YOUR faces on!",
+     "say": "Listen! There's POSTERS up! All down the street! With YOUR faces on!",
+     "style": "urgent, shouting back to the house",
+     "take": "pepper-x"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "pepper-exit-5",
+     "who": "pepper",
+     "text": "Oh, Gary, lad! You're in for a TREAT!",
+     "say": "Oh, Gary, lad! You're in for a TREAT! <laugh>",
+     "style": "unbothered, cackling",
+     "take": "pepper-x"
+    }
+   ],
+   "lorry": true,
+   "gary": "pepper"
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "pepper-exit-6",
+     "who": "lid",
+     "text": "She's THIN crust now!",
+     "say": "She's THIN crust now!",
+     "style": "can't resist",
+     "take": "pepper-x"
     }
    ]
   },
   {
    "room": "diary",
-   "cam": "still",
+   "cam": "push",
    "cast": [
     [
      "tally",
      0.5,
      0.635,
-     0.44
+     0.44,
+     {
+      "mood": "sad"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "tally-after-2",
      "who": "tally",
-     "text": "I've kept a list of who's been nice to me. It's a short receipt, hun.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
+     "text": "I'm not being funny, love, but I had a LOT of dirt on that one.",
+     "say": "I'm not being funny, love, but I had a LOT of dirt on that one.",
+     "style": "gossipy, slightly disappointed",
+     "take": "tally-a"
     }
    ]
   },
   {
    "room": "diary",
-   "cam": "still",
+   "cam": "push",
    "cast": [
     [
-     "margo",
+     "krispin",
      0.5,
-     0.66,
-     0.46
+     0.645,
+     0.62,
+     {
+      "mood": "sad"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "margo",
-     "text": "I caught myself laughing with them today. Out loud. With crisps. I do hope nobody at the farm shop hears of this.",
-     "id": "l05",
-     "style": "quiet, honest, confiding"
+     "id": "krispin-after-2",
+     "who": "krispin",
+     "text": "I'm still here. Don't smile. Don't smile. I'm STILL HERE!",
+     "say": "<exhales> I'm still here. Don't smile. Don't smile. <laugh> I'm STILL HERE!",
+     "style": "trying to be respectful and failing",
+     "take": "krispin-a"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "nana_peel",
-     0.5,
-     0.7,
-     0.72
-    ]
-   ],
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
    "lines": [
     {
-     "who": "nana_peel",
-     "text": "They all think I'm the oldest one here. I'm nine days old, darling. It's just been a very busy nine days.",
-     "id": "l06",
-     "style": "quiet, honest, confiding"
+     "id": "n15-end-1",
+     "who": "lid",
+     "text": "Four left. And... oh no. There's somebody in the road. With a TORCH.",
+     "say": "Four left. And... <gasp> oh no. There's somebody in the road. With a TORCH.",
+     "style": "routine wrap-up that turns to real fear",
+     "take": "L7"
     }
    ]
   },
@@ -126,120 +392,62 @@
    "cam": "shake",
    "cast": [
     [
-     "pepper",
-     0.2,
-     0.675,
-     0.37
-    ],
-    [
-     "krispin",
-     0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "nana_peel",
-     0.8,
-     0.7,
-     0.355
-    ]
-   ],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "The votes are in. The lorry takes Pepper.",
-     "card": [
-      "PEPPER",
-      "47% of your votes"
-     ],
-     "id": "l07",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "pepper",
-     0.5,
-     0.675,
-     0.66
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "Fine. Look at it. Look at the stain! That was the best pizza of that boy's life.",
-     "id": "l08",
-     "style": "animated, confiding"
-    }
-   ],
-   "tail": 0.5
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "The greasy half cannot be recycled. The clean lid can be torn off and saved. So half of him made it.",
-     "id": "l09",
-     "style": "slow, ominous"
-    }
-   ],
-   "where_now": "Pepper"
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
      "krispin",
      0.5,
      0.645,
-     0.62
+     0.62,
+     {
+      "mood": "angry"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "krispin-react-1",
      "who": "krispin",
-     "text": "Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.",
-     "id": "l10",
-     "style": "relaxed, conversational"
+     "text": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "say": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "style": "outraged, voice breaking upwards",
+     "take": "krispin-c"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   },
   {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [],
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
    "lines": [
     {
-     "who": "lid",
-     "text": "Upstairs, a boy has just asked his mum a question. Where is my bear?",
-     "id": "l11",
-     "style": "hushed, late at night"
+     "id": "nana_peel-react-1",
+     "who": "nana_peel",
+     "text": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "say": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "style": "the sweet nan turns fierce",
+     "take": "nana_peel-c"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
-  "krispin",
-  "nana_peel",
-  "margo",
-  "tally"
- ],
- "uses": [
-  "ef33ef24",
-  "fe2b45e6",
-  "8f5db50d"
- ],
- "hook": "ONE OF THEM WANTS TO GO",
- "end_card": [
-  "DID WE GET IT RIGHT?",
-  "COMMENT BELOW"
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent"
  ]
 }

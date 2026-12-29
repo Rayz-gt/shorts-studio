@@ -1,28 +1,74 @@
 {
  "id": "ep013",
  "day": 13,
- "kind": "story",
- "title": "Where the lorry goes",
+ "kind": "vote",
+ "title": "The one who knew",
+ "hook": "ONE OF THEM KNEW ALL ALONG",
+ "end_card": [
+  "FORGIVE THEM?",
+  "OR BIN THEM?",
+  "ONE NAME"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "n13.cold",
+  "n13.host",
+  "nana_peel-morning-1",
+  "pepper-morning-1",
+  "margo-diary-1",
+  "tally-diary-2",
+  "n13.drum",
+  "n13.why",
+  "n13.vote",
+  "n13.end",
+  "any.receipt"
+ ],
  "shots": [
   {
-   "room": "diary",
-   "cam": "crash",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
    "lines": [
     {
-     "who": "tally",
-     "text": "I've worked it out. I know where the lorry goes. And you're not going to like it.",
-     "id": "l01",
-     "style": "quiet, honest, confiding"
+     "id": "n13-cold-1",
+     "who": "lid",
+     "text": "One of them crossed out that name. And tonight, I'm telling you WHO!",
+     "say": "One of them crossed out that name. And tonight, I'm telling you WHO!",
+     "style": "hushed, then a trumpet blast of a voice",
+     "take": "L5"
     }
-   ]
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
   },
   {
    "sting": true
@@ -32,89 +78,61 @@
    "cam": "push",
    "cast": [
     [
-     "tally",
-     0.278,
-     0.635,
-     0.35
+     "nana_peel",
+     0.2,
+     0.68,
+     0.317
     ],
     [
-     "margo",
-     0.717,
-     0.66,
-     0.36
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "It goes to a big shed. They sort you. Glass goes and gets melted, and made into new glass.",
-     "id": "l02",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "New? With a lid?",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "dent",
+     "krispin",
      0.5,
-     0.66,
-     0.44
+     0.69,
+     0.42
+    ],
+    [
+     "pepper",
+     0.8,
+     0.655,
+     0.33
     ]
    ],
    "lines": [
     {
-     "who": "dent",
-     "text": "Oi oi! It's Dent! I'm in a cube! I'm in a cube with four hundred lads! It's the best night of my life!",
-     "as": "POSTCARD FROM DENT",
-     "id": "l04",
-     "style": "loud, outraged"
+     "id": "n13-host-1",
+     "who": "lid",
+     "text": "House meeting! Sofa! NOW! I've watched the TAPE!",
+     "say": "House meeting! Sofa! NOW! I've watched the TAPE!",
+     "style": "furious headteacher having the time of his life",
+     "take": "L5"
     }
-   ]
+   ],
+   "crowd": true
   },
   {
    "room": "lounge",
    "cam": "push",
    "cast": [
     [
-     "krispin",
-     0.27,
-     0.645,
-     0.5
-    ],
-    [
      "nana_peel",
-     0.74,
+     0.5,
      0.7,
-     0.48
+     0.72
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "And what about the crisp packets?",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    },
-    {
+     "id": "nana_peel-morning-1",
      "who": "nana_peel",
-     "text": "Come here, darling.",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "text": "I've laid them a place for breakfast. Silly old banana.",
+     "say": "I've laid them a place for breakfast. <sigh> Silly old banana.",
+     "style": "cheerful, then it catches her",
+     "take": "morning-0"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "lounge",
+   "cam": "push",
    "cast": [
     [
      "pepper",
@@ -125,35 +143,17 @@
    ],
    "lines": [
     {
+     "id": "pepper-morning-1",
      "who": "pepper",
-     "text": "They only ever open me on the good nights. Birthdays. Break ups. I've never seen a Tuesday.",
-     "id": "l07",
-     "style": "quiet, honest, confiding"
+     "text": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "say": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "style": "hard, rallying everyone",
+     "take": "morning-4"
     }
    ]
   },
   {
    "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "You lot get to come back as something. I just get picked out, and thrown away again. That's twice, bruv.",
-     "id": "l08",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
    "cam": "push",
    "cast": [
     [
@@ -165,16 +165,271 @@
    ],
    "lines": [
     {
+     "id": "margo-diary-1",
      "who": "margo",
-     "text": "I have drawn up a list of house rules. Rule one. No leaking. Rule two. Whoever is leaking knows who they are.",
-     "id": "l09",
-     "style": "relaxed, conversational"
+     "text": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
+     "say": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
+     "style": "whispering, scandalised",
+     "take": "margo-b"
     }
    ]
   },
   {
    "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-diary-2",
+     "who": "tally",
+     "text": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
+     "say": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
+     "style": "knowing, a bit hurt",
+     "take": "tally-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35,
+     {
+      "mood": "smug"
+     }
+    ],
+    [
+     "pepper",
+     0.693,
+     0.675,
+     0.5,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-receipt-1",
+     "who": "tally",
+     "text": "Your lot cost twelve ninety nine. With a side.",
+     "say": "Your lot cost twelve ninety nine. With a side.",
+     "style": "showing off her records",
+     "take": "PT"
+    },
+    {
+     "id": "any-receipt-2",
+     "who": "pepper",
+     "text": "I was the side, love!",
+     "say": "<laugh> I was the side, love!",
+     "style": "no shame at all",
+     "take": "PT"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "krispin",
+     0.5,
+     0.69,
+     0.42
+    ],
+    [
+     "margo",
+     0.8,
+     0.64,
+     0.238
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n13-drum-1",
+     "who": "lid",
+     "text": "It was dark. It was sneaky. It was...",
+     "say": "It was dark. It was sneaky. It was...",
+     "style": "drawing it out, quieter and quieter",
+     "take": "L5"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [],
+   "mystery": [
+    "NANA PEEL",
+    "KNEW ALL ALONG",
+    "nana_peel"
+   ],
+   "no": 1,
+   "tail": 1.0
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-shock-1",
+     "who": "margo",
+     "text": "And I let you hold my LABEL!",
+     "say": "<gasp> And I let you hold my LABEL!",
+     "style": "utterly betrayed",
+     "take": "margo-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n13-why-1",
+     "who": "lid",
+     "text": "Why didn't you TELL them?!",
+     "say": "Why didn't you TELL them?!",
+     "style": "really shocked, the act slipping",
+     "take": "L5"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "nana_peel-confess-1",
+     "who": "nana_peel",
+     "text": "It was me, darlings. He's only little. He drew us all our faces. I couldn't bear you thinking he threw you AWAY.",
+     "say": "It was me, darlings. He's only little. He drew us all our faces. I couldn't bear you thinking he threw you AWAY.",
+     "style": "soft, ashamed, voice shaking",
+     "take": "nana_peel-b"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-shock-1",
+     "who": "krispin",
+     "text": "You KNEW? I told you about my MULTIPACK!",
+     "say": "<gasp> You KNEW? I told you about my MULTIPACK!",
+     "style": "betrayed",
+     "take": "krispin-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
    "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n13-vote-1",
+     "who": "lid",
+     "text": "So! Do we FORGIVE them? Or do we feed them to GARY?",
+     "say": "So! Do we FORGIVE them? Or do we feed them to GARY?",
+     "style": "snapping back to showbiz",
+     "take": "L5"
+    }
+   ],
+   "board": [
+    "pepper",
+    "tally",
+    "krispin",
+    "nana_peel",
+    "margo"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n13-end-1",
+     "who": "lid",
+     "text": "And don't ask how I got that tape. Do NOT ask about the tapes.",
+     "say": "<whispers> And don't ask how I got that tape. Do NOT ask about the tapes.",
+     "style": "suddenly shifty, covering the microphone",
+     "take": "L6"
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
      "nana_peel",
@@ -185,43 +440,35 @@
    ],
    "lines": [
     {
+     "id": "n14-who-1",
      "who": "nana_peel",
-     "text": "I had a sticker once. Little blue one. I was somebody, darling. I was from Costa Rica.",
-     "id": "l10",
-     "style": "quiet, honest, confiding"
+     "text": "And who's going to watch it?",
+     "say": "And who's going to watch it?",
+     "style": "fond, curious",
+     "take": "LN"
     }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "So now they know. For some of them, the lorry is the way out. For others, it is only the end. Vote carefully.",
-     "id": "l11",
-     "style": "slow, ominous"
-    }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent"
+ ],
+ "end_faces": [
   "krispin",
   "nana_peel",
   "margo",
   "tally",
-  "pepper"
+  "pepper",
+  "skye",
+  "watts",
+  "button",
+  "dent"
  ],
- "uses": [
-  "022ca364",
-  "pepper1",
-  "cdff3a4b",
-  "nana_peel0"
- ],
- "hook": "HE KNOWS WHERE THE LORRY GOES",
- "end_card": [
-  "WOULD YOU TELL THEM?",
-  "COMMENT BELOW"
- ]
+ "crossed": "nana_peel"
 }

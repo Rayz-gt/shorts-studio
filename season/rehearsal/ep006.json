@@ -2,291 +2,13 @@
  "id": "ep006",
  "day": 6,
  "kind": "bin",
- "title": "Two empty beds",
- "shots": [
-  {
-   "room": "bedroom",
-   "cam": "shake",
-   "cast": [
-    [
-     "dent",
-     0.28,
-     0.66,
-     0.34
-    ],
-    [
-     "tally",
-     0.715,
-     0.635,
-     0.35
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "Who's packed my bag?! I haven't got a bag! Who's packed me a bag?!",
-     "id": "l01",
-     "style": "shouting, panicked"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "watts",
-     0.5,
-     0.67,
-     0.56
-    ]
-   ],
-   "lines": [
-    {
-     "who": "watts",
-     "text": "I'm at four percent. I've been at four percent since two thousand and twenty one.",
-     "id": "l02",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.303,
-     0.645,
-     0.5
-    ],
-    [
-     "margo",
-     0.767,
-     0.66,
-     0.36
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "Must you rustle while I am speaking?",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "krispin",
-     "text": "Must you speak while I'm rustling?",
-     "id": "l04",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "I beg your pardon?",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "krispin",
-     "text": "Granted, your majesty.",
-     "id": "l06",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.69,
-     0.54
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "I'll go if nobody else wants to. I don't mind.",
-     "id": "l07",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "skye",
-     0.5,
-     0.67,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "Someone tell Nana I've been drinking water. I haven't. I'm a cup with a hole in. But she'd like to hear it.",
-     "as": "POSTCARD FROM SKYE",
-     "id": "l08",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "dent",
-     0.257,
-     0.66,
-     0.34
-    ],
-    [
-     "button",
-     0.703,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "Mister Dent, can you check under my bed?",
-     "id": "l09",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "For what?",
-     "id": "l10",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "button",
-     "text": "Monsters.",
-     "id": "l11",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "Clear. If one turns up, you tell him Dent's in the next bed.",
-     "id": "l12",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "shake",
-   "cast": [
-    [
-     "watts",
-     0.2,
-     0.67,
-     0.311
-    ],
-    [
-     "krispin",
-     0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "nana_peel",
-     0.8,
-     0.7,
-     0.355
-    ]
-   ],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "The votes are in. The lorry takes Watts.",
-     "card": [
-      "WATTS",
-      "55% of your votes"
-     ],
-     "id": "l13",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "watts",
-     0.5,
-     0.67,
-     0.56
-    ]
-   ],
-   "lines": [
-    {
-     "who": "watts",
-     "text": "Tell them to take me to the shop. The little box by the tills. Please. Before the lorry.",
-     "id": "l14",
-     "style": "quiet, honest, confiding"
-    }
-   ],
-   "tail": 0.5
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "Batteries in bins cause more than a thousand fires a year in Britain. Somebody listened. He is going in the little box by the tills.",
-     "id": "l15",
-     "style": "slow, ominous"
-    }
-   ],
-   "where_now": "Watts"
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.5,
-     0.7,
-     0.72
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "That's another one gone. And I never got to tell them they were lovely.",
-     "id": "l16",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "I have held this house for eleven years. I remember every bag. And I remember the boy.",
-     "id": "l17",
-     "style": "slow, ominous"
-    }
-   ]
-  }
+ "title": "There's a fox on the lid",
+ "hook": "SOMETHING IS ON THE LID",
+ "end_card": [
+  "DID THEY",
+  "DESERVE IT?"
  ],
+ "short": false,
  "in": [
   "krispin",
   "nana_peel",
@@ -296,13 +18,454 @@
   "button"
  ],
  "uses": [
-  "d4968eec",
-  "999eb7e6",
-  "2489a50b"
+  "n6.roof1",
+  "n6.host",
+  "n6.fox2",
+  "watts-nerves-1",
+  "dent-nerves-1",
+  "res.votes3",
+  "margo-after-1",
+  "tally-after-1",
+  "n6.end"
  ],
- "hook": "SOMEBODY'S BAG IS PACKED",
- "end_card": [
-  "WHO DO YOU MISS?",
-  "COMMENT BELOW"
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.27,
+     0.67,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "button",
+     0.73,
+     0.69,
+     0.42
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n6-roof1-1",
+     "who": "watts",
+     "text": "There's something on the lid! It's WALKING on the lid!",
+     "say": "There's something on the lid! It's WALKING on the lid!",
+     "style": "shrieking whisper turning into a shout",
+     "take": "WB",
+     "fx": "sparks"
+    },
+    {
+     "id": "n6-roof1-2",
+     "who": "button",
+     "text": "Is it him?",
+     "say": "<gasp> Is it him?",
+     "style": "hopeful, breathless",
+     "take": "WB"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.68,
+     0.317
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n6-host-1",
+     "who": "lid",
+     "text": "It's a FOX! It's eviction night, and there's a FOX! I LOVE this job!",
+     "say": "<laugh> It's a FOX! It's eviction night, and there's a FOX! I LOVE this job!",
+     "style": "beside himself with joy",
+     "take": "L2"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n6-fox2-1",
+     "who": "krispin",
+     "text": "I'm seasoned, Nana! I'm literally SEASONED!",
+     "say": "I'm seasoned, Nana! I'm literally SEASONED!",
+     "style": "pure panic, high voice",
+     "take": "KN"
+    },
+    {
+     "id": "n6-fox2-2",
+     "who": "nana_peel",
+     "text": "Get behind me, darling! Nobody eats a banana skin!",
+     "say": "Get behind me, darling! Nobody eats a banana skin!",
+     "style": "brave and bossy, rolling up her sleeves",
+     "take": "KN"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "watts-nerves-1",
+     "who": "watts",
+     "text": "Do NOT squash me! I'll take the whole STREET with me!",
+     "say": "Do NOT squash me! I'll take the whole STREET with me!",
+     "style": "frantic warning",
+     "take": "watts-a"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "dent-nerves-1",
+     "who": "dent",
+     "text": "I ain't scared. This is CONDENSATION.",
+     "say": "I ain't scared. This is CONDENSATION.",
+     "style": "jaw clenched, sniffing",
+     "take": "dent-a"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "res-votes3-1",
+     "who": "lid",
+     "text": "Hands off your phones! It's over! Tonight's dinner is...",
+     "say": "Hands off your phones! It's over! Tonight's dinner is...",
+     "style": "fast, then a long wicked pause",
+     "take": "L12"
+    }
+   ],
+   "board": [
+    "dent",
+    "margo",
+    "button",
+    "krispin",
+    "tally",
+    "nana_peel",
+    "watts"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "watts-exit-1",
+     "who": "lid",
+     "text": "It's WATTS! Everybody stand BACK!",
+     "say": "It's WATTS! Everybody stand BACK!",
+     "style": "sounding the alarm",
+     "take": "watts-x",
+     "card": [
+      "WATTS",
+      "55% of your votes"
+     ],
+     "no": 6
+    }
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "watts-exit-2",
+     "who": "watts",
+     "text": "I'll go OFF! I will go OFF!",
+     "say": "<scream> I'll go OFF! I will go OFF!",
+     "style": "one scream, then frantic",
+     "take": "watts-x",
+     "fx": "sparks"
+    },
+    {
+     "id": "watts-exit-3",
+     "who": "lid",
+     "text": "He's RIGHT! Not the lorry! Put him in the little battery box!",
+     "say": "He's RIGHT! Not the lorry! Put him in the little battery box!",
+     "style": "really worried for a second",
+     "take": "watts-x"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "crash",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "watts-exit-4",
+     "who": "watts",
+     "text": "I was in the TORCH! I saw who wrote the names! The hand was TINY!",
+     "say": "I was in the TORCH! I saw who wrote the names! The hand was TINY!",
+     "style": "yelling it over his shoulder",
+     "take": "watts-x",
+     "fx": "sparks"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "watts-exit-5",
+     "who": "watts",
+     "text": "Is this box SAFE?! Who TESTED this box?!",
+     "say": "Is this box SAFE?! Who TESTED this box?!",
+     "style": "muffled, still going",
+     "take": "watts-x",
+     "fx": "sparks"
+    }
+   ],
+   "lorry": true
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "watts-exit-6",
+     "who": "lid",
+     "text": "NOBODY! Good NIGHT!",
+     "say": "NOBODY! Good NIGHT!",
+     "style": "slamming the lid on it",
+     "take": "watts-x"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-after-1",
+     "who": "margo",
+     "text": "I never liked them. Don't you DARE write that down.",
+     "say": "I never liked them. <sigh> Don't you DARE write that down.",
+     "style": "cold, then wobbling",
+     "take": "margo-a"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-after-1",
+     "who": "tally",
+     "text": "One item REMOVED. It doesn't feel like a saving.",
+     "say": "One item REMOVED. <sigh> It doesn't feel like a saving.",
+     "style": "professional, then sad",
+     "take": "tally-a"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n6-end-1",
+     "who": "lid",
+     "text": "Hang on. The fox has dropped something. It's a party hat. There WAS a party!",
+     "say": "Hang on. The fox has dropped something. It's a party hat. There WAS a party!",
+     "style": "curious, hushed, then a triumphant shout",
+     "take": "L2"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-morning-1",
+     "who": "krispin",
+     "text": "Why's everyone looking at ME? Am I NEXT?!",
+     "say": "Why's everyone looking at ME? <gasp> Am I NEXT?!",
+     "style": "paranoid, eyes darting, getting faster",
+     "take": "morning-0"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n7-asleep-1",
+     "who": "margo",
+     "text": "Tally sees everything! ASK her!",
+     "say": "Tally sees everything! ASK her!",
+     "style": "throwing her under the bus with glee",
+     "take": "MT"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  }
+ ],
+ "gone": [
+  "skye"
  ]
 }

@@ -2,33 +2,214 @@
  "id": "ep019",
  "day": 19,
  "kind": "vote",
- "title": "The last three",
+ "title": "Only one can be saved",
+ "hook": "THE WHOLE BIN GOES TOMORROW",
+ "end_card": [
+  "WHO STAYS?",
+  "COMMENT",
+  "ONE NAME"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "n19.cold",
+  "n19.story",
+  "n19.told",
+  "margo-memory-1",
+  "tally-memory-1",
+  "krispin-memory-1",
+  "n19.beg",
+  "margo-last-1",
+  "krispin-last-1",
+  "tally-last-1",
+  "n19.vote",
+  "n19.end",
+  "margo-diary-2"
+ ],
  "shots": [
   {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
    "lines": [
     {
-     "who": "krispin",
-     "text": "Everyone laughed at the crisp packet. Man's still here though, innit.",
-     "id": "l01",
-     "style": "relaxed, conversational"
+     "id": "n19-cold-1",
+     "who": "lid",
+     "text": "Tomorrow, the WHOLE bin gets emptied! And I can only save ONE!",
+     "say": "Tomorrow, the WHOLE bin gets emptied! And I can only save ONE!",
+     "style": "alarm bells, straight in",
+     "take": "L9"
     }
-   ]
+   ],
+   "lorry": true
   },
   {
    "sting": true
   },
   {
-   "room": "garden",
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n19-story-1",
+     "who": "lid",
+     "text": "Here's the truth. He made them all. His sister had a party, panicked, and binned the lot.",
+     "say": "Here's the truth. He made them all. His sister had a party, panicked, and binned the lot.",
+     "style": "clear and quick, no jokes",
+     "take": "L9"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.4,
+     0.16
+    ],
+    [
+     1.0,
+     0.6,
+     0.3
+    ],
+    [
+     2.0,
+     0.32,
+     0.46
+    ],
+    [
+     3.0,
+     0.66,
+     0.6
+    ],
+    [
+     4.4,
+     0.52,
+     0.82
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "lounge",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n19-told-1",
+     "who": "lid",
+     "text": "She told him they were lost. So he's been looking for them, EVERY night, for three weeks.",
+     "say": "She told him they were lost. So he's been looking for them, EVERY night, for three weeks.",
+     "style": "gentle, then a lump in his throat",
+     "take": "L9"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-memory-1",
+     "who": "margo",
+     "text": "He kept a DAISY in me once. I pretended to be annoyed.",
+     "say": "He kept a DAISY in me once. I pretended to be annoyed.",
+     "style": "proud, wistful",
+     "take": "margo-c"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-memory-1",
+     "who": "tally",
+     "text": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
+     "say": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
+     "style": "laughing and nearly crying",
+     "take": "tally-c"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "still",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-memory-1",
+     "who": "krispin",
+     "text": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
+     "say": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
+     "style": "quiet, amazed by it",
+     "take": "krispin-c"
+    }
+   ]
+  },
+  {
+   "room": "diary",
    "cam": "push",
    "cast": [
     [
@@ -40,186 +221,182 @@
    ],
    "lines": [
     {
+     "id": "margo-diary-2",
      "who": "margo",
-     "text": "I came here appalled by all of you. I find I am rather less appalled.",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "text": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "say": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
+     "style": "confessing something shameful",
+     "take": "margo-b"
     }
    ]
   },
   {
-   "room": "garden",
-   "cam": "still",
+   "room": "lounge",
+   "cam": "crash",
    "cast": [
     [
-     "nana_peel",
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "margo",
      0.5,
-     0.7,
-     0.72
+     0.705,
+     0.302
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
     ]
    ],
    "lines": [
     {
-     "who": "nana_peel",
-     "text": "Are you all eating? Don't answer that. You're rubbish. I just like to ask.",
-     "as": "POSTCARD FROM NANA PEEL",
-     "id": "l03",
-     "style": "relaxed, conversational"
+     "id": "n19-beg-1",
+     "who": "lid",
+     "text": "There's room for ONE under my handle! So BEG!",
+     "say": "There's room for ONE under my handle! So BEG!",
+     "style": "back on the horse, big and urgent",
+     "take": "L10"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-last-1",
+     "who": "margo",
+     "text": "Do keep me. I'd say please. Fine. PLEASE!",
+     "say": "Do keep me. I'd say please. <sigh> Fine. PLEASE!",
+     "style": "dragged out of her, then desperate",
+     "take": "margo-c"
     }
    ]
   },
   {
-   "room": "diary",
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-last-1",
+     "who": "krispin",
+     "text": "Keep me in! I'm loud, I'm annoying, and I am NOT getting in that lorry!",
+     "say": "Keep me in! I'm loud, I'm annoying, and I am NOT getting in that lorry!",
+     "style": "begging at top speed",
+     "take": "krispin-c"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
    "cam": "push",
    "cast": [
     [
      "tally",
      0.5,
      0.635,
-     0.44
+     0.44,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "tally-last-1",
      "who": "tally",
-     "text": "I came in here knowing the price of everything. Took me nineteen days to get the other bit.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "If I get out, I'm finding every one of them. The can, the jar, the lot. I'm getting the group back together, bruv.",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "nana_peel",
-     0.5,
-     0.7,
-     0.72
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "Hello, my darlings. I'm under a rose bush. It's ever so quiet. There's a worm called Keith. He's lovely.",
-     "as": "POSTCARD FROM NANA PEEL",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "text": "Keep me! I've got the best bit of gossip saved for the LAST day!",
+     "say": "Keep me! I've got the best bit of gossip saved for the LAST day!",
+     "style": "bargaining, winking",
+     "take": "tally-c"
     }
    ]
   },
   {
    "room": "lounge",
    "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
+   "cast": [],
    "lines": [
     {
-     "who": "krispin",
-     "text": "There were eight of us round this table. Now I'm rustling, and it echoes. I never knew I had an echo.",
-     "id": "l07",
-     "style": "relaxed, conversational"
+     "id": "n19-vote-1",
+     "who": "lid",
+     "text": "This time, you vote to KEEP somebody! One name! You've got ONE night!",
+     "say": "This time, you vote to KEEP somebody! One name! You've got ONE night!",
+     "style": "crystal clear, urgent, every word counts",
+     "take": "L10"
     }
+   ],
+   "board": [
+    "krispin",
+    "tally",
+    "margo"
+   ],
+   "board_says": [
+    "WHO STAYS?",
+    "SAVE ONE"
    ]
   },
   {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "I made all the beds. Even the empty ones. Man doesn't know why. It just felt rude not to.",
-     "id": "l08",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "I came in here shouting that I got binned by mistake. I'd do it again, you know. Same bin. Same people. Don't tell Dent.",
-     "id": "l09",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
+   "room": "street",
    "cam": "creep",
    "cast": [],
    "lines": [
     {
+     "id": "n19-end-1",
      "who": "lid",
-     "text": "Three of them. One last vote. This time, you are not choosing who goes. You are choosing who stays with me. Comment one name.",
-     "id": "l10",
-     "style": "relaxed, conversational"
+     "text": "His light's still on. Come on, little man. One more look.",
+     "say": "<whispers> His light's still on. Come on, little man. One more look.",
+     "style": "tender whisper, hoping",
+     "take": "L10"
     }
    ]
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper",
+  "nana_peel"
+ ],
+ "end_faces": [
   "krispin",
   "margo",
-  "tally"
- ],
- "uses": [
-  "114ed3a2",
-  "1a3193b1",
-  "0ff45ab9",
-  "8eadcc9c",
-  "2efe81e4",
-  "eca7443d"
- ],
- "hook": "ONE STAYS. TWO GO. YOU CHOOSE.",
- "end_card": [
-  "WHO STAYS?",
-  "COMMENT",
-  "ONE NAME"
+  "tally",
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper",
+  "nana_peel"
  ]
 }
