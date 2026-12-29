@@ -98,6 +98,18 @@ def place(frame, sprite, x, foot, k, light=1.0):
     over(frame, s, int(x - s.shape[1] / 2), int(foot - s.shape[0]))
 
 
+def censor(p):
+    """Big grey squares over somebody's whole body, and a question mark."""
+    h, w = p.shape[:2]; n = 9; m = max(2, round(n * h / w))
+    a = cv2.resize(p, (n, m), interpolation=cv2.INTER_AREA).astype(np.float32)
+    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = np.clip(g * 1.15 + 34 + 26 * ((np.add.outer(np.arange(m), np.arange(n)) % 2)[..., None] - .5), 0, 255); a[..., 3] = 255 * (a[..., 3] > 50)
+    a = cv2.resize(a.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+    k = h / 150; (tw, th), _ = cv2.getTextSize("?", cv2.FONT_HERSHEY_DUPLEX, k * 3, int(k * 9))
+    for c, q in (((20, 20, 20, 255), 20), ((255, 255, 255, 255), 9)):
+        cv2.putText(a, "?", ((w - tw) // 2, (h + th) // 2), cv2.FONT_HERSHEY_DUPLEX, k * 3, c, int(k * q), cv2.LINE_AA)
+    return a
+
+
 class Bits:
     """Stuffing, splinters and dust, thrown out of his mouth when he bites."""
     def __init__(self, seed, colours):
@@ -168,6 +180,8 @@ def scene(s, plate, body, food, frames, stills, dress, says):
             shape, m = ("D", 1.0) if scream else talk or ("X", 0)
             px = food.draw(shape, food.c["rest"], [(0, -.9)] * len(food.eyes), m, 0, "scared", .4 if scream else .3 * m)
             fk = min(W * .50 / food.w, H * .21 / food.h) * (1 - .50 * pull)
+            if plan.get("secret"):                                # the telly hides who it is
+                px = censor(px)
             y0 = H * .925 - max(0, LAND - e) / LAND * H * .75
             mouth = foot - (g.h * (1 - SPLIT) + g.gap * .38) * k
             y0 = H * .925 if plan["stands"] else y0
