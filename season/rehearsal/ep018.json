@@ -2,31 +2,50 @@
  "id": "ep018",
  "day": 18,
  "kind": "bin",
- "title": "Hands off the bear",
+ "title": "The last eviction",
+ "hook": "THEY HAVE ONE CHANCE LEFT",
+ "end_card": [
+  "WHO SHOULD WIN?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "nana_peel-nerves-2",
+  "n18.host",
+  "n18.drill",
+  "n18.loud",
+  "margo-nerves-2",
+  "res.few",
+  "n18.end",
+  "any.list"
+ ],
  "shots": [
   {
    "room": "lounge",
-   "cam": "shake",
+   "cam": "crash",
    "cast": [
     [
-     "krispin",
-     0.307,
-     0.645,
-     0.5
-    ],
-    [
-     "tally",
-     0.768,
-     0.635,
-     0.35
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "It's early! Why is it early?! It's not meant to be here yet!",
-     "id": "l01",
-     "style": "shouting, panicked"
+     "id": "nana_peel-nerves-2",
+     "who": "nana_peel",
+     "text": "If I go, somebody keep my seat warm. And don't ask why it's WET.",
+     "say": "If I go, somebody keep my seat warm. And don't ask why it's WET.",
+     "style": "cheeky wink in the voice",
+     "take": "nana_peel-a"
     }
    ]
   },
@@ -34,105 +53,223 @@
    "sting": true
   },
   {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n18-host-1",
+     "who": "lid",
+     "text": "Last eviction before the BIG lorry! And they've got a plan! They're going to SHOUT!",
+     "say": "Last eviction before the BIG lorry! And they've got a plan! They're going to SHOUT!",
+     "style": "half host, half fan now",
+     "take": "L9"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "nana_peel",
+     0.2,
+     0.68,
+     0.317
+    ],
+    [
+     "tally",
+     0.5,
+     0.68,
+     0.294
+    ],
+    [
+     "krispin",
+     0.8,
+     0.625,
+     0.33
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n18-drill-1",
+     "who": "lid",
+     "text": "Practice SHOUT! Three, two, one! That was PATHETIC! I've heard louder YOGHURT!",
+     "say": "Practice SHOUT! Three, two, one! <gasp> That was PATHETIC! I've heard louder YOGHURT!",
+     "style": "drill sergeant who secretly cares",
+     "take": "L9"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n18-loud-1",
+     "who": "lid",
+     "text": "It won't work! Do you know how loud GARY is?!",
+     "say": "It won't work! Do you know how loud GARY is?!",
+     "style": "shouting over an engine",
+     "take": "L9"
+    }
+   ]
+  },
+  {
    "room": "bedroom",
    "cam": "push",
    "cast": [
     [
-     "nana_peel",
-     0.5,
-     0.7,
-     0.72
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "If I go, somebody hold the little one's paw.",
-     "id": "l02",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
+     "tally",
+     0.278,
+     0.635,
+     0.35
+    ],
     [
-     "pepper",
-     0.5,
-     0.675,
-     0.66
+     "margo",
+     0.717,
+     0.66,
+     0.36
     ]
    ],
    "lines": [
     {
-     "who": "pepper",
-     "text": "Good evening from the paper mill. They tore off my lid. I've never felt so light. The rest of me is, regrettably, elsewhere.",
-     "as": "POSTCARD FROM PEPPER",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
+     "id": "any-list-1",
+     "who": "tally",
+     "text": "I've made a list of what everyone's said about you.",
+     "say": "I've made a list of what everyone's said about you.",
+     "style": "sing-song, waving it",
+     "take": "MT",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
+    },
     {
-     "who": "krispin",
-     "text": "If it's me, tell the multipack I loved them. Most of them. Three of them.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
+     "id": "any-list-2",
+     "who": "margo",
+     "text": "Read it. No! DON'T read it. How long is it?",
+     "say": "Read it. No! DON'T read it. How long is it?",
+     "style": "pride and panic fighting",
+     "take": "MT",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
+    },
+    {
+     "id": "any-list-3",
+     "who": "tally",
+     "text": "It's got CHAPTERS.",
+     "say": "It's got CHAPTERS.",
+     "style": "relishing it",
+     "take": "MT"
     }
    ]
   },
   {
-   "room": "garden",
+   "room": "bedroom",
    "cam": "push",
    "cast": [
     [
      "margo",
      0.5,
      0.66,
-     0.46
+     0.46,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "margo-nerves-2",
      "who": "margo",
-     "text": "When the light comes through me in the morning, it makes a little red patch on the wall. The others used to sit in it. I never mentioned that I knew.",
-     "id": "l05",
-     "style": "relaxed, conversational"
+     "text": "They wouldn't DARE. Would they? They WOULDN'T.",
+     "say": "They wouldn't DARE. Would they? They WOULDN'T.",
+     "style": "grand, less sure each time",
+     "take": "margo-a"
     }
    ]
   },
   {
    "room": "lounge",
    "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "res-few-1",
+     "who": "lid",
+     "text": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "say": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "style": "telling off the viewers, then giddy",
+     "take": "L12"
+    }
+   ],
+   "board": [
+    "krispin",
+    "margo",
+    "tally",
+    "nana_peel"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
    "cast": [
     [
-     "tally",
+     "nana_peel",
      0.5,
-     0.635,
-     0.44
+     0.7,
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "tally",
-     "text": "I've done the sums. Everyone who came through that lid. All together. It comes to more than he paid.",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "id": "nana_peel-exit-1",
+     "who": "lid",
+     "text": "It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN!",
+     "say": "It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN!",
+     "style": "horrified and thrilled",
+     "take": "nana_peel-x",
+     "card": [
+      "NANA PEEL",
+      "Unlucky."
+     ],
+     "no": 1
     }
-   ]
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
   },
   {
    "room": "lounge",
@@ -140,114 +277,140 @@
    "cast": [
     [
      "nana_peel",
-     0.2,
-     0.7,
-     0.355
-    ],
-    [
-     "krispin",
      0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "margo",
-     0.8,
-     0.66,
-     0.266
+     0.7,
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "nana_peel-exit-2",
+     "who": "nana_peel",
+     "text": "About time! My bottom's gone NUMB!",
+     "say": "<cackle> About time! My bottom's gone NUMB!",
+     "style": "delighted",
+     "take": "nana_peel-x"
+    },
+    {
+     "id": "nana_peel-exit-3",
      "who": "lid",
-     "text": "Not enough of you voted. So the bin decided. The lorry takes Nana Peel.",
-     "id": "l07",
-     "style": "tense"
+     "text": "Any last secrets, Nana?",
+     "say": "Any last secrets, Nana?",
+     "style": "hungry for gossip",
+     "take": "nana_peel-x"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "garden",
+   "cam": "crash",
    "cast": [
     [
      "nana_peel",
      0.5,
      0.7,
-     0.72
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "nana_peel-exit-4",
      "who": "nana_peel",
-     "text": "Don't cry, darlings. I was only ever here for a good time.",
-     "id": "l08",
-     "style": "quiet, honest, confiding"
+     "text": "The one who binned us, darling? PINK TRAINERS! And she was RUNNING!",
+     "say": "The one who binned us, darling? PINK TRAINERS! And she was RUNNING!",
+     "style": "gossiping at full volume",
+     "take": "nana_peel-x"
     }
-   ],
-   "tail": 0.5
+   ]
   },
   {
    "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "nana_peel-exit-5",
+     "who": "nana_peel",
+     "text": "Ooh, Gary! What big TEETH you've got!",
+     "say": "Ooh, Gary! What big TEETH you've got! <cackle>",
+     "style": "flirting",
+     "take": "nana_peel-x"
+    }
+   ],
+   "lorry": true,
+   "gary": "nana_peel"
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "nana_peel-exit-6",
+     "who": "lid",
+     "text": "She's FLIRTING with him! Somebody STOP her!",
+     "say": "She's FLIRTING with him! Somebody STOP her!",
+     "style": "appalled, crying with laughter",
+     "take": "nana_peel-x"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
    "cam": "creep",
    "cast": [],
    "lines": [
     {
+     "id": "n18-end-1",
      "who": "lid",
-     "text": "She was in the wrong bin. In a food caddy, she would have helped grow something.",
-     "id": "l09",
-     "style": "slow, ominous"
+     "text": "Three left. And I've changed my mind. I'm going to HELP them.",
+     "say": "Three left. <whispers> And I've changed my mind. I'm going to HELP them.",
+     "style": "tired, then a determined whisper",
+     "take": "L9"
     }
    ],
-   "where_now": "Nana Peel"
+   "light": "dark"
   },
   {
-   "room": "garden",
-   "cam": "push",
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
-     "tally",
+     "margo",
      0.5,
-     0.635,
-     0.44
+     0.66,
+     0.46,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "tally",
-     "text": "One item removed. And it doesn't feel like a saving.",
-     "id": "l10",
-     "style": "relaxed, conversational"
+     "id": "margo-last-1",
+     "who": "margo",
+     "text": "Do keep me. I'd say please. Fine. PLEASE!",
+     "say": "Do keep me. I'd say please. <sigh> Fine. PLEASE!",
+     "style": "dragged out of her, then desperate",
+     "take": "margo-c"
     }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "Three left. One lorry. And a light has just come on in the hall.",
-     "id": "l11",
-     "style": "slow, ominous"
-    }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
-  "krispin",
-  "margo",
-  "tally"
- ],
- "uses": [
-  "334c0126",
-  "39cba509",
-  "3faad1b9"
- ],
- "hook": "THE LORRY CAME EARLY",
- "end_card": [
-  "WHO SHOULD WIN?",
-  "COMMENT BELOW"
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper"
  ]
 }

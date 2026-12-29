@@ -1,289 +1,15 @@
 {
  "id": "ep004",
  "day": 4,
- "kind": "story",
- "title": "There's a fox outside",
- "shots": [
-  {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Nobody move. There is a fox outside. I repeat. There is a fox.",
-     "id": "l01",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "lounge",
-   "cam": "shake",
-   "cast": [
-    [
-     "krispin",
-     0.31,
-     0.645,
-     0.5
-    ],
-    [
-     "dent",
-     0.77,
-     0.66,
-     0.34
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "I am seasoned! I am literally seasoned! He's gonna go for me first!",
-     "id": "l02",
-     "style": "shouting, panicked"
-    },
-    {
-     "who": "dent",
-     "text": "Let him in! On my life, let him in, I'll spin him!",
-     "id": "l03",
-     "style": "shouting, panicked"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "krispin",
-     0.283,
-     0.645,
-     0.5
-    ],
-    [
-     "watts",
-     0.757,
-     0.67,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "What happens if I poke that triangle?",
-     "id": "l04",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "watts",
-     "text": "The whole house goes up.",
-     "id": "l05",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "krispin",
-     "text": "What if I poke it a little bit?",
-     "id": "l06",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "watts",
-     "text": "A little bit of the whole house goes up!",
-     "id": "l07",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.28,
-     0.7,
-     0.48
-    ],
-    [
-     "button",
-     0.75,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "Is the fox nice?",
-     "id": "l08",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "He's hungry, darling. That's not the same as bad.",
-     "id": "l09",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "skye",
-     0.5,
-     0.67,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "Hey guys! So I'm in a pile! Everyone here is a cup! Nobody here is special, and it's honestly so freeing!",
-     "as": "POSTCARD FROM SKYE",
-     "id": "l10",
-     "style": "loud, outraged"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "margo",
-     0.283,
-     0.66,
-     0.36
-    ],
-    [
-     "tally",
-     0.722,
-     0.635,
-     0.35
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "I had a lid once. Gold. It popped when you pressed it. I don't talk about it.",
-     "id": "l11",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "tally",
-     "text": "You've talked about it four times today. I've itemised it.",
-     "id": "l12",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
-    [
-     "dent",
-     0.277,
-     0.66,
-     0.34
-    ],
-    [
-     "margo",
-     0.713,
-     0.66,
-     0.36
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "Arm wrestle. You and me. Right now.",
-     "id": "l13",
-     "style": "tense"
-    },
-    {
-     "who": "margo",
-     "text": "Neither of us has arms.",
-     "id": "l14",
-     "style": "tense"
-    },
-    {
-     "who": "dent",
-     "text": "Sounds like something a loser would say!",
-     "id": "l15",
-     "style": "urgent"
-    },
-    {
-     "who": "margo",
-     "text": "How very dare you. Table. Now.",
-     "id": "l16",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "creep",
-   "cast": [
-    [
-     "nana_peel",
-     0.28,
-     0.7,
-     0.48
-    ],
-    [
-     "button",
-     0.75,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "Nana, why have you got more spots today?",
-     "id": "l17",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "That's just the sugar coming out, sweetheart. I'm getting sweeter.",
-     "id": "l18",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "button",
-     "text": "I think you were already sweet.",
-     "id": "l19",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "Somebody lifted me. From the outside. I have not told them.",
-     "id": "l20",
-     "style": "slow, ominous"
-    }
-   ]
-  }
+ "kind": "vote",
+ "title": "Something is scratching in the wall",
+ "hook": "SOMETHING IS IN THE WALL",
+ "end_card": [
+  "WHO GETS BINNED?",
+  "COMMENT",
+  "ONE NAME"
  ],
+ "short": false,
  "in": [
   "krispin",
   "nana_peel",
@@ -294,14 +20,477 @@
   "button"
  ],
  "uses": [
-  "40a7ac2c",
-  "ab3f4de0",
-  "f89d5e3d",
-  "40e47d52"
+  "n4.scratch1",
+  "n4.host",
+  "tally-morning-1",
+  "margo-morning-1",
+  "tally-diary-1",
+  "dent-diary-1",
+  "n4.kid1",
+  "n4.vote",
+  "any.tea",
+  "any.cuddle",
+  "any.guard"
  ],
- "hook": "SOMETHING IS TRYING TO GET IN",
- "end_card": [
-  "WHO LIFTED THE LID?",
-  "COMMENT BELOW"
+ "shots": [
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n4-scratch1-1",
+     "who": "krispin",
+     "text": "Nana. Nana! What's that scratching?",
+     "say": "<whispers> Nana. Nana! What's that scratching?",
+     "style": "urgent whisper in the dark, scared",
+     "take": "KN"
+    },
+    {
+     "id": "n4-scratch1-2",
+     "who": "nana_peel",
+     "text": "It's coming from the wall, darling.",
+     "say": "<whispers> It's coming from the wall, darling.",
+     "style": "hushed, enjoying the drama",
+     "take": "KN"
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "crash",
+   "cast": [
+    [
+     "dent",
+     0.2,
+     0.64,
+     0.224
+    ],
+    [
+     "button",
+     0.5,
+     0.735,
+     0.353
+    ],
+    [
+     "watts",
+     0.8,
+     0.65,
+     0.277
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n4-host-1",
+     "who": "lid",
+     "text": "LIGHTS ON! Morning, you filthy animals!",
+     "say": "<laugh> LIGHTS ON! Morning, you filthy animals!",
+     "style": "bursts in like an alarm clock",
+     "take": "L1"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-morning-1",
+     "who": "tally",
+     "text": "Somebody in here is GLAD. And I've got it in WRITING.",
+     "say": "Somebody in here is GLAD. And I've got it in WRITING.",
+     "style": "sly, enjoying it",
+     "take": "morning-2",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-morning-1",
+     "who": "margo",
+     "text": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
+     "say": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
+     "style": "very grand, slightly lost",
+     "take": "morning-1",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.29,
+     0.69,
+     0.42
+    ],
+    [
+     "margo",
+     0.74,
+     0.66,
+     0.36
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-tea-1",
+     "who": "button",
+     "text": "Would you like to come to my tea party?",
+     "say": "Would you like to come to my tea party?",
+     "style": "very polite",
+     "take": "MB",
+     "card": [
+      "BUTTON",
+      "Teddy bear. Knows something."
+     ]
+    },
+    {
+     "id": "any-tea-2",
+     "who": "margo",
+     "text": "I do not attend PARTIES. What time?",
+     "say": "I do not attend PARTIES. <sigh> What time?",
+     "style": "sniffy, then giving in",
+     "take": "MB"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.27,
+     0.645,
+     0.5
+    ],
+    [
+     "nana_peel",
+     0.74,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-cuddle-1",
+     "who": "nana_peel",
+     "text": "Come here and give your Nana a squeeze!",
+     "say": "Come here and give your Nana a squeeze!",
+     "style": "thrilled, arms wide open",
+     "take": "KN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
+    },
+    {
+     "id": "any-cuddle-2",
+     "who": "krispin",
+     "text": "Allow it! You're all WET!",
+     "say": "Allow it! You're all WET!",
+     "style": "squirming away, disgusted, trying not to laugh",
+     "take": "KN",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
+    },
+    {
+     "id": "any-cuddle-3",
+     "who": "nana_peel",
+     "text": "I'm RIPE, darling!",
+     "say": "<cackle> I'm RIPE, darling!",
+     "style": "proud, filthy cackle",
+     "take": "KN"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.297,
+     0.67,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.743,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-guard-1",
+     "who": "watts",
+     "text": "Dent. Will you stay awake with me?",
+     "say": "<whispers> Dent. Will you stay awake with me?",
+     "style": "embarrassed whisper",
+     "take": "DW",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
+    },
+    {
+     "id": "any-guard-2",
+     "who": "dent",
+     "text": "I weren't asleep. I heard a SPIDER.",
+     "say": "<whispers> I weren't asleep. I heard a SPIDER.",
+     "style": "equally embarrassed",
+     "take": "DW",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "id": "tally-diary-1",
+     "who": "tally",
+     "text": "I know who snores, who cries, and who KISSES the lamp.",
+     "say": "I know who snores, who cries, and who KISSES the lamp.",
+     "style": "counting on her fingers, thrilled",
+     "take": "tally-b"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44
+    ]
+   ],
+   "lines": [
+    {
+     "id": "dent-diary-1",
+     "who": "dent",
+     "text": "I had a cry in the garden. If you show this, I'll find where you LIVE.",
+     "say": "I had a cry in the garden. If you show this, I'll find where you LIVE.",
+     "style": "sniffing, threatening",
+     "take": "dent-b"
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n4-kid1-1",
+     "who": "nana_peel",
+     "text": "Look how low down it is, darling. You'd have to kneel.",
+     "say": "Look how low down it is, darling. You'd have to kneel.",
+     "style": "squinting, working it out aloud",
+     "take": "KN"
+    },
+    {
+     "id": "n4-kid1-2",
+     "who": "krispin",
+     "text": "Or be little. Nana! A KID wrote this!",
+     "say": "Or be little. <gasp> Nana! A KID wrote this!",
+     "style": "slow, then it hits him and he shouts",
+     "take": "KN"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n4-vote-1",
+     "who": "lid",
+     "text": "A child wrote on my WALL! While you work that out, VOTE! One name! Two nights!",
+     "say": "A child wrote on my WALL! While you work that out, VOTE! One name! Two nights!",
+     "style": "scandalised, then rapid game show patter",
+     "take": "L1"
+    }
+   ],
+   "board": [
+    "watts",
+    "button",
+    "nana_peel",
+    "margo",
+    "krispin",
+    "dent",
+    "tally"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-cow-1",
+     "who": "watts",
+     "text": "BOMB! It's a BOMB!",
+     "say": "BOMB! It's a BOMB!",
+     "style": "screaming, already running",
+     "take": "WB",
+     "fx": "sparks"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n5-party2-1",
+     "who": "krispin",
+     "text": "That's the noise from the sofa! Before the bin!",
+     "say": "<gasp> That's the noise from the sofa! Before the bin!",
+     "style": "sudden memory, excited and spooked",
+     "take": "KN"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  }
+ ],
+ "gone": [
+  "skye"
+ ],
+ "end_faces": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "watts",
+  "button",
+  "skye"
  ]
 }

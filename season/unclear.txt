@@ -1,0 +1,11 @@
+# Jokes a newcomer does not get (Aaryan, 29 Dec: "i didnt understand one joke, where if the battery gets hit, the street goes").
+# A scene (any.fight) or the start of a line's id (watts-nerves-1): the builder never uses it.
+# id | words: only that part of the recording is used.
+any.fight
+any.poke
+any.warm
+any.toast
+any.oven
+any.receipt
+watts-nerves-1
+n2-catch-1 | Everybody MOVE!

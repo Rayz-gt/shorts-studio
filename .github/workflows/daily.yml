@@ -1,6 +1,7 @@
 name: Bin Night daily
 
-# Wakes every hour from late afternoon, makes the day's episode if one is due, and posts it. If anything breaks, the next hour tries again.
+# Makes the day's episode if one is due, and posts it. If anything breaks, it starts itself again until 11pm UK.
+# GitHub skips most timed runs, so there are many of them, and one that arrives in the afternoon waits for its hour (6pm or 7pm UK).
 # Does nothing at all until show/state.json (renders branch) says "live": true.
 # Pushing runs/daily.json {"day": 2} makes that day early as a rehearsal: same steps, but nothing is posted.
 on:
@@ -8,12 +9,14 @@ on:
     branches-ignore: [claude/project-thread-n7vkvw]     # merging must not re-run every test
     paths: ["runs/daily.json"]
   schedule:
-    - cron: "10 17-23 * * *"
+    - cron: "7,22,37,52 9-23 * * *"
+    - cron: "7,37 0-1 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   issues: write
+  actions: write      # to start itself again after a failure
 
 concurrency: {group: bin-night-daily, cancel-in-progress: false}
 
@@ -21,12 +24,15 @@ jobs:
   due:
     runs-on: ubuntu-latest
     continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
-    timeout-minutes: 5
+    timeout-minutes: 350
     outputs:
       episode: ${{ steps.t.outputs.episode }}
       ok: ${{ steps.ok.outputs.ok }}
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for the hour
+        if: github.event_name != 'push'
+        run: git fetch -q --depth=1 origin renders && git show FETCH_HEAD:show/state.json > /tmp/state.json && python3 pipeline/tick.py wait /tmp/state.json
       - id: t
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -43,26 +49,23 @@ jobs:
           cd /tmp/rw && git add show && (git diff --cached --quiet || (git commit -qm "next episode" && git push -q origin HEAD:renders))
       - id: ok
         run: echo "ok=yes" >> $GITHUB_OUTPUT
-  voice:
-    needs: due
-    if: ${{ needs.due.outputs.episode != '' }}
-    uses: ./.github/workflows/voices.yml
-    with: {episode: "${{ needs.due.outputs.episode }}"}
-    secrets: inherit
   render:
-    needs: [due, voice]
+    needs: due
     if: ${{ !cancelled() && needs.due.outputs.episode != '' }}
     uses: ./.github/workflows/render.yml
     with: {episode: "${{ needs.due.outputs.episode }}", publish: "${{ github.event_name != 'push' }}"}
     secrets: inherit
   alert:
-    needs: [due, voice, render]
+    needs: [due, render]
     if: ${{ !cancelled() && github.event_name != 'push' && (needs.due.outputs.ok != 'yes' || (needs.due.outputs.episode != '' && needs.render.outputs.ok != 'yes')) }}
     runs-on: ubuntu-latest
     continue-on-error: true      # no failure email per try; daily.yml raises one alert if the evening is lost
     steps:
-      - name: One message, only when the whole evening has failed
+      - name: Try again, or say so once the evening is lost
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          [ "$(date -u +%H)" -ge 23 ] || exit 0
-          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Bin Night: tonight's episode did not go out" -f body="Every try this evening failed. Last run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          h=$(TZ=Europe/London date +%-H)
+          if [ "$h" -ge 12 ] && [ "$h" -lt 23 ]; then sleep 600; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/dispatches" -f ref="$GITHUB_REF_NAME"; exit 0; fi
+          t="Bin Night: tonight's episode did not go out"
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/issues?since=$(date -u -d '-12 hours' +%FT%TZ)&state=open" -q "[.[]|select(.title==\"$t\")]|length")" = 0 ] || exit 0
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$t" -f body="Every try this evening failed. Last run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

@@ -43,8 +43,9 @@ class Ears:
         from faster_whisper import WhisperModel
         self.m = WhisperModel(size, device="cpu", compute_type="int8")
 
-    def words(self, path):
-        return [w for s in self.m.transcribe(load16(path), beam_size=5, word_timestamps=True)[0] for w in s.words]
+    def words(self, path, names=None):
+        """names: unusual words to expect, so Gary is not heard as scary."""
+        return [w for s in self.m.transcribe(load16(path), beam_size=5, word_timestamps=True, hotwords=names)[0] for w in s.words]
 
     def hear(self, path):
         return " ".join(s.text.strip() for s in self.m.transcribe(load16(path), beam_size=5)[0]).strip()

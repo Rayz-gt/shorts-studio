@@ -47,15 +47,19 @@ jobs:
           ep="${{ inputs.episode }}"; [ -n "$ep" ] || ep=$(python -c "import json;print(json.load(open('runs/render.json'))['episode'])")
           git fetch -q --depth=1 origin renders
           case "$ep" in show/*) mkdir -p show; git show "FETCH_HEAD:$ep" > "$ep";; esac
-          name=$(basename "$ep" .json); echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
+          name=$(basename "$ep" .json); pack=""
+          if [ -z "${{ inputs.episode }}" ]; then        # a try with other voices: "voices" is a pack on the renders branch, "as" names the result
+            pack=$(python -c "import json;print(json.load(open('runs/render.json')).get('voices',''))")
+            name=$(python -c "import json;print(json.load(open('runs/render.json')).get('as') or '$name')"); fi
+          echo "EP=$ep" >> $GITHUB_ENV; echo "NAME=$name" >> $GITHUB_ENV
           mkdir -p takes lines
-          git show FETCH_HEAD:voices/bank/index.json > index.json
-          for p in $(python pipeline/voice_jobs.py packs "$ep" index.json); do
-            git show "FETCH_HEAD:voices/bank/$p.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes; done
-          python pipeline/voice_jobs.py lay "$ep" takes takes/raw
+          # night 1 has its own recordings; every other night takes its lines from the season's
+          if [ -z "$pack" ]; then case "$(basename "$ep")" in ep001.json) pack="voices/gemini/ep001.enc voices/gemini/ep001b.enc voices/gemini/ep001_v7.enc voices/gemini/season1.enc";; *) pack=voices/gemini/season1.enc;; esac; fi
+          mkdir -p takes/raw; for p in $pack; do git show "FETCH_HEAD:$p" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY | tar xz -C takes/raw; done
           t=takes/raw
-          late=""; [ "$(date -u +%H)" -lt 20 ] || late="--skip-missing"      # early on, wait for the next try instead
+          late=""; case "$(TZ=Europe/London date +%H)" in 2[0-3]|0[0-3]) late="--skip-missing";; esac      # early on, wait for the next try instead
           python pipeline/finish_voices.py "$ep" $t lines --words $late
+          if [ -z "${{ inputs.episode }}" ] && grep -q '"lines_only": *true' runs/render.json; then exit 0; fi      # just the finished voices and their word timings
           python pipeline/algo_check.py "$ep" lines
           python pipeline/episode.py "$ep" lines "$name.mp4"
           python pipeline/check_mix.py "$ep" "$name.mp4"
@@ -63,10 +67,12 @@ jobs:
       - name: Keep a small review copy and stills (encrypted)
         continue-on-error: true      # never the reason an episode does not go out
         run: |
+          if [ ! -f "$NAME.mp4" ]; then tar czf r.tgz lines; else
           n=$(python -c "import sys,subprocess,re;o=subprocess.run(['ffmpeg','-i','$NAME.mp4'],stderr=-1,text=True).stderr;h,m,s=re.search(r'Duration: (\d+):(\d+):([\d.]+)',o).groups();print(int(m)*60+float(s))")
           ffmpeg -loglevel error -y -i "$NAME.mp4" -vf "scale=720:-2:flags=lanczos,hqdn3d=2" -c:v libx264 -crf 26 -preset fast -c:a copy -movflags +faststart review.mp4
           ffmpeg -loglevel error -y -i "$NAME.mp4" -vf "fps=20/$n,scale=270:-1,tile=10x2" -frames:v 1 -q:v 4 sheet.jpg
-          tar czf r.tgz review.mp4 sheet.jpg lines && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
+          tar czf r.tgz review.mp4 sheet.jpg lines; fi
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           for t in 1 2 3 4 5 6 7 8; do
             rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD

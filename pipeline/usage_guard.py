@@ -5,6 +5,7 @@ what earlier runs spent. Workflows call:
 
   python pipeline/usage_guard.py reserve SERVICE AMOUNT --ledger L --note TEXT   -> prints an id, or exits 3 if over cap
   python pipeline/usage_guard.py settle  ID ACTUAL --ledger L                    -> replace the estimate with the real figure
+  python pipeline/usage_guard.py left SERVICE --ledger L                         -> how much may still be used
   python pipeline/usage_guard.py report --ledger L                               -> used / cap for every service
 
 A reservation that is never settled (a crashed job) stays at its estimate, which errs on the safe side.
@@ -53,7 +54,7 @@ def used(led, service, limits, t=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["reserve", "settle", "report"])
+    ap.add_argument("cmd", choices=["reserve", "settle", "report", "left"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--ledger", required=True)
     ap.add_argument("--note", default="")
@@ -65,6 +66,10 @@ def main():
     if a.cmd == "report":
         for s, lim in limits.items():
             print(f"{s}: {used(led, s, limits):.1f} of cap {lim['cap']} (free limit {lim['free_limit']}, {lim['window']})")
+        return
+
+    if a.cmd == "left":
+        print(max(0, int(limits[a.args[0]]["cap"] - used(led, a.args[0], limits))))
         return
 
     if a.cmd == "reserve":

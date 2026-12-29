@@ -2,36 +2,151 @@
  "id": "ep009",
  "day": 9,
  "kind": "bin",
- "title": "Mind the gap",
+ "title": "There's one too many in here",
+ "hook": "THERE'S ONE TOO MANY IN HERE",
+ "end_card": [
+  "WHO WAS",
+  "THE EXTRA ONE?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "n9.many",
+  "n9.host",
+  "n9.paw",
+  "n9.label",
+  "n9.on",
+  "button-nerves-1",
+  "margo-nerves-1",
+  "res.votes",
+  "krispin-after-1",
+  "nana_peel-after-1",
+  "n9.end"
+ ],
  "shots": [
+  {
+   "room": "bedroom",
+   "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.232,
+     0.635,
+     0.35,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "krispin",
+     0.693,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n9-many-1",
+     "who": "tally",
+     "text": "I've counted us. In the dark. There's one too many.",
+     "say": "<whispers> I've counted us. In the dark. There's one too many.",
+     "style": "slow and terrified for once",
+     "take": "KT"
+    },
+    {
+     "id": "n9-many-2",
+     "who": "krispin",
+     "text": "What d'you mean, ONE TOO MANY?!",
+     "say": "<scream> What d'you mean, ONE TOO MANY?!",
+     "style": "one sharp scream, then panicking",
+     "take": "KT"
+    }
+   ],
+   "light": "dark"
+  },
+  {
+   "sting": true
+  },
   {
    "room": "lounge",
    "cam": "shake",
    "cast": [
     [
-     "tally",
-     0.238,
-     0.635,
-     0.35
+     "dent",
+     0.2,
+     0.64,
+     0.224
     ],
     [
-     "nana_peel",
-     0.697,
-     0.7,
-     0.48
+     "button",
+     0.5,
+     0.735,
+     0.353
+    ],
+    [
+     "margo",
+     0.8,
+     0.64,
+     0.238
     ]
    ],
    "lines": [
     {
-     "who": "tally",
-     "text": "Lorry's at the end of the road. I can hear it judging us.",
-     "id": "l01",
-     "style": "tense"
+     "id": "n9-host-1",
+     "who": "lid",
+     "text": "Eviction night, and we've had a POWER CUT! Nobody panic! Actually, DO!",
+     "say": "Eviction night, and we've had a POWER CUT! Nobody panic! Actually, DO!",
+     "style": "fighting to stay professional, then giving up",
+     "take": "L4"
     }
-   ]
+   ],
+   "crowd": true
   },
   {
-   "sting": true
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "krispin",
+     0.2,
+     0.625,
+     0.33
+    ],
+    [
+     "tally",
+     0.5,
+     0.68,
+     0.294
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.68,
+     0.317
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n9-on-1",
+     "who": "lid",
+     "text": "LIGHTS! Count yourselves! Oh. So who was the EXTRA one?",
+     "say": "LIGHTS! Count yourselves! Oh. So who was the EXTRA one?",
+     "style": "booming, then a genuinely unsettled mutter",
+     "take": "L4",
+     "fx": "lights",
+     "pause": 0.8
+    }
+   ],
+   "light": "dark"
   },
   {
    "room": "bedroom",
@@ -41,118 +156,111 @@
      "button",
      0.5,
      0.69,
-     0.54
+     0.54,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "button-nerves-1",
      "who": "button",
-     "text": "If it's me, will it be dark?",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "text": "If it's me, will it be DARK?",
+     "say": "If it's me, will it be DARK?",
+     "style": "very small voice",
+     "take": "button-a"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "bedroom",
+   "cam": "push",
    "cast": [
     [
      "margo",
      0.5,
      0.66,
-     0.46
+     0.46,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "margo-nerves-1",
      "who": "margo",
-     "text": "I have been empty for a long time. One gets rather good at looking full.",
-     "id": "l03",
-     "style": "quiet, honest, confiding"
+     "text": "I shall leave with DIGNITY. That was dignity.",
+     "say": "I shall leave with DIGNITY. <scream> That was dignity.",
+     "style": "regal, one shriek, regal again",
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
   {
-   "room": "diary",
+   "room": "lounge",
    "cam": "still",
-   "cast": [
-    [
-     "dent",
-     0.5,
-     0.66,
-     0.44
-    ]
-   ],
+   "cast": [],
    "lines": [
     {
-     "who": "dent",
-     "text": "I've been kicked harder than this. On my life. I've been kicked so much harder than this.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
+     "id": "res-votes-1",
+     "who": "lid",
+     "text": "The vote is CLOSED! And the housemate meeting GARY is...",
+     "say": "The vote is CLOSED! And the housemate meeting GARY is...",
+     "style": "big live-show drama, holding the pause",
+     "take": "L12"
     }
+   ],
+   "board": [
+    "tally",
+    "krispin",
+    "dent",
+    "nana_peel",
+    "margo",
+    "button"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
    ]
   },
   {
-   "room": "garden",
-   "cam": "still",
+   "room": "lounge",
+   "cam": "crash",
    "cast": [
     [
-     "watts",
+     "button",
      0.5,
-     0.67,
-     0.56
+     0.69,
+     0.54,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "watts",
-     "text": "Nobody squeezes anyone in here. There's a rule. It's written down and everything. I read it every night.",
-     "as": "POSTCARD FROM WATTS",
-     "id": "l05",
-     "style": "relaxed, conversational"
+     "id": "button-exit-1",
+     "who": "lid",
+     "text": "It's... oh no. It's BUTTON. You voted out the TEDDY?!",
+     "say": "It's... oh no. It's BUTTON. You voted out the TEDDY?!",
+     "style": "delight collapsing into horror",
+     "take": "button-x",
+     "card": [
+      "BUTTON",
+      "57% of your votes"
+     ],
+     "no": 8
     }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
    ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Fourteen items, one carrier bag, and he paid with his mum's card. I'm saying nothing. I'm just saying it.",
-     "id": "l06",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "I was going to be a vase, you know. She said it out loud. Oh, that would make a lovely vase.",
-     "id": "l07",
-     "style": "quiet, honest, confiding"
-    }
-   ]
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
   },
   {
    "room": "lounge",
@@ -160,56 +268,147 @@
    "cast": [
     [
      "button",
-     0.2,
-     0.69,
-     0.311
-    ],
-    [
-     "krispin",
      0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "nana_peel",
-     0.8,
-     0.7,
-     0.355
+     0.69,
+     0.54,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "button-exit-2",
+     "who": "button",
+     "text": "That's all right. I've had a LOVELY time.",
+     "say": "That's all right. I've had a LOVELY time.",
+     "style": "sweet, sincere",
+     "take": "button-x"
+    },
+    {
+     "id": "button-exit-3",
      "who": "lid",
-     "text": "The votes are in. The lorry takes Button.",
-     "card": [
-      "BUTTON",
-      "57% of your votes"
-     ],
-     "id": "l08",
-     "style": "tense"
+     "text": "Don't be NICE about it! You'll set me OFF!",
+     "say": "Don't be NICE about it! You'll set me OFF!",
+     "style": "choking up, cross about it",
+     "take": "button-x"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "garden",
+   "cam": "crash",
    "cast": [
     [
      "button",
      0.5,
      0.69,
-     0.54
+     0.54,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "button-exit-4",
      "who": "button",
-     "text": "Tell him I weren't scared. Even if I was.",
-     "id": "l09",
-     "style": "quiet, honest, confiding"
+     "text": "A girl put me in here. She was crying. She said, sorry, Button. Then she shut the lid.",
+     "say": "A girl put me in here. She was crying. She said, sorry, Button. Then she shut the lid.",
+     "style": "telling it simply, like a bedtime story",
+     "take": "button-x"
+    }
+   ]
+  },
+  {
+   "room": "street",
+   "cam": "crash",
+   "cast": [],
+   "lines": [
+    {
+     "id": "button-exit-5",
+     "who": "button",
+     "text": "Mister Gary? Can I sit in the FRONT?",
+     "say": "Mister Gary? Can I sit in the FRONT?",
+     "style": "excited about the lorry",
+     "take": "button-x"
     }
    ],
-   "tail": 0.5
+   "lorry": true,
+   "gary": "button"
+  },
+  {
+   "room": "street",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "button-exit-6",
+     "who": "lid",
+     "text": "He said YES. Somebody cut to something else!",
+     "say": "<sigh> He said YES. Somebody cut to something else!",
+     "style": "openly sobbing",
+     "take": "button-x"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-after-1",
+     "who": "krispin",
+     "text": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
+     "say": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
+     "style": "can't believe nobody else is bothered",
+     "take": "krispin-a",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "nana_peel-after-1",
+     "who": "nana_peel",
+     "text": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
+     "say": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
+     "style": "dabbing her eyes, then perking up",
+     "take": "nana_peel-a",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
+    }
+   ]
   },
   {
    "room": "street",
@@ -217,17 +416,18 @@
    "cast": [],
    "lines": [
     {
+     "id": "n9-end-1",
      "who": "lid",
-     "text": "He could have gone to a charity shop. He could have gone to another child. He was only one bag away.",
-     "id": "l10",
-     "style": "slow, ominous"
+     "text": "And somebody new is on their way in! They know about the PARTY!",
+     "say": "And somebody new is on their way in! They know about the PARTY!",
+     "style": "huge tease, like the end of a live show",
+     "take": "L4"
     }
-   ],
-   "where_now": "Button"
+   ]
   },
   {
-   "room": "garden",
-   "cam": "push",
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
      "krispin",
@@ -238,43 +438,49 @@
    ],
    "lines": [
     {
+     "id": "krispin-morning-2",
      "who": "krispin",
-     "text": "Nah. Nah, that's actually sad. Who's been chopping onions? Oh. It's me. I'm onion flavour adjacent.",
-     "id": "l11",
-     "style": "relaxed, conversational"
+     "text": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "say": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "style": "sweet, then instantly defensive",
+     "take": "morning-0"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   },
   {
-   "room": "lounge",
-   "cam": "creep",
-   "cast": [],
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
    "lines": [
     {
-     "who": "lid",
-     "text": "There is a free bed now. And something large is being pushed through my gap.",
-     "id": "l12",
-     "style": "relaxed, conversational"
+     "id": "n10-margo-1",
+     "who": "margo",
+     "text": "There is a STAIN on her!",
+     "say": "There is a STAIN on her!",
+     "style": "pointing, scandalised",
+     "take": "PM"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
-  "krispin",
-  "nana_peel",
-  "dent",
-  "margo",
-  "tally"
- ],
- "uses": [
-  "margo2",
-  "3c203061",
-  "tally0",
-  "margo1"
- ],
- "hook": "SOMEONE IS NOT COMING BACK",
- "end_card": [
-  "WHAT'S IN THE BAG?",
-  "COMMENT BELOW"
+ "gone": [
+  "skye",
+  "watts"
  ]
 }

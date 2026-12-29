@@ -1,0 +1,186 @@
+{
+ "id": "ep001_v7",
+ "shots": [
+  {
+   "lines": [
+    {
+     "id": "v7a_1",
+     "who": "krispin",
+     "text": "That's my NAME! Why is my name on the WALL?!",
+     "say": "<gasp> That's my NAME! Why is my name on the WALL?!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_2",
+     "who": "lid",
+     "text": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
+     "say": "<laugh> Because you've been BINNED, Krispin! Welcome... to BIN NIGHT!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_3",
+     "who": "krispin",
+     "text": "BINNED?! Two minutes ago I was on my SOFA!",
+     "say": "BINNED?! Two minutes ago I was on my SOFA!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_4",
+     "who": "lid",
+     "text": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
+     "say": "And now you're on TELLY! It's a REALITY SHOW... for RUBBISH! Here come your HOUSEMATES!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_5",
+     "who": "lid",
+     "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
+     "say": "Every three nights, YOU vote. And the LOSER... gets fed to GARY!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_6",
+     "who": "krispin",
+     "text": "They binned my SOFA too?! He's EATING it!",
+     "say": "<gasp> They binned my SOFA too?! He's EATING it!",
+     "take": "v7-a"
+    },
+    {
+     "id": "v7a_7",
+     "who": "lid",
+     "text": "So! Who would YOU bin first?",
+     "say": "So! Who would YOU bin first?",
+     "take": "v7-a"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "v7b_1",
+     "who": "margo",
+     "text": "I am HOMEMADE JAM! I do NOT mix with RUBBISH!",
+     "say": "<gasp> I am HOMEMADE JAM! I do NOT mix... with RUBBISH!",
+     "take": "v7-b"
+    },
+    {
+     "id": "v7b_2",
+     "who": "tally",
+     "text": "Noted. I remember EVERYTHING, love.",
+     "say": "Noted. <sigh> I remember EVERYTHING, love.",
+     "take": "v7-b"
+    },
+    {
+     "id": "v7b_3",
+     "who": "margo",
+     "text": "There's seven of us. And EIGHT names.",
+     "say": "There's seven of us. <gasp> And EIGHT names.",
+     "take": "v7-b"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "v7c_1",
+     "who": "watts",
+     "text": "Nobody TOUCH me! I'm on ONE per cent! I'll go OFF!",
+     "say": "<heavy breath> Nobody TOUCH me! I'm on ONE per cent! I'll go OFF!",
+     "take": "v7-c"
+    },
+    {
+     "id": "v7c_2",
+     "who": "lid",
+     "text": "NANA PEEL!",
+     "say": "NANA PEEL!",
+     "take": "v7-c"
+    },
+    {
+     "id": "v7c_3",
+     "who": "lid",
+     "text": "And WATTS!",
+     "say": "And... WATTS!",
+     "take": "v7-c"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "v7a2_1",
+     "who": "krispin",
+     "text": "That's my NAME! Why is my name on the WALL?!",
+     "say": "<gasp> That's my NAME! Why is my name on the WALL?!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_2",
+     "who": "lid",
+     "text": "Because you've been BINNED, Krispin! Welcome to BIN NIGHT!",
+     "say": "<laugh> Because you've been BINNED, Krispin! Welcome... to BIN NIGHT!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_3",
+     "who": "krispin",
+     "text": "BINNED?! Two minutes ago I was on my SOFA!",
+     "say": "BINNED?! Two minutes ago I was on my SOFA!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_4",
+     "who": "lid",
+     "text": "And now you're on TELLY! It's a REALITY SHOW for RUBBISH! Here come your HOUSEMATES!",
+     "say": "And now you're on TELLY! It's a REALITY SHOW... for RUBBISH! Here come your HOUSEMATES!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_5",
+     "who": "lid",
+     "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
+     "say": "Every three nights, YOU vote. And the LOSER... gets fed to GARY!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_6",
+     "who": "krispin",
+     "text": "They binned my SOFA too?! He's EATING it!",
+     "say": "<gasp> They binned my SOFA too?! He's EATING it!",
+     "take": "v7-a2"
+    },
+    {
+     "id": "v7a2_7",
+     "who": "lid",
+     "text": "So! Who would YOU bin first?",
+     "say": "So! Who would YOU bin first?",
+     "take": "v7-a2"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "v7b2_1",
+     "who": "margo",
+     "text": "I am HOMEMADE JAM! I do NOT mix with RUBBISH!",
+     "say": "<gasp> I am HOMEMADE JAM! I do NOT mix... with RUBBISH!",
+     "take": "v7-b2"
+    },
+    {
+     "id": "v7b2_2",
+     "who": "tally",
+     "text": "Noted. I remember EVERYTHING, love.",
+     "say": "Noted. <sigh> I remember EVERYTHING, love.",
+     "take": "v7-b2"
+    },
+    {
+     "id": "v7b2_3",
+     "who": "margo",
+     "text": "There's seven of us. And EIGHT names.",
+     "say": "There's seven of us. <gasp> And EIGHT names.",
+     "take": "v7-b2"
+    }
+   ]
+  }
+ ]
+}

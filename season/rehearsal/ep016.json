@@ -1,38 +1,48 @@
 {
  "id": "ep016",
  "day": 16,
- "kind": "story",
- "title": "Why they were all thrown away",
+ "kind": "vote",
+ "title": "The boy with the torch",
+ "hook": "HE'S OUTSIDE RIGHT NOW",
+ "end_card": [
+  "WHO GETS BINNED?",
+  "COMMENT",
+  "ONE NAME"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally"
+ ],
+ "uses": [
+  "n16.cold",
+  "nana_peel-morning-2",
+  "n16.tell",
+  "n16.every",
+  "krispin-react-1",
+  "tally-react-1",
+  "n16.why",
+  "nana_peel-react-1",
+  "n16.poster",
+  "n16.vote",
+  "n16.end",
+  "any.cost"
+ ],
  "shots": [
   {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.27,
-     0.645,
-     0.5
-    ],
-    [
-     "nana_peel",
-     0.74,
-     0.7,
-     0.48
-    ]
-   ],
+   "room": "street",
+   "cam": "creep",
+   "cast": [],
    "lines": [
     {
-     "who": "krispin",
-     "text": "Hold on. He's off to uni. That's why we're all in here. We're his bedroom floor!",
-     "id": "l01",
-     "style": "lively, animated"
-    },
-    {
-     "who": "nana_peel",
-     "text": "I was under that bed since Tuesday.",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "id": "n16-cold-1",
+     "who": "lid",
+     "text": "Shh! He's out there again. Don't tell THEM.",
+     "say": "<whispers> Shh! He's out there again. Don't tell THEM.",
+     "style": "frightened whisper, very close",
+     "take": "L7"
     }
    ]
   },
@@ -44,39 +54,6 @@
    "cam": "push",
    "cast": [
     [
-     "krispin",
-     0.5,
-     0.645,
-     0.62
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "Three years he had me behind that radiator. Man saw everything.",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "They think I am the one who keeps them in. I was only ever the one who keeps the rain off.",
-     "id": "l04",
-     "style": "slow, ominous"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
      "nana_peel",
      0.5,
      0.7,
@@ -85,51 +62,182 @@
    ],
    "lines": [
     {
+     "id": "nana_peel-morning-2",
      "who": "nana_peel",
-     "text": "That boy cried when he dropped his ice cream. He didn't throw that bear away. I'd put my skin on it.",
-     "id": "l05",
-     "style": "quiet, honest, confiding"
+     "text": "Stick with your Nana, darlings. I've got a PLAN.",
+     "say": "Stick with your Nana, darlings. I've got a PLAN. <cackle>",
+     "style": "cosy whisper, then wicked",
+     "take": "morning-0",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
   {
-   "room": "garden",
-   "cam": "still",
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
-     "pepper",
+     "krispin",
+     0.2,
+     0.625,
+     0.33
+    ],
+    [
+     "tally",
      0.5,
-     0.675,
-     0.66
+     0.68,
+     0.294
+    ],
+    [
+     "margo",
+     0.8,
+     0.64,
+     0.238
     ]
    ],
    "lines": [
     {
-     "who": "pepper",
-     "text": "Is anybody sitting in my seat? No? Good. Leave it empty. Let them wonder.",
-     "as": "POSTCARD FROM PEPPER",
-     "id": "l06",
-     "style": "relaxed, conversational"
+     "id": "n16-tell-1",
+     "who": "lid",
+     "text": "FINE! There IS a boy! He's six! He made you, and he LOST you!",
+     "say": "FINE! There IS a boy! He's six! He made you, and he LOST you!",
+     "style": "cracks under pressure, all in a rush",
+     "take": "L7"
     }
    ]
   },
   {
-   "room": "bedroom",
+   "room": "lounge",
    "cam": "creep",
+   "cast": [
+    [
+     "tally",
+     0.2,
+     0.615,
+     0.231
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "nana_peel",
+     0.8,
+     0.68,
+     0.317
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n16-every-1",
+     "who": "lid",
+     "text": "He looks for you every single night. He checks every bin on the street. Except OURS.",
+     "say": "He looks for you every single night. He checks every bin on the street. Except OURS.",
+     "style": "ashamed, slower",
+     "take": "L7"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "krispin-react-1",
+     "who": "krispin",
+     "text": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "say": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
+     "style": "outraged, voice breaking upwards",
+     "take": "krispin-c",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
      "tally",
      0.5,
      0.635,
-     0.44
+     0.44,
+     {
+      "mood": "angry"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "tally-react-1",
      "who": "tally",
-     "text": "I've stopped writing things down. First time in my life. I thought, no. I'll just remember this one.",
-     "id": "l07",
-     "style": "hushed, late at night"
+     "text": "So he never threw us AWAY? You had that, and you SAT on it?!",
+     "say": "So he never threw us AWAY? <gasp> You had that, and you SAT on it?!",
+     "style": "furious at the wasted gossip, tearful",
+     "take": "tally-c",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n16-why-1",
+     "who": "lid",
+     "text": "Because if he finds you, I've got no SHOW! I'm a LID! Nobody CLAPS for a lid!",
+     "say": "Because if he finds you, I've got no SHOW! I'm a LID! Nobody CLAPS for a lid!",
+     "style": "defensive, voice breaking, funny and sad",
+     "take": "L7"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "nana_peel-react-1",
+     "who": "nana_peel",
+     "text": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "say": "Three weeks in the dark, on his OWN? You rotten old LID!",
+     "style": "the sweet nan turns fierce",
+     "take": "nana_peel-c"
     }
    ]
   },
@@ -146,84 +254,191 @@
    ],
    "lines": [
     {
-     "who": "margo",
-     "text": "I should like it noted that I was wrong about them. All of them. Kindly do not make me say it twice.",
-     "id": "l08",
-     "style": "relaxed, conversational"
+     "id": "n16-poster-1",
+     "who": "lid",
+     "text": "He's even made POSTERS. Look at the little drawings.",
+     "say": "He's even made POSTERS. Look at the little drawings.",
+     "style": "guilty, trying to laugh it off",
+     "take": "L8",
+     "no": 3
     }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
    ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Nobody has ever kept me for the right reason. They keep me in case something breaks. Well, hun. Something broke.",
-     "id": "l09",
-     "style": "relaxed, conversational"
-    }
-   ]
+   "no": 3,
+   "mystery": [
+    "MARGO",
+    "MISSING. PLEASE HELP ME FIND THEM",
+    "margo"
+   ],
+   "lead": 0.1,
+   "tail": 0.1
   },
   {
-   "room": "diary",
+   "room": "lounge",
    "cam": "still",
    "cast": [
     [
-     "margo",
+     "dent",
      0.5,
      0.66,
-     0.46
+     0.44
+    ]
+   ],
+   "lines": [],
+   "no": 2,
+   "mystery": [
+    "DENT",
+    "MISSING. PLEASE HELP ME FIND THEM",
+    "dent"
+   ],
+   "lead": 0.1,
+   "tail": 0.55
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "skye",
+     0.5,
+     0.67,
+     0.5
+    ]
+   ],
+   "lines": [],
+   "no": 4,
+   "mystery": [
+    "SKYE",
+    "MISSING. PLEASE HELP ME FIND THEM",
+    "skye"
+   ],
+   "lead": 0.1,
+   "tail": 0.55
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [
+    [
+     "watts",
+     0.5,
+     0.67,
+     0.56
+    ]
+   ],
+   "lines": [],
+   "no": 6,
+   "mystery": [
+    "WATTS",
+    "MISSING. PLEASE HELP ME FIND THEM",
+    "watts"
+   ],
+   "lead": 0.1,
+   "tail": 0.55
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.307,
+     0.645,
+     0.5
+    ],
+    [
+     "tally",
+     0.768,
+     0.635,
+     0.35,
+     {
+      "mood": "smug"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "margo",
-     "text": "I spent my whole life being afraid of the word empty. And then I met people who had nothing in them at all, and they were marvellous.",
-     "id": "l10",
-     "style": "quiet, honest, confiding"
+     "id": "any-cost-1",
+     "who": "krispin",
+     "text": "Be honest. How much was I worth?",
+     "say": "Be honest. How much was I worth?",
+     "style": "puffed up, nervous underneath",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-2",
+     "who": "tally",
+     "text": "You were two for one, love.",
+     "say": "You were two for one, love.",
+     "style": "gently, like bad news from a doctor",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-3",
+     "who": "krispin",
+     "text": "There's ANOTHER one?!",
+     "say": "<gasp> There's ANOTHER one?!",
+     "style": "jealous, betrayed",
+     "take": "KT"
     }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n16-vote-1",
+     "who": "lid",
+     "text": "You can hate me LATER! Right now, somebody's going to Gary! VOTE!",
+     "say": "You can hate me LATER! Right now, somebody's going to Gary! VOTE!",
+     "style": "cornered, hiding behind the show",
+     "take": "L8"
+    }
+   ],
+   "board": [
+    "krispin",
+    "margo",
+    "tally",
+    "nana_peel"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
    ]
   },
   {
    "room": "street",
-   "cam": "push",
+   "cam": "creep",
    "cast": [],
    "lines": [
     {
+     "id": "n16-end-1",
      "who": "lid",
-     "text": "He leaves at nine in the morning. The lorry comes first.",
-     "id": "l11",
-     "style": "slow, ominous"
+     "text": "And it gets worse. His sister binned you. And she's just booked the BIG lorry.",
+     "say": "And it gets worse. His sister binned you. And she's just booked the BIG lorry.",
+     "style": "dread, each sentence lower",
+     "take": "L8"
     }
    ]
   }
  ],
- "in": [
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper"
+ ],
+ "end_faces": [
   "krispin",
   "nana_peel",
   "margo",
-  "tally"
- ],
- "uses": [
-  "775a170c",
-  "bd5bc26b",
-  "407f27f4",
-  "b3aef0b4",
-  "e1d1fe7b",
-  "37aac9a3"
- ],
- "hook": "THE BEAR JUST FOUND THE TRUTH",
- "end_card": [
-  "WILL HE COME BACK?",
-  "COMMENT BELOW"
+  "tally",
+  "skye",
+  "watts",
+  "button",
+  "dent",
+  "pepper"
  ]
 }

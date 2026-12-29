@@ -2,7 +2,31 @@
  "id": "ep012",
  "day": 12,
  "kind": "bin",
- "title": "He forgot his good side",
+ "title": "Nobody said there'd be a Gary",
+ "hook": "HER FIRST EVICTION NIGHT",
+ "end_card": [
+  "WHO THREW",
+  "THEM AWAY?"
+ ],
+ "short": false,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "n12.gary",
+  "n12.host",
+  "n12.lost",
+  "dent-nerves-2",
+  "nana_peel-nerves-1",
+  "res.few",
+  "margo-after-2",
+  "nana_peel-after-2",
+  "n12.end"
+ ],
  "shots": [
   {
    "room": "lounge",
@@ -10,28 +34,115 @@
    "cast": [
     [
      "pepper",
-     0.303,
+     0.5,
      0.675,
-     0.5
-    ],
-    [
-     "margo",
-     0.767,
      0.66,
-     0.36
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "n12-gary-1",
      "who": "pepper",
-     "text": "Is that my ride? Nobody told me there'd be a lorry! I've only just moved in!",
-     "id": "l01",
-     "style": "shouting, panicked"
+     "text": "What's THAT? What's that NOISE?!",
+     "say": "<gasp> What's THAT? What's that NOISE?!",
+     "style": "first time she isn't laughing",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-gary-2",
+     "who": "lid",
+     "text": "That's GARY, Pepper!",
+     "say": "<laugh> That's GARY, Pepper!",
+     "style": "roaring with joy",
+     "take": "pepper-x"
+    },
+    {
+     "id": "n12-gary-3",
+     "who": "pepper",
+     "text": "Nobody SAID there'd be a Gary!",
+     "say": "Nobody SAID there'd be a Gary!",
+     "style": "furious, wants her money back",
+     "take": "pepper-x"
     }
    ]
   },
   {
    "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.2,
+     0.625,
+     0.33
+    ],
+    [
+     "margo",
+     0.5,
+     0.705,
+     0.302
+    ],
+    [
+     "tally",
+     0.8,
+     0.615,
+     0.231
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n12-host-1",
+     "who": "lid",
+     "text": "Eviction night! Gary's had a wash! He thinks it's a DATE!",
+     "say": "Eviction night! Gary's had a wash! He thinks it's a DATE!",
+     "style": "giggling, warm-up comedian",
+     "take": "L5"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n12-lost-1",
+     "who": "pepper",
+     "text": "He talks about yous, you know. He thinks you're all LOST.",
+     "say": "He talks about yous, you know. He thinks you're all LOST.",
+     "style": "softer, no jokes for once",
+     "take": "pepper-x",
+     "card": [
+      "PEPPER",
+      "Pizza box. Louder than you."
+     ]
+    },
+    {
+     "id": "n12-lost-2",
+     "who": "lid",
+     "text": "Lost? They're not lost! They're in a BIN!",
+     "say": "Lost? They're not lost! They're in a BIN!",
+     "style": "blurts it out, then realises",
+     "take": "pepper-x"
+    }
+   ]
   },
   {
    "room": "bedroom",
@@ -41,118 +152,111 @@
      "dent",
      0.5,
      0.66,
-     0.44
+     0.44,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "dent-nerves-2",
      "who": "dent",
-     "text": "I'm not scared. That's condensation.",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "text": "Pick me! Go on! I DARE you! Please don't.",
+     "say": "Pick me! Go on! I DARE you! <exhales> Please don't.",
+     "style": "roaring, then a tiny voice",
+     "take": "dent-a"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "I'm fading, you know. That's what we do. In a year, nobody will be able to read a word of me.",
-     "id": "l03",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "pepper",
-     0.5,
-     0.675,
-     0.66
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "They can't take me. I haven't kissed anyone yet. Properly, I mean.",
-     "id": "l04",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.69,
-     0.54
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "I found somebody smaller than me. She's a sock. I said I'd look after her until her other one comes.",
-     "as": "POSTCARD FROM BUTTON",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
+   "room": "bedroom",
+   "cam": "push",
    "cast": [
     [
      "nana_peel",
      0.5,
      0.7,
-     0.72
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "nana_peel-nerves-1",
      "who": "nana_peel",
-     "text": "You know what nobody tells you about going soft? You finally get comfortable.",
-     "id": "l06",
-     "style": "quiet, honest, confiding"
+     "text": "Ooh, I hope it's quick, darlings. I've got a cake in.",
+     "say": "Ooh, I hope it's quick, darlings. I've got a cake in.",
+     "style": "sing-song, not worried at all",
+     "take": "nana_peel-a",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
   {
-   "room": "diary",
+   "room": "lounge",
    "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "res-few-1",
+     "who": "lid",
+     "text": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "say": "Hardly any of you voted! So I'm spinning the bottle cap! And it picks...",
+     "style": "telling off the viewers, then giddy",
+     "take": "L12"
+    }
+   ],
+   "board": [
+    "margo",
+    "krispin",
+    "nana_peel",
+    "tally",
+    "pepper",
+    "dent"
+   ],
+   "board_says": [
+    "VOTE CLOSED",
+    "NO GOING BACK"
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
    "cast": [
     [
-     "krispin",
+     "dent",
      0.5,
-     0.645,
-     0.62
+     0.66,
+     0.44,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "People hear a crisp packet and they go, shut up, I'm watching a film. My whole life. Shut up, I'm watching a film.",
-     "id": "l07",
-     "style": "quiet, honest, confiding"
+     "id": "dent-exit-1",
+     "who": "lid",
+     "text": "It's DENT! The hard man is OUT!",
+     "say": "It's DENT! The hard man is OUT!",
+     "style": "boxing announcer",
+     "take": "dent-x",
+     "card": [
+      "DENT",
+      "Unlucky."
+     ],
+     "no": 2
     }
-   ]
+   ],
+   "freeze": true,
+   "lead": 0.05,
+   "tail": 0.05
   },
   {
    "room": "lounge",
@@ -160,70 +264,186 @@
    "cast": [
     [
      "dent",
-     0.2,
-     0.66,
-     0.252
-    ],
-    [
-     "krispin",
      0.5,
-     0.675,
-     0.37
-    ],
-    [
-     "nana_peel",
-     0.8,
-     0.7,
-     0.355
+     0.66,
+     0.44,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "dent-exit-2",
+     "who": "dent",
+     "text": "You WHAT?! Come here and say that!",
+     "say": "You WHAT?! Come here and say that!",
+     "style": "roaring",
+     "take": "dent-x"
+    },
+    {
+     "id": "dent-exit-3",
      "who": "lid",
-     "text": "Not enough of you voted. So the bin decided. The lorry takes Dent.",
-     "id": "l08",
-     "style": "tense"
+     "text": "I'm a LID, Dent! I can't come ANYWHERE!",
+     "say": "I'm a LID, Dent! I can't come ANYWHERE!",
+     "style": "giggling helplessly",
+     "take": "dent-x"
     }
    ]
   },
   {
-   "room": "diary",
-   "cam": "still",
+   "room": "garden",
+   "cam": "crash",
    "cast": [
     [
      "dent",
      0.5,
      0.66,
-     0.44
+     0.44,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
+     "id": "dent-exit-4",
      "who": "dent",
-     "text": "Wait. Before I go. Does the dent look good? Tell me the dent looks good.",
-     "id": "l09",
-     "style": "quiet, honest, confiding"
+     "text": "It was a PARTY, all right? Loads of kids! I was on the table! Best night of my LIFE!",
+     "say": "<sigh> It was a PARTY, all right? Loads of kids! I was on the table! Best night of my LIFE!",
+     "style": "finally admitting it, shouting so he doesn't cry",
+     "take": "dent-x"
     }
-   ],
-   "tail": 0.5
+   ]
   },
   {
    "room": "street",
-   "cam": "creep",
+   "cam": "crash",
    "cast": [],
    "lines": [
     {
-     "who": "lid",
-     "text": "Sixty days from now, he could be back on a shelf. No dent.",
-     "id": "l10",
-     "style": "slow, ominous"
+     "id": "dent-exit-5",
+     "who": "dent",
+     "text": "Come on then, Gary!",
+     "say": "Come on then, Gary! <scream>",
+     "style": "brave, then one big scream",
+     "take": "dent-x"
     }
    ],
-   "where_now": "Dent"
+   "lorry": true,
+   "gary": "dent"
   },
   {
-   "room": "garden",
+   "room": "street",
    "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "dent-exit-6",
+     "who": "lid",
+     "text": "He went in hard! He came out FLAT!",
+     "say": "He went in hard! He came out FLAT!",
+     "style": "delighted with that one",
+     "take": "dent-x"
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "margo-after-2",
+     "who": "margo",
+     "text": "One fewer. More room for ME. It's horrid.",
+     "say": "One fewer. More room for ME. <sigh> It's horrid.",
+     "style": "trying to gloat, failing",
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "diary",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "sad"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "nana_peel-after-2",
+     "who": "nana_peel",
+     "text": "I hadn't finished cuddling that one.",
+     "say": "<sigh> I hadn't finished cuddling that one.",
+     "style": "small and sad",
+     "take": "nana_peel-a"
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n12-end-1",
+     "who": "lid",
+     "text": "He thinks they're LOST. So he didn't bin them! Then WHO did?",
+     "say": "He thinks they're LOST. So he didn't bin them! Then WHO did?",
+     "style": "thinking out loud, faster and faster",
+     "take": "L5"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "lounge",
+   "cam": "shake",
    "cast": [
     [
      "pepper",
@@ -234,43 +454,50 @@
    ],
    "lines": [
     {
+     "id": "pepper-morning-1",
      "who": "pepper",
-     "text": "Nobody look at my stain. I'm having a moment.",
-     "id": "l11",
-     "style": "relaxed, conversational"
+     "text": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "say": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "style": "hard, rallying everyone",
+     "take": "morning-4"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   },
   {
-   "room": "street",
-   "cam": "creep",
-   "cast": [],
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "scared"
+     }
+    ]
+   ],
    "lines": [
     {
-     "who": "lid",
-     "text": "The upstairs light is on. The boy has started packing.",
-     "id": "l12",
-     "style": "slow, ominous"
+     "id": "krispin-shock-1",
+     "who": "krispin",
+     "text": "You KNEW? I told you about my MULTIPACK!",
+     "say": "<gasp> You KNEW? I told you about my MULTIPACK!",
+     "style": "betrayed",
+     "take": "krispin-b"
     }
-   ]
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
   }
  ],
- "in": [
-  "krispin",
-  "nana_peel",
-  "margo",
-  "tally",
-  "pepper"
- ],
- "uses": [
-  "tally1",
-  "0bc50b35",
-  "nana_peel2",
-  "krispin1"
- ],
- "hook": "THIS MIGHT BE THE LAST PHOTO",
- "end_card": [
-  "WHO'S NEXT?",
-  "COMMENT BELOW"
+ "gone": [
+  "skye",
+  "watts",
+  "button"
  ]
 }

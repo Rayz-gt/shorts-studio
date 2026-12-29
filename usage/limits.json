@@ -9,8 +9,8 @@
  "kaggle_gpu_minutes": {
   "free_limit": 1800,
   "window": "rolling_7d",
-  "cap": 180,
-  "source": "Kaggle GPU quota about 30 h/week. Cap 3 h/week, counted by wall time from push to finish (over-counts)."
+  "cap": 600,
+  "source": "Kaggle GPU quota about 30 h/week, no card on the account. Cap 10 h/week (Aaryan said yes on 29 December 2026; it was 3), counted by wall time from push to finish (over-counts)."
  },
  "modal_usd": {
   "free_limit": 5.0,

@@ -1,307 +1,15 @@
 {
  "id": "ep002",
  "day": 2,
- "kind": "vote",
- "title": "Someone has to go",
- "shots": [
-  {
-   "room": "lounge",
-   "cam": "crash",
-   "cast": [
-    [
-     "dent",
-     0.23,
-     0.66,
-     0.34
-    ],
-    [
-     "krispin",
-     0.69,
-     0.645,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "On my life, whoever's touching my ring pull, I will end you!",
-     "id": "l01",
-     "style": "urgent"
-    },
-    {
-     "who": "krispin",
-     "text": "Bruv, that's your own head. You're touching your own head.",
-     "id": "l02",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "skye",
-     0.282,
-     0.67,
-     0.37
-    ],
-    [
-     "margo",
-     0.723,
-     0.66,
-     0.36
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "Okay so I'm basically compostable. Spiritually. It's giving earth goddess.",
-     "id": "l03",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "You are a paper cup with lipstick on it, dear.",
-     "id": "l04",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.3,
-     0.7,
-     0.48
-    ],
-    [
-     "margo",
-     0.76,
-     0.66,
-     0.36
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "You have left a stain on the good carpet.",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "It's not a stain, dear. It's a part of me.",
-     "id": "l06",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "margo",
-     "text": "That is considerably worse.",
-     "id": "l07",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.28,
-     0.7,
-     0.48
-    ],
-    [
-     "button",
-     0.75,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "Come here, little one. You sit with your Nana. Mind the slippy bit.",
-     "id": "l08",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "button",
-     "text": "You smell like a fruit salad. I like it.",
-     "id": "l09",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "nana_peel",
-     "text": "That's called going off, darling. (laughs)",
-     "id": "l10",
-     "style": "chuckling, relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "dent",
-     0.273,
-     0.66,
-     0.34
-    ],
-    [
-     "skye",
-     0.712,
-     0.67,
-     0.37
-    ]
-   ],
-   "lines": [
-    {
-     "who": "skye",
-     "text": "Dent, do you ever cry?",
-     "id": "l11",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "Cans don't cry. We sweat. From the outside. When we're cold.",
-     "id": "l12",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "skye",
-     "text": "That's called condensation, babes.",
-     "id": "l13",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "dent",
-     "text": "It's called being brave.",
-     "id": "l14",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "crash",
-   "cast": [
-    [
-     "tally",
-     0.232,
-     0.635,
-     0.35
-    ],
-    [
-     "krispin",
-     0.693,
-     0.645,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "Salt and vinegar, multipack of six. He's not even a real single, hun.",
-     "id": "l15",
-     "style": "tense"
-    },
-    {
-     "who": "krispin",
-     "text": "(gasps) You take that back! Man was sold separately!",
-     "id": "l16",
-     "style": "gasping, shocked, shouting, panicked"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "creep",
-   "cast": [
-    [
-     "tally",
-     0.258,
-     0.635,
-     0.35
-    ],
-    [
-     "button",
-     0.707,
-     0.69,
-     0.42
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "Do you have his name on you?",
-     "id": "l17",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "tally",
-     "text": "It might be on here somewhere, love.",
-     "id": "l18",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "button",
-     "text": "Can you read it to me? I just want to hear it.",
-     "id": "l19",
-     "style": "hushed, late at night"
-    },
-    {
-     "who": "tally",
-     "text": "Maybe tomorrow, sweetheart.",
-     "id": "l20",
-     "style": "hushed, late at night"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "watts",
-     0.5,
-     0.67,
-     0.56
-    ]
-   ],
-   "lines": [
-    {
-     "who": "watts",
-     "text": "Everyone keeps moving their bed away from mine. I've only sparked twice. Twice!",
-     "id": "l21",
-     "style": "animated, confiding",
-     "fx": "sparks"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "Tomorrow night, the lorry comes. One of them leaves. You decide. Comment one name.",
-     "id": "l22",
-     "style": "slow, ominous"
-    }
-   ]
-  }
+ "kind": "short",
+ "title": "Do NOT trust him",
+ "hook": "DO NOT TRUST HIM",
+ "end_card": [
+  "WHO GOES FIRST?",
+  "COMMENT",
+  "ONE NAME"
  ],
+ "short": true,
  "in": [
   "krispin",
   "nana_peel",
@@ -313,14 +21,332 @@
   "button"
  ],
  "uses": [
-  "05afdaf0",
-  "d5d194ca",
-  "d049eb3e"
+  "n2.fall",
+  "n2.host",
+  "n2.drop",
+  "n2.glass",
+  "n2.catch",
+  "n2.ninth",
+  "n2.vote"
  ],
- "hook": "TOMORROW ONE OF THEM GETS CRUSHED",
- "end_card": [
-  "WHO GOES FIRST?",
-  "COMMENT",
-  "ONE NAME"
+ "shots": [
+  {
+   "room": "garden",
+   "cam": "crash",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n2-fall-1",
+     "who": "krispin",
+     "text": "If you drop me, I swear down!",
+     "say": "If you drop me, I swear down!",
+     "style": "nervous, bouncing on the spot, talking fast",
+     "take": "KD"
+    },
+    {
+     "id": "n2-fall-2",
+     "who": "dent",
+     "text": "Shut your eyes, crisps!",
+     "say": "<laugh> Shut your eyes, crisps!",
+     "style": "far too pleased with himself, up to something",
+     "take": "KD"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n2-host-1",
+     "who": "lid",
+     "text": "It's the TRUST FALL! One falls, one catches! What could POSSIBLY go wrong?",
+     "say": "It's the TRUST FALL! One falls, one catches! What could POSSIBLY go wrong?",
+     "style": "bouncing off the walls, loving it",
+     "take": "L1"
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "room": "garden",
+   "cam": "shake",
+   "cast": [
+    [
+     "krispin",
+     0.31,
+     0.645,
+     0.5,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.77,
+     0.66,
+     0.34,
+     {
+      "mood": "smug"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n2-drop-1",
+     "who": "krispin",
+     "text": "You said you'd CATCH me!",
+     "say": "<scream> You said you'd CATCH me!",
+     "style": "screams as he hits the floor, then outraged",
+     "take": "KD",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
+    },
+    {
+     "id": "n2-drop-2",
+     "who": "dent",
+     "text": "I said I'd WATCH you!",
+     "say": "<laugh> I said I'd WATCH you!",
+     "style": "crying with laughter at his own joke",
+     "take": "KD",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.277,
+     0.66,
+     0.36
+    ],
+    [
+     "skye",
+     0.718,
+     0.67,
+     0.37
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n2-glass-1",
+     "who": "margo",
+     "text": "I am made of GLASS. So concentrate.",
+     "say": "I am made of GLASS. So concentrate.",
+     "style": "bossy, secretly terrified",
+     "take": "MS",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
+    },
+    {
+     "id": "n2-glass-2",
+     "who": "skye",
+     "text": "Hang on, babe, I'm just filming it.",
+     "say": "Hang on, babe, I'm just filming it.",
+     "style": "drawling, not listening at all",
+     "take": "MS",
+     "card": [
+      "SKYE",
+      "Coffee cup. Thinks she's famous."
+     ]
+    },
+    {
+     "id": "n2-glass-3",
+     "who": "margo",
+     "text": "You useless CUP!",
+     "say": "<scream> You useless CUP!",
+     "style": "falls, one short scream, then livid",
+     "take": "MS"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "shake",
+   "cast": [
+    [
+     "watts",
+     0.27,
+     0.67,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "button",
+     0.73,
+     0.69,
+     0.42,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n2-catch-1",
+     "who": "watts",
+     "text": "Everybody MOVE!",
+     "say": "Everybody MOVE! If I land on my end, we ALL go!",
+     "style": "wild-eyed, shouting everyone back",
+     "take": "WB",
+     "fx": "sparks",
+     "src": "n2-catch-1",
+     "full": "Everybody MOVE! If I land on my end, we ALL go!"
+    },
+    {
+     "id": "n2-catch-2",
+     "who": "button",
+     "text": "Got you!",
+     "say": "<giggle> Got you!",
+     "style": "proud, tiny",
+     "take": "WB"
+    },
+    {
+     "id": "n2-catch-3",
+     "who": "watts",
+     "text": "Nobody's ever caught me before.",
+     "say": "<gasp> Nobody's ever caught me before.",
+     "style": "stunned, suddenly soft",
+     "take": "WB",
+     "fx": "sparks",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "wall",
+   "cam": "push",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n2-ninth-1",
+     "who": "tally",
+     "text": "Nana, you've knocked the muck off! There's another NAME!",
+     "say": "<gasp> Nana, you've knocked the muck off! There's another NAME!",
+     "style": "thrilled, gossip of the century",
+     "take": "NT"
+    },
+    {
+     "id": "n2-ninth-2",
+     "who": "nana_peel",
+     "text": "That's not a name, darling. Somebody's scratched it OUT.",
+     "say": "That's not a name, darling. Somebody's scratched it OUT.",
+     "style": "lower, suddenly serious",
+     "take": "NT"
+    }
+   ],
+   "wall": "all",
+   "torch": [
+    [
+     0,
+     0.3,
+     0.55
+    ],
+    [
+     1.0,
+     0.55,
+     0.8
+    ],
+    [
+     2.4,
+     0.5,
+     0.84
+    ],
+    [
+     9,
+     0.54,
+     0.83
+    ]
+   ],
+   "lead": 0.25
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n2-vote-1",
+     "who": "lid",
+     "text": "Nine names. EIGHT housemates! So who's missing? Vote closes TOMORROW, seven o'clock!",
+     "say": "Nine names. EIGHT housemates! So who's missing? Vote closes TOMORROW, seven o'clock!",
+     "style": "whips from spooky to game show",
+     "take": "L1"
+    }
+   ],
+   "board": [
+    "tally",
+    "nana_peel",
+    "margo",
+    "skye",
+    "button",
+    "watts",
+    "krispin",
+    "dent"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  }
+ ],
+ "gone": [],
+ "end_faces": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "skye",
+  "tally",
+  "watts",
+  "button"
  ]
 }

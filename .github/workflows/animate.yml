@@ -1,0 +1,40 @@
+name: Animate stills (Kaggle, free)
+# Push runs/animate.json {"in": "runs/animate/a.enc", "as": "a"}: an encrypted tar of pictures plus spec.json -> animated clips, encrypted, on renders:animate/<as>.enc
+on:
+  push:
+    branches-ignore: [claude/project-thread-n7vkvw]
+    paths: ["runs/animate.json"]
+permissions: {contents: write}
+concurrency: {group: usage-ledger, cancel-in-progress: false}
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 90
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      VOICE_KEY: ${{ secrets.VOICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install kaggle
+      - name: Run on Kaggle (guarded)
+        run: |
+          python3 -c "import json;d=json.load(open('runs/animate.json'));print('IN='+d['in']);print('AS='+d['as'])" >> $GITHUB_ENV
+          IN=$(python3 -c "import json;print(json.load(open('runs/animate.json'))['in'])")
+          mkdir -p in out; openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in "$IN" | tar xz -C in
+          source pipeline/ledger.sh; ledger_pull
+          (cd in && python3 ../pipeline/kaggle_run.py spec.json ../out --ledger $LEDGER) || st=$?
+          python3 pipeline/usage_guard.py report --ledger $LEDGER | tee out/usage.txt
+          ledger_push "animate (run $GITHUB_RUN_ID)"
+          exit ${st:-0}
+      - name: Keep the clips (encrypted)
+        if: always()
+        run: |
+          find out -name "*.log" -size +3M -delete
+          tar czf r.tgz -C out . && openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in r.tgz -out r.enc
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          for t in 1 2 3 4 5 6; do
+            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin renders && git worktree add -q --detach /tmp/rw FETCH_HEAD
+            mkdir -p /tmp/rw/animate && cp r.enc "/tmp/rw/animate/$AS.enc"
+            (cd /tmp/rw && git add animate && git commit -qm "animated clips $AS" && git push -q origin HEAD:renders) && exit 0; sleep 7; done

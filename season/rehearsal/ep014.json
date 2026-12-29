@@ -1,66 +1,94 @@
 {
  "id": "ep014",
  "day": 14,
- "kind": "vote",
- "title": "Pick me",
+ "kind": "short",
+ "title": "You're not meant to see this",
+ "hook": "YOU'RE NOT MEANT TO SEE THIS",
+ "end_card": [
+  "WHO IS HE?",
+  "VOTE NOW",
+  "ONE NAME"
+ ],
+ "short": true,
+ "in": [
+  "krispin",
+  "nana_peel",
+  "margo",
+  "tally",
+  "pepper"
+ ],
+ "uses": [
+  "n14.cold",
+  "n14.name",
+  "n14.who",
+  "n14.off",
+  "n14.vote"
+ ],
  "shots": [
   {
    "room": "lounge",
    "cam": "crash",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
+   "cast": [],
    "lines": [
     {
-     "who": "margo",
-     "text": "I should like to be voted out, please. I have manners, and I have a future.",
-     "id": "l01",
-     "style": "tense"
+     "id": "n14-cold-1",
+     "who": "lid",
+     "text": "Who put THIS tape in? You're not meant to SEE this!",
+     "say": "<gasp> Who put THIS tape in? You're not meant to SEE this!",
+     "style": "caught red-handed, flapping",
+     "take": "L6"
     }
-   ]
+   ],
+   "light": "dark"
   },
   {
    "sting": true
   },
   {
-   "room": "bedroom",
-   "cam": "push",
+   "room": "lounge",
+   "cam": "creep",
    "cast": [
     [
-     "krispin",
-     0.27,
-     0.645,
-     0.5
-    ],
-    [
-     "pepper",
-     0.73,
-     0.675,
-     0.5
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "Do not vote for me. I will do anything. I will sing.",
-     "id": "l02",
-     "style": "relaxed, conversational"
+     "id": "n14-name-1",
+     "who": "lid",
+     "text": "Is this on? Testing! Welcome to... what do we call it?",
+     "say": "Is this on? Testing! Welcome to... what do we call it?",
+     "style": "nervous amateur, nothing like the big host yet",
+     "take": "LN"
     },
     {
-     "who": "pepper",
-     "text": "Please don't let him sing.",
-     "id": "l03",
-     "style": "relaxed, conversational"
+     "id": "n14-name-2",
+     "who": "nana_peel",
+     "text": "It's a bin, darling. And it's night.",
+     "say": "It's a bin, darling. And it's night.",
+     "style": "patient, sipping something",
+     "take": "LN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
+    },
+    {
+     "id": "n14-name-3",
+     "who": "lid",
+     "text": "BIN NIGHT! You're a GENIUS!",
+     "say": "<gasp> BIN NIGHT! You're a GENIUS!",
+     "style": "tiny gasp, blown away",
+     "take": "LN"
     }
-   ]
+   ],
+   "light": "dark"
   },
   {
-   "room": "garden",
+   "room": "lounge",
    "cam": "push",
    "cast": [
     [
@@ -72,147 +100,87 @@
    ],
    "lines": [
     {
+     "id": "n14-who-1",
      "who": "nana_peel",
-     "text": "I made somebody slip once. Full legs in the air. I'm not proud of it. I am, though. It was marvellous.",
-     "id": "l04",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "dent",
-     0.5,
-     0.66,
-     0.44
-    ]
-   ],
-   "lines": [
+     "text": "And who's going to watch it?",
+     "say": "And who's going to watch it?",
+     "style": "fond, curious",
+     "take": "LN"
+    },
     {
-     "who": "dent",
-     "text": "I told the cube about you lot. Nobody believed me about the bear. So win it, little man. Win it for the cube.",
-     "as": "POSTCARD FROM DENT",
-     "id": "l05",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
-   "lines": [
+     "id": "n14-who-2",
+     "who": "lid",
+     "text": "Well, if I'm loud enough, maybe HE'LL hear it.",
+     "say": "Well, if I'm loud enough, maybe HE'LL hear it.",
+     "style": "giddy, forgets himself",
+     "take": "LN"
+    },
     {
-     "who": "tally",
-     "text": "I notice things because nobody ever looks at me. They go, do you want the receipt? And they go, nah.",
-     "id": "l06",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "pepper",
-     0.5,
-     0.675,
-     0.66
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "The trick to being charming is simple. You act like you're still warm. I haven't been warm since Friday.",
-     "id": "l07",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "One was on a high shelf, you know. With a view of the cheese. And now one is standing in something damp, discussing feelings.",
-     "id": "l08",
-     "style": "relaxed, conversational"
+     "id": "n14-who-3",
+     "who": "nana_peel",
+     "text": "Maybe WHO will, darling?",
+     "say": "<gasp> Maybe WHO will, darling?",
+     "style": "sharp, not so daft now",
+     "take": "LN"
     }
    ]
   },
   {
    "room": "lounge",
-   "cam": "push",
+   "cam": "shake",
    "cast": [
     [
-     "krispin",
+     "nana_peel",
      0.5,
-     0.645,
-     0.62
+     0.7,
+     0.72,
+     {
+      "mood": "scared"
+     }
     ]
    ],
    "lines": [
     {
-     "who": "krispin",
-     "text": "I used to go off, yeah? Pop! Everyone turned round. Now I walk in a room and I just sort of rustle.",
-     "id": "l09",
-     "style": "lively, animated"
+     "id": "n14-off-1",
+     "who": "lid",
+     "text": "Nobody! Forget it! Turn it OFF! Turn it OFF!",
+     "say": "Nobody! Forget it! Turn it OFF! Turn it OFF!",
+     "style": "panicking, scrambling for the switch",
+     "take": "LN"
     }
    ]
   },
   {
-   "room": "street",
-   "cam": "push",
+   "room": "lounge",
+   "cam": "still",
    "cast": [],
    "lines": [
     {
+     "id": "n14-vote-1",
      "who": "lid",
-     "text": "They have never needed you to be kind before. Comment one name.",
-     "id": "l10",
-     "style": "slow, ominous"
+     "text": "That was NOTHING! There is no boy! Vote! Quickly! Look over THERE!",
+     "say": "That was NOTHING! There is no boy! Vote! Quickly! Look over THERE!",
+     "style": "sweating, talking far too fast",
+     "take": "L6"
     }
+   ],
+   "board": [
+    "margo",
+    "tally",
+    "krispin",
+    "pepper",
+    "nana_peel"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
    ]
   }
  ],
- "in": [
-  "krispin",
-  "nana_peel",
-  "margo",
-  "tally",
-  "pepper"
- ],
- "uses": [
-  "f2b98947",
-  "08c9b45a",
-  "tally2",
-  "b4e5f1f2",
-  "e5561751",
-  "8617ef2e"
- ],
- "hook": "THEY'RE BEGGING TO BE VOTED OUT",
- "end_card": [
-  "WHO DO YOU SAVE?",
-  "COMMENT",
-  "ONE NAME"
+ "gone": [
+  "skye",
+  "watts",
+  "button",
+  "dent"
  ]
 }

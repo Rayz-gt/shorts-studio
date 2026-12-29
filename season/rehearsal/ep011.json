@@ -1,223 +1,15 @@
 {
  "id": "ep011",
  "day": 11,
- "kind": "vote",
- "title": "Everybody fancies the box",
- "shots": [
-  {
-   "room": "garden",
-   "cam": "shake",
-   "cast": [
-    [
-     "pepper",
-     0.27,
-     0.675,
-     0.5
-    ],
-    [
-     "krispin",
-     0.73,
-     0.645,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "krispin",
-     "text": "He's in the hot tub! He's cardboard! He's in the hot tub!",
-     "id": "l01",
-     "style": "shouting, panicked"
-    },
-    {
-     "who": "pepper",
-     "text": "I'm fine. It's fine. I've gone a bit soft, but I'm fine.",
-     "id": "l02",
-     "style": "tense"
-    }
-   ]
-  },
-  {
-   "sting": true
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "dent",
-     0.23,
-     0.66,
-     0.34
-    ],
-    [
-     "pepper",
-     0.69,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "dent",
-     "text": "Everyone's laughing at his jokes. I've got jokes! Knock knock! It's me, I've been kicked!",
-     "id": "l03",
-     "style": "loud, outraged"
-    }
-   ]
-  },
-  {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.27,
-     0.645,
-     0.5
-    ],
-    [
-     "pepper",
-     0.73,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "I hear you're salt and vinegar. I do love something with a bit of bite.",
-     "id": "l04",
-     "style": "relaxed, conversational"
-    },
-    {
-     "who": "krispin",
-     "text": "Is he flirting with me? Someone tell me if he's flirting!",
-     "id": "l05",
-     "style": "lively, animated"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "nana_peel",
-     0.26,
-     0.7,
-     0.48
-    ],
-    [
-     "pepper",
-     0.73,
-     0.675,
-     0.5
-    ]
-   ],
-   "lines": [
-    {
-     "who": "nana_peel",
-     "text": "I've dated a box before. They always fold.",
-     "id": "l06",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "still",
-   "cast": [
-    [
-     "button",
-     0.5,
-     0.69,
-     0.54
-    ]
-   ],
-   "lines": [
-    {
-     "who": "button",
-     "text": "It's dark, and it's big, and I'm being ever so brave. If he comes, tell him I went this way.",
-     "as": "POSTCARD FROM BUTTON",
-     "id": "l07",
-     "style": "relaxed, conversational"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "pepper",
-     0.5,
-     0.675,
-     0.66
-    ]
-   ],
-   "lines": [
-    {
-     "who": "pepper",
-     "text": "I turn my good side to everyone. You know what's on the other side? Last Friday. The best night of my life.",
-     "id": "l08",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "tally",
-     0.5,
-     0.635,
-     0.44
-    ]
-   ],
-   "lines": [
-    {
-     "who": "tally",
-     "text": "People say I'm nosy. I'm not nosy. I'm itemised. Everything they ever did is just written down the front of me.",
-     "id": "l09",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "diary",
-   "cam": "still",
-   "cast": [
-    [
-     "margo",
-     0.5,
-     0.66,
-     0.46
-    ]
-   ],
-   "lines": [
-    {
-     "who": "margo",
-     "text": "She peeled half my label off with her thumb nail while she was on the phone. She was not even angry. She was just bored.",
-     "id": "l10",
-     "style": "quiet, honest, confiding"
-    }
-   ]
-  },
-  {
-   "room": "street",
-   "cam": "push",
-   "cast": [],
-   "lines": [
-    {
-     "who": "lid",
-     "text": "One of them is getting very warm. Tomorrow the lorry comes. Comment one name.",
-     "id": "l11",
-     "style": "slow, ominous"
-    }
-   ]
-  }
+ "kind": "short",
+ "title": "Pepper roasts the house",
+ "hook": "SHE'S BEEN HERE ONE DAY",
+ "end_card": [
+  "WHO GOT IT WORST?",
+  "VOTE NOW",
+  "ONE NAME"
  ],
+ "short": true,
  "in": [
   "krispin",
   "nana_peel",
@@ -227,15 +19,288 @@
   "pepper"
  ],
  "uses": [
-  "325b2fa1",
-  "608a3f8c",
-  "c38021de",
-  "75d550e2"
+  "n11.intro",
+  "n11.margo",
+  "n11.nana_peel",
+  "n11.krispin",
+  "n11.tally",
+  "n11.dent",
+  "n11.end",
+  "n11.vote"
  ],
- "hook": "THE NEW ONE IS CAUSING TROUBLE",
- "end_card": [
-  "WHO GOES NEXT?",
-  "COMMENT",
-  "ONE NAME"
+ "shots": [
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-intro-1",
+     "who": "pepper",
+     "text": "Right! I've been here ONE day, and I've got NOTES!",
+     "say": "Right! I've been here ONE day, and I've got NOTES!",
+     "style": "cracking her knuckles, loving it",
+     "take": "ROAST"
+    }
+   ]
+  },
+  {
+   "sting": true
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-margo-1",
+     "who": "pepper",
+     "text": "Margo! Looking down your nose? You're a JAR, love! You haven't GOT one!",
+     "say": "Margo! Looking down your nose? You're a JAR, love! You haven't GOT one!",
+     "style": "posh impression at the start, then cackling",
+     "take": "ROAST"
+    },
+    {
+     "id": "margo-hurt-1",
+     "who": "margo",
+     "text": "How DARE you!",
+     "say": "How DARE you!",
+     "style": "strangled with rage",
+     "take": "margo-b"
+    }
+   ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "nana_peel",
+     0.5,
+     0.7,
+     0.72,
+     {
+      "mood": "happy"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-nana_peel-1",
+     "who": "pepper",
+     "text": "Nana! You're so old, your sticker's in LATIN!",
+     "say": "Nana! You're so old, your sticker's in LATIN!",
+     "style": "affectionate, fast",
+     "take": "ROAST"
+    },
+    {
+     "id": "nana_peel-hurt-1",
+     "who": "nana_peel",
+     "text": "She's not WRONG!",
+     "say": "<cackle> She's not WRONG!",
+     "style": "delighted",
+     "take": "nana_peel-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "krispin",
+     0.5,
+     0.645,
+     0.62,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-krispin-1",
+     "who": "pepper",
+     "text": "Krispin! You're ninety per cent AIR, lad! And the rest is SCREAMING!",
+     "say": "Krispin! You're ninety per cent AIR, lad! And the rest is SCREAMING!",
+     "style": "fast stand-up comic, laughing at her own joke",
+     "take": "ROAST"
+    },
+    {
+     "id": "krispin-hurt-1",
+     "who": "krispin",
+     "text": "ALLOW it!",
+     "say": "ALLOW it!",
+     "style": "squeaky, wounded",
+     "take": "krispin-b"
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "push",
+   "cast": [
+    [
+     "tally",
+     0.5,
+     0.635,
+     0.44,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-tally-1",
+     "who": "pepper",
+     "text": "Tally! That's a big mouth, for something that lives in a PURSE!",
+     "say": "Tally! That's a big mouth, for something that lives in a PURSE!",
+     "style": "quick jab",
+     "take": "ROAST"
+    },
+    {
+     "id": "tally-hurt-1",
+     "who": "tally",
+     "text": "That's going on the LIST!",
+     "say": "That's going on the LIST!",
+     "style": "hissing",
+     "take": "tally-b",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "dent",
+     0.5,
+     0.66,
+     0.44,
+     {
+      "mood": "angry"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-dent-1",
+     "who": "pepper",
+     "text": "Dent! Hard man? You got beat up by a PAVEMENT!",
+     "say": "Dent! Hard man? You got beat up by a PAVEMENT!",
+     "style": "going in for the kill",
+     "take": "ROAST"
+    },
+    {
+     "id": "dent-hurt-1",
+     "who": "dent",
+     "text": "You WHAT?! Say that AGAIN!",
+     "say": "You WHAT?! Say that AGAIN!",
+     "style": "exploding",
+     "take": "dent-b",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "crash",
+   "cast": [
+    [
+     "pepper",
+     0.5,
+     0.675,
+     0.66,
+     {
+      "mood": "smug"
+     }
+    ]
+   ],
+   "lines": [
+    {
+     "id": "n11-end-1",
+     "who": "pepper",
+     "text": "And me? I'm GORGEOUS! You're WELCOME!",
+     "say": "And me? I'm GORGEOUS! <laugh> You're WELCOME!",
+     "style": "taking a bow",
+     "take": "pepper-b",
+     "card": [
+      "PEPPER",
+      "Pizza box. Louder than you."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "lounge",
+   "cam": "still",
+   "cast": [],
+   "lines": [
+    {
+     "id": "n11-vote-1",
+     "who": "lid",
+     "text": "She's ONLY just got here! Too much? Vote closes tomorrow, seven o'clock!",
+     "say": "She's ONLY just got here! Too much? Vote closes tomorrow, seven o'clock!",
+     "style": "breathless from laughing",
+     "take": "L4"
+    }
+   ],
+   "board": [
+    "krispin",
+    "dent",
+    "tally",
+    "margo",
+    "nana_peel",
+    "pepper"
+   ],
+   "board_says": [
+    "WHO GETS BINNED?",
+    "YOU DECIDE"
+   ]
+  }
+ ],
+ "gone": [
+  "skye",
+  "watts",
+  "button"
+ ],
+ "end_faces": [
+  "krispin",
+  "nana_peel",
+  "dent",
+  "margo",
+  "tally",
+  "pepper",
+  "skye",
+  "watts",
+  "button"
  ]
 }

@@ -7,7 +7,7 @@ r, out = random.Random(int(sys.argv[1])), sys.argv[2]
 os.makedirs(out, exist_ok=True)
 state = {"out": [], "used": []}
 for day in range(2, 21):
-    kind = B.read_day(day)[0]["kind"]
+    kind = B.kind_of(day)
     gone = {o["who"] for o in state["out"]}
     here = [w for w in B.ALL if B.ARRIVES.get(w, 1) <= day and w not in gone]
     if kind == "bin":

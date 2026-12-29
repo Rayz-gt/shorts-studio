@@ -1,0 +1,10 @@
+[
+ {"id":"t1","who":"krispin","text":"Hello? Hello! Where am I?","dia":"(gasps) Hello? Hello! Where am I?","how":"panicking, voice cracking, starts small then shouts for help"},
+ {"id":"t2","who":"nana_peel","text":"Ooh, lovely! A fresh one!","dia":"Ooh, lovely! A fresh one! (chuckles)","how":"delighted and nosy, voice swooping up high, almost singing"},
+ {"id":"t3","who":"krispin","text":"Argh! You're a banana!","dia":"(screams) Argh! You're a banana!","how":"screaming in shock, very loud and high, then disbelief"},
+ {"id":"t4","who":"nana_peel","text":"And you're a crisp packet, my darling. Welcome to the bin.","dia":"(laughs) And you're a crisp packet, my darling. Welcome to the bin.","how":"laughing at him, teasing, big musical ups and downs, slows down on the last words"},
+ {"id":"t5","who":"krispin","text":"No. No, no, no! I was on a sofa! Two minutes ago, I was on a sofa!","dia":"No. No, no, no! I was on a sofa! Two minutes ago, I was on a sofa! (sighs)","how":"in denial, speeding up, getting louder and higher until he is nearly crying"},
+ {"id":"t6","who":"nana_peel","text":"Listen to me. Every three nights, a lorry comes. And it takes one of us.","dia":"Listen to me. Every three nights, a lorry comes. And it takes one of us.","how":"suddenly dead serious, low and slow, close to a whisper, long pause before the last sentence"},
+ {"id":"t7","who":"krispin","text":"Takes us where?","dia":"(gulps) Takes us where?","how":"tiny frightened whisper, rising at the end"},
+ {"id":"t8","who":"nana_peel","text":"Nobody's ever come back to say.","dia":"Well, nobody's ever come back to say.","how":"soft and spooky, trailing off, enjoying his fear a little"}
+]
