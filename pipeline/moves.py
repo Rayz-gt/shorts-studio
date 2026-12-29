@@ -42,7 +42,7 @@ def body(gait, n, u, d):
 
 def block(s, before):
     """Moves for one timed shot: [(who, from second, to second, x from, x to)]. `before` is the shot that came just ahead of it."""
-    if not s["cast"] or not s["lines"] or s["light"] == "dark" or s["wall"] or s["next"] or s["creaks"] or s["room"] in ("diary", "street") or s["cam"] == "creep":
+    if not s["cast"] or not s["lines"] or s["light"] == "dark" or s["wall"] or s["next"] or s.get("stay") or s["creaks"] or s["room"] in ("diary", "street") or s["cam"] == "creep":
         return []
     r, first, out = random.Random(f"{s['seed']}{s['lines'][0]['id']}"), s["lines"][0], []
     at = {c[0]: c[1] for c in s["cast"]}

@@ -49,6 +49,33 @@ def tighten(ears, wav, longest=.32, keep=(.14, .10)):
     return gone
 
 
+def hush(wav, spans, keep):
+    """No pause longer than `keep` seconds, anywhere, gasps and laughs included. Returns the word timings moved to match."""
+    y, sr = sf.read(wav, dtype="float32")
+    h = sr // 100
+    e = np.array([np.sqrt(np.mean(y[i:i + h] ** 2)) for i in range(0, len(y), h)])
+    still = np.convolve(e < np.percentile(e, 90) * .05, np.ones(3), "same") > 0          # 26 dB under the voice
+    still &= e < np.percentile(e, 90) * .09
+    cuts, a = [], None
+    for i, q in enumerate(np.append(still, False)):
+        if q and a is None:
+            a = i
+        elif not q and a is not None:
+            room = 0 if a == 0 else keep
+            if (i - a) / 100 > room + .03:
+                cuts.append((a / 100 + room * .55, i / 100 - room * .45))
+            a = None
+    parts, at, f = [], 0, int(.006 * sr)
+    for a, b in cuts:
+        parts.append(y[at:int(a * sr)]); at = int(b * sr)
+    parts = [q.copy() for q in parts + [y[at:]] if len(q)]
+    for q in parts:
+        n = min(f, len(q) // 2); q[:n] *= np.linspace(0, 1, n); q[len(q) - n:] *= np.linspace(1, 0, n)
+    sf.write(wav, np.concatenate(parts), sr)
+    move = lambda x: x - sum(min(max(0, x - a), b - a) for a, b in cuts)
+    return spans and [[round(move(a), 3), round(move(b), 3)] for a, b in spans]
+
+
 def part(wav, spans, full, text, lead=.05, tail=.16):
     """Keep only `text` out of a recording that says `full`. Cuts in the silence next to the words. Returns the new word timings."""
     a, b = [norm(t) for t in full.split()], [norm(t) for t in text.split()]
@@ -125,6 +152,8 @@ def main():
                 if not t:
                     sys.exit(f"{l['id']}: cannot find its words in the recording, so it cannot be cut out")
                 t = part(f"{out}/{l['id']}.wav", t, l["full"], l["text"])
+            if l.get("tight"):
+                t = hush(f"{out}/{l['id']}.wav", t, l["tight"] if isinstance(l["tight"], float) else .09)
             if t:
                 json.dump(t, open(f"{out}/{l['id']}.words.json", "w"))
             print(l["id"], "timed" if t else "timing fell back to length", f"({cut:.2f} s of dead air cut)" if cut > .1 else "")

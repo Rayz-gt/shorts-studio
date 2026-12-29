@@ -213,6 +213,71 @@ def rewind():
     return _norm(_band(np.sin(2 * np.pi * np.cumsum(f) / SR) + _r.normal(size=n) * .5, 400, 5200) * np.sin(np.pi * t) ** .5, .22)
 
 
+def tape():
+    """A camera feed being switched: a blip of static that pitches down, then a click."""
+    n = int(.30 * SR); t = np.arange(n) / SR
+    f = 2400 * np.exp(-t * 9) + 180
+    y = _band(_r.normal(size=n), 700, 7500) * np.exp(-t * 13) + np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11) * .45
+    y[int(.2 * SR):] += click()[: n - int(.2 * SR)] * 1.2
+    return _norm(y, .24)
+
+
+def dream():
+    """Sliding into a memory: a soft glass shimmer, warm underneath."""
+    n = int(1.5 * SR); t = np.arange(n) / SR
+    y = sum(np.sin(2 * np.pi * f * t) * np.minimum(1, np.maximum(0, t - d) / .02) * np.exp(-np.maximum(0, t - d) * 3.4) for f, d in ((523.3, 0), (659.3, .07), (784, .14), (1046.5, .21), (1318.5, .28)))
+    return _norm(y + .8 * np.sin(2 * np.pi * 130.8 * t) * np.exp(-t * 2), .16) * np.minimum(1, (1.5 - t) / .3)
+
+
+def printing():
+    """A till printing one line."""
+    n = int(.27 * SR); t = np.arange(n) / SR
+    return _norm(_band(_r.normal(size=n), 1500, 7000) * (np.sin(2 * np.pi * 62 * t) > -.2) + .5 * np.sign(np.sin(2 * np.pi * 310 * t)) * (np.sin(2 * np.pi * 62 * t) > 0), .085) * np.minimum(1, np.minimum(t, .27 - t) / .012)
+
+
+def dent():
+    """Thin metal buckling."""
+    n = int(.22 * SR); t = np.arange(n) / SR
+    y = sum(np.sin(2 * np.pi * f * t * (1 + .10 * np.exp(-t * 40))) * _env(n, .0005, d) for f, d in ((320, .05), (905, .035), (1730, .025))) + _band(_r.normal(size=n), 900, 5000) * _env(n, .0005, .015)
+    y[int(.09 * SR):] += .6 * y[: n - int(.09 * SR)]
+    return _norm(y, .30)
+
+
+def steam():
+    n = int(.9 * SR); t = np.linspace(0, 1, n)
+    return _norm(_band(_r.normal(size=n), 2600, 11000) * np.minimum(1, t / .05) * (1 - t) ** 1.4, .11)
+
+
+def ting():
+    """The sparkle on something that thinks it is expensive."""
+    n = int(.8 * SR); t = np.arange(n) / SR
+    return _norm(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((2093, 1, 7), (3136, .6, 9), (4186, .4, 12))) * np.minimum(1, t / .002), .10)
+
+
+def lowbat():
+    """The three falling notes a phone makes before it dies."""
+    y = np.zeros(int(.42 * SR))
+    for k, f in enumerate((1180, 990, 780)):
+        m = int(.10 * SR); t = np.arange(m) / SR; a = int(k * .115 * SR)
+        y[a:a + m] += np.sin(2 * np.pi * f * t) * np.minimum(1, np.minimum(t, .10 - t) / .008)
+    return y * .10
+
+
+def toot():
+    """A paper party blower."""
+    n = int(.5 * SR); t = np.arange(n) / SR
+    f = 330 + 190 * np.minimum(1, t / .10) + 14 * np.sin(2 * np.pi * 27 * t)
+    return _norm(_band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 300, 3600) * np.minimum(1, t / .02) * np.minimum(1, (.5 - t) / .10), .13)
+
+
+def growl():
+    """Gary, thinking about food. Mostly felt, with enough grit on top to come through a phone."""
+    n = int(1.7 * SR); t = np.arange(n) / SR
+    p = np.cumsum(31 + 6 * np.sin(2 * np.pi * .6 * t)) / SR
+    y = np.sin(2 * np.pi * p) + .7 * np.sin(4 * np.pi * p) + _band(np.maximum(0, np.sin(2 * np.pi * p)) ** 5 * _r.normal(size=n), 90, 700) * 2.4
+    return _norm(y * np.minimum(1, t / .15) * np.minimum(1, (1.7 - t) / .6), .34)
+
+
 def recorded(name, peak):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx", name + ".flac"),
                           "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -269,7 +334,7 @@ def mix(shots, cues, total, load):
             y = load(l["wav"]); a = int(l["start"] * SR); voice[a:a + len(y)] += y
     make = {"slam": slam, "boom": boom, "whoosh": whoosh, "zap": zap, "fall": fall, "thud": thud, "click": click,
             "scratch": scratch, "torch": torch, "creak": creak, "lorry": lorry,
-            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind, "horn": horn, "pop": pop, "bleep": bleep, "slurp": slurp, "crunch": crunch, "burp": burp, "scream": scream,
+            "clang": clang, "tick": tick, "hit": hit, "rewind": rewind, "horn": horn, "pop": pop, "bleep": bleep, "slurp": slurp, "crunch": crunch, "burp": burp, "scream": scream, "tape": tape, "dream": dream, "print": printing, "dent": dent, "steam": steam, "ting": ting, "lowbat": lowbat, "toot": toot, "growl": growl,
             "crowd": lambda: recorded("crowd", .50), "shutter": lambda: recorded("shutter", .30)}
     for k in ("shuffle", "flop", "roll", "clink", "rock", "flutter", "stomp", "waddle", "flip"):
         make[k] = lambda k=k: step(k)

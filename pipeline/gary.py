@@ -9,6 +9,10 @@ SPLIT = .508                                                     # where his cab
 LAMPS, BEACONS = ((.162, .695), (.843, .695)), ((.237, .03), (.768, .03))
 EAT_S = 3.3                                                      # from the food landing in the road to the burp
 LAND, INHALE, BITE, BURP = .22, .95, 1.22, 2.35
+SPIT = 1.86                                                      # a cushion he didn't fancy comes back out
+
+
+_bits = {}
 
 
 def ease(x):
@@ -190,6 +194,21 @@ def scene(s, plate, body, food, frames, stills, dress, says):
             place(frame, *pic)
         lip = foot - (g.h * (1 - SPLIT) + g.gap * .15) * k
         bits(frame, e - BITE, x, lip)
+        if plan.get("spits") and SPIT <= e < SPIT + 1.3:         # straight at the camera, splat, and it slides down the glass
+            if "cushion" not in _bits:
+                c = food.base[:int(food.h * .42), int(food.w * .155):int(food.w * .50)].copy()
+                m = np.zeros(c.shape[:2], np.uint8); q = 26
+                cv2.rectangle(m, (q, q), (c.shape[1] - q, c.shape[0] - q), 255, -1); m = cv2.GaussianBlur(cv2.dilate(m, np.ones((2 * q - 8, 2 * q - 8), np.uint8)), (0, 0), 2)
+                c[..., 3] = np.minimum(c[..., 3], m); _bits["cushion"] = c
+            c, a_ = _bits["cushion"], e - SPIT
+            u = min(1.0, a_ / .30)
+            size = (.12 + 1.65 * u ** 2.2) * (1 + .16 * math.exp(-(a_ - .30) * 14) * (a_ > .30))
+            R = cv2.getRotationMatrix2D((c.shape[1] / 2, c.shape[0] / 2), 260 * (1 - u) - 9, size)
+            slip = max(0, a_ - .55)
+            R[:, 2] += [W * (.5 + .13 * u) - c.shape[1] / 2, lip + (H * .47 - lip) * u + 1500 * slip ** 2 - c.shape[0] / 2]
+            pm = c.copy(); pm[..., :3] = (pm[..., :3].astype(np.uint16) * pm[..., 3:4] // 255).astype(np.uint8)
+            sp = cv2.warpAffine(pm, R, (W, H))
+            frame = np.clip(sp[..., :3].astype(np.uint16) + frame.astype(np.uint16) * (255 - sp[..., 3:4].astype(np.uint16)) // 255, 0, 255).astype(np.uint8)
         if e >= BURP:                                            # a green cloud
             c = e - BURP
             n = np.zeros((H // 8, W // 8), np.float32)

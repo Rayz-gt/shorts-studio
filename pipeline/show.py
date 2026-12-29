@@ -87,7 +87,7 @@ class Board:
 
     def __init__(self, people, title="WHO GETS BINNED?", sticker="YOU DECIDE"):
         if len(people) > 7:                                       # a full house still has to end above the sticker
-            self.TOP, self.ROW = 720, 968 // len(people)
+            self.TOP, self.ROW = 676, 976 // len(people)
         im = Image.new("RGB", (W, H), "#0D1210")
         d = ImageDraw.Draw(im)
         for y in range(0, H, 8):
@@ -99,14 +99,22 @@ class Board:
         for k, (name, colour, _) in enumerate(people):
             y = self.TOP + k * self.ROW
             d.rounded_rectangle([50, y, W - 50, y + self.ROW - 16], 22, fill="#1C2722")
-            d.text((210, y + 14), name, font=B.font(B.BLACK, 50), fill=colour)
+            d.rounded_rectangle([50, y, 190, y + self.ROW - 16], 22, fill=tuple(int(int(colour[q:q + 2], 16) * .42) for q in (1, 3, 5)))
+            if name is None:                                      # hidden: a black strip where the name should be
+                d.rounded_rectangle([206, y + 12, 560, y + 68], 8, fill="black")
+                d.text((222, y + 14), "? ? ?", font=B.font(B.BLACK, 48), fill="white")
+                d.text((120, y + (self.ROW - 16) / 2), "?", font=B.font(B.BLACK, 86), fill="white", anchor="mm")
+            else:
+                d.text((210, y + 14), name, font=B.font(B.BLACK, 50), fill=colour)
             d.rounded_rectangle([210, y + 78, W - 210, y + 108], 15, fill="#0D1210")
             d.text((W - 80, y + 64), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
         self.bg = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
         self.people = people
         for k, (_, _, face) in enumerate(people):
-            f = cv2.resize(face, None, fx=(u := min(112 / face.shape[0], 118 / face.shape[1])), fy=u, interpolation=cv2.INTER_AREA)
-            over(self.bg, f, 126 - f.shape[1] // 2, self.TOP + k * self.ROW + 64 - f.shape[0] // 2)
+            if face is None:
+                continue
+            f = cv2.resize(face, None, fx=(u := min((self.ROW - 22) / face.shape[0], 122 / face.shape[1])), fy=u, interpolation=cv2.INTER_AREA)
+            over(self.bg, f, 120 - f.shape[1] // 2, self.TOP + k * self.ROW + (self.ROW - 16) // 2 - f.shape[0] // 2)
         self.live = Image.new("RGBA", (420, 110), (0, 0, 0, 0))
         B.sticker(self.live, "LIVE VOTE", 210, 55, 52, 0, fg="white", bg="#E01E1E")
         self.live = to_bgra(self.live)
@@ -148,3 +156,27 @@ def next_time(img, age, again):
     flash = max(0.0, 1 - age / .10)
     if flash:
         img[:] = cv2.addWeighted(img, 1 - flash, np.full_like(img, 255), flash, 0)
+
+
+def line_up(people):
+    """Everybody's face and name in a grid, for the last question. Returns a picture the width of the screen."""
+    cols, tile, gap = 4, 232, 24
+    rows = -(-len(people) // cols)
+    im = Image.new("RGBA", (W, rows * 316 + 20), (0, 0, 0, 0))
+    d, spots = ImageDraw.Draw(im), []
+    for k, (name, colour, _) in enumerate(people):
+        inrow = min(cols, len(people) - k // cols * cols)
+        x = (W - inrow * tile - (inrow - 1) * gap) // 2 + k % cols * (tile + gap)
+        y = 6 + k // cols * 316
+        c = tuple(int(colour[q:q + 2], 16) for q in (1, 3, 5))
+        d.rounded_rectangle([x - 6, y - 6, x + tile + 6, y + 296], 34, fill="black")
+        d.rounded_rectangle([x, y, x + tile, y + 290], 28, fill=tuple(int(v * .50) for v in c))
+        d.rounded_rectangle([x, y + 226, x + tile, y + 290], 28, fill=colour); d.rectangle([x, y + 226, x + tile, y + 256], fill=colour)
+        d.text((x + tile / 2, y + 258), name, font=fit(name, 42, tile - 22), fill="#101010", anchor="mm")
+        spots.append((x + tile // 2, y + 113))
+    out = to_bgra(im)
+    for (x, y), (_, _, face) in zip(spots, people):
+        u = min(206 / face.shape[0], 204 / face.shape[1])
+        f = cv2.resize(face, None, fx=u, fy=u, interpolation=cv2.INTER_AREA)
+        over(out, f, x - f.shape[1] // 2, y - f.shape[0] // 2)
+    return out
