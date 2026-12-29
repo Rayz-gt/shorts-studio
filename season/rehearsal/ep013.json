@@ -28,7 +28,7 @@
   "n13.why",
   "n13.vote",
   "n13.end",
-  "any.receipt"
+  "any.snoop"
  ],
  "shots": [
   {
@@ -126,7 +126,11 @@
      "text": "I've laid them a place for breakfast. Silly old banana.",
      "say": "I've laid them a place for breakfast. <sigh> Silly old banana.",
      "style": "cheerful, then it catches her",
-     "take": "morning-0"
+     "take": "morning-0",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -148,7 +152,11 @@
      "text": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
      "say": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
      "style": "hard, rallying everyone",
-     "take": "morning-4"
+     "take": "morning-4",
+     "card": [
+      "PEPPER",
+      "Pizza box. Louder than you."
+     ]
     }
    ]
   },
@@ -170,7 +178,11 @@
      "text": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
      "say": "Somebody has been in my JAR. There are CRUMBS. I'm a crime scene!",
      "style": "whispering, scandalised",
-     "take": "margo-b"
+     "take": "margo-b",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -192,48 +204,46 @@
      "text": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
      "say": "Nobody ever keeps the receipt, love. Then something goes WRONG, and it's all, where's TALLY?",
      "style": "knowing, a bit hurt",
-     "take": "tally-b"
+     "take": "tally-b",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
   {
-   "room": "lounge",
+   "room": "bedroom",
    "cam": "push",
    "cast": [
     [
-     "tally",
-     0.232,
-     0.635,
-     0.35,
-     {
-      "mood": "smug"
-     }
+     "pepper",
+     0.307,
+     0.675,
+     0.5
     ],
     [
-     "pepper",
-     0.693,
-     0.675,
-     0.5,
-     {
-      "mood": "happy"
-     }
+     "tally",
+     0.768,
+     0.635,
+     0.35
     ]
    ],
    "lines": [
     {
-     "id": "any-receipt-1",
-     "who": "tally",
-     "text": "Your lot cost twelve ninety nine. With a side.",
-     "say": "Your lot cost twelve ninety nine. With a side.",
-     "style": "showing off her records",
+     "id": "any-snoop-1",
+     "who": "pepper",
+     "text": "Were you reading my BOX?",
+     "say": "Were you reading my BOX?",
+     "style": "mock shock, hands on hips",
      "take": "PT"
     },
     {
-     "id": "any-receipt-2",
-     "who": "pepper",
-     "text": "I was the side, love!",
-     "say": "<laugh> I was the side, love!",
-     "style": "no shame at all",
+     "id": "any-snoop-2",
+     "who": "tally",
+     "text": "It says do not eat. So I'm not judging anybody, love.",
+     "say": "It says do not eat. So I'm not judging anybody, love. <snicker>",
+     "style": "caught, styling it out",
      "take": "PT"
     }
    ]
@@ -381,7 +391,11 @@
      "text": "You KNEW? I told you about my MULTIPACK!",
      "say": "<gasp> You KNEW? I told you about my MULTIPACK!",
      "style": "betrayed",
-     "take": "krispin-b"
+     "take": "krispin-b",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },

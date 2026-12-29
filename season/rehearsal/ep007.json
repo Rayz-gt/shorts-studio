@@ -29,9 +29,9 @@
   "button-diary-1",
   "n7.vote",
   "n7.end",
+  "any.old2",
   "any.hide",
-  "any.smell",
-  "any.snore"
+  "any.manners"
  ],
  "shots": [
   {
@@ -129,7 +129,11 @@
      "text": "Why's everyone looking at ME? Am I NEXT?!",
      "say": "Why's everyone looking at ME? <gasp> Am I NEXT?!",
      "style": "paranoid, eyes darting, getting faster",
-     "take": "morning-0"
+     "take": "morning-0",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -151,7 +155,11 @@
      "text": "I'll swap you a secret for your vote, love. It's a GOOD one.",
      "say": "I'll swap you a secret for your vote, love. <whispers> It's a GOOD one.",
      "style": "leaning into the camera, dealing",
-     "take": "morning-2"
+     "take": "morning-2",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -185,7 +193,11 @@
      "text": "Oi, crisps! Show me your hands!",
      "say": "Oi, crisps! Show me your hands!",
      "style": "storming over, pointing the finger",
-     "take": "KD"
+     "take": "KD",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
     },
     {
      "id": "n7-hands-2",
@@ -224,7 +236,11 @@
      "text": "Tally sees everything! ASK her!",
      "say": "Tally sees everything! ASK her!",
      "style": "throwing her under the bus with glee",
-     "take": "MT"
+     "take": "MT",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     },
     {
      "id": "n7-asleep-2",
@@ -233,6 +249,50 @@
      "say": "I was asleep, love. <snicker> Which is EXACTLY what I'd say.",
      "style": "enjoying being a suspect",
      "take": "MT"
+    }
+   ]
+  },
+  {
+   "room": "garden",
+   "cam": "push",
+   "cast": [
+    [
+     "button",
+     0.25,
+     0.69,
+     0.42
+    ],
+    [
+     "nana_peel",
+     0.72,
+     0.7,
+     0.48
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-old2-1",
+     "who": "button",
+     "text": "Nana, are you a hundred?",
+     "say": "Nana, are you a hundred?",
+     "style": "innocent, wide-eyed",
+     "take": "NB",
+     "card": [
+      "BUTTON",
+      "Teddy bear. Knows something."
+     ]
+    },
+    {
+     "id": "any-old2-2",
+     "who": "nana_peel",
+     "text": "I'm not even a MONTH, you cheeky monkey!",
+     "say": "I'm not even a MONTH, you cheeky monkey!",
+     "style": "mock outrage, cackling",
+     "take": "NB",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -281,80 +341,38 @@
    ]
   },
   {
-   "room": "bedroom",
+   "room": "lounge",
    "cam": "push",
    "cast": [
     [
      "margo",
-     0.24,
+     0.287,
      0.66,
-     0.36,
-     {
-      "mood": "angry"
-     }
+     0.36
     ],
-    [
-     "nana_peel",
-     0.7,
-     0.7,
-     0.48
-    ]
-   ],
-   "lines": [
-    {
-     "id": "any-smell-1",
-     "who": "margo",
-     "text": "Something in this room has DIED.",
-     "say": "Something in this room has DIED.",
-     "style": "sniffing, appalled",
-     "take": "MN"
-    },
-    {
-     "id": "any-smell-2",
-     "who": "nana_peel",
-     "text": "Not yet, darling!",
-     "say": "<giggle> Not yet, darling!",
-     "style": "cheerful, waving",
-     "take": "MN"
-    }
-   ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
     [
      "dent",
-     0.23,
+     0.723,
      0.66,
-     0.34,
-     {
-      "mood": "angry"
-     }
-    ],
-    [
-     "krispin",
-     0.69,
-     0.645,
-     0.5
+     0.34
     ]
    ],
    "lines": [
     {
-     "id": "any-snore-1",
+     "id": "any-manners-1",
      "who": "dent",
-     "text": "Every time you roll over, you CRACKLE!",
-     "say": "Every time you roll over, you CRACKLE!",
-     "style": "no sleep for days, at the end of his rope",
-     "take": "KD"
+     "text": "Pull my ring! Go on! Pull it!",
+     "say": "<laugh> Pull my ring! Go on! Pull it!",
+     "style": "giggling like a schoolboy",
+     "take": "DM"
     },
     {
-     "id": "any-snore-2",
-     "who": "krispin",
-     "text": "That's just my personality, bruv!",
-     "say": "That's just my personality, bruv!",
-     "style": "defensive, wounded pride",
-     "take": "KD"
+     "id": "any-manners-2",
+     "who": "margo",
+     "text": "I would rather be SMASHED.",
+     "say": "I would rather be SMASHED.",
+     "style": "every word like ice",
+     "take": "DM"
     }
    ]
   },

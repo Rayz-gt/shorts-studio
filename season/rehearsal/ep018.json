@@ -21,8 +21,7 @@
   "margo-nerves-2",
   "res.few",
   "n18.end",
-  "any.cost",
-  "any.gossip"
+  "any.list"
  ],
  "shots": [
   {
@@ -138,93 +137,54 @@
    ]
   },
   {
-   "room": "lounge",
-   "cam": "push",
-   "cast": [
-    [
-     "krispin",
-     0.307,
-     0.645,
-     0.5
-    ],
-    [
-     "tally",
-     0.768,
-     0.635,
-     0.35,
-     {
-      "mood": "smug"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "any-cost-1",
-     "who": "krispin",
-     "text": "Be honest. How much was I worth?",
-     "say": "Be honest. How much was I worth?",
-     "style": "puffed up, nervous underneath",
-     "take": "KT"
-    },
-    {
-     "id": "any-cost-2",
-     "who": "tally",
-     "text": "You were two for one, love.",
-     "say": "You were two for one, love.",
-     "style": "gently, like bad news from a doctor",
-     "take": "KT"
-    },
-    {
-     "id": "any-cost-3",
-     "who": "krispin",
-     "text": "There's ANOTHER one?!",
-     "say": "<gasp> There's ANOTHER one?!",
-     "style": "jealous, betrayed",
-     "take": "KT"
-    }
-   ]
-  },
-  {
-   "room": "garden",
+   "room": "bedroom",
    "cam": "push",
    "cast": [
     [
      "tally",
-     0.238,
+     0.278,
      0.635,
      0.35
     ],
     [
-     "nana_peel",
-     0.697,
-     0.7,
-     0.48
+     "margo",
+     0.717,
+     0.66,
+     0.36
     ]
    ],
    "lines": [
     {
-     "id": "any-gossip-1",
+     "id": "any-list-1",
      "who": "tally",
-     "text": "Do you want to know who fancies who?",
-     "say": "Do you want to know who fancies who?",
-     "style": "bursting to tell",
-     "take": "NT"
+     "text": "I've made a list of what everyone's said about you.",
+     "say": "I've made a list of what everyone's said about you.",
+     "style": "sing-song, waving it",
+     "take": "MT",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     },
     {
-     "id": "any-gossip-2",
-     "who": "nana_peel",
-     "text": "Go on, darling! Is one of them me?",
-     "say": "<cackle> Go on, darling! Is one of them me?",
-     "style": "thrilled, shameless",
-     "take": "NT"
+     "id": "any-list-2",
+     "who": "margo",
+     "text": "Read it. No! DON'T read it. How long is it?",
+     "say": "Read it. No! DON'T read it. How long is it?",
+     "style": "pride and panic fighting",
+     "take": "MT",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     },
     {
-     "id": "any-gossip-3",
+     "id": "any-list-3",
      "who": "tally",
-     "text": "It's never you, Nana.",
-     "say": "<sigh> It's never you, Nana.",
-     "style": "flat, a bit sorry for her",
-     "take": "NT"
+     "text": "It's got CHAPTERS.",
+     "say": "It's got CHAPTERS.",
+     "style": "relishing it",
+     "take": "MT"
     }
    ]
   },

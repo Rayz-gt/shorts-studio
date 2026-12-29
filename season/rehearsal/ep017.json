@@ -103,7 +103,11 @@
      "text": "I've totted you all up. You're worth more than you COST.",
      "say": "I've totted you all up. You're worth more than you COST.",
      "style": "brisk, then her voice catches",
-     "take": "tally-b"
+     "take": "tally-b",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -125,7 +129,11 @@
      "text": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
      "say": "You've all got LOVELY faces, darlings. I wouldn't bin a single one of you.",
      "style": "warm, meaning every word",
-     "take": "nana_peel-b"
+     "take": "nana_peel-b",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -162,7 +170,11 @@
      "text": "You are the worst people I've ever met. And I'd miss you DREADFULLY.",
      "say": "You are the worst people I've ever met. <sigh> And I'd miss you DREADFULLY.",
      "style": "haughty, then cracking",
-     "take": "margo-b"
+     "take": "margo-b",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },

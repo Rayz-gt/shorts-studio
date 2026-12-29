@@ -194,7 +194,11 @@
      "text": "I shall leave with DIGNITY. That was dignity.",
      "say": "I shall leave with DIGNITY. <scream> That was dignity.",
      "style": "regal, one shriek, regal again",
-     "take": "margo-a"
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -369,7 +373,11 @@
      "text": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
      "say": "They just got EATEN, bruv! By a LORRY! And everyone's CLAPPING!",
      "style": "can't believe nobody else is bothered",
-     "take": "krispin-a"
+     "take": "krispin-a",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -394,7 +402,11 @@
      "text": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
      "say": "Another one gone! Ooh, I do love a funeral. Is there a buffet?",
      "style": "dabbing her eyes, then perking up",
-     "take": "nana_peel-a"
+     "take": "nana_peel-a",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },

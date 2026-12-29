@@ -21,7 +21,7 @@
   "n6.roof1",
   "n6.host",
   "n6.fox2",
-  "watts-nerves-1",
+  "watts-nerves-2",
   "dent-nerves-1",
   "res.votes3",
   "margo-after-1",
@@ -134,7 +134,11 @@
      "text": "I'm seasoned, Nana! I'm literally SEASONED!",
      "say": "I'm seasoned, Nana! I'm literally SEASONED!",
      "style": "pure panic, high voice",
-     "take": "KN"
+     "take": "KN",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     },
     {
      "id": "n6-fox2-2",
@@ -142,7 +146,11 @@
      "text": "Get behind me, darling! Nobody eats a banana skin!",
      "say": "Get behind me, darling! Nobody eats a banana skin!",
      "style": "brave and bossy, rolling up her sleeves",
-     "take": "KN"
+     "take": "KN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -162,11 +170,11 @@
    ],
    "lines": [
     {
-     "id": "watts-nerves-1",
+     "id": "watts-nerves-2",
      "who": "watts",
-     "text": "Do NOT squash me! I'll take the whole STREET with me!",
-     "say": "Do NOT squash me! I'll take the whole STREET with me!",
-     "style": "frantic warning",
+     "text": "I'm calm. I'm calm. I'm a calm wee RECTANGLE.",
+     "say": "I'm calm. I'm calm. I'm a calm wee RECTANGLE.",
+     "style": "through his teeth, vibrating",
      "take": "watts-a"
     }
    ]
@@ -192,7 +200,11 @@
      "text": "I ain't scared. This is CONDENSATION.",
      "say": "I ain't scared. This is CONDENSATION.",
      "style": "jaw clenched, sniffing",
-     "take": "dent-a"
+     "take": "dent-a",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
     }
    ]
   },
@@ -370,7 +382,11 @@
      "text": "I never liked them. Don't you DARE write that down.",
      "say": "I never liked them. <sigh> Don't you DARE write that down.",
      "style": "cold, then wobbling",
-     "take": "margo-a"
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -395,7 +411,11 @@
      "text": "One item REMOVED. It doesn't feel like a saving.",
      "say": "One item REMOVED. <sigh> It doesn't feel like a saving.",
      "style": "professional, then sad",
-     "take": "tally-a"
+     "take": "tally-a",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },

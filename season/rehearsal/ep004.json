@@ -28,10 +28,9 @@
   "dent-diary-1",
   "n4.kid1",
   "n4.vote",
-  "any.brave",
-  "any.old",
-  "any.poke",
-  "any.old2"
+  "any.tea",
+  "any.cuddle",
+  "any.guard"
  ],
  "shots": [
   {
@@ -130,7 +129,11 @@
      "text": "Somebody in here is GLAD. And I've got it in WRITING.",
      "say": "Somebody in here is GLAD. And I've got it in WRITING.",
      "style": "sly, enjoying it",
-     "take": "morning-2"
+     "take": "morning-2",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -152,169 +155,153 @@
      "text": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
      "say": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
      "style": "very grand, slightly lost",
-     "take": "morning-1"
+     "take": "morning-1",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
-  },
-  {
-   "room": "bedroom",
-   "cam": "push",
-   "cast": [
-    [
-     "button",
-     0.243,
-     0.69,
-     0.42
-    ],
-    [
-     "krispin",
-     0.717,
-     0.645,
-     0.5,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "any-brave-1",
-     "who": "button",
-     "text": "Are you scared of the dark?",
-     "say": "Are you scared of the dark?",
-     "style": "whispery, curious",
-     "take": "KB"
-    },
-    {
-     "id": "any-brave-2",
-     "who": "krispin",
-     "text": "Me? Nah! What was THAT?!",
-     "say": "Me? Nah! <gasp> What was THAT?!",
-     "style": "big talk, collapsing instantly",
-     "take": "KB"
-    }
-   ],
-   "light": "dark"
   },
   {
    "room": "lounge",
    "cam": "push",
    "cast": [
     [
-     "nana_peel",
-     0.3,
-     0.7,
-     0.48
+     "button",
+     0.29,
+     0.69,
+     0.42
     ],
     [
      "margo",
-     0.76,
+     0.74,
      0.66,
      0.36
     ]
    ],
    "lines": [
     {
-     "id": "any-old-1",
-     "who": "nana_peel",
-     "text": "We're the same, you and me, darling. Past our best.",
-     "say": "We're the same, you and me, darling. Past our best.",
-     "style": "cosy, patting her",
-     "take": "MN"
+     "id": "any-tea-1",
+     "who": "button",
+     "text": "Would you like to come to my tea party?",
+     "say": "Would you like to come to my tea party?",
+     "style": "very polite",
+     "take": "MB",
+     "card": [
+      "BUTTON",
+      "Teddy bear. Knows something."
+     ]
     },
     {
-     "id": "any-old-2",
+     "id": "any-tea-2",
      "who": "margo",
-     "text": "I am VINTAGE.",
-     "say": "<gasp> I am VINTAGE.",
-     "style": "mortally offended",
-     "take": "MN"
+     "text": "I do not attend PARTIES. What time?",
+     "say": "I do not attend PARTIES. <sigh> What time?",
+     "style": "sniffy, then giving in",
+     "take": "MB"
     }
    ]
   },
   {
-   "room": "bedroom",
-   "cam": "crash",
+   "room": "lounge",
+   "cam": "push",
    "cast": [
     [
      "krispin",
-     0.283,
+     0.27,
      0.645,
      0.5
     ],
     [
-     "watts",
-     0.757,
-     0.67,
-     0.42,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "any-poke-1",
-     "who": "krispin",
-     "text": "What happens if I press that end?",
-     "say": "What happens if I press that end?",
-     "style": "cheeky, already reaching",
-     "take": "KW"
-    },
-    {
-     "id": "any-poke-2",
-     "who": "watts",
-     "text": "The whole house goes UP!",
-     "say": "The whole house goes UP!",
-     "style": "high-pitched panic",
-     "take": "KW",
-     "fx": "sparks"
-    },
-    {
-     "id": "any-poke-3",
-     "who": "krispin",
-     "text": "What if I press it a LITTLE bit?",
-     "say": "What if I press it a LITTLE bit?",
-     "style": "can't help himself, giggling",
-     "take": "KW"
-    }
-   ]
-  },
-  {
-   "room": "garden",
-   "cam": "push",
-   "cast": [
-    [
-     "button",
-     0.25,
-     0.69,
-     0.42
-    ],
-    [
      "nana_peel",
-     0.72,
+     0.74,
      0.7,
      0.48
     ]
    ],
    "lines": [
     {
-     "id": "any-old2-1",
-     "who": "button",
-     "text": "Nana, are you a hundred?",
-     "say": "Nana, are you a hundred?",
-     "style": "innocent, wide-eyed",
-     "take": "NB"
+     "id": "any-cuddle-1",
+     "who": "nana_peel",
+     "text": "Come here and give your Nana a squeeze!",
+     "say": "Come here and give your Nana a squeeze!",
+     "style": "thrilled, arms wide open",
+     "take": "KN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     },
     {
-     "id": "any-old2-2",
+     "id": "any-cuddle-2",
+     "who": "krispin",
+     "text": "Allow it! You're all WET!",
+     "say": "Allow it! You're all WET!",
+     "style": "squirming away, disgusted, trying not to laugh",
+     "take": "KN",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
+    },
+    {
+     "id": "any-cuddle-3",
      "who": "nana_peel",
-     "text": "I'm not even a MONTH, you cheeky monkey!",
-     "say": "I'm not even a MONTH, you cheeky monkey!",
-     "style": "mock outrage, cackling",
-     "take": "NB"
+     "text": "I'm RIPE, darling!",
+     "say": "<cackle> I'm RIPE, darling!",
+     "style": "proud, filthy cackle",
+     "take": "KN"
     }
    ]
+  },
+  {
+   "room": "bedroom",
+   "cam": "push",
+   "cast": [
+    [
+     "watts",
+     0.297,
+     0.67,
+     0.42,
+     {
+      "mood": "scared"
+     }
+    ],
+    [
+     "dent",
+     0.743,
+     0.66,
+     0.34
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-guard-1",
+     "who": "watts",
+     "text": "Dent. Will you stay awake with me?",
+     "say": "<whispers> Dent. Will you stay awake with me?",
+     "style": "embarrassed whisper",
+     "take": "DW",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
+    },
+    {
+     "id": "any-guard-2",
+     "who": "dent",
+     "text": "I weren't asleep. I heard a SPIDER.",
+     "say": "<whispers> I weren't asleep. I heard a SPIDER.",
+     "style": "equally embarrassed",
+     "take": "DW",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
+    }
+   ],
+   "light": "dark"
   },
   {
    "room": "diary",

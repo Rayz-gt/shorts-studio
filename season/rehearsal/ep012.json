@@ -128,7 +128,11 @@
      "text": "He talks about yous, you know. He thinks you're all LOST.",
      "say": "He talks about yous, you know. He thinks you're all LOST.",
      "style": "softer, no jokes for once",
-     "take": "pepper-x"
+     "take": "pepper-x",
+     "card": [
+      "PEPPER",
+      "Pizza box. Louder than you."
+     ]
     },
     {
      "id": "n12-lost-2",
@@ -186,7 +190,11 @@
      "text": "Ooh, I hope it's quick, darlings. I've got a cake in.",
      "say": "Ooh, I hope it's quick, darlings. I've got a cake in.",
      "style": "sing-song, not worried at all",
-     "take": "nana_peel-a"
+     "take": "nana_peel-a",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -361,7 +369,11 @@
      "text": "One fewer. More room for ME. It's horrid.",
      "say": "One fewer. More room for ME. <sigh> It's horrid.",
      "style": "trying to gloat, failing",
-     "take": "margo-a"
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },

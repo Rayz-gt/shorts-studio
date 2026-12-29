@@ -28,7 +28,7 @@
   "n16.poster",
   "n16.vote",
   "n16.end",
-  "any.cuddle"
+  "any.cost"
  ],
  "shots": [
   {
@@ -67,7 +67,11 @@
      "text": "Stick with your Nana, darlings. I've got a PLAN.",
      "say": "Stick with your Nana, darlings. I've got a PLAN. <cackle>",
      "style": "cosy whisper, then wicked",
-     "take": "morning-0"
+     "take": "morning-0",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },
@@ -160,7 +164,11 @@
      "text": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
      "say": "He's LOOKING for us?! This whole TIME?! And you said NOTHING?!",
      "style": "outraged, voice breaking upwards",
-     "take": "krispin-c"
+     "take": "krispin-c",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -185,7 +193,11 @@
      "text": "So he never threw us AWAY? You had that, and you SAT on it?!",
      "say": "So he never threw us AWAY? <gasp> You had that, and you SAT on it?!",
      "style": "furious at the wasted gossip, tearful",
-     "take": "tally-c"
+     "take": "tally-c",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -329,41 +341,44 @@
    "cast": [
     [
      "krispin",
-     0.27,
+     0.307,
      0.645,
      0.5
     ],
     [
-     "nana_peel",
-     0.74,
-     0.7,
-     0.48
+     "tally",
+     0.768,
+     0.635,
+     0.35,
+     {
+      "mood": "smug"
+     }
     ]
    ],
    "lines": [
     {
-     "id": "any-cuddle-1",
-     "who": "nana_peel",
-     "text": "Come here and give your Nana a squeeze!",
-     "say": "Come here and give your Nana a squeeze!",
-     "style": "thrilled, arms wide open",
-     "take": "KN"
-    },
-    {
-     "id": "any-cuddle-2",
+     "id": "any-cost-1",
      "who": "krispin",
-     "text": "Allow it! You're all WET!",
-     "say": "Allow it! You're all WET!",
-     "style": "squirming away, disgusted, trying not to laugh",
-     "take": "KN"
+     "text": "Be honest. How much was I worth?",
+     "say": "Be honest. How much was I worth?",
+     "style": "puffed up, nervous underneath",
+     "take": "KT"
     },
     {
-     "id": "any-cuddle-3",
-     "who": "nana_peel",
-     "text": "I'm RIPE, darling!",
-     "say": "<cackle> I'm RIPE, darling!",
-     "style": "proud, filthy cackle",
-     "take": "KN"
+     "id": "any-cost-2",
+     "who": "tally",
+     "text": "You were two for one, love.",
+     "say": "You were two for one, love.",
+     "style": "gently, like bad news from a doctor",
+     "take": "KT"
+    },
+    {
+     "id": "any-cost-3",
+     "who": "krispin",
+     "text": "There's ANOTHER one?!",
+     "say": "<gasp> There's ANOTHER one?!",
+     "style": "jealous, betrayed",
+     "take": "KT"
     }
    ]
   },

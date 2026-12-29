@@ -119,6 +119,11 @@ def place(cast):
     return [[w, x, round(SIZE[w][1] + (.045 if i == 1 else -.02), 3), round(SIZE[w][0] * (.84 if i == 1 else .66), 3), *mood(m)] for i, ((w, m), x) in enumerate(zip(cast, (.2, .5, .8)))]
 
 
+WHAT = {"krispin": "Crisp packet. Panics a lot.", "nana_peel": "Banana skin. Everybody's nan.", "dent": "Drinks can. Wants a fight.", "margo": "Jam jar. Better than you.",
+        "skye": "Coffee cup. Thinks she's famous.", "tally": "Receipt. Remembers everything.", "watts": "Battery. Might explode.", "button": "Teddy bear. Knows something.",
+        "pepper": "Pizza box. Louder than you."}
+
+
 class Night:
     def __init__(self, day, state):
         self.day, self.state = day, state
@@ -130,7 +135,9 @@ class Night:
         self.left = [w for w in self.here if not self.today or w != self.today["who"]]
         self.gone, self.used, self.uses = gone, set(state.get("used", [])), []
         self.now, self.shots, self.seen, self.crossed = self.here, [], [], None
-        self.silent = tuple(rows("unrecorded.txt"))                                     # lines nobody has voiced yet
+        odd = [[x.strip() for x in r.split("|")] for r in rows("unclear.txt")]           # jokes that need explaining: left out, or cut down to the clear part
+        self.trim = {r[0]: r[1] for r in odd if len(r) > 1}
+        self.silent = tuple(rows("unrecorded.txt")) + tuple(r[0] for r in odd if len(r) == 1)      # and lines nobody has voiced yet
         self.trailer, self.fill_at, self.fill_now = False, None, []                    # where spare scenes go, and who was in the house at that point
 
     # ---- small helpers
@@ -287,7 +294,7 @@ class Night:
         """Spare scenes until the night is long enough: people who have hardly been on, two at a time, then private moments."""
         low, high = AIM[self.head["kind"]]
         at, who = self.fill_at, set(self.fill_now)
-        spare = [s for n, s in self.scenes.items() if n.startswith("any.") and s["needs"] <= who and n not in self.used]
+        spare = [s for n, s in self.scenes.items() if n.startswith("any.") and s["needs"] <= who and n not in self.used and n not in self.silent]
         while at is not None and seconds(self.shots) < low:
             keep, self.shots = self.shots, []
             if spare:
@@ -305,6 +312,18 @@ class Night:
                 break
             self.shots[at:at] = new
             at += len(new)
+
+    def introduce(self):
+        """Every video is somebody's first: the first time a housemate says something, a card says who and what they are."""
+        met = {x["card"][0] for s in self.shots for l in s.get("lines", []) if (x := l).get("card")}
+        for s in self.shots[1:]:                                                      # the first shot already has the hook written on it
+            if s.get("wall") or s.get("next") or s.get("freeze") or s.get("board") or s.get("gary") or s.get("lorry") or s.get("exit"):
+                continue
+            here = {c[0] for c in s.get("cast", [])}
+            for l in s.get("lines", []):
+                w = l["who"]
+                if w in here and w in WHAT and NAMES[w].upper() not in met and len(l["text"].split()) >= 4:
+                    l["card"] = [NAMES[w].upper(), WHAT[w]]; met.add(NAMES[w].upper())
 
     def build(self, trailer=True):
         maybe = []
@@ -327,6 +346,9 @@ class Night:
                     l["fx"] = "sparks"
                 if l["who"] == "lid" and s.get("light") == "dark" and "LIGHTS" in l["text"]:
                     l.update(fx="lights", pause=.8)
+                if l["id"] in self.trim:
+                    l.update(src=l["id"], full=l["text"], text=self.trim[l["id"]])
+        self.introduce()
         ep = {"id": f"ep{self.day:03d}", "day": self.day, "kind": self.head["kind"], "title": self.head["title"], "hook": self.head["hook"], "end_card": self.head["card"],
               "short": self.head["kind"] == "short", "in": self.left, "uses": self.uses, "shots": self.shots}
         ep["gone"] = [o["who"] for o in self.state["out"] if o["day"] < self.day]        # their photos go up on the lounge wall, one more after every eviction

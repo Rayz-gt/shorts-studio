@@ -131,7 +131,11 @@
      "text": "You said you'd CATCH me!",
      "say": "<scream> You said you'd CATCH me!",
      "style": "screams as he hits the floor, then outraged",
-     "take": "KD"
+     "take": "KD",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     },
     {
      "id": "n2-drop-2",
@@ -139,7 +143,11 @@
      "text": "I said I'd WATCH you!",
      "say": "<laugh> I said I'd WATCH you!",
      "style": "crying with laughter at his own joke",
-     "take": "KD"
+     "take": "KD",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
     }
    ]
   },
@@ -167,7 +175,11 @@
      "text": "I am made of GLASS. So concentrate.",
      "say": "I am made of GLASS. So concentrate.",
      "style": "bossy, secretly terrified",
-     "take": "MS"
+     "take": "MS",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     },
     {
      "id": "n2-glass-2",
@@ -175,7 +187,11 @@
      "text": "Hang on, babe, I'm just filming it.",
      "say": "Hang on, babe, I'm just filming it.",
      "style": "drawling, not listening at all",
-     "take": "MS"
+     "take": "MS",
+     "card": [
+      "SKYE",
+      "Coffee cup. Thinks she's famous."
+     ]
     },
     {
      "id": "n2-glass-3",
@@ -214,11 +230,13 @@
     {
      "id": "n2-catch-1",
      "who": "watts",
-     "text": "Everybody MOVE! If I land on my end, we ALL go!",
+     "text": "Everybody MOVE!",
      "say": "Everybody MOVE! If I land on my end, we ALL go!",
      "style": "wild-eyed, shouting everyone back",
      "take": "WB",
-     "fx": "sparks"
+     "fx": "sparks",
+     "src": "n2-catch-1",
+     "full": "Everybody MOVE! If I land on my end, we ALL go!"
     },
     {
      "id": "n2-catch-2",
@@ -235,7 +253,11 @@
      "say": "<gasp> Nobody's ever caught me before.",
      "style": "stunned, suddenly soft",
      "take": "WB",
-     "fx": "sparks"
+     "fx": "sparks",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
     }
    ]
   },

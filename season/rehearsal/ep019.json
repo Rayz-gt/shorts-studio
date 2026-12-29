@@ -28,7 +28,7 @@
   "tally-last-1",
   "n19.vote",
   "n19.end",
-  "margo-diary-2"
+  "krispin-diary-1"
  ],
  "shots": [
   {
@@ -154,7 +154,11 @@
      "text": "He kept a DAISY in me once. I pretended to be annoyed.",
      "say": "He kept a DAISY in me once. I pretended to be annoyed.",
      "style": "proud, wistful",
-     "take": "margo-c"
+     "take": "margo-c",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -179,7 +183,11 @@
      "text": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
      "say": "He used to read me out loud, like a STORY. Milk. Bread. The end.",
      "style": "laughing and nearly crying",
-     "take": "tally-c"
+     "take": "tally-c",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -204,7 +212,11 @@
      "text": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
      "say": "He kept me on his SHELF, bruv. Not in the bin. On the SHELF.",
      "style": "quiet, amazed by it",
-     "take": "krispin-c"
+     "take": "krispin-c",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -213,20 +225,20 @@
    "cam": "push",
    "cast": [
     [
-     "margo",
+     "krispin",
      0.5,
-     0.66,
-     0.46
+     0.645,
+     0.62
     ]
    ],
    "lines": [
     {
-     "id": "margo-diary-2",
-     "who": "margo",
-     "text": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
-     "say": "I LAUGHED today. Out loud. With a CAN. I'm unwell.",
-     "style": "confessing something shameful",
-     "take": "margo-b"
+     "id": "krispin-diary-1",
+     "who": "krispin",
+     "text": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
+     "say": "I can't sneak ANYWHERE in this house! I breathe, and they all go, shut UP, Krispin!",
+     "style": "ranting to a mate",
+     "take": "krispin-b"
     }
    ]
   },

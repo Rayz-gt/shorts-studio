@@ -155,7 +155,11 @@
      "text": "We need an ALLIANCE. I shall be in charge. Obviously.",
      "say": "We need an ALLIANCE. I shall be in charge. Obviously.",
      "style": "brisk, plotting",
-     "take": "morning-1"
+     "take": "morning-1",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -177,7 +181,11 @@
      "text": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
      "say": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
      "style": "sweet, then instantly defensive",
-     "take": "morning-0"
+     "take": "morning-0",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },

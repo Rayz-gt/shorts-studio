@@ -133,7 +133,11 @@
      "say": "BOMB! It's a BOMB!",
      "style": "screaming, already running",
      "take": "WB",
-     "fx": "sparks"
+     "fx": "sparks",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
     },
     {
      "id": "n5-cow-2",
@@ -141,7 +145,11 @@
      "text": "It's a cow, Mister Watts.",
      "say": "<giggle> It's a cow, Mister Watts.",
      "style": "patient, giggling",
-     "take": "WB"
+     "take": "WB",
+     "card": [
+      "BUTTON",
+      "Teddy bear. Knows something."
+     ]
     }
    ]
   },
@@ -206,7 +214,11 @@
      "text": "That's the noise from the sofa! Before the bin!",
      "say": "<gasp> That's the noise from the sofa! Before the bin!",
      "style": "sudden memory, excited and spooked",
-     "take": "KN"
+     "take": "KN",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     },
     {
      "id": "n5-party2-2",
@@ -214,7 +226,11 @@
      "text": "There were balloons, darling. And so many FEET.",
      "say": "There were balloons, darling. And so many FEET.",
      "style": "far away, remembering, a bit sinister",
-     "take": "KN"
+     "take": "KN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     }
    ]
   },

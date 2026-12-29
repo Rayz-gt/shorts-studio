@@ -88,7 +88,11 @@
      "text": "They're perfectly CHARMING. Turn that light OFF!",
      "say": "They're perfectly CHARMING. <gasp> Turn that light OFF!",
      "style": "smooth as silk, then flustered",
-     "take": "margo-a"
+     "take": "margo-a",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     }
    ]
   },
@@ -125,7 +129,11 @@
      "text": "Love them, love. Oh, is that me? Is that ME going off?",
      "say": "Love them, love. <snicker> Oh, is that me? Is that ME going off?",
      "style": "sly, then not sly",
-     "take": "tally-a"
+     "take": "tally-a",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },

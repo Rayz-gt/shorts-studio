@@ -185,7 +185,11 @@
      "text": "That's going on the LIST!",
      "say": "That's going on the LIST!",
      "style": "hissing",
-     "take": "tally-b"
+     "take": "tally-b",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -218,7 +222,11 @@
      "text": "You WHAT?! Say that AGAIN!",
      "say": "You WHAT?! Say that AGAIN!",
      "style": "exploding",
-     "take": "dent-b"
+     "take": "dent-b",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
     }
    ]
   },
@@ -243,7 +251,11 @@
      "text": "And me? I'm GORGEOUS! You're WELCOME!",
      "say": "And me? I'm GORGEOUS! <laugh> You're WELCOME!",
      "style": "taking a bow",
-     "take": "pepper-b"
+     "take": "pepper-b",
+     "card": [
+      "PEPPER",
+      "Pizza box. Louder than you."
+     ]
     }
    ]
   },

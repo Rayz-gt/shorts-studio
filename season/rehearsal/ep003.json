@@ -138,7 +138,11 @@
      "text": "It was YOU! You told them all to vote for me!",
      "say": "It was YOU! You told them all to vote for me!",
      "style": "exploding, pointing",
-     "take": "DS"
+     "take": "DS",
+     "card": [
+      "DENT",
+      "Drinks can. Wants a fight."
+     ]
     },
     {
      "id": "n3-you-2",
@@ -174,7 +178,11 @@
      "text": "I've read myself, Nana. We got binned at eleven forty eight.",
      "say": "I've read myself, Nana. We got binned at eleven forty eight.",
      "style": "conspiratorial, fast",
-     "take": "NT"
+     "take": "NT",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     },
     {
      "id": "n3-time-2",
@@ -221,7 +229,11 @@
      "text": "Who are you talking to?",
      "say": "<whispers> Who are you talking to?",
      "style": "spooked whisper from the next bed",
-     "take": "WB"
+     "take": "WB",
+     "card": [
+      "WATTS",
+      "Battery. Might explode."
+     ]
     },
     {
      "id": "n3-boy-2",
@@ -229,7 +241,11 @@
      "text": "My boy. He's coming back.",
      "say": "<whispers> My boy. He's coming back.",
      "style": "sweet, calm, very creepy",
-     "take": "WB"
+     "take": "WB",
+     "card": [
+      "BUTTON",
+      "Teddy bear. Knows something."
+     ]
     },
     {
      "id": "n3-boy-3",
@@ -288,7 +304,11 @@
      "text": "If Gary touches me, I'm telling my MULTIPACK!",
      "say": "If Gary touches me, I'm telling my MULTIPACK!",
      "style": "big threats, tiny voice",
-     "take": "krispin-a"
+     "take": "krispin-a",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -494,57 +514,49 @@
    "lead": 0.25
   },
   {
-   "room": "bedroom",
+   "room": "lounge",
+   "cam": "shake",
+   "cast": [
+    [
+     "margo",
+     0.5,
+     0.66,
+     0.46
+    ]
+   ],
+   "lines": [
+    {
+     "id": "any-tea-2",
+     "who": "margo",
+     "text": "I do not attend PARTIES. What time?",
+     "say": "I do not attend PARTIES. <sigh> What time?",
+     "style": "sniffy, then giving in",
+     "take": "MB"
+    }
+   ],
+   "next": true,
+   "lead": 0.12,
+   "tail": 0.05
+  },
+  {
+   "room": "lounge",
    "cam": "shake",
    "cast": [
     [
      "krispin",
      0.5,
      0.645,
-     0.62,
-     {
-      "mood": "scared"
-     }
+     0.62
     ]
    ],
    "lines": [
     {
-     "id": "any-brave-2",
+     "id": "any-cuddle-2",
      "who": "krispin",
-     "text": "Me? Nah! What was THAT?!",
-     "say": "Me? Nah! <gasp> What was THAT?!",
-     "style": "big talk, collapsing instantly",
-     "take": "KB"
-    }
-   ],
-   "next": true,
-   "lead": 0.12,
-   "tail": 0.05,
-   "light": "dark"
-  },
-  {
-   "room": "bedroom",
-   "cam": "shake",
-   "cast": [
-    [
-     "watts",
-     0.5,
-     0.67,
-     0.56,
-     {
-      "mood": "scared"
-     }
-    ]
-   ],
-   "lines": [
-    {
-     "id": "any-poke-2",
-     "who": "watts",
-     "text": "The whole house goes UP!",
-     "say": "The whole house goes UP!",
-     "style": "high-pitched panic",
-     "take": "KW",
-     "fx": "sparks"
+     "text": "Allow it! You're all WET!",
+     "say": "Allow it! You're all WET!",
+     "style": "squirming away, disgusted, trying not to laugh",
+     "take": "KN"
     }
    ],
    "next": true,

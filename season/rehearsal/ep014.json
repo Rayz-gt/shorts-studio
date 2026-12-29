@@ -70,7 +70,11 @@
      "text": "It's a bin, darling. And it's night.",
      "say": "It's a bin, darling. And it's night.",
      "style": "patient, sipping something",
-     "take": "LN"
+     "take": "LN",
+     "card": [
+      "NANA PEEL",
+      "Banana skin. Everybody's nan."
+     ]
     },
     {
      "id": "n14-name-3",

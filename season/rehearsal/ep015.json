@@ -23,7 +23,7 @@
   "tally-after-2",
   "krispin-after-2",
   "n15.end",
-  "any.list"
+  "any.smell"
  ],
  "shots": [
   {
@@ -94,42 +94,41 @@
    "cam": "push",
    "cast": [
     [
-     "tally",
-     0.278,
-     0.635,
-     0.35
+     "margo",
+     0.24,
+     0.66,
+     0.36,
+     {
+      "mood": "angry"
+     }
     ],
     [
-     "margo",
-     0.717,
-     0.66,
-     0.36
+     "nana_peel",
+     0.7,
+     0.7,
+     0.48
     ]
    ],
    "lines": [
     {
-     "id": "any-list-1",
-     "who": "tally",
-     "text": "I've made a list of what everyone's said about you.",
-     "say": "I've made a list of what everyone's said about you.",
-     "style": "sing-song, waving it",
-     "take": "MT"
-    },
-    {
-     "id": "any-list-2",
+     "id": "any-smell-1",
      "who": "margo",
-     "text": "Read it. No! DON'T read it. How long is it?",
-     "say": "Read it. No! DON'T read it. How long is it?",
-     "style": "pride and panic fighting",
-     "take": "MT"
+     "text": "Something in this room has DIED.",
+     "say": "Something in this room has DIED.",
+     "style": "sniffing, appalled",
+     "take": "MN",
+     "card": [
+      "MARGO",
+      "Jam jar. Better than you."
+     ]
     },
     {
-     "id": "any-list-3",
-     "who": "tally",
-     "text": "It's got CHAPTERS.",
-     "say": "It's got CHAPTERS.",
-     "style": "relishing it",
-     "take": "MT"
+     "id": "any-smell-2",
+     "who": "nana_peel",
+     "text": "Not yet, darling!",
+     "say": "<giggle> Not yet, darling!",
+     "style": "cheerful, waving",
+     "take": "MN"
     }
    ]
   },
@@ -343,7 +342,11 @@
      "text": "I'm not being funny, love, but I had a LOT of dirt on that one.",
      "say": "I'm not being funny, love, but I had a LOT of dirt on that one.",
      "style": "gossipy, slightly disappointed",
-     "take": "tally-a"
+     "take": "tally-a",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
@@ -368,7 +371,11 @@
      "text": "I'm still here. Don't smile. Don't smile. I'm STILL HERE!",
      "say": "<exhales> I'm still here. Don't smile. Don't smile. <laugh> I'm STILL HERE!",
      "style": "trying to be respectful and failing",
-     "take": "krispin-a"
+     "take": "krispin-a",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },

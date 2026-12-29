@@ -160,7 +160,11 @@
      "text": "Nah! Nah nah nah! Gary! We can TALK about this!",
      "say": "Nah! Nah nah nah! Gary! We can TALK about this!",
      "style": "backing away, shouting",
-     "take": "krispin-c"
+     "take": "krispin-c",
+     "card": [
+      "KRISPIN",
+      "Crisp packet. Panics a lot."
+     ]
     }
    ]
   },
@@ -185,7 +189,11 @@
      "text": "No refunds! NO REFUNDS!",
      "say": "No refunds! NO REFUNDS!",
      "style": "yelling as she goes",
-     "take": "tally-c"
+     "take": "tally-c",
+     "card": [
+      "TALLY",
+      "Receipt. Remembers everything."
+     ]
     }
    ]
   },
