@@ -4,6 +4,7 @@
 #   confess: night 13, the one who crossed the name out.   shock: hearing that.   react: night 16, hearing the boy is looking for them.
 #   last: night 19, begging.   gossip: more diary, for thin nights.   memory: night 19, what they remember about him.
 #   win / lose / found / hug / promise: night 20. hug is when he picks up the one who was saved.
+#   morning: the night after somebody went. One gloats, one misses them, one plots: an eviction has to cost the house something.
 #   exit: voted out. The Lid announces it, they answer, he jokes, they shout the thing they kept quiet, Gary eats, the Lid signs off.
 #   Recorded as four takes each: a (nerves, after, lie, gossip, hug), b (diary, hurt, nice, confess, shock), c (the last nights), x (exit, with the Lid).
 #   Pepper has no confess: she arrives after the name is crossed out.
@@ -29,6 +30,8 @@ promise: Listen, yeah? We are getting ALL of them back. | serious for the first 
 gossip: Somebody left a crisp on my pillow. <laugh> That's so SWEET! <gasp> Wait. Is that MINE?! | touched, then the penny drops
 hug: Careful! I'm fragile! <exhales> Oh. Oh, that's NICE, that is. | jumpy, then melting
 memory: He kept me on his SHELF, bruv. Not in the bin. On the SHELF. | quiet, amazed by it
+morning: Why's everyone looking at ME? <gasp> Am I NEXT?! | paranoid, eyes darting, getting faster
+morning: I kept their seat warm, yeah? It's not WEIRD! It's NOT weird! | sweet, then instantly defensive
 [exit]
 lid: <laugh> It's KRISPIN! Crisp packet, you are OUT! | jackpot voice
 krispin: <gasp> ME?! I'm the main CHARACTER! | truly stunned
@@ -58,6 +61,8 @@ promise: We're not leaving ANYBODY behind. Get your coat, sweetheart. | gentle a
 gossip: I've been proposed to TWICE in here, darling. <giggle> Both times by the lamp. | girlish, thrilled
 hug: <gasp> Oh, hello, sweetheart! Haven't you GROWN! | brimming over with love
 memory: He used to say goodnight to me, darling. To a BANANA SKIN. | tender, chuckling through it
+morning: I've laid them a place for breakfast. <sigh> Silly old banana. | cheerful, then it catches her
+morning: Stick with your Nana, darlings. I've got a PLAN. <cackle> | cosy whisper, then wicked
 [exit]
 lid: It's NANA PEEL! Oh, you MONSTERS! You voted out a NAN! | horrified and thrilled
 nana_peel: <cackle> About time! My bottom's gone NUMB! | delighted
@@ -87,6 +92,8 @@ promise: Right. Nobody eats MY housemates. We're going after them. | low, danger
 gossip: I've started doing yoga. Tell ANYONE and I'll fold you in HALF. | shifty, threatening
 hug: Oi, watch the DENT! <sigh> Nah. Go on. Hug me. | gruff, then giving in completely
 memory: He put a plaster on my dent. It didn't do NOTHING. I never took it off. | holding back tears
+morning: One DOWN! <laugh> So who's next, crisps? | gloating, cracking his knuckles
+morning: I ain't crying. Somebody's sat in their SEAT, that's all! | gruff, voice wobbling
 [exit]
 lid: It's DENT! The hard man is OUT! | boxing announcer
 dent: You WHAT?! Come here and say that! | roaring
@@ -116,6 +123,8 @@ promise: We shall fetch every last one of them. Even the CAN. | drawing herself 
 gossip: I have decided to be NICE today. <exhales> It's been a minute. I'm exhausted. | grand, then shattered
 hug: Mind the glass, you'll... <gasp> Oh, you DARLING boy. | scolding, then undone
 memory: He kept a DAISY in me once. I pretended to be annoyed. | proud, wistful
+morning: I am not SAD. I simply had nobody to look down on at BREAKFAST. | very grand, slightly lost
+morning: We need an ALLIANCE. I shall be in charge. Obviously. | brisk, plotting
 [exit]
 lid: It's MARGO! Down off that shelf, your LADYSHIP! | bowing and sniggering
 margo: <gasp> There's been a mistake. Count them AGAIN! | icy disbelief
@@ -145,6 +154,8 @@ promise: We're getting them ALL back. And, like, I'm not even filming it. | quie
 gossip: I did a poll. Who's the prettiest? I got ONE vote. <giggle> It was me. | pleased with the result
 hug: Wait, my hair! <gasp> Oh. He doesn't even CARE about my hair. | fussing, then moved
 memory: He wrote BEST CUP on me. In felt tip. I never told anyone that. | shy, no drawl at all
+morning: I told literally EVERYONE to vote for that one. <gasp> Is this ON? | smug, then caught out
+morning: What if they only liked me because somebody else was WORSE? | the first honest thing she has ever said
 [exit]
 lid: It's SKYE! Unfollowed by the entire NATION! | gleeful
 skye: <gasp> Shut UP! I've got, like, SO many fans! | offended to her core
@@ -174,6 +185,8 @@ promise: I've got every name written down. We're not missing ONE. | tapping the 
 gossip: Somebody's been stealing biscuits. I know who. <snicker> It's ME. | building it up like a detective
 hug: Ooh, your hands are FREEZING! <gasp> You've been out here every NIGHT, haven't you? | nagging, then realising
 memory: He used to read me out loud, like a STORY. Milk. Bread. The end. | laughing and nearly crying
+morning: Somebody in here is GLAD. And I've got it in WRITING. | sly, enjoying it
+morning: I'll swap you a secret for your vote, love. <whispers> It's a GOOD one. | leaning into the camera, dealing
 [exit]
 lid: It's TALLY! Your total is ZERO! | ker-ching
 tally: <snicker> I KNEW it! I've got it written DOWN! | more pleased than upset
@@ -203,6 +216,8 @@ promise: We'll get them out. All of them. CAREFULLY. | taking a deep breath, bra
 gossip: I had a dream I was a WATCH. Tick. Tick. Tick. I woke up SCREAMING! | wide-eyed, very fast
 hug: Don't squeeze me! Don't... <exhales> Aye. Squeeze me. It's FINE. | panic draining away into peace
 memory: He built dens. I was the TORCH. I kept the dark away for him. | proud, steady for once
+morning: It's a PATTERN! The quiet ones go first! <gasp> I've been QUIET! | conspiracy theory, talking himself into terror
+morning: Nobody trust ANYBODY! Not even ME! ESPECIALLY me! | frantic warning
 [exit]
 lid: It's WATTS! Everybody stand BACK! | sounding the alarm
 watts: <scream> I'll go OFF! I will go OFF! | one scream, then frantic
@@ -232,6 +247,8 @@ promise: Can we get my friends now? ALL of them? | hopeful, holding out a paw
 gossip: I won at arm wrestling! <whispers> Nobody's got arms. We just looked at each other. | sharing a big secret
 hug: <gasp> You found me! It's YOUR turn to hide now! | pure joy
 memory: He told me ALL his secrets. I'm still keeping them. | serious little promise
+morning: Where do they go, after Gary? Nobody will tell me. | small, really asking
+morning: I saved them half my biscuit. For when they come BACK. | hopeful, doesn't understand
 [exit]
 lid: It's... oh no. It's BUTTON. You voted out the TEDDY?! | delight collapsing into horror
 button: That's all right. I've had a LOVELY time. | sweet, sincere
@@ -260,6 +277,8 @@ promise: Right! Nobody gets left on MY watch! Which way's the TIP? | sleeves up
 gossip: I asked the Lid out for a drink. He said he's CLOSED. <laugh> | wheezing at her own joke
 hug: Come HERE, you! <laugh> Mind the cheese! | scooping him up, laughing and crying
 memory: He drew me a face, and he said, now you're not on your own. <sigh> Soft lad. | trying to joke, failing
+morning: Eyes OPEN, yous lot! They'd have done the SAME to you! | hard, rallying everyone
+morning: Right! Who's with ME? Hands UP! <laugh> Oh. None of yous have got any. | a general with no army
 [exit]
 lid: It's PEPPER! Last one IN, and straight back OUT! | revolving door voice
 pepper: <laugh> You cheeky GETS! I've only just UNPACKED! | laughing, outraged

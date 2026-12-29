@@ -304,7 +304,7 @@ def plan(ep, vdir):
         s = {"kind": "scene", "start": t, "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "slam": None, "lands": {}, "whip": sh.get("whip", bool(shots) and shots[-1]["kind"] == "scene" and (shots[-1]["room"], bool(shots[-1]["board"])) != (sh["room"], bool(sh.get("board"))) and not sh.get("next")),
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
-             "board": sh.get("board"), "board_says": sh.get("board_says"), "cap_y": sh.get("cap_y", .262), "thrown": sh.get("thrown"), "memory": sh.get("memory"), "stay": sh.get("stay") or sh.get("memory"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
+             "board": sh.get("board"), "board_says": sh.get("board_says"), "cap_y": sh.get("cap_y", .04 if sh.get("wall") in ("all", "two") else .215), "thrown": sh.get("thrown"), "memory": sh.get("memory"), "stay": sh.get("stay") or sh.get("memory"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
         if sh.get("wall"):
             cues += [("scratch", t)] if si == 0 else [("torch", t)]
         if sh.get("lorry"):
@@ -376,7 +376,9 @@ def plan(ep, vdir):
             elif g["food"] and g["eat"] is None:
                 g["eat"] = t
             t = max(t, g["eat"] + gary.EAT_S) if g["eat"] is not None else t
-            cues += [("horn", g["named"]), ("clang", g["named"] + .02), ("growl", g["named"] + .35)] + [("thud", g["eat"] + gary.SPIT + .30), ("flop", g["eat"] + gary.SPIT)] * bool(g["spits"] and g["eat"] is not None)
+            cues += [("horn", g["named"]), ("clang", g["named"] + .02), ("growl", g["named"] + .35)]
+            if g["spits"] and g["eat"] is not None:
+                cues += [("flop", g["eat"] + gary.SPIT), ("thud", g["eat"] + gary.SPIT + .30)]
             if g["eat"] is not None:
                 e = g["eat"]
                 cues += [("scream", e + gary.INHALE - .1)] if g["stands"] else [("fall", e + gary.LAND - FALL_S), ("thud", e + gary.LAND), ("scream", e + .42)]
@@ -597,6 +599,8 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     path = os.path.join(HERE, "..", "cast", "rooms", f"room_{'lounge' if wall else s['room']}.jpg")
     plate = C.cover(Image.open(path).convert("RGB")).resize((int(W * 1.16), int(H * 1.16)), Image.LANCZOS)
     plate = cv2.cvtColor(np.asarray(plate), cv2.COLOR_RGB2BGR)
+    if s["room"] == "lounge" and not wall:
+        acts.photos(plate, [Puppet(n).draw("X", "flat", [(0, .1)] * len(CAST[n]["eyes"]), 0) for n in ep.get("gone", [])])
     small = cv2.resize(plate, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
     soft = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (plate.shape[1], plate.shape[0]), interpolation=cv2.INTER_CUBIC)
     if s["thrown"]:
@@ -612,6 +616,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     pups = [Puppet(c[0]) for c in s["cast"]]
     beam, motes = haze(s["room"]), Motes(s["seed"])
     jig = [[Jiggle(si * 7 + k) for k, _ in enumerate(p.eyes)] for si, p in enumerate(pups)]
+    carded = any(l.get("card") for l in s["lines"])                       # a name card is coming, so no stickers as well
     prev_bob, near = [0.0] * len(pups), [0.0] * len(pups)
     crowd = len(pups) > 2                                                 # enough people for a front row and a back row
     back = [max(0.0, min(1.0, (.68 - c[2]) / .10)) if crowd else 0.0 for c in s["cast"]]
@@ -625,7 +630,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         t = i / FPS
         li = next((k for k, l in enumerate(s["lines"]) if l["start"] <= t < l["end"] + GAP), None)
         if li is None and s["lines"]:
-            li = 0 if t < s["lines"][0]["start"] else len(s["lines"]) - 1
+            li = next((k for k, l in enumerate(s["lines"]) if l["start"] > t), len(s["lines"]) - 1)      # between lines, look at whoever is about to talk
         line = s["lines"][li] if li is not None else None
         lt = t - line["start"] if line else 0
         talking = line is not None and 0 <= lt < line["end"] - line["start"]
@@ -821,7 +826,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
         img = fin(frame, i, ROOM[s["room"]])
         clock(img, i)
         for c, p, tag in zip(s["cast"], pups, tags):                      # name stickers, only while the shot is wide
-            if not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and all(t > b for w, _, b, *_ in s["moves"] if w == c[0]) and not (line and line.get("card")):
+            if not carded and not talking and z < 1.16 and lit > .5 and len(pups) < 5 and not s["next"] and t > s["lands"].get(c[0], -1) + .2 and all(t > b for w, _, b, *_ in s["moves"] if w == c[0]) and not (line and line.get("card")):
                 fx = (c[1] - cx) * W * z + W / 2
                 fy = min(H * .845, ((c[2] * H + p.h * W * c[3] / p.w / 2) - cy * H) * z + H / 2 + 46)
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
@@ -832,10 +837,10 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                 continue
             if ("hook", say) not in _caps:
                 _caps["hook", say] = hook_img(say)
-            c, k = _caps["hook", say], 1 + .25 * math.exp(-(t - on) * 16)
+            c, k = _caps["hook", say], 1 + .07 * math.exp(-(t - on) * 16)
             out_ = min(1, max(0, (off - t) / .12))
             c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
-            over(img, c, (W - c.shape[1]) // 2, int(H * (.80 if s["wall"] and s["cast"] else .765) - c.shape[0] / 2))
+            over(img, c, (W - c.shape[1]) // 2, int(H * (.80 if s["cast"] else .765) - c.shape[0] / 2))
         if s["next"]:
             show.next_time(img, t - s["start"], ep["shots"][s["seed"] - 1].get("next"))
         captions(img, line, lt, talking, s["cap_y"])
@@ -1125,9 +1130,11 @@ def card(ep, s, t, fin, i):
     img = _caps["sting"].copy()
     if "card" not in _caps:
         up = ep.get("end_faces")
+        if up:                                                            # the sticker under the faces already asks for a name
+            s = {**s, "text": [x for x in s["text"] if x not in ("COMMENT", "ONE NAME", "VOTE NOW", "COMMENT NOW")]}
         _caps["card"] = big_text(s["text"], [150] * len(s["text"]), (["white", "#FFE44D"] * 4)[:len(s["text"])], int(H * .5 - 90 * len(s["text"])) if not up else 330)
         if up:                                                            # faces and names, so it takes one word to answer
-            over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up]), 0, 790)
+            over(_caps["card"], show.line_up([(CAST[n]["label"], CAST[n]["colour"], (q := Puppet(n)).draw("X", CAST[n]["rest"], [(0, .1)] * len(q.eyes), 0, 0, NATURE[n])) for n in up], [CAST[n]["label"] for n in ep.get("gone", [])]), 0, 790)
             tag = Image.new("RGBA", (W, 180), (0, 0, 0, 0)); B.sticker(tag, "COMMENT A NAME", W / 2, 90, 84, -2)
             over(_caps["card"], to_bgra(tag), 0, 790 + 316 * -(-len(up) // 4) + 10)
     z = 1 + .4 * math.exp(-t * 14) + .012 * t

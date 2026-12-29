@@ -158,7 +158,7 @@ def next_time(img, age, again):
         img[:] = cv2.addWeighted(img, 1 - flash, np.full_like(img, 255), flash, 0)
 
 
-def line_up(people):
+def line_up(people, gone=()):
     """Everybody's face and name in a grid, for the last question. Returns a picture the width of the screen."""
     cols, tile, gap = 4, 232, 24
     rows = -(-len(people) // cols)
@@ -168,6 +168,7 @@ def line_up(people):
         inrow = min(cols, len(people) - k // cols * cols)
         x = (W - inrow * tile - (inrow - 1) * gap) // 2 + k % cols * (tile + gap)
         y = 6 + k // cols * 316
+        colour = '#8A8F8C' if name in gone else colour
         c = tuple(int(colour[q:q + 2], 16) for q in (1, 3, 5))
         d.rounded_rectangle([x - 6, y - 6, x + tile + 6, y + 296], 34, fill="black")
         d.rounded_rectangle([x, y, x + tile, y + 290], 28, fill=tuple(int(v * .50) for v in c))
@@ -175,8 +176,13 @@ def line_up(people):
         d.text((x + tile / 2, y + 258), name, font=fit(name, 42, tile - 22), fill="#101010", anchor="mm")
         spots.append((x + tile // 2, y + 113))
     out = to_bgra(im)
-    for (x, y), (_, _, face) in zip(spots, people):
+    for (x, y), (name, _, face) in zip(spots, people):
         u = min(206 / face.shape[0], 204 / face.shape[1])
         f = cv2.resize(face, None, fx=u, fy=u, interpolation=cv2.INTER_AREA)
+        out_ = name in gone
+        if out_:                                                  # voted out: grey, with a red line through them
+            f[..., :3] = f[..., :3].mean(2, keepdims=True).astype(np.uint8) // 2 + 30
         over(out, f, x - f.shape[1] // 2, y - f.shape[0] // 2)
+        if out_:
+            cv2.line(out, (x - 96, y + 92), (x + 96, y - 92), (30, 30, 235, 255), 16, cv2.LINE_AA)
     return out

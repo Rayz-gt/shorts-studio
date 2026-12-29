@@ -7,6 +7,7 @@
 #   @say KEY N ROOM CAM   N housemates each say their own line of that kind (people.txt)
 #   @fill                 spare scenes go here until the night is long enough
 #   @result, @twist, @posters, @next   built by the code: who goes, who crossed the name out, the missing posters, the trailer
+#   @say morning 2      the night after an eviction: what it did to the ones who are left
 #   ! in front            played whoever has been voted out (old tapes)
 # One clue a night. Night 1 is season/ep001.json. The secret: /mnt/project-files/shorts/bin-night/ep001-new-story.md
 
@@ -39,6 +40,7 @@ n4.scratch1 / n4.scratch2
 sting
 n4.host
 n4.lid
+@say morning 2 lounge push
 @fill
 @say diary 2 diary push
 n4.kid1 / n4.kid2
@@ -71,6 +73,7 @@ n6.end
 n7.cold
 sting
 n7.host
+@say morning 2 lounge push
 +3 n7.hands / n7.asleep / n7.mirror / n7.promise
 @fill
 @say diary 2 diary push
@@ -107,6 +110,7 @@ n10.in
 sting
 n10.host
 n10.sofa
+@say morning 2 lounge push
 + n10.krispin / n10.margo / n10.dent / n10.nana
 @fill
 n10.ink
@@ -138,6 +142,7 @@ n12.end
 n13.cold
 sting
 n13.host
+@say morning 2 lounge push
 @say diary 2 diary push
 @fill
 n13.drum
@@ -169,6 +174,7 @@ n15.end
 == 16 | vote | The boy with the torch | HE'S OUTSIDE RIGHT NOW | WHO GETS BINNED? / COMMENT / ONE NAME
 n16.cold
 sting
+@say morning 2 lounge push
 n16.tell
 n16.every
 @say react 2 lounge shake

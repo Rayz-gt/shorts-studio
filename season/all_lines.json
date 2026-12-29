@@ -4523,6 +4523,175 @@
      "take": "pepper-c"
     }
    ]
+  },
+  {
+   "take": "morning-0",
+   "lines": [
+    {
+     "id": "krispin-morning-1",
+     "who": "krispin",
+     "text": "Why's everyone looking at ME? Am I NEXT?!",
+     "say": "Why's everyone looking at ME? <gasp> Am I NEXT?!",
+     "style": "paranoid, eyes darting, getting faster",
+     "take": "morning-0"
+    },
+    {
+     "id": "krispin-morning-2",
+     "who": "krispin",
+     "text": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "say": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+     "style": "sweet, then instantly defensive",
+     "take": "morning-0"
+    },
+    {
+     "id": "nana_peel-morning-1",
+     "who": "nana_peel",
+     "text": "I've laid them a place for breakfast. Silly old banana.",
+     "say": "I've laid them a place for breakfast. <sigh> Silly old banana.",
+     "style": "cheerful, then it catches her",
+     "take": "morning-0"
+    },
+    {
+     "id": "nana_peel-morning-2",
+     "who": "nana_peel",
+     "text": "Stick with your Nana, darlings. I've got a PLAN.",
+     "say": "Stick with your Nana, darlings. I've got a PLAN. <cackle>",
+     "style": "cosy whisper, then wicked",
+     "take": "morning-0"
+    }
+   ]
+  },
+  {
+   "take": "morning-1",
+   "lines": [
+    {
+     "id": "dent-morning-1",
+     "who": "dent",
+     "text": "One DOWN! So who's next, crisps?",
+     "say": "One DOWN! <laugh> So who's next, crisps?",
+     "style": "gloating, cracking his knuckles",
+     "take": "morning-1"
+    },
+    {
+     "id": "dent-morning-2",
+     "who": "dent",
+     "text": "I ain't crying. Somebody's sat in their SEAT, that's all!",
+     "say": "I ain't crying. Somebody's sat in their SEAT, that's all!",
+     "style": "gruff, voice wobbling",
+     "take": "morning-1"
+    },
+    {
+     "id": "margo-morning-1",
+     "who": "margo",
+     "text": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
+     "say": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
+     "style": "very grand, slightly lost",
+     "take": "morning-1"
+    },
+    {
+     "id": "margo-morning-2",
+     "who": "margo",
+     "text": "We need an ALLIANCE. I shall be in charge. Obviously.",
+     "say": "We need an ALLIANCE. I shall be in charge. Obviously.",
+     "style": "brisk, plotting",
+     "take": "morning-1"
+    }
+   ]
+  },
+  {
+   "take": "morning-2",
+   "lines": [
+    {
+     "id": "skye-morning-1",
+     "who": "skye",
+     "text": "I told literally EVERYONE to vote for that one. Is this ON?",
+     "say": "I told literally EVERYONE to vote for that one. <gasp> Is this ON?",
+     "style": "smug, then caught out",
+     "take": "morning-2"
+    },
+    {
+     "id": "skye-morning-2",
+     "who": "skye",
+     "text": "What if they only liked me because somebody else was WORSE?",
+     "say": "What if they only liked me because somebody else was WORSE?",
+     "style": "the first honest thing she has ever said",
+     "take": "morning-2"
+    },
+    {
+     "id": "tally-morning-1",
+     "who": "tally",
+     "text": "Somebody in here is GLAD. And I've got it in WRITING.",
+     "say": "Somebody in here is GLAD. And I've got it in WRITING.",
+     "style": "sly, enjoying it",
+     "take": "morning-2"
+    },
+    {
+     "id": "tally-morning-2",
+     "who": "tally",
+     "text": "I'll swap you a secret for your vote, love. It's a GOOD one.",
+     "say": "I'll swap you a secret for your vote, love. <whispers> It's a GOOD one.",
+     "style": "leaning into the camera, dealing",
+     "take": "morning-2"
+    }
+   ]
+  },
+  {
+   "take": "morning-3",
+   "lines": [
+    {
+     "id": "watts-morning-1",
+     "who": "watts",
+     "text": "It's a PATTERN! The quiet ones go first! I've been QUIET!",
+     "say": "It's a PATTERN! The quiet ones go first! <gasp> I've been QUIET!",
+     "style": "conspiracy theory, talking himself into terror",
+     "take": "morning-3"
+    },
+    {
+     "id": "watts-morning-2",
+     "who": "watts",
+     "text": "Nobody trust ANYBODY! Not even ME! ESPECIALLY me!",
+     "say": "Nobody trust ANYBODY! Not even ME! ESPECIALLY me!",
+     "style": "frantic warning",
+     "take": "morning-3"
+    },
+    {
+     "id": "button-morning-1",
+     "who": "button",
+     "text": "Where do they go, after Gary? Nobody will tell me.",
+     "say": "Where do they go, after Gary? Nobody will tell me.",
+     "style": "small, really asking",
+     "take": "morning-3"
+    },
+    {
+     "id": "button-morning-2",
+     "who": "button",
+     "text": "I saved them half my biscuit. For when they come BACK.",
+     "say": "I saved them half my biscuit. For when they come BACK.",
+     "style": "hopeful, doesn't understand",
+     "take": "morning-3"
+    }
+   ]
+  },
+  {
+   "take": "morning-4",
+   "lines": [
+    {
+     "id": "pepper-morning-1",
+     "who": "pepper",
+     "text": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "say": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+     "style": "hard, rallying everyone",
+     "take": "morning-4"
+    },
+    {
+     "id": "pepper-morning-2",
+     "who": "pepper",
+     "text": "Right! Who's with ME? Hands UP! Oh. None of yous have got any.",
+     "say": "Right! Who's with ME? Hands UP! <laugh> Oh. None of yous have got any.",
+     "style": "a general with no army",
+     "take": "morning-4"
+    }
+   ]
   }
  ]
 }

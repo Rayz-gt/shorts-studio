@@ -21,7 +21,7 @@ SIZE = {"krispin": (.50, .645), "nana_peel": (.48, .70), "dent": (.34, .66), "ma
         "watts": (.42, .67), "button": (.42, .69), "pepper": (.50, .675)}
 SOLO = {"krispin": .62, "nana_peel": .72, "dent": .44, "margo": .46, "skye": .50, "tally": .44, "watts": .56, "button": .54, "pepper": .66}
 # which of a housemate's lines are recorded together, about 25 seconds each
-TAKES = {"a": ("nerves", "after", "lie", "gossip", "hug"), "b": ("diary", "hurt", "nice", "confess", "shock"), "c": ("react", "last", "win", "lose", "found", "promise", "memory")}
+TAKES = {"a": ("nerves", "after", "lie", "gossip", "hug"), "b": ("diary", "hurt", "nice", "confess", "shock"), "c": ("react", "last", "win", "lose", "found", "promise", "memory"), "m": ("morning",)}
 MOOD = {"nerves": "scared", "after": "sad", "react": "angry", "hurt": "angry", "confess": "sad", "shock": "scared", "win": "happy", "lose": "scared", "last": "scared", "found": "happy", "hug": "happy", "memory": "sad"}
 TORCH = {"ninth": [[0, .30, .55], [1.0, .55, .80], [2.4, .50, .84], [9, .54, .83]],
          "all": [[0, .40, .16], [1.0, .60, .30], [2.0, .32, .46], [3.0, .66, .60], [4.4, .52, .82], [9, .54, .83]]}
@@ -52,7 +52,7 @@ def read_people():
                 cur.setdefault("exit", []).append(line(f"{who}-exit-{len(cur.get('exit', [])) + 1}", key, rest, f"{who}-x"))
             else:
                 take = next(t for t, keys in TAKES.items() if key in keys)
-                cur.setdefault(key, []).append(line(f"{who}-{key}-{len(cur.get(key, [])) + 1}", who, rest, f"{who}-{take}"))
+                cur.setdefault(key, []).append(line(f"{who}-{key}-{len(cur.get(key, [])) + 1}", who, rest, f"{who}-{take}" if take != "m" else f"morning-{(ALL.index(who)) // 2}"))
     return out
 
 
@@ -96,7 +96,7 @@ def kind_of(day):
 
 def every_line():
     """Every line of nights 2 to 20, whatever the votes do."""
-    return [l for s in read_scenes().values() for l in s["lines"]] + [l for p in read_people().values() for ls in p.values() for l in ls]
+    return [l for s in read_scenes().values() for l in s["lines"]] + sorted([l for p in read_people().values() for ls in p.values() for l in ls], key=lambda l: l["take"].startswith("morning"))      # written last, so recorded last
 
 
 def seconds(shots):
@@ -130,6 +130,7 @@ class Night:
         self.left = [w for w in self.here if not self.today or w != self.today["who"]]
         self.gone, self.used, self.uses = gone, set(state.get("used", [])), []
         self.now, self.shots, self.seen, self.crossed = self.here, [], [], None
+        self.silent = tuple(rows("unrecorded.txt"))                                     # lines nobody has voiced yet
         self.trailer, self.fill_at, self.fill_now = False, None, []                    # where spare scenes go, and who was in the house at that point
 
     # ---- small helpers
@@ -149,7 +150,7 @@ class Night:
     def says(self, who, key):
         """That person's next line of a kind, never one they have already said this season."""
         ls = self.people[who].get(key, [])
-        return next((l for l in ls if l["id"] not in self.used and l["id"] not in self.uses), None)
+        return next((l for l in ls if not l["id"].startswith(self.silent or ("-",)) and l["id"] not in self.used and l["id"] not in self.uses), None)
 
     def play(self, name, **kw):
         s, o = self.scenes[name], self.scenes[name]["opts"]
@@ -328,6 +329,9 @@ class Night:
                     l.update(fx="lights", pause=.8)
         ep = {"id": f"ep{self.day:03d}", "day": self.day, "kind": self.head["kind"], "title": self.head["title"], "hook": self.head["hook"], "end_card": self.head["card"],
               "short": self.head["kind"] == "short", "in": self.left, "uses": self.uses, "shots": self.shots}
+        ep["gone"] = [o["who"] for o in self.state["out"] if o["day"] < self.day]        # their photos go up on the lounge wall, one more after every eviction
+        if ep["kind"] in ("vote", "short") and self.day != 14:                     # whenever the last question is about a housemate
+            ep["end_faces"] = [w for w in ALL if w in self.left] + ep["gone"]
         if self.crossed:
             ep["crossed"] = self.crossed
         return ep

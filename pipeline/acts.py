@@ -97,7 +97,8 @@ def draw(frame, act, a, dur, x, top, w, rng):
         k = min(1.0, a / .12) * w / 560
         if k > .1 and int(a * 5) % 5 != 4:
             c = cv2.resize(c, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
-            over(frame, c, int(min(max(20, x - c.shape[1] / 2), W - c.shape[1] - 20)), int(max(30, top - c.shape[0] * .98)))
+            side = x - w * .62 - c.shape[1] if x > W / 2 else x + w * .62      # beside the head, on the roomier side, clear of the captions
+            over(frame, c, int(min(max(20, side), W - c.shape[1] - 20)), int(top + w * .42))
     if act == "confetti":
         r, b = random.Random(4), a - dur * .72
         if b > 0:
@@ -153,3 +154,23 @@ def memory(frame, a, dur):
     out = (grey + (out - grey) * .62) * np.float32([.98, 1.0, 1.0]) * (1 - e) + np.float32([196, 226, 246]) * e
     k = max(0.0, 1 - a / .16) + max(0.0, 1 - (dur - a) / .10)
     return np.clip(out * (1 - k) + 252 * k, 0, 255).astype(np.uint8)
+
+
+def photos(plate, faces):
+    """Black and white pictures of everyone who has been eaten, pinned up on the lounge wall. The house gets emptier and the wall gets fuller."""
+    h, w = plate.shape[:2]
+    for k, face in enumerate(faces[:7]):
+        pw, ph = int(w * .105), int(w * .128)
+        im = np.zeros((ph + 24, pw + 24, 4), np.uint8)
+        im[12:-12, 12:-12] = (222, 230, 232, 255)
+        im[20:20 + int(ph * .72), 20:-20, :3] = (70, 74, 72)
+        u = min((pw - 22) / face.shape[1], ph * .68 / face.shape[0])
+        f = cv2.resize(face, None, fx=u, fy=u, interpolation=cv2.INTER_AREA)
+        f[..., :3] = (f[..., :3].mean(2, keepdims=True) * .9).astype(np.uint8)
+        over(im, f, (im.shape[1] - f.shape[1]) // 2, 20 + int(ph * .72) - f.shape[0])
+        cv2.line(im, (22, ph - 2), (im.shape[1] - 24, 22), (36, 36, 214, 255), 5, cv2.LINE_AA)
+        M = cv2.getRotationMatrix2D((im.shape[1] / 2, im.shape[0] / 2), (-7, 5, -3, 8, -6, 4, -8)[k], 1)
+        im = cv2.warpAffine(im, M, im.shape[1::-1], flags=cv2.INTER_LINEAR)
+        cv2.circle(im, (im.shape[1] // 2, 15), 5, (40, 40, 220, 255), -1, cv2.LINE_AA)
+        x, y = ((.27, .392), (.40, .388), (.53, .384), (.33, .318), (.47, .312), (.61, .318), (.20, .33))[k]
+        over(plate, im, int(w * x - im.shape[1] / 2), int(h * y - im.shape[0] / 2))

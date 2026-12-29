@@ -2973,5 +2973,120 @@
     "style": "Fiery woman from Liverpool, laughs at her own jokes. trying to joke, failing. Messy and real, caught on camera, never like reading aloud."
    }
   ]
+ },
+ {
+  "id": "krispin-morning-1-nana_peel-morning-2",
+  "blocks": [
+   {
+    "voice": "Puck",
+    "text": "Why's everyone looking at ME? <gasp> Am I NEXT?!",
+    "style": "Nineteen year old lad from Peckham, South London street accent, cheeky and easily rattled. paranoid, eyes darting, getting faster. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Puck",
+    "text": "I kept their seat warm, yeah? It's not WEIRD! It's NOT weird!",
+    "style": "Nineteen year old lad from Peckham, South London street accent, cheeky and easily rattled. sweet, then instantly defensive. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Gacrux",
+    "text": "I've laid them a place for breakfast. <sigh> Silly old banana.",
+    "style": "Very old cheeky English granny from the East End, raspy, wobbly voice. cheerful, then it catches her. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Gacrux",
+    "text": "Stick with your Nana, darlings. I've got a PLAN. <cackle>",
+    "style": "Very old cheeky English granny from the East End, raspy, wobbly voice. cosy whisper, then wicked. Messy and real, caught on camera, never like reading aloud."
+   }
+  ]
+ },
+ {
+  "id": "dent-morning-1-margo-morning-2",
+  "blocks": [
+   {
+    "voice": "Algenib",
+    "text": "One DOWN! <laugh> So who's next, crisps?",
+    "style": "Gruff, aggressive bloke from Essex, looking for a fight. gloating, cracking his knuckles. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Algenib",
+    "text": "I ain't crying. Somebody's sat in their SEAT, that's all!",
+    "style": "Gruff, aggressive bloke from Essex, looking for a fight. gruff, voice wobbling. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Kore",
+    "text": "I am not SAD. I simply had nobody to look down on at BREAKFAST.",
+    "style": "Very posh, snobbish Englishwoman, disgusted by everyone. very grand, slightly lost. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Kore",
+    "text": "We need an ALLIANCE. I shall be in charge. Obviously.",
+    "style": "Very posh, snobbish Englishwoman, disgusted by everyone. brisk, plotting. Messy and real, caught on camera, never like reading aloud."
+   }
+  ]
+ },
+ {
+  "id": "skye-morning-1-tally-morning-2",
+  "blocks": [
+   {
+    "voice": "Zephyr",
+    "text": "I told literally EVERYONE to vote for that one. <gasp> Is this ON?",
+    "style": "Vain young influencer from Essex, bored, drawls her vowels. smug, then caught out. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Zephyr",
+    "text": "What if they only liked me because somebody else was WORSE?",
+    "style": "Vain young influencer from Essex, bored, drawls her vowels. the first honest thing she has ever said. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Achernar",
+    "text": "Somebody in here is GLAD. And I've got it in WRITING.",
+    "style": "Fast-talking gossip from Manchester, always about to tell a secret. sly, enjoying it. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Achernar",
+    "text": "I'll swap you a secret for your vote, love. <whispers> It's a GOOD one.",
+    "style": "Fast-talking gossip from Manchester, always about to tell a secret. leaning into the camera, dealing. Messy and real, caught on camera, never like reading aloud."
+   }
+  ]
+ },
+ {
+  "id": "watts-morning-1-button-morning-2",
+  "blocks": [
+   {
+    "voice": "Enceladus",
+    "text": "It's a PATTERN! The quiet ones go first! <gasp> I've been QUIET!",
+    "style": "Twitchy, wired Scottish man, one fright away from exploding. conspiracy theory, talking himself into terror. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Enceladus",
+    "text": "Nobody trust ANYBODY! Not even ME! ESPECIALLY me!",
+    "style": "Twitchy, wired Scottish man, one fright away from exploding. frantic warning. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Leda",
+    "text": "Where do they go, after Gary? Nobody will tell me.",
+    "style": "Sweet, very innocent little English child. small, really asking. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Leda",
+    "text": "I saved them half my biscuit. For when they come BACK.",
+    "style": "Sweet, very innocent little English child. hopeful, doesn't understand. Messy and real, caught on camera, never like reading aloud."
+   }
+  ]
+ },
+ {
+  "id": "pepper-morning-1-pepper-morning-2",
+  "blocks": [
+   {
+    "voice": "Sulafat",
+    "text": "Eyes OPEN, yous lot! They'd have done the SAME to you!",
+    "style": "Fiery woman from Liverpool, laughs at her own jokes. hard, rallying everyone. Messy and real, caught on camera, never like reading aloud."
+   },
+   {
+    "voice": "Sulafat",
+    "text": "Right! Who's with ME? Hands UP! <laugh> Oh. None of yous have got any.",
+    "style": "Fiery woman from Liverpool, laughs at her own jokes. a general with no army. Messy and real, caught on camera, never like reading aloud."
+   }
+  ]
  }
 ]
