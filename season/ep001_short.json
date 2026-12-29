@@ -74,6 +74,7 @@
     ]
    ],
    "cam": "push",
+   "stay": true,
    "lead": 0.3,
    "tail": 0.3,
    "lines": [

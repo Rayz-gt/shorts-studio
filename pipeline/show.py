@@ -110,7 +110,7 @@ class Board:
             else:
                 d.text((x, y + self.PAD + 12 * u), name, font=B.font(B.BLACK, int(50 * u)), fill=colour)
             d.rounded_rectangle([x, y + self.PAD + 78 * u, W - 250, y + self.PAD + 108 * u], 15, fill="#0D1210")
-            d.text((W - 110, y + self.PAD + 61 * u), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
+            d.text((W - (150 if few else 110), y + self.PAD + 61 * u), "??", font=B.font(B.BLACK, 66), fill="white", anchor="rm")
         self.bg = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
         self.people = people
         for k, (_, _, face) in enumerate(people):
