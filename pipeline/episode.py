@@ -341,7 +341,7 @@ def plan(ep, vdir):
         if sh.get("back"):                                                # the tape runs backwards to where it all began
             shots.append({"kind": "back", "start": t, "end": t + BACK_S, "text": sh["back"], "lines": []}); cues += [("rewind", t), ("tape", t)]; t += BACK_S
             continue
-        s = {"kind": "scene", "start": t, "say": sh.get("say"), "day": sh.get("day"), "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
+        s = {"kind": "scene", "start": t, "say": sh.get("say"), "day": sh.get("day"), "say_y": sh.get("say_y"), "room": sh["room"], "cam": sh.get("cam", "push"), "cast": sh["cast"], "lines": [],
              "seed": si, "light": sh.get("light", "on"), "lit": None, "slam": None, "lands": {}, "whip": sh.get("whip", bool(shots) and shots[-1]["kind"] == "scene" and (shots[-1]["room"], bool(shots[-1]["board"])) != (sh["room"], bool(sh.get("board"))) and not sh.get("next")),
              "wall": sh.get("wall"), "torch": sh.get("torch"), "lorry": sh.get("lorry"), "creaks": [],
              "board": sh.get("board"), "board_says": sh.get("board_says"), "cap_y": sh.get("cap_y", .04 if sh.get("wall") in ("all", "two") else .215), "thrown": sh.get("thrown"), "memory": sh.get("memory"), "stay": sh.get("stay") or sh.get("memory"), "no": sh.get("no", "?"), "gary": None, "next": sh.get("next"), "snap": t if sh.get("mystery") else None, "poster": sh.get("mystery")}
@@ -942,7 +942,7 @@ def banner(ep, s, img, t, y=None):
         c, k = _caps["hook", say], 1 + .07 * math.exp(-(t - on) * 16)
         out_ = min(1, max(0, (off - t) / .12))
         c = cv2.resize(c, None, fx=k * max(.05, out_), fy=k * max(.05, out_), interpolation=cv2.INTER_AREA)
-        over(img, c, (W - c.shape[1]) // 2, int(H * (y or (.735 if c.shape[0] > 190 else .75)) - c.shape[0] / 2))
+        over(img, c, (W - c.shape[1]) // 2, int(H * (y or s.get("say_y") or (.735 if c.shape[0] > 190 else .75)) - c.shape[0] / 2))
 
 
 def hook_beats(ep, s):
@@ -1111,7 +1111,7 @@ def puff(frame, x, y, w, a, seed):
 
 def hook_img(text):
     """Two or three stacked black bars with the promise of the episode."""
-    f, rows, cur = B.font(B.BLACK, 74 if len(text) < 24 else 82), [], ""
+    f, rows, cur = B.font(B.BLACK, 104 if len(text) < 15 else 74 if len(text) < 24 else 82), [], ""
     for w in text.split():
         if cur and f.getlength(cur + " " + w) > W - 150:
             rows.append(cur); cur = w
@@ -1235,7 +1235,7 @@ def sting(ep, s, t, fin, i):
         a = t - .18
         sh = 26 * math.exp(-a * 11)
         img = np.roll(img, (int(sh * math.sin(a * 90)), int(sh * math.cos(a * 70))), (0, 1))
-        z = 1 + (.10 if first else .55) * math.exp(-a * (7 if first else 16)) + .03 * a
+        z = 1 + (.02 if first else .55) * math.exp(-a * (7 if first else 16)) + .03 * a
         ti = cv2.warpAffine(_caps["title"], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H))
         over(img, ti, 0, 0)
     img = cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90)
@@ -1278,8 +1278,8 @@ def words(ep, s, t, fin, i):
         if a < 0:
             continue
         if ("words", tx) not in _caps:
-            _caps["words", tx] = big_text([tx], [190], ["#FFE44D" if k == n - 1 else "white"], 700 + 225 * k - 112 * (n - 3))
-        z, cy = 1 + .45 * math.exp(-a * 18) + .02 * t, 795 + 225 * k - 112 * (n - 3)
+            _caps["words", tx] = big_text([tx], [172], ["#FFE44D" if k == n - 1 else "white"], 330 + 205 * k)
+        z, cy = 1 + .45 * math.exp(-a * 18) + .02 * t, 415 + 205 * k
         over(img, cv2.warpAffine(_caps["words", tx], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, cy * (1 - z)]]), (W, H)), 0, 0)
     return cv2.multiply(cv2.addWeighted(img, 1, fin.noise[i % 6], .7, -90), fin.v, scale=1 / 255)
 
