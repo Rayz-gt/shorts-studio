@@ -59,18 +59,23 @@ def work(gpu, jobs):
     base = FlowMatchEulerDiscreteScheduler()
     pipe = WanImageToVideoPipeline(tokenizer=None, text_encoder=None, vae=vae, scheduler=Three.from_config(base.config), transformer=tr, expand_timesteps=True)
     vae.to(dev); vae.enable_tiling()
+    first = pipe.prepare_latents
+    def prepare(*a, **k):                      # 10 GB + 3 GB do not fit on a 15 GB card together: one at a time
+        r = first(*a, **k); vae.to("cpu"); torch.cuda.empty_cache(); tr.to(dev)
+        return r
+    pipe.prepare_latents = prepare
     step(f"gpu {gpu} ready")
     E = torch.load("/tmp/words.pt")
     for l in jobs:
         try:
-            t = time.time(); tr.to(dev)
+            t = time.time(); tr.to("cpu"); vae.to(dev); torch.cuda.empty_cache()
             im = Image.open(io.BytesIO(base64.b64decode(SAMPLES[l["image"]]))).convert("RGB").resize((704, 1280))
             torch.manual_seed(l.get("seed", 1)); torch.cuda.manual_seed_all(l.get("seed", 1))
             with torch.no_grad():
                 z = pipe(image=im, prompt_embeds=E[l["id"]][None].to(dev, torch.float16), height=1280, width=704, num_frames=l.get("frames", 81), num_inference_steps=3,
                          guidance_scale=1.0, output_type="latent", generator=torch.Generator(dev).manual_seed(l.get("seed", 1))).frames
                 a = time.time(); bad = bool(torch.isnan(z).any())
-                tr.to("cpu"); torch.cuda.empty_cache()
+                tr.to("cpu"); torch.cuda.empty_cache(); vae.to(dev)
                 mean = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1).to(dev); std = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1).to(dev)
                 v = vae.decode((z.to(dev).float() * std + mean), return_dict=False)[0][0]
             v = ((v.clamp(-1, 1) + 1) * 127.5).byte().permute(1, 2, 3, 0).cpu().numpy()
