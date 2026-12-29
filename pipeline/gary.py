@@ -102,11 +102,12 @@ def censor(p):
     """Big grey squares over somebody's whole body, and a question mark."""
     h, w = p.shape[:2]; n = 9; m = max(2, round(n * h / w))
     a = cv2.resize(p, (n, m), interpolation=cv2.INTER_AREA).astype(np.float32)
-    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = np.clip(g * 1.15 + 34 + 26 * ((np.add.outer(np.arange(m), np.arange(n)) % 2)[..., None] - .5), 0, 255); a[..., 3] = 255 * (a[..., 3] > 50)
-    a = cv2.resize(a.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
-    k = h / 150; (tw, th), _ = cv2.getTextSize("?", cv2.FONT_HERSHEY_DUPLEX, k * 3, int(k * 9))
-    for c, q in (((20, 20, 20, 255), 20), ((255, 255, 255, 255), 9)):
-        cv2.putText(a, "?", ((w - tw) // 2, (h + th) // 2), cv2.FONT_HERSHEY_DUPLEX, k * 3, c, int(k * q), cv2.LINE_AA)
+    g = a[..., :3].mean(2, keepdims=True)
+    a[..., :3] = np.clip(70 + g * .45 + 40 * ((np.add.outer(np.arange(m), np.arange(n)) % 2)[..., None] - .5), 0, 255); a[..., 3] = 255 * (a[..., 3] > 50)
+    a = cv2.resize(a.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST).copy()
+    k = h / 48; (tw, th), _ = cv2.getTextSize("?", cv2.FONT_HERSHEY_DUPLEX, k, int(k * 4))
+    for c, q in (((20, 20, 20, 255), 9), ((80, 230, 255, 255), 4)):
+        cv2.putText(a, "?", ((w - tw) // 2, (h + th) // 2), cv2.FONT_HERSHEY_DUPLEX, k, c, int(k * q), cv2.LINE_AA)
     return a
 
 
@@ -208,6 +209,9 @@ def scene(s, plate, body, food, frames, stills, dress, says):
             place(frame, *pic)
         lip = foot - (g.h * (1 - SPLIT) + g.gap * .15) * k
         bits(frame, e - BITE, x, lip)
+        if plan.get("secret"):                                   # right in his face, and closer still when he bites
+            q = 1.10 + .10 * ease(e / BITE) + .26 * ease((e - BITE + .10) / .10)
+            frame = cv2.warpAffine(frame, np.float32([[q, 0, W / 2 * (1 - q)], [0, q, (lip - H * .02) * (1 - q)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
         if plan.get("spits") and SPIT <= e < SPIT + 1.3:         # straight at the camera, splat, and it slides down the glass
             if "cushion" not in _bits:
                 c = food.base[:int(food.h * .42), int(food.w * .155):int(food.w * .50)].copy()

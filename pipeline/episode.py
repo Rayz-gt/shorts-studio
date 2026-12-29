@@ -533,7 +533,7 @@ def camera(s, t, focus):
     dur = s["end"] - s["start"]
     if s["cam"] == "face":                                                # nose against the glass, from the first frame
         c = next((c for c in s["cast"] if c[0] == s["lines"][focus["i"] or 0]["who"]), s["cast"][0])
-        a = t - s["start"]; x, y, z = closeup(c); j = .004
+        a = t - s["start"]; x, y, z = closeup(c); z *= 1.18 if n == 1 else 1; j = .004
         return x + j * math.sin(a * 23) + j * math.sin(a * 37), y + j * math.cos(a * 29), z * (1.0 + .16 * ease(a / max(dur, .1)) + .22 * math.exp(-a * 11)), 0
     p = (t - s["start"]) / max(dur, .1)
     if not n:
@@ -632,7 +632,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
     if s["thrown"]:
         return thrown_in(s, plate, fin, range(f0, f1), emit, stills)
     if s["gary"]:
-        return meet_gary(s, soft, fin, range(f0, f1), emit, stills)
+        return meet_gary(ep, s, soft, fin, range(f0, f1), emit, stills)
     glow = np.zeros((H // 4, W // 4), np.float32)
     cv2.ellipse(glow, (W // 8, 0), (W // 7, H // 14), 0, 0, 360, 1.0, -1)
     glow = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 26), (W, H))
@@ -858,7 +858,7 @@ def scene(ep, s, fin, f0, f1, emit, stills):
                 over(img, tag, int(min(max(fx, 190), W - 190) - 310), int(fy - 75))
         if line and line.get("card") and lt > -.05:
             name_card(img, line, lt, line["end"] - line["start"])
-        banner(ep, s, img, t)
+        banner(ep, s, img, t, .875 if s["cam"] == "face" else None)
         if s["next"]:
             show.next_time(img, t - s["start"], ep["shots"][s["seed"] - 1].get("next"))
         captions(img, line, lt, talking, s["cap_y"])
@@ -906,7 +906,7 @@ def thrown_in(s, plate, fin, frames, emit, stills):
         emit(img, i)
 
 
-def meet_gary(s, plate, fin, frames, emit, stills):
+def meet_gary(ep, s, plate, fin, frames, emit, stills):
     """The bin lorry has a whole scene to himself."""
     def dress(frame, i, t):
         img = fin(frame, i, ROOM[s["room"]])
@@ -1167,7 +1167,7 @@ def back(ep, s, t, fin, i):
         im = Image.new("RGBA", (W, 700), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for k in (0, 1):
             x = W // 2 - 130 + k * 130; d.polygon([(x + 120, 20), (x + 120, 200), (x, 110)], fill="white", outline="black", width=8)
-        B.sticker(im, s["text"], W / 2, 380, 118, -3, fg="black", bg="#FFE44D")
+        B.sticker(im, s["text"], W / 2, 380, 100, -3, fg="black", bg="#FFE44D")
         _caps["back"] = to_bgra(im)
     k = 1 + .5 * math.exp(-t * 18)
     c = cv2.resize(_caps["back"], None, fx=k, fy=k); over(img, c, (W - c.shape[1]) // 2 + int(r.integers(-9, 10)), int(H * .47 - c.shape[0] / 2))

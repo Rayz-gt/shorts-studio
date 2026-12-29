@@ -44,7 +44,7 @@
    "whip": false,
    "lead": 0,
    "tail": 0,
-   "say": "ONE OF THEM GETS EATEN",
+   "say": "ONE GETS EATEN",
    "lines": [
     {
      "id": "krispin-after-1",
