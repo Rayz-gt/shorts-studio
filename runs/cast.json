@@ -156,9 +156,22 @@
    "prompt": "Studio product photograph of one small old worn two-seat sofa, straight front view, faded mustard yellow fabric, sagging cushions, a small tear, plain light grey background, soft even light, whole sofa in frame, no text",
    "n": 3,
    "cutout": true
+  },
+  {
+   "name": "room_home",
+   "n": 3,
+   "cutout": false,
+   "prompt": "Real photograph of a cosy ordinary British living room at night seen straight on from the television, plain wall with warm patterned wallpaper, one glowing table lamp on a small side table at the left, a framed landscape picture, a clear empty stretch of patterned carpet in the middle where a sofa would stand, soft warm golden light, party streamers hanging, direct flash, high detail. No sofa, no people, no text."
+  },
+  {
+   "name": "room_binstreet",
+   "n": 3,
+   "cutout": false,
+   "prompt": "Real photograph of one dark green plastic wheelie bin standing in the centre on a wet British terraced street pavement at night, its lid wide open and hanging back, seen from the front slightly above, orange streetlight, drizzle, harsh security camera flash, wide-angle, gritty, high detail. No people, no vehicles, no text, the space above the bin left clear."
   }
  ],
  "only": [
-  "sofa"
+  "room_home",
+  "room_binstreet"
  ]
 }
