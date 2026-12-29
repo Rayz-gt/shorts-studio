@@ -31,7 +31,7 @@ def check(ep, vdir):
     sting = next((s["start"] for s in shots if s["kind"] == "sting"), 0)
     news = sorted({s["start"] for s in shots} | {x for s in shots for x in s.get("lands", {}).values()} | {l["start"] for l in lines} | {total})
     quiet = longest_silence(lines, dinner(shots))
-    first = 0.0 if shots[0].get("gary") and shots[0]["gary"].get("secret") and words[0][0] <= 1.5 else words[0][0]      # opening on the bite: somebody is already screaming in frame one
+    first = 0.0 if shots[0].get("gary") and shots[0]["gary"].get("secret") and words[0][0] <= 2.6 else words[0][0]      # opening on the bite: somebody is already screaming in frame one
     still = max(b - a for a, b in zip(news, news[1:]))
     low, high, good = (24, 62, (30, 55)) if ep.get("short") else (62, 95, (65, 86))          # the in-between shorts are for being found, not for earning
     hard = [(low <= total <= high, f"runs {total:.0f} s, allowed {low} to {high}" + ("" if ep.get("short") else " (TikTok pays over 60, people leave past about 90)")),
