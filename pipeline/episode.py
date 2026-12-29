@@ -287,7 +287,7 @@ def lipsync(ep, vdir):
         list(ex.map(one, [l for sh in ep["shots"] for l in sh.get("lines", [])]))
 
 
-FLASH_IN, BACK_S = .50, .75
+FLASH_IN, BACK_S = .66, .75
 
 
 def last_card(ep, t, dur, said, shots, cues):

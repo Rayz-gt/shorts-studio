@@ -186,7 +186,7 @@ def scene(s, plate, body, food, frames, stills, dress, says):
             y0 = H * .925 - max(0, LAND - e) / LAND * H * .75
             mouth = foot - (g.h * (1 - SPLIT) + g.gap * .38) * k
             y0 = H * .925 if plan["stands"] else y0
-            y0 -= 26 * m * (not scream)
+            y0 -= 26 * m * (not scream) + H * .06 * bool(plan.get("secret"))
             quake = (10 * math.sin(e * 88) if scream else 0) * (1 - pull)
             pic = (px, W / 2 + quake, y0 + (mouth + food.h * fk * .5 - y0) * pull, fk)
             if pull > .86:
