@@ -1,0 +1,61 @@
+{
+ "id": "ep001_host",
+ "shots": [
+  {
+   "lines": [
+    {
+     "id": "hosta_1",
+     "who": "lid",
+     "text": "SEVEN contestants! ONE bin!",
+     "say": "SEVEN contestants! ONE bin!",
+     "style": "punching out each number like a boxing announcer, grinning",
+     "take": "host-a"
+    },
+    {
+     "id": "hosta_2",
+     "who": "lid",
+     "text": "Every three EPISODES, YOU vote one out! And the LOSER gets fed to GARY!",
+     "say": "Every three EPISODES, YOU vote one out! And the LOSER... gets fed to GARY!",
+     "style": "explaining the rules at a pace you can follow, points straight at the viewer on YOU, then relishes the last word",
+     "take": "host-a"
+    },
+    {
+     "id": "hosta_3",
+     "who": "lid",
+     "text": "So! Let's see who we've got so FAR!",
+     "say": "So! Let's see who we've got so FAR!",
+     "style": "rubbing his hands together, bright and quick, can't wait",
+     "take": "host-a"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "id": "hostb_1",
+     "who": "lid",
+     "text": "SEVEN contestants! ONE bin!",
+     "say": "SEVEN contestants! ONE bin!",
+     "style": "punching out each number like a boxing announcer, grinning",
+     "take": "host-b"
+    },
+    {
+     "id": "hostb_2",
+     "who": "lid",
+     "text": "Every three EPISODES, YOU vote one out! And the LOSER gets fed to GARY!",
+     "say": "Every three EPISODES, YOU vote one out! And the LOSER... gets fed to GARY!",
+     "style": "explaining the rules at a pace you can follow, points straight at the viewer on YOU, then relishes the last word",
+     "take": "host-b"
+    },
+    {
+     "id": "hostb_3",
+     "who": "lid",
+     "text": "So! Let's see who we've got so FAR!",
+     "say": "So! Let's see who we've got so FAR!",
+     "style": "rubbing his hands together, bright and quick, can't wait",
+     "take": "host-b"
+    }
+   ]
+  }
+ ]
+}
