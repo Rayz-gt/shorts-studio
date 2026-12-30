@@ -1,9 +1,2 @@
 # Lines that are written but have no recording yet, by the start of their id. The builder leaves them out, so a missing voice never costs a night.
 # Delete a row once its recording is in the season's voice pack.
-pepper-react
-pepper-last
-pepper-win
-pepper-lose
-pepper-found
-pepper-promise
-pepper-memory
