@@ -9,7 +9,8 @@
      "text": "SEVEN contestants! ONE bin!",
      "say": "SEVEN contestants! ONE bin!",
      "style": "punching out each number like a boxing announcer, grinning",
-     "take": "host-a"
+     "take": "host-a",
+     "tight": 0.12
     },
     {
      "id": "hosta_2",
@@ -17,7 +18,8 @@
      "text": "Every three EPISODES, YOU vote one out! And the LOSER gets fed to GARY!",
      "say": "Every three EPISODES, YOU vote one out! And the LOSER... gets fed to GARY!",
      "style": "explaining the rules at a pace you can follow, points straight at the viewer on YOU, then relishes the last word",
-     "take": "host-a"
+     "take": "host-a",
+     "tight": 0.12
     },
     {
      "id": "hosta_3",
@@ -25,7 +27,8 @@
      "text": "So! Let's see who we've got so FAR!",
      "say": "So! Let's see who we've got so FAR!",
      "style": "rubbing his hands together, bright and quick, can't wait",
-     "take": "host-a"
+     "take": "host-a",
+     "tight": 0.12
     }
    ]
   },
@@ -37,7 +40,8 @@
      "text": "SEVEN contestants! ONE bin!",
      "say": "SEVEN contestants! ONE bin!",
      "style": "punching out each number like a boxing announcer, grinning",
-     "take": "host-b"
+     "take": "host-b",
+     "tight": 0.12
     },
     {
      "id": "hostb_2",
@@ -45,7 +49,8 @@
      "text": "Every three EPISODES, YOU vote one out! And the LOSER gets fed to GARY!",
      "say": "Every three EPISODES, YOU vote one out! And the LOSER... gets fed to GARY!",
      "style": "explaining the rules at a pace you can follow, points straight at the viewer on YOU, then relishes the last word",
-     "take": "host-b"
+     "take": "host-b",
+     "tight": 0.12
     },
     {
      "id": "hostb_3",
@@ -53,9 +58,13 @@
      "text": "So! Let's see who we've got so FAR!",
      "say": "So! Let's see who we've got so FAR!",
      "style": "rubbing his hands together, bright and quick, can't wait",
-     "take": "host-b"
+     "take": "host-b",
+     "tight": 0.12
     }
    ]
   }
- ]
+ ],
+ "pace": {
+  "lid": 1.15
+ }
 }
