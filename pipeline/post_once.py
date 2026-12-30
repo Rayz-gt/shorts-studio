@@ -38,8 +38,9 @@ def main():
         withdraw(state); save()
     if o["do"] in ("schedule", "replace"):
         org, ch = P.channels()
-        if set(ch) != {"youtube", "tiktok"}:
-            sys.exit(f"expected both channels, found {sorted(ch)}")
+        ch = {s: c for s, c in ch.items() if s in o['at']}
+        if set(ch) != set(o['at']):
+            sys.exit(f"expected {sorted(o['at'])}, found {sorted(ch)}")
         todo = [s for s in ch if s not in state]
         asset = P.upload(org, video) if todo else None
         for svc in todo:

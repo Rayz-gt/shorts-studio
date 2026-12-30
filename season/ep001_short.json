@@ -197,19 +197,16 @@
    "whip": false,
    "say": "7 CONTESTANTS",
    "say_y": 0.25,
-   "lead": 0.25,
-   "tail": 0.3,
+   "lead": 0.1,
+   "tail": 0.15,
    "lines": [
     {
-     "id": "g2a",
-     "who": "margo",
-     "text": "There's seven of us.",
-     "src": "g2",
-     "full": "There's seven of us. And eight names.",
-     "take": "T3",
-     "tight": 0.16,
-     "no_caps": true,
-     "gap": 0
+     "id": "hosta_1",
+     "who": "lid",
+     "text": "SEVEN contestants! ONE bin!",
+     "tight": 0.12,
+     "gap": 0,
+     "no_caps": true
     }
    ]
   },
@@ -230,9 +227,9 @@
    "tail": 0.1,
    "lines": [
     {
-     "id": "v7a_5",
+     "id": "hosta_2",
      "who": "lid",
-     "text": "Every three nights, YOU vote. And the LOSER gets fed to GARY!",
+     "text": "Every three EPISODES, YOU vote one out! And the LOSER gets fed to GARY!",
      "tight": 0.12,
      "gap": 0
     }
@@ -272,16 +269,11 @@
    "for": 1.6,
    "lines": [
     {
-     "id": "p4b",
+     "id": "hosta_3",
      "who": "lid",
-     "text": "Here come your housemates!",
-     "src": "p4",
-     "full": "And now you're on telly! It's a reality show, for rubbish! Look up! Here come your housemates!",
-     "tight": true,
-     "moods": {
-      "krispin": "scared"
-     },
-     "gap": 0.02
+     "text": "So! Let's see who we've got so FAR!",
+     "tight": 0.12,
+     "gap": 0
     }
    ]
   },
