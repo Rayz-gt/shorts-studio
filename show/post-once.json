@@ -2,9 +2,9 @@
  "tiktok": {
   "id": "6b34fb936fcef7f14cf4efbc",
   "video": "runs/post/ep001-final.enc",
-  "status": "scheduled",
+  "status": "sent",
   "due": "2026-12-30T21:00:00.000Z",
-  "link": null,
+  "link": "https://tiktok.com/@binnight.tv/video/7725205305931468071",
   "error": null
  }
 }
