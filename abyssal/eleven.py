@@ -52,9 +52,10 @@ if R["do"] == "music":  # {"do":"music","upload":{"file":"in-repo encrypted name
         d = open(u, "rb").read(); x = "----abyssal"; o, h = post("/v1/music/upload", b"--" + x.encode() + b'\r\nContent-Disposition: form-data; name="file"; filename="theme.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n' + d + b"\r\n--" + x.encode() + b"--\r\n", {"Content-Type": "multipart/form-data; boundary=" + x})
         print("upload", o[:400] if o else None, show(h), flush=True)
         if o and b: b = json.loads(json.dumps(b).replace("THEME_ID", json.loads(o)["song_id"]))
-    if b and "THEME_ID" not in json.dumps(b):
-        o, h = post("/v1/music?output_format=" + R.get("format", "mp3_48000_192"), json.dumps(b).encode(), {"Content-Type": "application/json"}); print("music", len(o or b""), show(h), flush=True)
-        if o: open(f"out/{R['tag']}.mp3", "wb").write(o)
+    for name, b in (R.get("songs") or ({R["tag"]: b} if b else {})).items():
+        if "THEME_ID" in json.dumps(b): continue
+        o, h = post("/v1/music?output_format=" + R.get("format", "mp3_48000_192"), json.dumps(b).encode(), {"Content-Type": "application/json"}); print("music", name, len(o or b""), show(h), flush=True)
+        if o: open(f"out/{name}.mp3", "wb").write(o)
     print("left", left()[0]); raise SystemExit
 
 from faster_whisper import WhisperModel
