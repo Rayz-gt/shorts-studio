@@ -1,8 +1,8 @@
 {
     "do": "make",
-    "tag": "r1",
+    "tag": "r2",
     "keep": 12000,
-    "seed": 23,
+    "seed": 41,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
         "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -19,43 +19,33 @@
         {
             "as": "~r",
             "only": [
-                "chase-g",
-                "scuttle-tape-g",
-                "opening-quay-g",
-                "tam-quay-g",
-                "lighthouse-g-a",
-                "bell-finds-g",
-                "lighthouse-g-b"
+                "opening-quay-g"
             ],
             "lines": {
-                "chase-g": [
-                    0,
-                    1
-                ],
-                "scuttle-tape-g": [
-                    2,
-                    3
-                ],
                 "opening-quay-g": [
-                    2,
                     3
-                ],
-                "tam-quay-g": [
-                    3,
-                    4
-                ],
-                "lighthouse-g-a": [
-                    7,
-                    8
-                ],
-                "bell-finds-g": [
-                    0,
-                    1
-                ],
-                "lighthouse-g-b": [
-                    0,
-                    1
                 ]
+            },
+            "say": {
+                "opening-quay-g": {
+                    "3": "[pleading into the radio] Abissal... [desperate] Answer me, PLEASE."
+                }
+            }
+        },
+        {
+            "as": "~r",
+            "only": [
+                "bell-finds-g"
+            ],
+            "lines": {
+                "bell-finds-g": [
+                    0
+                ]
+            },
+            "say": {
+                "bell-finds-g": {
+                    "0": "[reading letters slowly, puzzled] P... I... P."
+                }
             }
         }
     ]

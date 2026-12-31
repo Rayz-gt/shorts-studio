@@ -59,6 +59,7 @@ rep = []; spent = 0
 for K, j in [({**R, **k}, j) for k in R.get("takes", [{}]) for j in J]:
     if "only" in K and j["id"] not in K["only"]: continue
     if K.get("pre"): j = {**j, "turns": [{**t, "text": K["pre"].get(t["who"], "") + t["text"]} for t in j["turns"]]}
+    for i, w in K.get("say", {}).get(j["id"], {}).items(): j = {**j, "turns": [{**t, "text": w} if n == int(i) else t for n, t in enumerate(j["turns"])]}
     if K.get("lines"): j = {**j, "turns": [j["turns"][i] for i in K["lines"][j["id"]]]}  # a retake: only these lines
     if K.get("who"): j = {**j, "turns": [t for t in j["turns"] if t["who"] in K["who"]]}
     cost = sum(len(t["text"]) for t in j["turns"]) // 2
