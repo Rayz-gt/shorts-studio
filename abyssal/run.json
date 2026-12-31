@@ -1,79 +1,78 @@
 {
-    "do": "make",
-    "tag": "c2",
-    "design": [
-        {
-            "name": "pip-a",
-            "say": "A real seven year old British boy, a little lad, clearly a boy. Small, bright, slightly husky child's voice, natural and unpolished, southern English accent. Sounds like a real child recorded at home, not an adult imitating one.",
-            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
-            "seed": 7
-        },
-        {
-            "name": "pip-b",
-            "say": "An eight year old boy from England. Clear, light, boyish voice with a little roughness, cheeky and earnest, speaks like an ordinary child talking to his grandmother.",
-            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
-            "seed": 21
-        }
-    ],
-    "cast": {
-        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "COMPANY": "agL69Vji082CshT65Tcy"
-    },
-    "takes": [
-        {
-            "as": "~A",
-            "only": [
-                "finale-tam-g"
-            ],
-            "cast": {
-                "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
-                "TAM": "7rQX8r6PVq3gfJ8rZzyE"
+    "do": "about",
+    "tag": "a3",
+    "find": [
+        [
+            "little boy",
+            {}
+        ],
+        [
+            "young boy",
+            {}
+        ],
+        [
+            "child voice",
+            {}
+        ],
+        [
+            "childlike",
+            {}
+        ],
+        [
+            "7 year old",
+            {}
+        ],
+        [
+            "kid character",
+            {}
+        ],
+        [
+            "boy",
+            {
+                "gender": "female"
             }
-        },
-        {
-            "as": "~B",
-            "only": [
-                "finale-tam-g"
-            ],
-            "who": [
-                "TAM"
-            ],
-            "cast": {
-                "TAM": "BB8ZSacwi9799JnYuwJx"
+        ],
+        [
+            "boy",
+            {
+                "accent": "british",
+                "gender": "female"
             }
-        },
-        {
-            "as": "~A",
-            "only": [
-                "lighthouse-g-a"
-            ],
-            "who": [
-                "KEEPER"
-            ],
-            "cast": {
-                "KEEPER": "8JCUMl9Ev0c6NwL19LvI"
+        ],
+        [
+            "child",
+            {
+                "accent": "british",
+                "gender": "female"
             }
-        },
-        {
-            "as": "~B",
-            "only": [
-                "lighthouse-g-a"
-            ],
-            "who": [
-                "KEEPER"
-            ],
-            "cast": {
-                "KEEPER": "BH9MXBxDsBzwMiouIxpj"
+        ],
+        [
+            "childish",
+            {
+                "accent": "british"
             }
-        },
-        {
-            "as": "~A",
-            "only": [
-                "phone-g"
-            ],
-            "who": [
-                "COMPANY"
-            ]
-        }
+        ],
+        [
+            "schoolboy",
+            {}
+        ],
+        [
+            "boy cartoon",
+            {
+                "use_cases": "characters_animation"
+            }
+        ],
+        [
+            "cute",
+            {
+                "accent": "british"
+            }
+        ],
+        [
+            "cute",
+            {
+                "gender": "male"
+            }
+        ]
     ]
 }
