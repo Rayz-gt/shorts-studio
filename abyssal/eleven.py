@@ -31,6 +31,16 @@ if R["do"] == "about":
         except RuntimeError as e: o["found"][q] = str(e)
     json.dump(o, open("out/about.json", "w")); raise SystemExit
 
+for own, vid, name in R.get("add", []):
+    try: print("added", name, call(f"/v1/voices/add/{own}/{vid}", {"new_name": name})[0], flush=True)
+    except RuntimeError as e: print("not added", name, e)
+for d in R.get("design", []):  # charged once for the preview text, gives three voices
+    try: o, h = call("/v1/text-to-voice/design", {"model_id": "eleven_ttv_v4", "voice_description": d["say"], "text": d["text"], "seed": d.get("seed", 7)})
+    except RuntimeError as e: print("no design", d["name"], e); continue
+    print("design", d["name"], {k: v for k, v in h.items() if "cost" in k.lower()}, flush=True)
+    for i, v in enumerate(o["previews"]): open(f"out/{d['name']}-{i}.mp3", "wb").write(base64.b64decode(v["audio_base_64"])); print(" ", i, v["generated_voice_id"], v.get("duration_secs"), flush=True)
+for d in R.get("save", []): print("saved", d["voice_name"], call("/v1/text-to-voice", d)[0].get("voice_id"), flush=True)
+
 from faster_whisper import WhisperModel
 import numpy as np, soundfile as sf
 ear = WhisperModel("small.en", device="cpu", compute_type="int8"); W = lambda t: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", "", t).lower()).split()
@@ -44,16 +54,19 @@ def off(a, b):
     return round(d[-1] / max(len(a), 1), 2)
 
 
-rep = []
-for j in J:
-    if R.get("only") and j["id"] not in R["only"]: continue
-    cost = sum(len(t["text"]) for t in j["turns"])
+rep = []; spent = 0
+# "takes": [{"as": suffix, "only": [...], "cast": {...}, "seed": N, "stability": x}] records the same scenes more than one way
+for K, j in [({**R, **k}, j) for k in R.get("takes", [{}]) for j in J]:
+    if "only" in K and j["id"] not in K["only"]: continue
+    if K.get("who"): j = {**j, "turns": [t for t in j["turns"] if t["who"] in K["who"]]}
+    cost = sum(len(t["text"]) for t in j["turns"]) // 2
     if have is not None and have - cost < R.get("keep", 200): print("not enough characters left for", j["id"], have, cost); continue
     try:
         o, h = call("/v1/text-to-dialogue/with-timestamps?output_format=" + R.get("format", "mp3_44100_128"),
-                    {"model_id": R.get("model", "eleven_v4"), "inputs": [{"text": t["text"], "voice_id": R["cast"][t["who"]]} for t in j["turns"]], "settings": {"stability": R.get("stability", 0.5)}, "seed": R.get("seed", 7)})
+                    {"model_id": K.get("model", "eleven_v4"), "inputs": [{"text": t["text"], "voice_id": K["cast"][t["who"]]} for t in j["turns"]], "settings": {"stability": K.get("stability", 0.5)}, "seed": K.get("seed", 7)})
     except RuntimeError as e: print("FAILED", j["id"], e, flush=True); continue
-    now, _ = left(); print(j["id"], "characters", cost, "charged", None if None in (now, have) else have - now, {k: v for k, v in h.items() if "cost" in k.lower() or "character" in k.lower()}, "left", now, flush=True); have = now
+    paid = int({k.lower(): v for k, v in h.items()}.get("character-cost", cost)); spent += paid; have = None if have is None else have - paid
+    j = {**j, "id": j["id"] + K.get("as", "")}; print(j["id"], "characters", cost, "paid", paid, "spent", spent, "left", have, flush=True)
     p = f"out/{j['id']}"; open(p + ".mp3", "wb").write(base64.b64decode(o.pop("audio_base64"))); json.dump({"job": j, **o}, open(p + ".json", "w"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p + ".mp3", "-ac", "1", "-ar", "16000", "/tmp/a.wav"], check=True); y = sf.read("/tmp/a.wav", dtype="float32")[0]
     seg = {}

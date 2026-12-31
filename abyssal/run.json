@@ -1,11 +1,106 @@
 {
     "do": "make",
-    "tag": "t1",
-    "only": [
-        "harker-alive-g"
+    "tag": "c1",
+    "add": [
+        [
+            "d396af315ee8681a2edbd4739b7c111101366f851614b6d67562a5f62a619e20",
+            "7rQX8r6PVq3gfJ8rZzyE",
+            "Tam A"
+        ],
+        [
+            "2133229ca681761416dc6726512a710c5d121d67cb9cec72022c156cc81608a0",
+            "BB8ZSacwi9799JnYuwJx",
+            "Tam B"
+        ],
+        [
+            "e3f59c5c065dae143d73d51c5a4a6fa45d1f39e239c78b3fc1557a641de97381",
+            "8JCUMl9Ev0c6NwL19LvI",
+            "Keeper A"
+        ],
+        [
+            "de4b6b9ee42e43f8d6a3c955838228ec3541834611c338d80840eb8c170b7615",
+            "BH9MXBxDsBzwMiouIxpj",
+            "Keeper B"
+        ],
+        [
+            "d396af315ee8681a2edbd4739b7c111101366f851614b6d67562a5f62a619e20",
+            "agL69Vji082CshT65Tcy",
+            "Company A"
+        ]
+    ],
+    "design": [
+        {
+            "name": "pip-a",
+            "say": "A real seven year old British boy, a little lad, clearly a boy. Small, bright, slightly husky child's voice, natural and unpolished, southern English accent. Sounds like a real child recorded at home, not an adult imitating one.",
+            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
+            "seed": 7
+        },
+        {
+            "name": "pip-b",
+            "say": "An eight year old boy from England. Clear, light, boyish voice with a little roughness, cheeky and earnest, speaks like an ordinary child talking to his grandmother.",
+            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
+            "seed": 21
+        }
     ],
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "HARKER": "N2lVS1w4EtoT3dr4eOWO"
-    }
+        "COMPANY": "agL69Vji082CshT65Tcy"
+    },
+    "takes": [
+        {
+            "as": "~A",
+            "only": [
+                "finale-tam-g"
+            ],
+            "cast": {
+                "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
+                "TAM": "7rQX8r6PVq3gfJ8rZzyE"
+            }
+        },
+        {
+            "as": "~B",
+            "only": [
+                "finale-tam-g"
+            ],
+            "who": [
+                "TAM"
+            ],
+            "cast": {
+                "TAM": "BB8ZSacwi9799JnYuwJx"
+            }
+        },
+        {
+            "as": "~A",
+            "only": [
+                "lighthouse-g-a"
+            ],
+            "who": [
+                "KEEPER"
+            ],
+            "cast": {
+                "KEEPER": "8JCUMl9Ev0c6NwL19LvI"
+            }
+        },
+        {
+            "as": "~B",
+            "only": [
+                "lighthouse-g-a"
+            ],
+            "who": [
+                "KEEPER"
+            ],
+            "cast": {
+                "KEEPER": "BH9MXBxDsBzwMiouIxpj"
+            }
+        },
+        {
+            "as": "~A",
+            "only": [
+                "phone-g"
+            ],
+            "who": [
+                "COMPANY"
+            ]
+        }
+    ]
 }
