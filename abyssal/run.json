@@ -1,7 +1,8 @@
 {
     "do": "make",
-    "tag": "m2",
+    "tag": "r1",
     "keep": 12000,
+    "seed": 23,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
         "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -16,90 +17,45 @@
     },
     "takes": [
         {
+            "as": "~r",
             "only": [
-                "opening-knock-g",
-                "opening-knock-b",
+                "chase-g",
+                "scuttle-tape-g",
                 "opening-quay-g",
-                "opening-quay-b",
-                "opening-dinghy-g",
-                "opening-dinghy-b",
-                "cafe-g",
-                "cafe-b",
-                "boathouse-g",
-                "boathouse-b",
                 "tam-quay-g",
-                "tam-quay-b",
-                "crossing-g",
-                "crossing-b",
-                "storm-g",
-                "storm-b",
-                "pip-tape-b",
-                "phone-g",
-                "phone-b",
                 "lighthouse-g-a",
-                "lighthouse-g-b",
-                "lighthouse-b",
-                "morning-g",
-                "morning-b",
-                "hold-g",
-                "hold-b",
-                "deep-g",
-                "deep-b",
                 "bell-finds-g",
-                "bell-finds-b",
-                "work-g",
-                "work-b",
-                "wreck-g",
-                "wreck-b",
-                "bow-end-g",
-                "bow-end-b",
-                "finds-g",
-                "finds-b"
-            ]
-        },
-        {
-            "as": "~teddy",
-            "only": [
-                "finale-pip-g"
+                "lighthouse-g-b"
             ],
-            "who": [
-                "PIP"
-            ],
-            "pre": {
-                "PIP": "[British accent] "
-            },
-            "cast": {
-                "PIP": "XjGYkUkzth8BPs29fmcV"
-            }
-        },
-        {
-            "as": "~kavya",
-            "only": [
-                "finale-pip-g"
-            ],
-            "who": [
-                "PIP"
-            ],
-            "pre": {
-                "PIP": "[British accent] "
-            },
-            "cast": {
-                "PIP": "bA58y3FqVI6b6gTNh0oT"
-            }
-        },
-        {
-            "as": "~ziggy",
-            "only": [
-                "finale-pip-g"
-            ],
-            "who": [
-                "PIP"
-            ],
-            "pre": {
-                "PIP": "[British accent] "
-            },
-            "cast": {
-                "PIP": "fjgAVa6FpNYGo4UpjqML"
+            "lines": {
+                "chase-g": [
+                    0,
+                    1
+                ],
+                "scuttle-tape-g": [
+                    2,
+                    3
+                ],
+                "opening-quay-g": [
+                    2,
+                    3
+                ],
+                "tam-quay-g": [
+                    3,
+                    4
+                ],
+                "lighthouse-g-a": [
+                    7,
+                    8
+                ],
+                "bell-finds-g": [
+                    0,
+                    1
+                ],
+                "lighthouse-g-b": [
+                    0,
+                    1
+                ]
             }
         }
     ]
