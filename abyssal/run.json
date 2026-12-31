@@ -1,78 +1,42 @@
 {
-    "do": "about",
-    "tag": "a3",
-    "find": [
-        [
-            "little boy",
-            {}
-        ],
-        [
-            "young boy",
-            {}
-        ],
-        [
-            "child voice",
-            {}
-        ],
-        [
-            "childlike",
-            {}
-        ],
-        [
-            "7 year old",
-            {}
-        ],
-        [
-            "kid character",
-            {}
-        ],
-        [
-            "boy",
-            {
-                "gender": "female"
-            }
-        ],
-        [
-            "boy",
-            {
-                "accent": "british",
-                "gender": "female"
-            }
-        ],
-        [
-            "child",
-            {
-                "accent": "british",
-                "gender": "female"
-            }
-        ],
-        [
-            "childish",
-            {
-                "accent": "british"
-            }
-        ],
-        [
-            "schoolboy",
-            {}
-        ],
-        [
-            "boy cartoon",
-            {
-                "use_cases": "characters_animation"
-            }
-        ],
-        [
-            "cute",
-            {
-                "accent": "british"
-            }
-        ],
-        [
-            "cute",
-            {
-                "gender": "male"
-            }
-        ]
-    ]
+    "do": "make",
+    "tag": "m1",
+    "keep": 12000,
+    "only": [
+        "finale-cafe-g",
+        "finale-cafe-b",
+        "finale-tam-g",
+        "finale-tam-b",
+        "captain-last-g",
+        "captain-last-b",
+        "harker-alive-b",
+        "chase-g",
+        "chase-b",
+        "standoff-g",
+        "standoff-b",
+        "bridge-tape-g",
+        "bridge-tape-b",
+        "scuttle-tape-g",
+        "scuttle-tape-b",
+        "line-cut-g",
+        "line-cut-b",
+        "bell-g",
+        "bell-b",
+        "radio-plan-g",
+        "radio-plan-b",
+        "evening-g",
+        "evening-b"
+    ],
+    "cast": {
+        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "BOY": "JBFqnCBsd6RMkjVDRZzb",
+        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
+        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
+        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
+        "TAM": "BB8ZSacwi9799JnYuwJx",
+        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
+        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
+        "COMPANY": "agL69Vji082CshT65Tcy"
+    }
 }
