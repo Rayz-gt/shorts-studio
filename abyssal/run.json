@@ -1,8 +1,7 @@
 {
     "do": "make",
-    "tag": "r2",
+    "tag": "p2",
     "keep": 12000,
-    "seed": 41,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
         "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -13,40 +12,14 @@
         "TAM": "BB8ZSacwi9799JnYuwJx",
         "KEEPER": "BH9MXBxDsBzwMiouIxpj",
         "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
-        "COMPANY": "agL69Vji082CshT65Tcy"
+        "COMPANY": "agL69Vji082CshT65Tcy",
+        "PIP": "bA58y3FqVI6b6gTNh0oT"
     },
-    "takes": [
-        {
-            "as": "~r",
-            "only": [
-                "opening-quay-g"
-            ],
-            "lines": {
-                "opening-quay-g": [
-                    3
-                ]
-            },
-            "say": {
-                "opening-quay-g": {
-                    "3": "[pleading into the radio] Abissal... [desperate] Answer me, PLEASE."
-                }
-            }
-        },
-        {
-            "as": "~r",
-            "only": [
-                "bell-finds-g"
-            ],
-            "lines": {
-                "bell-finds-g": [
-                    0
-                ]
-            },
-            "say": {
-                "bell-finds-g": {
-                    "0": "[reading letters slowly, puzzled] P... I... P."
-                }
-            }
-        }
-    ]
+    "only": [
+        "finale-pip-b",
+        "pip-tape-g"
+    ],
+    "pre": {
+        "PIP": "[British accent] "
+    }
 }
