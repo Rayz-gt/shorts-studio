@@ -1,61 +1,32 @@
 name: ABYSSAL voices
-# abyssal/run.json {"tag":"t1","shards":4}. jobs.enc holds the private lines; results go back locked to abyssal/out/<tag>/ on this branch.
+# abyssal/run.json {"do":"about"|"make","tag":"e1"}. jobs.enc holds the private lines; results go back locked to abyssal/out/<tag>.enc on this branch.
 on: {push: {branches: [claude/project-thread-w2w1ij], paths: [abyssal/run.json]}}
 permissions: {contents: write}
+concurrency: {group: abyssal}
 jobs:
-  prep:
-    runs-on: ubuntu-latest
-    outputs: {s: "${{ steps.m.outputs.s }}", tag: "${{ steps.m.outputs.tag }}", n: "${{ steps.m.outputs.n }}"}
-    steps:
-      - uses: actions/checkout@v4
-      - id: m
-        run: python3 -c "import json;d=json.load(open('abyssal/run.json'));print('s='+json.dumps(list(range(d['shards']))));print('tag='+d['tag']);print('n=%d'%d['shards'])" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v4
-        id: c
-        with: {path: ~/z, key: zonos3-mini-1}
-      - name: Build the voice engine once
-        if: steps.c.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p ~/z && cd ~/z
-          git clone -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini src && cd src
-          git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
-          cd servers/ggml
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON > /tmp/c.log 2>&1 || { tail -40 /tmp/c.log; exit 1; }
-          cmake --build build -j4 > /tmp/b.log 2>&1 || { tail -40 /tmp/b.log; exit 1; }
-          pip -q install huggingface_hub
-          hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac.gguf gguf/zac-keep2.gguf gguf/spk-encoder.gguf gguf/steer.gguf --local-dir . > /dev/null
-          hf download Zyphra/ZONOS3-Mini --include 'gguf/voices/English/*' --local-dir . > /dev/null
-          ls -la gguf build | head -40
-  make:
-    needs: prep
+  voices:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}", S: "${{ matrix.s }}", N: "${{ needs.prep.outputs.n }}", T: "${{ needs.prep.outputs.tag }}"}
-    strategy: {fail-fast: false, max-parallel: 18, matrix: {s: "${{ fromJSON(needs.prep.outputs.s) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - uses: actions/cache/restore@v4
-        with: {path: ~/z, key: zonos3-mini-1, fail-on-cache-miss: true}
       - run: |
           bash abyssal/get_ffmpeg.sh
-          timeout 600 pip -q install faster-whisper==1.2.1 librosa soundfile numpy
+          timeout 600 pip -q install faster-whisper==1.2.1 soundfile numpy
       - name: Work (log kept private)
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}", ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
         run: |
+          [ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::ELEVENLABS_API_KEY is not set"; exit 1; }
           mkdir -p in out
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:VOICE_KEY -in abyssal/in.key.enc -out /tmp/in.key
           openssl cms -decrypt -binary -inform DER -inkey /tmp/in.key -in abyssal/jobs.enc -out in/jobs.json; rm /tmp/in.key; unset VOICE_KEY
-          G=~/z/src/servers/ggml
-          (cd $G && ./build/zonos3-server gguf/backbone-ptq.gguf --zac gguf/zac.gguf --tts-default-voices-dir gguf/voices/English --port 1919 > /tmp/server.log 2>&1) &
-          python abyssal/say.py $S $N > out/log.txt 2>&1 || echo "::warning::part of the work failed"
-          tail -40 /tmp/server.log > out/server.txt
+          python abyssal/eleven.py > out/log.txt 2>&1 || echo "::warning::part of the work failed"
       - name: Send back, locked
         if: always()
         run: |
-          tar cz -C out . | openssl cms -encrypt -binary -outform DER -aes256 -out $S.enc abyssal/out.crt
+          T=$(python -c "import json;print(json.load(open('abyssal/run.json'))['tag'])"); [ -d out ] || exit 0
+          tar cz -C out . | openssl cms -encrypt -binary -outform DER -aes256 -out /tmp/$T.enc abyssal/out.crt
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          for t in $(seq 15); do
-            rm -rf /tmp/rw; git worktree prune; git fetch -q --depth=1 origin claude/project-thread-w2w1ij && git worktree add -q --detach /tmp/rw FETCH_HEAD
-            mkdir -p /tmp/rw/abyssal/out/$T && cp $S.enc /tmp/rw/abyssal/out/$T/
-            (cd /tmp/rw && git add abyssal/out && git commit -qm "Voices $T $S [skip ci]" && git push -q origin HEAD:claude/project-thread-w2w1ij) && break; sleep $((RANDOM % 15 + 3)); done
+          mkdir -p abyssal/out; cp /tmp/$T.enc abyssal/out/; git add abyssal/out; git commit -qm "Voices $T [skip ci]"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin claude/project-thread-w2w1ij && git push -q origin HEAD:claude/project-thread-w2w1ij && break; sleep 5; done
