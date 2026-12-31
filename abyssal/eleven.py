@@ -41,6 +41,22 @@ for d in R.get("design", []):  # charged once for the preview text, gives three 
     for i, v in enumerate(o["previews"]): open(f"out/{d['name']}-{i}.mp3", "wb").write(base64.b64decode(v["audio_base_64"])); print(" ", i, v["generated_voice_id"], v.get("duration_secs"), flush=True)
 for d in R.get("save", []): print("saved", d["voice_name"], call("/v1/text-to-voice", d)[0].get("voice_id"), flush=True)
 
+if R["do"] == "music":  # {"do":"music","upload":{"file":"in-repo encrypted name"},"body":{...}}; one song per run
+    b = R.get("body"); u = R.get("upload")
+    def post(path, data, head):
+        for t in range(1):
+            try: r = U.urlopen(U.Request(A + path, data, {"xi-api-key": H["xi-api-key"], **head}), timeout=900); return r.read(), {k.lower(): v for k, v in r.headers.items()}
+            except U.HTTPError as e: print(path, e.code, e.read().decode()[:900], flush=True); return None, {}
+    show = lambda h: {k: v for k, v in h.items() if any(w in k for w in ("cost", "song", "character", "content-type"))}
+    if u:
+        d = open(u, "rb").read(); x = "----abyssal"; o, h = post("/v1/music/upload", b"--" + x.encode() + b'\r\nContent-Disposition: form-data; name="file"; filename="theme.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n' + d + b"\r\n--" + x.encode() + b"--\r\n", {"Content-Type": "multipart/form-data; boundary=" + x})
+        print("upload", o[:400] if o else None, show(h), flush=True)
+        if o and b: b = json.loads(json.dumps(b).replace("THEME_ID", json.loads(o)["song_id"]))
+    if b and "THEME_ID" not in json.dumps(b):
+        o, h = post("/v1/music?output_format=" + R.get("format", "mp3_48000_192"), json.dumps(b).encode(), {"Content-Type": "application/json"}); print("music", len(o or b""), show(h), flush=True)
+        if o: open(f"out/{R['tag']}.mp3", "wb").write(o)
+    print("left", left()[0]); raise SystemExit
+
 from faster_whisper import WhisperModel
 import numpy as np, soundfile as sf
 ear = WhisperModel("small.en", device="cpu", compute_type="int8"); W = lambda t: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", "", t).lower()).split()

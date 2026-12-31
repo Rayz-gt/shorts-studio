@@ -1,25 +1,150 @@
 {
-    "do": "make",
-    "tag": "p2",
-    "keep": 12000,
-    "cast": {
-        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "BOY": "JBFqnCBsd6RMkjVDRZzb",
-        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
-        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
-        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
-        "TAM": "BB8ZSacwi9799JnYuwJx",
-        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
-        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
-        "COMPANY": "agL69Vji082CshT65Tcy",
-        "PIP": "bA58y3FqVI6b6gTNh0oT"
-    },
-    "only": [
-        "finale-pip-b",
-        "pip-tape-g"
-    ],
-    "pre": {
-        "PIP": "[British accent] "
+    "do": "music",
+    "tag": "c01",
+    "body": {
+        "model_id": "music_v2_5",
+        "composition_plan": {
+            "chunks": [
+                {
+                    "text": "[Intro]\n(ooh... ooh...)",
+                    "duration_ms": 9474,
+                    "positive_styles": [
+                        "epic cinematic orchestral film score",
+                        "full symphony orchestra with a real 100-voice cathedral choir",
+                        "live human operatic soprano soloist",
+                        "massive pipe organ",
+                        "D minor",
+                        "76 BPM",
+                        "4/4",
+                        "huge natural concert hall reverb",
+                        "live acoustic recording, no synths",
+                        "emotional, awe-struck, heroic",
+                        "starts very quiet and lonely",
+                        "one distant soprano voice humming in the dark",
+                        "deep low strings and organ pedal",
+                        "slow heartbeat timpani",
+                        "steady crescendo, one more layer every bar"
+                    ],
+                    "negative_styles": [
+                        "synthetic choir",
+                        "electronic",
+                        "drum kit",
+                        "pop",
+                        "electric guitar",
+                        "piano",
+                        "autotune",
+                        "spoken words",
+                        "loud start"
+                    ],
+                    "context_adherence": "high"
+                },
+                {
+                    "text": "[Build]\n(ah... ah... ah...)\n{everything stops, one held breath of silence}",
+                    "duration_ms": 6316,
+                    "positive_styles": [
+                        "D minor",
+                        "76 BPM",
+                        "male choir rising under tremolo strings",
+                        "string ostinato tightening",
+                        "rising tension, suspended dominant chord on A",
+                        "swelling horns",
+                        "sudden cut to silence at the end"
+                    ],
+                    "negative_styles": [
+                        "synthetic choir",
+                        "electronic",
+                        "drum kit",
+                        "pop",
+                        "electric guitar",
+                        "piano",
+                        "autotune",
+                        "spoken words"
+                    ],
+                    "context_adherence": "high"
+                },
+                {
+                    "text": "[Climax]\nLUX! IN TENEBRIS! LUX!",
+                    "duration_ms": 4210,
+                    "positive_styles": [
+                        "D minor",
+                        "76 BPM",
+                        "explosive fortissimo entrance of everything at once on the first beat",
+                        "full 100-voice choir shouting-singing in Latin at the top of their lungs",
+                        "soprano soaring on high notes above the choir",
+                        "blazing trumpets, trombones and eight horns carrying the main theme",
+                        "thundering timpani, bass drum and crash cymbals",
+                        "full pipe organ",
+                        "overwhelming, goosebumps"
+                    ],
+                    "negative_styles": [
+                        "synthetic choir",
+                        "electronic",
+                        "drum kit",
+                        "pop",
+                        "electric guitar",
+                        "piano",
+                        "autotune",
+                        "spoken words",
+                        "quiet",
+                        "restrained"
+                    ],
+                    "context_adherence": "medium"
+                },
+                {
+                    "text": "[Bridge]\n(aah... aah...)\n(ooh...)\n(aah... aah... aah...)\n{swelling}",
+                    "duration_ms": 21050,
+                    "positive_styles": [
+                        "D minor",
+                        "76 BPM",
+                        "wordless only, long sustained vowels",
+                        "solo soprano singing a tender aching line, softer than before",
+                        "choir humming warm wide chords underneath",
+                        "broad noble strings and soft horns",
+                        "slow timpani pulse",
+                        "proud and tearful",
+                        "the last two bars rise in a great crescendo with rolling timpani and snare"
+                    ],
+                    "negative_styles": [
+                        "synthetic choir",
+                        "electronic",
+                        "drum kit",
+                        "pop",
+                        "electric guitar",
+                        "piano",
+                        "autotune",
+                        "spoken words",
+                        "lyrics",
+                        "busy melody"
+                    ],
+                    "context_adherence": "high"
+                },
+                {
+                    "text": "[Finale]\nLUX! LUX! AETERNA!\n{final chord, long hall echo fading to silence}",
+                    "duration_ms": 7300,
+                    "positive_styles": [
+                        "D minor resolving to D major",
+                        "76 BPM",
+                        "biggest and loudest moment of the whole piece",
+                        "entire choir at full power in Latin",
+                        "soprano's highest held note",
+                        "full brass, organ, cymbals, bells and timpani",
+                        "one enormous final chord held, then natural reverb tail"
+                    ],
+                    "negative_styles": [
+                        "synthetic choir",
+                        "electronic",
+                        "drum kit",
+                        "pop",
+                        "electric guitar",
+                        "piano",
+                        "autotune",
+                        "spoken words",
+                        "fade out early"
+                    ],
+                    "context_adherence": "high"
+                }
+            ]
+        },
+        "store_for_inpainting": true
     }
 }
