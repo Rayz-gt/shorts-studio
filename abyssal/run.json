@@ -1,7 +1,7 @@
 {
     "do": "make",
-    "tag": "e3",
-    "keep": 15000,
+    "tag": "s1",
+    "keep": 16500,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
         "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -14,23 +14,24 @@
         "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
         "COMPANY": "agL69Vji082CshT65Tcy"
     },
-    "seed": 8,
     "takes": [
         {
-            "as": "~r",
             "only": [
-                "end-wall-g"
-            ],
-            "lines": {
-                "end-wall-g": [
-                    2
-                ]
-            },
-            "say": {
-                "end-wall-g": {
-                    "2": "[slow, resolute] Fine. I'll cut it deeper."
-                }
-            }
+                "choice-lantern-g",
+                "choice-lantern-b",
+                "choice-lamp-g",
+                "choice-flask-g",
+                "choice-flask-b",
+                "choice-refill-g",
+                "choice-medal-g",
+                "choice-medal-b",
+                "choice-pipboat-g",
+                "choice-pipboat-b",
+                "choice-night-g",
+                "choice-night-b",
+                "choice-forgive-g",
+                "choice-forgive-b"
+            ]
         }
     ]
 }
