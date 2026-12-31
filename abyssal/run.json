@@ -1,99 +1,67 @@
 {
-    "do": "music",
-    "tag": "c02",
-    "body": {
-        "model_id": "music_v2_5",
-        "composition_plan": {
-            "chunks": [
-                {
-                    "text": "[Intro]\n(ooh...)\n(aah...)\n{choir swells}\n(AAH!)\n{full stop, one beat of silence}",
-                    "duration_ms": 15790,
-                    "positive_styles": [
-                        "epic cinematic trailer-scale orchestral film score",
-                        "enormous 100-voice cathedral choir, real human singers",
-                        "live operatic soprano soloist",
-                        "roaring pipe organ",
-                        "twelve French horns and low brass",
-                        "D minor",
-                        "76 BPM",
-                        "4/4",
-                        "huge hall",
-                        "real acoustic recording",
-                        "goosebumps, heroic, tearful",
-                        "begins almost silent: one lonely soprano far away over a deep organ pedal",
-                        "timpani heartbeat",
-                        "every bar adds a layer: cellos, men's choir, horns, then racing string ostinato",
-                        "relentless crescendo to a colossal dominant chord on A major"
-                    ],
-                    "negative_styles": [
-                        "synthetic choir",
-                        "electronic",
-                        "pop",
-                        "electric guitar",
-                        "piano",
-                        "spoken words",
-                        "thin",
-                        "small ensemble"
-                    ],
-                    "context_adherence": "high"
-                },
-                {
-                    "text": "[Chorus]\nLUX! IN TENEBRIS LUX!\nLUX! LUX AETERNA!\n(AAH! AAH!)\n(aah...)\n(aah...)",
-                    "duration_ms": 25260,
-                    "positive_styles": [
-                        "D minor",
-                        "76 BPM",
-                        "explodes at full fortissimo on the very first beat, the biggest moment in the film",
-                        "whole choir belting in Latin in wide block harmony",
-                        "trumpets and horns blaring a bold five-note theme",
-                        "crashing cymbals, taiko, bass drum and timpani on every downbeat",
-                        "full organ",
-                        "soaring soprano descant on long high notes",
-                        "after the first two lines the choir turns to long wordless vowels while the orchestra keeps driving underneath",
-                        "never stops building"
-                    ],
-                    "negative_styles": [
-                        "synthetic choir",
-                        "electronic",
-                        "pop",
-                        "electric guitar",
-                        "piano",
-                        "spoken words",
-                        "thin",
-                        "small ensemble",
-                        "quiet",
-                        "sparse",
-                        "breakdown"
-                    ],
-                    "context_adherence": "high"
-                },
-                {
-                    "text": "[Finale]\nLUX! LUX! AETERNA!\n{final chord, long hall echo}",
-                    "duration_ms": 7350,
-                    "positive_styles": [
-                        "D minor to a blazing D major",
-                        "76 BPM",
-                        "even bigger than before",
-                        "choir at the very top of its range",
-                        "soprano's highest held note",
-                        "tolling bells, organ, all brass, rolling timpani",
-                        "one gigantic last chord, then only the hall's echo"
-                    ],
-                    "negative_styles": [
-                        "synthetic choir",
-                        "electronic",
-                        "pop",
-                        "electric guitar",
-                        "piano",
-                        "spoken words",
-                        "thin",
-                        "small ensemble",
-                        "fade out early"
-                    ],
-                    "context_adherence": "high"
-                }
+    "do": "make",
+    "tag": "e1",
+    "keep": 17000,
+    "cast": {
+        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "BOY": "JBFqnCBsd6RMkjVDRZzb",
+        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
+        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
+        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
+        "TAM": "BB8ZSacwi9799JnYuwJx",
+        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
+        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
+        "COMPANY": "agL69Vji082CshT65Tcy"
+    },
+    "takes": [
+        {
+            "only": [
+                "end-storm-g",
+                "end-storm-b",
+                "end-rail-g",
+                "end-rail-b",
+                "end-paid-g",
+                "end-letgo-g",
+                "end-letgo-b",
+                "end-smile-g",
+                "end-where-g",
+                "end-money-g",
+                "end-money-b",
+                "end-radio-g",
+                "end-radio-b",
+                "end-knock-g",
+                "end-knock-b",
+                "end-quay-saved-g",
+                "end-quay-lost-g",
+                "end-quay-lost-b",
+                "end-quay-proof-g",
+                "end-quay-proof-b",
+                "end-wall-g",
+                "end-wall-b"
             ]
         },
-        "store_for_inpainting": true
-    }
+        {
+            "as": "~2",
+            "only": [
+                "end-storm-g"
+            ],
+            "seed": 31
+        },
+        {
+            "as": "~3",
+            "only": [
+                "end-storm-g"
+            ],
+            "seed": 77,
+            "stability": 0.3
+        },
+        {
+            "as": "~2",
+            "only": [
+                "end-rail-g"
+            ],
+            "seed": 31
+        }
+    ]
 }
