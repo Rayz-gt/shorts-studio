@@ -1,21 +1,106 @@
 {
     "do": "make",
-    "tag": "p1",
-    "design": [
+    "tag": "m2",
+    "keep": 12000,
+    "cast": {
+        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "BOY": "JBFqnCBsd6RMkjVDRZzb",
+        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
+        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
+        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
+        "TAM": "BB8ZSacwi9799JnYuwJx",
+        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
+        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
+        "COMPANY": "agL69Vji082CshT65Tcy"
+    },
+    "takes": [
         {
-            "name": "pip-a",
-            "say": "A real seven year old British boy, a little lad, clearly a boy. Small, bright, slightly husky child's voice, natural and unpolished, southern English accent. Sounds like a real child recorded at home, not an adult imitating one.",
-            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
-            "seed": 7
+            "only": [
+                "opening-knock-g",
+                "opening-knock-b",
+                "opening-quay-g",
+                "opening-quay-b",
+                "opening-dinghy-g",
+                "opening-dinghy-b",
+                "cafe-g",
+                "cafe-b",
+                "boathouse-g",
+                "boathouse-b",
+                "tam-quay-g",
+                "tam-quay-b",
+                "crossing-g",
+                "crossing-b",
+                "storm-g",
+                "storm-b",
+                "pip-tape-b",
+                "phone-g",
+                "phone-b",
+                "lighthouse-g-a",
+                "lighthouse-g-b",
+                "lighthouse-b",
+                "morning-g",
+                "morning-b",
+                "hold-g",
+                "hold-b",
+                "deep-g",
+                "deep-b",
+                "bell-finds-g",
+                "bell-finds-b",
+                "work-g",
+                "work-b",
+                "wreck-g",
+                "wreck-b",
+                "bow-end-g",
+                "bow-end-b",
+                "finds-g",
+                "finds-b"
+            ]
         },
         {
-            "name": "pip-b",
-            "say": "An eight year old boy from England. Clear, light, boyish voice with a little roughness, cheeky and earnest, speaks like an ordinary child talking to his grandmother.",
-            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
-            "seed": 21
+            "as": "~teddy",
+            "only": [
+                "finale-pip-g"
+            ],
+            "who": [
+                "PIP"
+            ],
+            "pre": {
+                "PIP": "[British accent] "
+            },
+            "cast": {
+                "PIP": "XjGYkUkzth8BPs29fmcV"
+            }
+        },
+        {
+            "as": "~kavya",
+            "only": [
+                "finale-pip-g"
+            ],
+            "who": [
+                "PIP"
+            ],
+            "pre": {
+                "PIP": "[British accent] "
+            },
+            "cast": {
+                "PIP": "bA58y3FqVI6b6gTNh0oT"
+            }
+        },
+        {
+            "as": "~ziggy",
+            "only": [
+                "finale-pip-g"
+            ],
+            "who": [
+                "PIP"
+            ],
+            "pre": {
+                "PIP": "[British accent] "
+            },
+            "cast": {
+                "PIP": "fjgAVa6FpNYGo4UpjqML"
+            }
         }
-    ],
-    "only": [
-        "-"
     ]
 }
