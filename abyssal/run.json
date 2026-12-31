@@ -1,42 +1,21 @@
 {
     "do": "make",
-    "tag": "m1",
-    "keep": 12000,
-    "only": [
-        "finale-cafe-g",
-        "finale-cafe-b",
-        "finale-tam-g",
-        "finale-tam-b",
-        "captain-last-g",
-        "captain-last-b",
-        "harker-alive-b",
-        "chase-g",
-        "chase-b",
-        "standoff-g",
-        "standoff-b",
-        "bridge-tape-g",
-        "bridge-tape-b",
-        "scuttle-tape-g",
-        "scuttle-tape-b",
-        "line-cut-g",
-        "line-cut-b",
-        "bell-g",
-        "bell-b",
-        "radio-plan-g",
-        "radio-plan-b",
-        "evening-g",
-        "evening-b"
+    "tag": "p1",
+    "design": [
+        {
+            "name": "pip-a",
+            "say": "A real seven year old British boy, a little lad, clearly a boy. Small, bright, slightly husky child's voice, natural and unpolished, southern English accent. Sounds like a real child recorded at home, not an adult imitating one.",
+            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
+            "seed": 7
+        },
+        {
+            "name": "pip-b",
+            "say": "An eight year old boy from England. Clear, light, boyish voice with a little roughness, cheeky and earnest, speaks like an ordinary child talking to his grandmother.",
+            "text": "[small, worried] Maud? It's Pip. Dad said he'd be home before the candles. [proud little secret] I saved the corner piece. [gasps] [excited] I can see the lights, out past the wall! I think it's him!",
+            "seed": 21
+        }
     ],
-    "cast": {
-        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
-        "BOY": "JBFqnCBsd6RMkjVDRZzb",
-        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
-        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
-        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
-        "TAM": "BB8ZSacwi9799JnYuwJx",
-        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
-        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
-        "COMPANY": "agL69Vji082CshT65Tcy"
-    }
+    "only": [
+        "-"
+    ]
 }
