@@ -9,7 +9,7 @@ def call(path, body=None):
         try: r = U.urlopen(U.Request(A + path, json.dumps(body).encode() if body is not None else None, H), timeout=600); return json.load(r), dict(r.headers)
         except U.HTTPError as e:
             m = e.read().decode()[:500]; print(path[:60], e.code, m, flush=True)
-            if e.code not in (429, 500, 502, 503): raise SystemExit(1) if e.code == 401 else RuntimeError(m)
+            if e.code not in (429, 500, 502, 503): raise RuntimeError(m)
             time.sleep(15 * (t + 1))
     raise RuntimeError("gave up")
 

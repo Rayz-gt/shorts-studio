@@ -1,33 +1,6 @@
 {
     "do": "make",
-    "tag": "c1",
-    "add": [
-        [
-            "d396af315ee8681a2edbd4739b7c111101366f851614b6d67562a5f62a619e20",
-            "7rQX8r6PVq3gfJ8rZzyE",
-            "Tam A"
-        ],
-        [
-            "2133229ca681761416dc6726512a710c5d121d67cb9cec72022c156cc81608a0",
-            "BB8ZSacwi9799JnYuwJx",
-            "Tam B"
-        ],
-        [
-            "e3f59c5c065dae143d73d51c5a4a6fa45d1f39e239c78b3fc1557a641de97381",
-            "8JCUMl9Ev0c6NwL19LvI",
-            "Keeper A"
-        ],
-        [
-            "de4b6b9ee42e43f8d6a3c955838228ec3541834611c338d80840eb8c170b7615",
-            "BH9MXBxDsBzwMiouIxpj",
-            "Keeper B"
-        ],
-        [
-            "d396af315ee8681a2edbd4739b7c111101366f851614b6d67562a5f62a619e20",
-            "agL69Vji082CshT65Tcy",
-            "Company A"
-        ]
-    ],
+    "tag": "c2",
     "design": [
         {
             "name": "pip-a",
