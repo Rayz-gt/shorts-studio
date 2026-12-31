@@ -1,284 +1,36 @@
 {
-    "do": "music",
-    "tag": "c5",
-    "songs": {
-        "c5a": {
-            "model_id": "music_v2_5",
-            "store_for_inpainting": true,
-            "composition_plan": {
-                "chunks": [
-                    {
-                        "text": "[Intro]\n{ticking pulse and fast organ arpeggio from the first second}\n{low brass hits}",
-                        "duration_ms": 15790,
-                        "positive_styles": [
-                            "adrenaline-pumping epic film score",
-                            "152 BPM",
-                            "D minor",
-                            "racing pipe organ arpeggios in sixteenth notes that never stop",
-                            "relentless ticking pulse",
-                            "fierce spiccato strings",
-                            "huge low brass",
-                            "enormous cathedral choir, real human singers",
-                            "live full symphony orchestra",
-                            "heart-pounding, goosebumps, edge of your seat",
-                            "urgent and driving straight away",
-                            "new layer every two bars",
-                            "taiko pulse",
-                            "rising bass line"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Build]\n(ah! ah! ah! ah!)\n(AH! AH! AH! AH!)\n{everything stops for one breath}",
-                        "duration_ms": 15790,
-                        "positive_styles": [
-                            "harmony climbs one step higher every two bars",
-                            "strings and organ racing faster and higher",
-                            "choir rising in waves",
-                            "snare and taiko rolls",
-                            "unbearable tension, massive crescendo to a cut-off",
-                            "adrenaline-pumping epic film score",
-                            "152 BPM",
-                            "D minor",
-                            "racing pipe organ arpeggios in sixteenth notes that never stop",
-                            "relentless ticking pulse",
-                            "fierce spiccato strings"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Chorus]\nLUX! LUX! IN TENEBRIS LUX!\nLUX! LUX! LUX AETERNA!\n(AAH! AAH! AAH!)\n(AAH! AAH!)",
-                        "duration_ms": 25260,
-                        "positive_styles": [
-                            "bursts from D minor into a blazing D major",
-                            "the biggest release imaginable on the first beat",
-                            "whole choir belting high notes at full power",
-                            "full organ, trumpets, eight horns and trombones in a bold heroic theme",
-                            "thunderous drums on every beat",
-                            "organ and strings still racing underneath",
-                            "keeps climbing, never relaxes",
-                            "adrenaline-pumping epic film score",
-                            "152 BPM",
-                            "D minor",
-                            "racing pipe organ arpeggios in sixteenth notes that never stop",
-                            "relentless ticking pulse",
-                            "fierce spiccato strings"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Finale]\nLUX! LUX AETERNA!\n{one gigantic final chord, then hall echo}",
-                        "duration_ms": 7350,
-                        "positive_styles": [
-                            "even bigger, highest notes of all",
-                            "soprano soaring over the choir",
-                            "crashing cymbals, bells and timpani",
-                            "triumphant D major final chord",
-                            "adrenaline-pumping epic film score",
-                            "152 BPM",
-                            "D minor",
-                            "racing pipe organ arpeggios in sixteenth notes that never stop",
-                            "relentless ticking pulse",
-                            "fierce spiccato strings"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    }
+    "do": "make",
+    "tag": "e3",
+    "keep": 15000,
+    "cast": {
+        "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "WARDGIRL": "Xb7hH8MSUJpSbSDYk0k2",
+        "BOY": "JBFqnCBsd6RMkjVDRZzb",
+        "WARDBOY": "JBFqnCBsd6RMkjVDRZzb",
+        "HARKER": "N2lVS1w4EtoT3dr4eOWO",
+        "MAUD": "pFZP5JQG7iQjIQuC4Bku",
+        "TAM": "BB8ZSacwi9799JnYuwJx",
+        "KEEPER": "BH9MXBxDsBzwMiouIxpj",
+        "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
+        "COMPANY": "agL69Vji082CshT65Tcy"
+    },
+    "seed": 8,
+    "takes": [
+        {
+            "as": "~r",
+            "only": [
+                "end-wall-g"
+            ],
+            "lines": {
+                "end-wall-g": [
+                    2
                 ]
-            }
-        },
-        "c5b": {
-            "model_id": "music_v2_5",
-            "store_for_inpainting": true,
-            "composition_plan": {
-                "chunks": [
-                    {
-                        "text": "[Intro]\n{galloping low strings and drums from the first second}\nin tenebris... in tenebris...",
-                        "duration_ms": 15790,
-                        "positive_styles": [
-                            "ferocious epic film score",
-                            "galloping 12/8 at 76 BPM with relentless driving triplets",
-                            "D minor",
-                            "massive choir chanting staccato Latin, real human singers",
-                            "pounding taiko and war drums",
-                            "dark growling low brass and tuba",
-                            "eerie theremin melody",
-                            "frantic string ostinato",
-                            "live full symphony orchestra",
-                            "fate, dread, defiance, adrenaline",
-                            "men's choir chanting under their breath, fast and rhythmic",
-                            "clockwork ticking",
-                            "theremin wailing far away",
-                            "every two bars another section joins"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Build]\nIn tenebris! In tenebris!\nQuis est? Quis est?\nIN TENEBRIS! IN TENEBRIS!\nLUX! LUX! LUX!\n{sudden silence}",
-                        "duration_ms": 15790,
-                        "positive_styles": [
-                            "women's voices join, chant getting louder and higher",
-                            "key rises a step halfway through",
-                            "brass stabs on the offbeats",
-                            "drums doubling",
-                            "terrifying crescendo that cuts dead",
-                            "ferocious epic film score",
-                            "galloping 12/8 at 76 BPM with relentless driving triplets",
-                            "D minor",
-                            "massive choir chanting staccato Latin, real human singers",
-                            "pounding taiko and war drums",
-                            "dark growling low brass and tuba"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Chorus]\nLUX! LUX! LUX IN TENEBRIS!\nLUX! LUX! DOMUM NOS DUC!\nLUX! LUX! LUX IN TENEBRIS!\n(AAH! AAH! AAH!)",
-                        "duration_ms": 25260,
-                        "positive_styles": [
-                            "colossal explosion on the first beat",
-                            "full choir roaring in wide harmony over galloping drums",
-                            "horns and trombones hammering a five-note theme",
-                            "pipe organ at full power",
-                            "soaring operatic soprano on top",
-                            "unstoppable, triumphant and terrifying",
-                            "ferocious epic film score",
-                            "galloping 12/8 at 76 BPM with relentless driving triplets",
-                            "D minor",
-                            "massive choir chanting staccato Latin, real human singers",
-                            "pounding taiko and war drums",
-                            "dark growling low brass and tuba"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    },
-                    {
-                        "text": "[Finale]\nLUX! LUX! LUX!\n{three huge hits, final chord, hall echo}",
-                        "duration_ms": 7350,
-                        "positive_styles": [
-                            "everything at maximum",
-                            "choir at the top of its range",
-                            "three hammer-blow chords then one enormous last chord",
-                            "ferocious epic film score",
-                            "galloping 12/8 at 76 BPM with relentless driving triplets",
-                            "D minor",
-                            "massive choir chanting staccato Latin, real human singers",
-                            "pounding taiko and war drums",
-                            "dark growling low brass and tuba"
-                        ],
-                        "negative_styles": [
-                            "synthetic choir",
-                            "slow",
-                            "ambient",
-                            "sparse",
-                            "gentle",
-                            "pop",
-                            "electric guitar",
-                            "piano",
-                            "spoken words",
-                            "thin",
-                            "breakdown",
-                            "fade out early"
-                        ],
-                        "context_adherence": "high"
-                    }
-                ]
+            },
+            "say": {
+                "end-wall-g": {
+                    "2": "[slow, resolute] Fine. I'll cut it deeper."
+                }
             }
         }
-    }
+    ]
 }
