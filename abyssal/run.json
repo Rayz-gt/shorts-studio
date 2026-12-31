@@ -1,6 +1,6 @@
 {
     "do": "make",
-    "tag": "e1",
+    "tag": "e2",
     "keep": 17000,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -14,54 +14,28 @@
         "COASTGUARD": "onwK4e9ZLuTAKqWW03F9",
         "COMPANY": "agL69Vji082CshT65Tcy"
     },
+    "seed": 52,
     "takes": [
         {
+            "as": "~r",
             "only": [
-                "end-storm-g",
-                "end-storm-b",
-                "end-rail-g",
-                "end-rail-b",
-                "end-paid-g",
-                "end-letgo-g",
-                "end-letgo-b",
-                "end-smile-g",
-                "end-where-g",
-                "end-money-g",
-                "end-money-b",
-                "end-radio-g",
-                "end-radio-b",
-                "end-knock-g",
-                "end-knock-b",
-                "end-quay-saved-g",
-                "end-quay-lost-g",
                 "end-quay-lost-b",
-                "end-quay-proof-g",
-                "end-quay-proof-b",
                 "end-wall-g",
                 "end-wall-b"
-            ]
-        },
-        {
-            "as": "~2",
-            "only": [
-                "end-storm-g"
             ],
-            "seed": 31
-        },
-        {
-            "as": "~3",
-            "only": [
-                "end-storm-g"
-            ],
-            "seed": 77,
-            "stability": 0.3
-        },
-        {
-            "as": "~2",
-            "only": [
-                "end-rail-g"
-            ],
-            "seed": 31
+            "lines": {
+                "end-quay-lost-b": [
+                    1
+                ],
+                "end-wall-g": [
+                    1,
+                    2
+                ],
+                "end-wall-b": [
+                    0,
+                    1
+                ]
+            }
         }
     ]
 }
