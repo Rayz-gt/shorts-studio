@@ -1,6 +1,6 @@
 {
     "do": "make",
-    "tag": "s1",
+    "tag": "g1",
     "keep": 16500,
     "cast": {
         "GIRL": "Xb7hH8MSUJpSbSDYk0k2",
@@ -16,22 +16,42 @@
     },
     "takes": [
         {
+            "as": "~c",
+            "seed": 11,
             "only": [
-                "choice-lantern-g",
-                "choice-lantern-b",
-                "choice-lamp-g",
-                "choice-flask-g",
-                "choice-flask-b",
-                "choice-refill-g",
-                "choice-medal-g",
-                "choice-medal-b",
-                "choice-pipboat-g",
-                "choice-pipboat-b",
-                "choice-night-g",
-                "choice-night-b",
-                "choice-forgive-g",
-                "choice-forgive-b"
-            ]
+                "end-quay-proof-g",
+                "end-wall-g",
+                "end-rail-g",
+                "end-letgo-g"
+            ],
+            "lines": {
+                "end-quay-proof-g": [
+                    0
+                ],
+                "end-wall-g": [
+                    2
+                ],
+                "end-rail-g": [
+                    1
+                ],
+                "end-letgo-g": [
+                    1
+                ]
+            },
+            "say": {
+                "end-quay-proof-g": {
+                    "0": "[urgent, earnest, pleading to be believed] He sank the ship. He told me so himself."
+                },
+                "end-wall-g": {
+                    "2": "[calm, quietly stubborn] Fine. I'll carve it again."
+                },
+                "end-rail-g": {
+                    "1": "[out of breath with effort, warm, determined] Nobody gets left out here. Not tonight. Not even you."
+                },
+                "end-letgo-g": {
+                    "1": "[worried, searching] Harker? [calling out, louder] Harker!"
+                }
+            }
         }
     ]
 }
